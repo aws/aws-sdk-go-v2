@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IntegrationConfigurations":[{"CreatedAt":946684800,"EnvironmentVariables":[{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"},{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"}],"IntegrationArn":"__IntegrationArn__","IntegrationName":"__IntegrationName__","IntegrationTypeId":"__IntegrationTypeId__","ResourceConfiguration":{"S3":{"BucketArn":"__BucketArn__"}},"UpdatedAt":946684800},{"CreatedAt":946684800,"EnvironmentVariables":[{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"},{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"}],"IntegrationArn":"__IntegrationArn__","IntegrationName":"__IntegrationName__","IntegrationTypeId":"__IntegrationTypeId__","ResourceConfiguration":{"S3":{"BucketArn":"__BucketArn__"}},"UpdatedAt":946684800}],"NextToken":"__NextToken__"}

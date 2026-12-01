@@ -129,6 +129,60 @@ func (v *ArchiveRule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+//	[MultiAvailabilityZone policies only] Specifies the interval at which the
+//
+// policy copies snapshots to the destination Regions.
+type CopyInterval struct {
+
+	// The interval between copies, in the unit that you specify for IntervalUnit .
+	//
+	// This member is required.
+	Interval *int32
+
+	// The unit of time for the copy interval.
+	//
+	//   - HOURS ; The interval is specified in hours.
+	//
+	//   - DAYS ; The interval is specified in days.
+	//
+	// This member is required.
+	IntervalUnit CopyIntervalUnitValues
+
+	noSmithyDocumentSerde
+}
+
+func (v *CopyInterval) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CopyInterval)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CopyInterval) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Interval != nil {
+		s.WriteInt32(schemas.CopyInterval_Interval, *v.Interval)
+	}
+	if v.IntervalUnit != "" {
+		s.WriteString(schemas.CopyInterval_IntervalUnit, string(v.IntervalUnit))
+	}
+}
+func (v *CopyInterval) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CopyInterval, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CopyInterval_Interval:
+			v.Interval = new(int32)
+			return d.ReadInt32(schemas.CopyInterval_Interval, v.Interval)
+		case schemas.CopyInterval_IntervalUnit:
+			var ev string
+			if err := d.ReadString(schemas.CopyInterval_IntervalUnit, &ev); err != nil {
+				return err
+			}
+			v.IntervalUnit = CopyIntervalUnitValues(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 //	[Custom snapshot and AMI policies only] Specifies when the policy should
 //
 // create snapshots or AMIs.
@@ -143,10 +197,10 @@ func (v *ArchiveRule) Deserialize(d smithy.ShapeDeserializer) error {
 type CreateRule struct {
 
 	// The schedule, as a Cron expression. The schedule interval must be between 1
-	// hour and 1 year. For more information, see the [Cron expressions reference]in the Amazon EventBridge User
+	// hour and 1 year. For more information, see the [Cron and rate expressions]in the Amazon EventBridge User
 	// Guide.
 	//
-	// [Cron expressions reference]: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-cron-expressions.html
+	// [Cron and rate expressions]: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html
 	CronExpression *string
 
 	// The interval between snapshots. The supported values are 1, 2, 3, 4, 6, 8, 12,
@@ -322,6 +376,56 @@ func (v *CrossRegionCopyAction) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CrossRegionCopyAction_Target:
 			v.Target = new(string)
 			return d.ReadString(schemas.CrossRegionCopyAction_Target, v.Target)
+		}
+		return nil
+	})
+}
+
+//	[MultiAvailabilityZone policies only] Specifies the cross-Region copy settings
+//
+// for a MultiAvailabilityZone policy, including the copy interval and destination
+// Regions.
+type CrossRegionCopyConfiguration struct {
+
+	// Specifies how often the policy copies snapshots to the destination Regions. The
+	// first cross-Region copy is created after the first snapshot of the volume
+	// completes in-region. After that, the policy copies cross-Region at the specified
+	// interval, each time copying the most recent completed snapshot of the volume.
+	CopyInterval *CopyInterval
+
+	// The destination Regions for the snapshot copies, specified as a list of
+	// CrossRegionCopyTarget . You can specify up to 3 destinations. You can specify
+	// each Region only once, and you can't specify the Region in which the policy is
+	// created.
+	Destinations []CrossRegionCopyTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *CrossRegionCopyConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CrossRegionCopyConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CrossRegionCopyConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CopyInterval != nil {
+		s.WriteStruct(schemas.CrossRegionCopyConfiguration_CopyInterval)
+		v.CopyInterval.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Destinations != nil {
+		serializeCrossRegionCopyDestinationList(s, schemas.CrossRegionCopyConfiguration_Destinations, v.Destinations)
+	}
+}
+func (v *CrossRegionCopyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CrossRegionCopyConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CrossRegionCopyConfiguration_CopyInterval:
+			v.CopyInterval = &CopyInterval{}
+			return v.CopyInterval.Deserialize(d)
+		case schemas.CrossRegionCopyConfiguration_Destinations:
+			return deserializeCrossRegionCopyDestinationList(d, schemas.CrossRegionCopyConfiguration_Destinations, &v.Destinations)
 		}
 		return nil
 	})
@@ -539,9 +643,9 @@ func (v *CrossRegionCopyRule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-//	[Default policies only] Specifies a destination Region for cross-Region copy
+//	[Default and MultiAvailabilityZone policies only] Specifies a destination
 //
-// actions.
+// Region for cross-Region copy actions.
 type CrossRegionCopyTarget struct {
 
 	// The target Region, for example us-east-1 .
@@ -756,8 +860,8 @@ func (v *EventParameters) Deserialize(d smithy.ShapeDeserializer) error {
 // policy.
 type EventSource struct {
 
-	// The source of the event. Currently only managed CloudWatch Events rules are
-	// supported.
+	// The source of the event. Currently only managed Amazon EventBridge (formerly
+	// known as Amazon CloudWatch) events are supported.
 	//
 	// This member is required.
 	Type EventSourceValues
@@ -802,25 +906,27 @@ func (v *EventSource) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-//	[Default policies only] Specifies exclusion parameters for volumes or
+//	[Default and MultiAvailabilityZone policies only] Specifies exclusion
 //
-// instances for which you do not want to create snapshots or AMIs. The policy will
-// not create snapshots or AMIs for target resources that match any of the
-// specified exclusion parameters.
+// parameters for volumes or instances for which you do not want to create
+// snapshots or AMIs. The policy will not create snapshots or AMIs for target
+// resources that match any of the specified exclusion parameters.
 type Exclusions struct {
 
-	//  [Default policies for EBS snapshots only] Indicates whether to exclude volumes
-	// that are attached to instances as the boot volume. If you exclude boot volumes,
-	// only volumes attached as data (non-boot) volumes will be backed up by the
-	// policy. To exclude boot volumes, specify true .
+	//  [Default and MultiAvailabilityZone policies for EBS snapshots only] Indicates
+	// whether to exclude volumes that are attached to instances as the boot volume. If
+	// you exclude boot volumes, only volumes attached as data (non-boot) volumes will
+	// be backed up by the policy. To exclude boot volumes, specify true .
 	ExcludeBootVolumes *bool
 
-	//  [Default policies for EBS-backed AMIs only] Specifies whether to exclude
-	// volumes that have specific tags.
+	//  [Default and MultiAvailabilityZone policies only] Specifies the tags of the
+	// volumes or instances to exclude. Resources that have any of the specified tags
+	// are not targeted by the policy.
 	ExcludeTags []Tag
 
-	//  [Default policies for EBS snapshots only] Specifies the volume types to
-	// exclude. Volumes of the specified types will not be targeted by the policy.
+	//  [Default and MultiAvailabilityZone policies for EBS snapshots only] Specifies
+	// the volume types to exclude. Volumes of the specified types will not be targeted
+	// by the policy.
 	ExcludeVolumeTypes []string
 
 	noSmithyDocumentSerde
@@ -945,7 +1051,7 @@ type LifecyclePolicy struct {
 	//
 	//   - true - the policy is a default policy.
 	//
-	//   - false - the policy is a custom policy.
+	//   - false - the policy is a custom policy or a MultiAvailabilityZone policy.
 	DefaultPolicy *bool
 
 	// The description of the lifecycle policy.
@@ -957,6 +1063,10 @@ type LifecyclePolicy struct {
 
 	// The Amazon Resource Name (ARN) of the policy.
 	PolicyArn *string
+
+	// The class of the lifecycle policy. Returned only for policies that have a
+	// class. Currently, the only value returned is MULTI_AVAILABILITY_ZONE_POLICY .
+	PolicyClass PolicyClassValues
 
 	// The configuration of the lifecycle policy
 	PolicyDetails *PolicyDetails
@@ -1001,6 +1111,9 @@ func (v *LifecyclePolicy) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PolicyArn != nil {
 		s.WriteString(schemas.LifecyclePolicy_PolicyArn, *v.PolicyArn)
 	}
+	if v.PolicyClass != "" {
+		s.WriteString(schemas.LifecyclePolicy_PolicyClass, string(v.PolicyClass))
+	}
 	if v.PolicyDetails != nil {
 		s.WriteStruct(schemas.LifecyclePolicy_PolicyDetails)
 		v.PolicyDetails.SerializeMembers(s)
@@ -1040,6 +1153,13 @@ func (v *LifecyclePolicy) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.LifecyclePolicy_PolicyArn:
 			v.PolicyArn = new(string)
 			return d.ReadString(schemas.LifecyclePolicy_PolicyArn, v.PolicyArn)
+		case schemas.LifecyclePolicy_PolicyClass:
+			var ev string
+			if err := d.ReadString(schemas.LifecyclePolicy_PolicyClass, &ev); err != nil {
+				return err
+			}
+			v.PolicyClass = PolicyClassValues(ev)
+			return nil
 		case schemas.LifecyclePolicy_PolicyDetails:
 			v.PolicyDetails = &PolicyDetails{}
 			return v.PolicyDetails.Deserialize(d)
@@ -1076,6 +1196,10 @@ type LifecyclePolicySummary struct {
 	// The description of the lifecycle policy.
 	Description *string
 
+	// The class of the lifecycle policy. Returned only for policies that have a
+	// class. Currently, the only value returned is MULTI_AVAILABILITY_ZONE_POLICY .
+	PolicyClass PolicyClassValues
+
 	// The identifier of the lifecycle policy.
 	PolicyId *string
 
@@ -1108,6 +1232,9 @@ func (v *LifecyclePolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Description != nil {
 		s.WriteString(schemas.LifecyclePolicySummary_Description, *v.Description)
 	}
+	if v.PolicyClass != "" {
+		s.WriteString(schemas.LifecyclePolicySummary_PolicyClass, string(v.PolicyClass))
+	}
 	if v.PolicyId != nil {
 		s.WriteString(schemas.LifecyclePolicySummary_PolicyId, *v.PolicyId)
 	}
@@ -1130,6 +1257,13 @@ func (v *LifecyclePolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.LifecyclePolicySummary_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.LifecyclePolicySummary_Description, v.Description)
+		case schemas.LifecyclePolicySummary_PolicyClass:
+			var ev string
+			if err := d.ReadString(schemas.LifecyclePolicySummary_PolicyClass, &ev); err != nil {
+				return err
+			}
+			v.PolicyClass = PolicyClassValues(ev)
+			return nil
 		case schemas.LifecyclePolicySummary_PolicyId:
 			v.PolicyId = new(string)
 			return d.ReadString(schemas.LifecyclePolicySummary_PolicyId, v.PolicyId)
@@ -1232,9 +1366,9 @@ type PolicyDetails struct {
 	// policy is activated. You can specify only one action per policy.
 	Actions []Action
 
-	//  [Default policies only] Indicates whether the policy should copy tags from the
-	// source resource to the snapshot or AMI. If you do not specify a value, the
-	// default is false .
+	//  [Default and MultiAvailabilityZone policies only] Indicates whether the policy
+	// should copy tags from the source resource to the snapshot or AMI. If you do not
+	// specify a value, the default is false .
 	//
 	// Default: false
 	CopyTags *bool
@@ -1246,18 +1380,24 @@ type PolicyDetails struct {
 	// Default: 1
 	CreateInterval *int32
 
+	//  [MultiAvailabilityZone policies only] Specifies the cross-Region copy settings
+	// for the policy, including the copy interval and destination Regions.
+	CrossRegionCopyConfiguration *CrossRegionCopyConfiguration
+
 	//  [Default policies only] Specifies destination Regions for snapshot or AMI
 	// copies. You can specify up to 3 destination Regions. If you do not want to
 	// create cross-Region copies, omit this parameter.
+	//
+	// [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
 	CrossRegionCopyTargets []CrossRegionCopyTarget
 
 	//  [Event-based policies only] The event that activates the event-based policy.
 	EventSource *EventSource
 
-	//  [Default policies only] Specifies exclusion parameters for volumes or
-	// instances for which you do not want to create snapshots or AMIs. The policy will
-	// not create snapshots or AMIs for target resources that match any of the
-	// specified exclusion parameters.
+	//  [Default and MultiAvailabilityZone policies only] Specifies exclusion
+	// parameters for volumes or instances for which you do not want to create
+	// snapshots or AMIs. The policy will not create snapshots or AMIs for target
+	// resources that match any of the specified exclusion parameters.
 	Exclusions *Exclusions
 
 	//  [Default policies only] Defines the snapshot or AMI retention behavior for the
@@ -1296,7 +1436,7 @@ type PolicyDetails struct {
 
 	// The type of policy to create. Specify one of the following:
 	//
-	//   - SIMPLIFIED To create a default policy.
+	//   - SIMPLIFIED To create a default or MultiAvailabilityZone policy.
 	//
 	//   - STANDARD To create a custom policy.
 	PolicyLanguage PolicyLanguageValues
@@ -1336,6 +1476,9 @@ type PolicyDetails struct {
 	//   - To create a default policy for EBS-backed AMIs, that creates EBS-backed
 	//   AMIs from all instances in the Region that do not have recent backups, specify
 	//   INSTANCE .
+	//
+	// [MultiAvailabilityZone policies only] For MultiAvailabilityZone policies, this
+	// value is always VOLUME .
 	ResourceType ResourceTypeValues
 
 	//  [Custom snapshot policies only] The target resource type for snapshot and AMI
@@ -1379,6 +1522,11 @@ func (v *PolicyDetails) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateInterval != nil {
 		s.WriteInt32(schemas.PolicyDetails_CreateInterval, *v.CreateInterval)
+	}
+	if v.CrossRegionCopyConfiguration != nil {
+		s.WriteStruct(schemas.PolicyDetails_CrossRegionCopyConfiguration)
+		v.CrossRegionCopyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.CrossRegionCopyTargets != nil {
 		serializeCrossRegionCopyTargetList(s, schemas.PolicyDetails_CrossRegionCopyTargets, v.CrossRegionCopyTargets)
@@ -1437,6 +1585,9 @@ func (v *PolicyDetails) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PolicyDetails_CreateInterval:
 			v.CreateInterval = new(int32)
 			return d.ReadInt32(schemas.PolicyDetails_CreateInterval, v.CreateInterval)
+		case schemas.PolicyDetails_CrossRegionCopyConfiguration:
+			v.CrossRegionCopyConfiguration = &CrossRegionCopyConfiguration{}
+			return v.CrossRegionCopyConfiguration.Deserialize(d)
 		case schemas.PolicyDetails_CrossRegionCopyTargets:
 			return deserializeCrossRegionCopyTargetList(d, schemas.PolicyDetails_CrossRegionCopyTargets, &v.CrossRegionCopyTargets)
 		case schemas.PolicyDetails_EventSource:

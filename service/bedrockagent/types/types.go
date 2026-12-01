@@ -7557,6 +7557,14 @@ type KnowledgeBase struct {
 	// Contains details about the storage configuration of the knowledge base.
 	StorageConfiguration *StorageConfiguration
 
+	// The identity sources that your knowledge base trusts for identity-enhanced
+	// sessions, in addition to identity sources in your account.
+	TrustedIdentitySources []TrustedIdentitySource
+
+	// The end-user identity that your knowledge base uses to filter retrieval results
+	// by document access controls.
+	UserContextModeForRetrieval UserContextModeForRetrieval
+
 	noSmithyDocumentSerde
 }
 
@@ -7604,8 +7612,14 @@ func (v *KnowledgeBase) SerializeMembers(s smithy.ShapeSerializer) {
 		v.StorageConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.TrustedIdentitySources != nil {
+		serializeTrustedIdentitySources(s, schemas.KnowledgeBase_trustedIdentitySources, v.TrustedIdentitySources)
+	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.KnowledgeBase_updatedAt, *v.UpdatedAt)
+	}
+	if v.UserContextModeForRetrieval != "" {
+		s.WriteString(schemas.KnowledgeBase_userContextModeForRetrieval, string(v.UserContextModeForRetrieval))
 	}
 }
 func (v *KnowledgeBase) Deserialize(d smithy.ShapeDeserializer) error {
@@ -7646,9 +7660,18 @@ func (v *KnowledgeBase) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.KnowledgeBase_storageConfiguration:
 			v.StorageConfiguration = &StorageConfiguration{}
 			return v.StorageConfiguration.Deserialize(d)
+		case schemas.KnowledgeBase_trustedIdentitySources:
+			return deserializeTrustedIdentitySources(d, schemas.KnowledgeBase_trustedIdentitySources, &v.TrustedIdentitySources)
 		case schemas.KnowledgeBase_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.KnowledgeBase_updatedAt, v.UpdatedAt)
+		case schemas.KnowledgeBase_userContextModeForRetrieval:
+			var ev string
+			if err := d.ReadString(schemas.KnowledgeBase_userContextModeForRetrieval, &ev); err != nil {
+				return err
+			}
+			v.UserContextModeForRetrieval = UserContextModeForRetrieval(ev)
+			return nil
 		}
 		return nil
 	})
@@ -14715,6 +14738,52 @@ func (v *TransformationLambdaConfiguration) Deserialize(d smithy.ShapeDeserializ
 	})
 }
 
+// An identity source that you want a knowledge base to trust for
+// identity-enhanced sessions. Specify exactly one of identityStoreArn or
+// identityProviderArn .
+//
+// The following types satisfy this interface:
+//
+//	TrustedIdentitySourceMemberIdentityProviderArn
+//	TrustedIdentitySourceMemberIdentityStoreArn
+type TrustedIdentitySource interface {
+	isTrustedIdentitySource()
+}
+
+// The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM)
+// Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity
+// provider. The knowledge base trusts sessions that are federated through this
+// identity provider.
+type TrustedIdentitySourceMemberIdentityProviderArn struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*TrustedIdentitySourceMemberIdentityProviderArn) isTrustedIdentitySource() {}
+func (v *TrustedIdentitySourceMemberIdentityProviderArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.TrustedIdentitySource_identityProviderArn, v.Value)
+}
+func (v *TrustedIdentitySourceMemberIdentityProviderArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.TrustedIdentitySource_identityProviderArn, &v.Value)
+}
+
+// The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store.
+// The knowledge base trusts sessions whose user comes from this identity store.
+type TrustedIdentitySourceMemberIdentityStoreArn struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*TrustedIdentitySourceMemberIdentityStoreArn) isTrustedIdentitySource() {}
+func (v *TrustedIdentitySourceMemberIdentityStoreArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.TrustedIdentitySource_identityStoreArn, v.Value)
+}
+func (v *TrustedIdentitySourceMemberIdentityStoreArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.TrustedIdentitySource_identityStoreArn, &v.Value)
+}
+
 // Details about an unfulfilled node input with no valid connections.
 type UnfulfilledNodeInputFlowValidationDetails struct {
 
@@ -16224,3 +16293,4 @@ func (*UnknownUnionMember) isSystemContentBlock()                          {}
 func (*UnknownUnionMember) isTool()                                        {}
 func (*UnknownUnionMember) isToolChoice()                                  {}
 func (*UnknownUnionMember) isToolInputSchema()                             {}
+func (*UnknownUnionMember) isTrustedIdentitySource()                       {}

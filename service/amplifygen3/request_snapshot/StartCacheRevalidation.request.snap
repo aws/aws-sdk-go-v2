@@ -1,0 +1,5 @@
+POST /runtime/start-cache-revalidation
+
+Content-Type: application/json
+
+{"AppName":"__AppName__","CacheTags":["__Member__","__Member__"],"DeploymentId":"__DeploymentId__","EnvironmentName":"__EnvironmentName__","ExpirationPeriodSeconds":1}

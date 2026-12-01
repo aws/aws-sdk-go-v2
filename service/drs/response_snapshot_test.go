@@ -444,6 +444,7 @@ func TestCheckResponseSnapshot_CreateExtendedSourceServer(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateExtendedSourceServer.response")
@@ -2116,6 +2117,7 @@ func TestCheckResponseSnapshot_DescribeSourceServers(t *testing.T) {
 				ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 				SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 				AgentVersion:                     ptr.String("__AgentVersion__"),
+				MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 			},
 			{
 				SourceServerID: ptr.String("__SourceServerID__"),
@@ -2252,6 +2254,7 @@ func TestCheckResponseSnapshot_DescribeSourceServers(t *testing.T) {
 				ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 				SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 				AgentVersion:                     ptr.String("__AgentVersion__"),
+				MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2444,6 +2447,7 @@ func TestCheckResponseSnapshot_DisconnectSourceServer(t *testing.T) {
 		ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 		SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 		AgentVersion:                     ptr.String("__AgentVersion__"),
+		MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DisconnectSourceServer.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3479,6 +3483,7 @@ func TestCheckResponseSnapshot_RetryDataReplication(t *testing.T) {
 		ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 		SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 		AgentVersion:                     ptr.String("__AgentVersion__"),
+		MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("RetryDataReplication.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4105,6 +4110,7 @@ func TestCheckResponseSnapshot_StartReplication(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("StartReplication.response")
@@ -4500,6 +4506,7 @@ func TestCheckResponseSnapshot_StopReplication(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("StopReplication.response")

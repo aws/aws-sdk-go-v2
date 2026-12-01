@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DomainAssociations":[{"DomainAssociationArn":"__DomainAssociationArn__","DomainName":"__DomainName__","DomainStatus":"CREATING","Routing":{"alias":{"AliasArn":"__AliasArn__"}}},{"DomainAssociationArn":"__DomainAssociationArn__","DomainName":"__DomainName__","DomainStatus":"CREATING","Routing":{"alias":{"AliasArn":"__AliasArn__"}}}],"NextToken":"__NextToken__"}

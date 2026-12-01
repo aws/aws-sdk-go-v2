@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"AccessControls":[{"EnabledAt":946684800,"EnvironmentName":"__EnvironmentName__","ProviderType":"OIDC","Rule":{"AnyAuthenticatedUser":{}},"Scope":"ALL_DEPLOYMENTS","Status":"ENABLING"},{"EnabledAt":946684800,"EnvironmentName":"__EnvironmentName__","ProviderType":"OIDC","Rule":{"AnyAuthenticatedUser":{}},"Scope":"ALL_DEPLOYMENTS","Status":"ENABLING"}],"NextToken":"__NextToken__"}

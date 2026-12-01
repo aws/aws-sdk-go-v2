@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DnsRecords":[{"Name":"__Name__","Purpose":"CERTIFICATE_VALIDATION","Type":"CNAME","Value":"__Value__"},{"Name":"__Name__","Purpose":"CERTIFICATE_VALIDATION","Type":"CNAME","Value":"__Value__"}],"DomainAssociationArn":"__DomainAssociationArn__","DomainStatus":"CREATING"}

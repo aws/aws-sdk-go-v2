@@ -42,6 +42,14 @@ type GetLifecyclePoliciesInput struct {
 	//   - ALL - To get all default policies
 	DefaultPolicyType types.DefaultPoliciesTypeValues
 
+	// Specifies the class of policies to get. A policy's class defines its overall
+	// behavior, including target selection, cadence, and retention. Currently, the
+	// only supported value is:
+	//
+	//   - MULTI_AVAILABILITY_ZONE_POLICY - To get only the MultiAvailabilityZone
+	//   policy.
+	PolicyClass types.PolicyClassValues
+
 	// The identifiers of the data lifecycle policies.
 	PolicyIds []string
 
@@ -76,6 +84,9 @@ func (v *GetLifecyclePoliciesInput) Serialize(s smithy.ShapeSerializer) {
 func (v *GetLifecyclePoliciesInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DefaultPolicyType != "" {
 		s.WriteString(schemas.GetLifecyclePoliciesRequest_DefaultPolicyType, string(v.DefaultPolicyType))
+	}
+	if v.PolicyClass != "" {
+		s.WriteString(schemas.GetLifecyclePoliciesRequest_PolicyClass, string(v.PolicyClass))
 	}
 	if v.PolicyIds != nil {
 		serializePolicyIdList(s, schemas.GetLifecyclePoliciesRequest_PolicyIds, v.PolicyIds)

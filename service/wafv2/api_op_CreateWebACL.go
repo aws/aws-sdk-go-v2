@@ -22,8 +22,8 @@ import (
 // types include Amazon CloudFront distribution, Amazon API Gateway REST API,
 // Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync
 // GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application,
-// Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore
-// Gateway.
+// Amazon Web Services Amplify Gen 3 application, Amazon Web Services Verified
+// Access instance, and Amazon Bedrock AgentCore Gateway.
 func (c *Client) CreateWebACL(ctx context.Context, params *CreateWebACLInput, optFns ...func(*Options)) (*CreateWebACLOutput, error) {
 	if params == nil {
 		params = &CreateWebACLInput{}
@@ -53,7 +53,8 @@ type CreateWebACLInput struct {
 	Name *string
 
 	// Specifies whether this is for a global resource type, such as a Amazon
-	// CloudFront distribution. For an Amplify application, use CLOUDFRONT .
+	// CloudFront distribution. For an Amplify or Amazon Web Services Amplify Gen 3
+	// application, use CLOUDFRONT .
 	//
 	// To work with CloudFront, you must also specify the Region US East (N. Virginia)
 	// as follows:

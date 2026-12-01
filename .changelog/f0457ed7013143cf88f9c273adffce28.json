@@ -1,0 +1,8 @@
+{
+    "id": "f0457ed7-0131-43cf-88f9-c273adffce28",
+    "type": "feature",
+    "description": "AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units.",
+    "modules": [
+        "service/lakeformation"
+    ]
+}

@@ -83,6 +83,20 @@ type UpdateKnowledgeBaseInput struct {
 	// You must use the same configuration as when the knowledge base was created.
 	StorageConfiguration *types.StorageConfiguration
 
+	// Specifies up to 5 identity sources that you want the knowledge base to trust
+	// for identity-enhanced sessions. An identity source is an AWS IAM Identity Center
+	// identity store or an AWS Identity and Access Management (IAM) identity provider.
+	//
+	// The list that you specify replaces the existing list. To remove all identity
+	// sources, specify an empty list. If you don't specify a list, the knowledge base
+	// keeps its current identity sources.
+	TrustedIdentitySources []types.TrustedIdentitySource
+
+	// Specifies the end-user identity that you want the knowledge base to use to
+	// filter retrieval results by document access controls. If you don't specify a
+	// value, the knowledge base keeps its current value.
+	UserContextModeForRetrieval types.UserContextModeForRetrieval
+
 	noSmithyDocumentSerde
 }
 
@@ -117,6 +131,12 @@ func (v *UpdateKnowledgeBaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.UpdateKnowledgeBaseRequest_storageConfiguration)
 		v.StorageConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.TrustedIdentitySources != nil {
+		serializeTrustedIdentitySources(s, schemas.UpdateKnowledgeBaseRequest_trustedIdentitySources, v.TrustedIdentitySources)
+	}
+	if v.UserContextModeForRetrieval != "" {
+		s.WriteString(schemas.UpdateKnowledgeBaseRequest_userContextModeForRetrieval, string(v.UserContextModeForRetrieval))
 	}
 }
 

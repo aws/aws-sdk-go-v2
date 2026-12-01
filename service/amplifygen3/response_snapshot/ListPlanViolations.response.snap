@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","Violations":[{"AppLimits":[{"Arn":"__Arn__","Current":1,"Region":"__Region__","TargetLimit":1},{"Arn":"__Arn__","Current":1,"Region":"__Region__","TargetLimit":1}],"Code":"APP_LIMIT","Message":"__Message__","RegionLimits":[{"Current":1,"Region":"__Region__","TargetLimit":1},{"Current":1,"Region":"__Region__","TargetLimit":1}],"Resources":[{"Arn":"__Arn__"},{"Arn":"__Arn__"}]},{"AppLimits":[{"Arn":"__Arn__","Current":1,"Region":"__Region__","TargetLimit":1},{"Arn":"__Arn__","Current":1,"Region":"__Region__","TargetLimit":1}],"Code":"APP_LIMIT","Message":"__Message__","RegionLimits":[{"Current":1,"Region":"__Region__","TargetLimit":1},{"Current":1,"Region":"__Region__","TargetLimit":1}],"Resources":[{"Arn":"__Arn__"},{"Arn":"__Arn__"}]}]}

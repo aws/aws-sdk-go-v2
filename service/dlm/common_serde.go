@@ -43,6 +43,16 @@ func serializeCrossRegionCopyActionList(s smithy.ShapeSerializer, schema *smithy
 	s.CloseList()
 }
 
+func serializeCrossRegionCopyDestinationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.CrossRegionCopyTarget) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeCrossRegionCopyRules(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.CrossRegionCopyRule) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -326,6 +336,28 @@ func deserializeCrossRegionCopyActionList(d smithy.ShapeDeserializer, s *smithy.
 		}
 
 		vv = types.CrossRegionCopyAction{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeCrossRegionCopyDestinationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.CrossRegionCopyTarget) error {
+	*v = make([]types.CrossRegionCopyTarget, 0)
+	var vv types.CrossRegionCopyTarget
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CrossRegionCopyTarget
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.CrossRegionCopyTarget{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

@@ -1755,6 +1755,27 @@ func (Type) Values() []Type {
 	}
 }
 
+type UserContextModeForRetrieval string
+
+// Enum values for UserContextModeForRetrieval
+const (
+	UserContextModeForRetrievalApiInputOnly                        UserContextModeForRetrieval = "API_INPUT_ONLY"
+	UserContextModeForRetrievalIdentityEnhancedSessionElseApiInput UserContextModeForRetrieval = "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT"
+	UserContextModeForRetrievalIdentityEnhancedSession             UserContextModeForRetrieval = "IDENTITY_ENHANCED_SESSION"
+)
+
+// Values returns all known values for UserContextModeForRetrieval. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UserContextModeForRetrieval) Values() []UserContextModeForRetrieval {
+	return []UserContextModeForRetrieval{
+		"API_INPUT_ONLY",
+		"IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT",
+		"IDENTITY_ENHANCED_SESSION",
+	}
+}
+
 type VectorSearchRerankingConfigurationType string
 
 // Enum values for VectorSearchRerankingConfigurationType

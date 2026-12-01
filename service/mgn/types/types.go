@@ -7835,10 +7835,10 @@ type SourceServerVolumeConfiguration struct {
 	// Specifies whether the volume is deleted when the launched instance terminates.
 	DeleteOnTermination DeleteOnTermination
 
-	// Provisioned IOPS, for io1, io2 and gp3 volumes.
+	// Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.
 	Iops *int64
 
-	// Throughput in MiB/s, for gp3 volumes only.
+	// Throughput in MiB/s, for gp3 and gp3a volumes only.
 	Throughput *int64
 
 	// Provisioned rate for volume initialization, in MiB/s.

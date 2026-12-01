@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Files":[{"AbsolutePath":"__AbsolutePath__","RelativePath":"__RelativePath__"},{"AbsolutePath":"__AbsolutePath__","RelativePath":"__RelativePath__"}],"FolderPath":"__FolderPath__","SubFolders":[{"AbsolutePath":"__AbsolutePath__","RelativePath":"__RelativePath__"},{"AbsolutePath":"__AbsolutePath__","RelativePath":"__RelativePath__"}]}

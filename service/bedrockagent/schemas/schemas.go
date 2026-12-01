@@ -2640,6 +2640,16 @@ var _Id = smithy.NewSchema(smithy.ShapeID{
 	Name:      "Id",
 }, smithy.ShapeTypeString, 0)
 
+var _IdentityProviderArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagent",
+	Name:      "IdentityProviderArn",
+}, smithy.ShapeTypeString, 0)
+
+var _IdentityStoreArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagent",
+	Name:      "IdentityStoreArn",
+}, smithy.ShapeTypeString, 0)
+
 var ImageExtractionConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "ImageExtractionConfiguration",
@@ -2940,7 +2950,7 @@ var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
 var KnowledgeBase = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "KnowledgeBase",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 14)
 var KnowledgeBase_knowledgeBaseId *smithy.Schema
 
 var KnowledgeBase_name *smithy.Schema
@@ -2964,6 +2974,10 @@ var KnowledgeBase_updatedAt *smithy.Schema
 var KnowledgeBase_failureReasons *smithy.Schema
 
 var KnowledgeBase_metadataConfigurations *smithy.Schema
+
+var KnowledgeBase_userContextModeForRetrieval *smithy.Schema
+
+var KnowledgeBase_trustedIdentitySources *smithy.Schema
 
 var _KnowledgeBaseArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
@@ -5147,6 +5161,20 @@ var _Transformations = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _Transformations_member *smithy.Schema
 
+var TrustedIdentitySource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagent",
+	Name:      "TrustedIdentitySource",
+}, smithy.ShapeTypeUnion, 2)
+var TrustedIdentitySource_identityStoreArn *smithy.Schema
+
+var TrustedIdentitySource_identityProviderArn *smithy.Schema
+
+var _TrustedIdentitySources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagent",
+	Name:      "TrustedIdentitySources",
+}, smithy.ShapeTypeList, 1)
+var _TrustedIdentitySources_member *smithy.Schema
+
 var Type = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "Type",
@@ -5252,6 +5280,16 @@ var _UserAgentHeader = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "UserAgentHeader",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var UserContextModeForRetrieval = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagent",
+	Name:      "UserContextModeForRetrieval",
+}, smithy.ShapeTypeEnum, 3)
+var UserContextModeForRetrieval_API_INPUT_ONLY *smithy.Schema
+
+var UserContextModeForRetrieval_IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT *smithy.Schema
+
+var UserContextModeForRetrieval_IDENTITY_ENHANCED_SESSION *smithy.Schema
 
 var ValidationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
@@ -5831,7 +5869,7 @@ var CreateFlowVersionResponse_definition *smithy.Schema
 var CreateKnowledgeBaseRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "CreateKnowledgeBaseRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 9)
 var CreateKnowledgeBaseRequest_clientToken *smithy.Schema
 
 var CreateKnowledgeBaseRequest_name *smithy.Schema
@@ -5843,6 +5881,10 @@ var CreateKnowledgeBaseRequest_roleArn *smithy.Schema
 var CreateKnowledgeBaseRequest_knowledgeBaseConfiguration *smithy.Schema
 
 var CreateKnowledgeBaseRequest_storageConfiguration *smithy.Schema
+
+var CreateKnowledgeBaseRequest_userContextModeForRetrieval *smithy.Schema
+
+var CreateKnowledgeBaseRequest_trustedIdentitySources *smithy.Schema
 
 var CreateKnowledgeBaseRequest_tags *smithy.Schema
 
@@ -7338,7 +7380,7 @@ var UpdateFlowResponse_definition *smithy.Schema
 var UpdateKnowledgeBaseRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
 	Name:      "UpdateKnowledgeBaseRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 9)
 var UpdateKnowledgeBaseRequest_knowledgeBaseId *smithy.Schema
 
 var UpdateKnowledgeBaseRequest_name *smithy.Schema
@@ -7352,6 +7394,10 @@ var UpdateKnowledgeBaseRequest_knowledgeBaseConfiguration *smithy.Schema
 var UpdateKnowledgeBaseRequest_storageConfiguration *smithy.Schema
 
 var UpdateKnowledgeBaseRequest_metadataConfigurations *smithy.Schema
+
+var UpdateKnowledgeBaseRequest_userContextModeForRetrieval *smithy.Schema
+
+var UpdateKnowledgeBaseRequest_trustedIdentitySources *smithy.Schema
 
 var UpdateKnowledgeBaseResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagent",
@@ -9546,6 +9592,18 @@ func init() {
 
 	_MetadataConfigurations_member = _MetadataConfigurations.AddMember("member", MetadataConfiguration)
 
+	UserContextModeForRetrieval_API_INPUT_ONLY = UserContextModeForRetrieval.AddMember("API_INPUT_ONLY", smithyprelude.Unit)
+
+	UserContextModeForRetrieval_IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT = UserContextModeForRetrieval.AddMember("IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT", smithyprelude.Unit)
+
+	UserContextModeForRetrieval_IDENTITY_ENHANCED_SESSION = UserContextModeForRetrieval.AddMember("IDENTITY_ENHANCED_SESSION", smithyprelude.Unit)
+
+	TrustedIdentitySource_identityStoreArn = TrustedIdentitySource.AddMember("identityStoreArn", _IdentityStoreArn)
+
+	TrustedIdentitySource_identityProviderArn = TrustedIdentitySource.AddMember("identityProviderArn", _IdentityProviderArn)
+
+	_TrustedIdentitySources_member = _TrustedIdentitySources.AddMember("member", TrustedIdentitySource)
+
 	KnowledgeBase_knowledgeBaseId = KnowledgeBase.AddMember("knowledgeBaseId", _Id)
 
 	KnowledgeBase_name = KnowledgeBase.AddMember("name", _Name)
@@ -9569,6 +9627,10 @@ func init() {
 	KnowledgeBase_failureReasons = KnowledgeBase.AddMember("failureReasons", _FailureReasons)
 
 	KnowledgeBase_metadataConfigurations = KnowledgeBase.AddMember("metadataConfigurations", _MetadataConfigurations)
+
+	KnowledgeBase_userContextModeForRetrieval = KnowledgeBase.AddMember("userContextModeForRetrieval", UserContextModeForRetrieval)
+
+	KnowledgeBase_trustedIdentitySources = KnowledgeBase.AddMember("trustedIdentitySources", _TrustedIdentitySources)
 
 	KnowledgeBaseDocument_metadata = KnowledgeBaseDocument.AddMember("metadata", DocumentMetadata)
 
@@ -10037,6 +10099,10 @@ func init() {
 	CreateKnowledgeBaseRequest_knowledgeBaseConfiguration = CreateKnowledgeBaseRequest.AddMember("knowledgeBaseConfiguration", KnowledgeBaseConfiguration)
 
 	CreateKnowledgeBaseRequest_storageConfiguration = CreateKnowledgeBaseRequest.AddMember("storageConfiguration", StorageConfiguration)
+
+	CreateKnowledgeBaseRequest_userContextModeForRetrieval = CreateKnowledgeBaseRequest.AddMember("userContextModeForRetrieval", UserContextModeForRetrieval)
+
+	CreateKnowledgeBaseRequest_trustedIdentitySources = CreateKnowledgeBaseRequest.AddMember("trustedIdentitySources", _TrustedIdentitySources)
 
 	CreateKnowledgeBaseRequest_tags = CreateKnowledgeBaseRequest.AddMember("tags", _TagsMap)
 
@@ -10957,6 +11023,10 @@ func init() {
 	UpdateKnowledgeBaseRequest_storageConfiguration = UpdateKnowledgeBaseRequest.AddMember("storageConfiguration", StorageConfiguration)
 
 	UpdateKnowledgeBaseRequest_metadataConfigurations = UpdateKnowledgeBaseRequest.AddMember("metadataConfigurations", _MetadataConfigurations)
+
+	UpdateKnowledgeBaseRequest_userContextModeForRetrieval = UpdateKnowledgeBaseRequest.AddMember("userContextModeForRetrieval", UserContextModeForRetrieval)
+
+	UpdateKnowledgeBaseRequest_trustedIdentitySources = UpdateKnowledgeBaseRequest.AddMember("trustedIdentitySources", _TrustedIdentitySources)
 
 	UpdateKnowledgeBaseResponse_knowledgeBase = UpdateKnowledgeBaseResponse.AddMember("knowledgeBase", KnowledgeBase)
 

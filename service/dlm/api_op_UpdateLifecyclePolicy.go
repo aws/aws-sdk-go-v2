@@ -37,26 +37,35 @@ type UpdateLifecyclePolicyInput struct {
 	// This member is required.
 	PolicyId *string
 
-	//  [Default policies only] Indicates whether the policy should copy tags from the
-	// source resource to the snapshot or AMI.
+	//  [Default and MultiAvailabilityZone policies only] Indicates whether the policy
+	// should copy tags from the source resource to the snapshot or AMI.
 	CopyTags *bool
 
 	//  [Default policies only] Specifies how often the policy should run and create
 	// snapshots or AMIs. The creation frequency can range from 1 to 7 days.
 	CreateInterval *int32
 
+	//  [MultiAvailabilityZone policies only] Specifies a new
+	// CrossRegionCopyConfiguration for the policy. The value you specify replaces the
+	// existing CrossRegionCopyConfiguration on the policy. To stop creating
+	// cross-Region copies, specify an empty configuration ( {} ). To leave the
+	// existing configuration unchanged, omit this parameter.
+	CrossRegionCopyConfiguration *types.CrossRegionCopyConfiguration
+
 	//  [Default policies only] Specifies destination Regions for snapshot or AMI
 	// copies. You can specify up to 3 destination Regions. If you do not want to
 	// create cross-Region copies, omit this parameter.
+	//
+	// [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
 	CrossRegionCopyTargets []types.CrossRegionCopyTarget
 
 	// A description of the lifecycle policy.
 	Description *string
 
-	//  [Default policies only] Specifies exclusion parameters for volumes or
-	// instances for which you do not want to create snapshots or AMIs. The policy will
-	// not create snapshots or AMIs for target resources that match any of the
-	// specified exclusion parameters.
+	//  [Default and MultiAvailabilityZone policies only] Specifies exclusion
+	// parameters for volumes or instances for which you do not want to create
+	// snapshots or AMIs. The policy will not create snapshots or AMIs for target
+	// resources that match any of the specified exclusion parameters.
 	Exclusions *types.Exclusions
 
 	// The Amazon Resource Name (ARN) of the IAM role used to run the operations
@@ -114,6 +123,11 @@ func (v *UpdateLifecyclePolicyInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.CreateInterval != nil {
 		s.WriteInt32(schemas.UpdateLifecyclePolicyRequest_CreateInterval, *v.CreateInterval)
+	}
+	if v.CrossRegionCopyConfiguration != nil {
+		s.WriteStruct(schemas.UpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration)
+		v.CrossRegionCopyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.CrossRegionCopyTargets != nil {
 		serializeCrossRegionCopyTargetList(s, schemas.UpdateLifecyclePolicyRequest_CrossRegionCopyTargets, v.CrossRegionCopyTargets)

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Apps":[{"AppArn":"__AppArn__","AppName":"__AppName__","CreatedAt":946684800,"SourceConfig":{"GitHubSource":{"RepositoryUrl":"__RepositoryUrl__"}},"UpdatedAt":946684800},{"AppArn":"__AppArn__","AppName":"__AppName__","CreatedAt":946684800,"SourceConfig":{"GitHubSource":{"RepositoryUrl":"__RepositoryUrl__"}},"UpdatedAt":946684800}],"NextToken":"__NextToken__"}

@@ -52,6 +52,24 @@ func deserializeServiceIntegrationUnion(d smithy.ShapeDeserializer, s *smithy.Sc
 	})
 }
 
+func serializeAccessContributionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AccessContribution) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAnalyzeAccessGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeAuthorizedSessionTagValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -71,6 +89,16 @@ func serializeBatchPermissionsFailureList(s smithy.ShapeSerializer, schema *smit
 }
 
 func serializeBatchPermissionsRequestEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BatchPermissionsRequestEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeCellFilters(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.CellFilter) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -104,6 +132,16 @@ func serializeColumnNames(s smithy.ShapeSerializer, schema *smithy.Schema, v []s
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeContextAttributesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContextAttribute) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -149,6 +187,16 @@ func serializeExpression(s smithy.ShapeSerializer, schema *smithy.Schema, v []ty
 }
 
 func serializeFilterConditionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.FilterCondition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIdpScopeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DataLakePrincipal) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -294,6 +342,16 @@ func serializeResourceShareList(s smithy.ShapeSerializer, schema *smithy.Schema,
 	s.CloseList()
 }
 
+func serializeRLSContributionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RLSContribution) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeRLSPolicyAttachmentList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RLSPolicyAttachment) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -432,6 +490,49 @@ func serializeWriteOperationList(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func deserializeAccessContributionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AccessContribution) error {
+	*v = make([]types.AccessContribution, 0)
+	var vv types.AccessContribution
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.AccessContribution
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.AccessContribution{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAnalyzeAccessGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeAuthorizedSessionTagValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -488,6 +589,28 @@ func deserializeBatchPermissionsRequestEntryList(d smithy.ShapeDeserializer, s *
 		}
 
 		vv = types.BatchPermissionsRequestEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeCellFilters(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.CellFilter) error {
+	*v = make([]types.CellFilter, 0)
+	var vv types.CellFilter
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CellFilter
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.CellFilter{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -554,6 +677,28 @@ func deserializeColumnNames(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]s
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContextAttributesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContextAttribute) error {
+	*v = make([]types.ContextAttribute, 0)
+	var vv types.ContextAttribute
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContextAttribute
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ContextAttribute{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 
@@ -663,6 +808,28 @@ func deserializeFilterConditionList(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 
 		vv = types.FilterCondition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIdpScopeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DataLakePrincipal) error {
+	*v = make([]types.DataLakePrincipal, 0)
+	var vv types.DataLakePrincipal
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DataLakePrincipal
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DataLakePrincipal{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -987,6 +1154,28 @@ func deserializeResourceShareList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRLSContributionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RLSContribution) error {
+	*v = make([]types.RLSContribution, 0)
+	var vv types.RLSContribution
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RLSContribution
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RLSContribution{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

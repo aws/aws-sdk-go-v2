@@ -1,0 +1,5 @@
+POST /integration-configurations
+
+Content-Type: application/json
+
+{"EnvironmentVariables":[{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"},{"Key":"__Key__","KeyOverride":"__KeyOverride__","Type":"PLAINTEXT","Value":"__Value__"}],"IntegrationName":"__IntegrationName__","IntegrationTypeId":"__IntegrationTypeId__","ResourceConfiguration":{"S3":{"BucketArn":"__BucketArn__"}},"Tags":{"key0":"__Value__"}}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","SourceUploads":[{"CreatedAt":946684800,"SizeInBytes":1,"SourceUploadId":"__SourceUploadId__","UploadExpiresAt":946684800},{"CreatedAt":946684800,"SizeInBytes":1,"SourceUploadId":"__SourceUploadId__","UploadExpiresAt":946684800}]}

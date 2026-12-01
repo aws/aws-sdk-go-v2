@@ -69,6 +69,9 @@ type DisassociateWebACLInput struct {
 	//   - For an Amplify application:
 	//   arn:partition:amplify:region:account-id:apps/app-id
 	//
+	//   - For an Amazon Web Services Amplify Gen 3 application:
+	//   arn:partition:amplifygen3:region:account-id:app/app-name
+	//
 	//   - For an Amazon Bedrock AgentCore Gateway:
 	//   arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id
 	//

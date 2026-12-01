@@ -105,6 +105,21 @@ type CreateKnowledgeBaseInput struct {
 	// knowledge base in this object.
 	Tags map[string]string
 
+	// Specifies up to 5 identity sources that you want the knowledge base to trust
+	// for identity-enhanced sessions. An identity source is an AWS IAM Identity Center
+	// identity store or an AWS Identity and Access Management (IAM) identity provider.
+	//
+	// By default, the knowledge base trusts sessions from an identity store or
+	// identity provider in your account. Use this list to also trust identity sources
+	// in other accounts. The list applies only when userContextModeForRetrieval isn't
+	// API_INPUT_ONLY .
+	TrustedIdentitySources []types.TrustedIdentitySource
+
+	// Specifies the end-user identity that you want the knowledge base to use to
+	// filter retrieval results by document access controls. If you don't specify a
+	// value, the knowledge base uses API_INPUT_ONLY .
+	UserContextModeForRetrieval types.UserContextModeForRetrieval
+
 	noSmithyDocumentSerde
 }
 
@@ -139,6 +154,12 @@ func (v *CreateKnowledgeBaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Tags != nil {
 		serializeTagsMap(s, schemas.CreateKnowledgeBaseRequest_tags, v.Tags)
+	}
+	if v.TrustedIdentitySources != nil {
+		serializeTrustedIdentitySources(s, schemas.CreateKnowledgeBaseRequest_trustedIdentitySources, v.TrustedIdentitySources)
+	}
+	if v.UserContextModeForRetrieval != "" {
+		s.WriteString(schemas.CreateKnowledgeBaseRequest_userContextModeForRetrieval, string(v.UserContextModeForRetrieval))
 	}
 }
 

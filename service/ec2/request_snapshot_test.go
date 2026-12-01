@@ -4183,6 +4183,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4198,6 +4211,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4337,6 +4363,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4352,6 +4391,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4501,6 +4553,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4516,6 +4581,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4655,6 +4733,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -4670,6 +4761,19 @@ func TestCheckRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -5040,15 +5144,28 @@ func TestCheckRequestSnapshot_CreateImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -5060,15 +5177,28 @@ func TestCheckRequestSnapshot_CreateImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -6278,6 +6408,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6295,6 +6438,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6809,6 +6965,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -6826,6 +6995,19 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -11966,7 +12148,21 @@ func TestCheckRequestSnapshot_CreateVolume(t *testing.T) {
 		Operator: &types.OperatorRequest{
 			Principal: ptr.String("__Principal__"),
 		},
-		DryRun: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
+		DryRun:       ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -28454,6 +28650,37 @@ func TestCheckRequestSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t 
 	}
 }
 
+func TestCheckRequestSnapshot_FailoverVolumes(t *testing.T) {
+	input := &FailoverVolumesInput{
+		VolumeId:                       ptr.String("__VolumeId__"),
+		InstanceId:                     ptr.String("__InstanceId__"),
+		SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+		SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+		DryRun:                         ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverVolumes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverVolumes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	input := &GetActiveVpnTunnelStatusInput{
 		VpnConnectionId:           ptr.String("__VpnConnectionId__"),
@@ -32711,6 +32938,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -32726,6 +32966,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -32865,6 +33118,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -32880,6 +33146,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -33029,6 +33308,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -33044,6 +33336,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -33183,6 +33488,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -33198,6 +33516,19 @@ func TestCheckRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -36389,6 +36720,21 @@ func TestCheckRequestSnapshot_ModifyVolume(t *testing.T) {
 		Iops:               ptr.Int32(1),
 		Throughput:         ptr.Int32(1),
 		MultiAttachEnabled: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationModifyRequest{
+			ConfigurationType:  types.MultiAzConfigurationType("multi-az-1"),
+			ForceDetachStandby: ptr.Bool(true),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -37762,15 +38108,28 @@ func TestCheckRequestSnapshot_RegisterImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -37782,15 +38141,28 @@ func TestCheckRequestSnapshot_RegisterImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -38706,15 +39078,28 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -38726,15 +39111,28 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -39042,15 +39440,28 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -39062,15 +39473,28 @@ func TestCheckRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -39894,15 +40318,28 @@ func TestCheckRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			BlockDeviceMappings: []types.BlockDeviceMapping{
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -39914,15 +40351,28 @@ func TestCheckRequestSnapshot_RequestSpotInstances(t *testing.T) {
 				},
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -40872,15 +41322,28 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -40892,15 +41355,28 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -46582,6 +47058,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -46597,6 +47086,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -46736,6 +47238,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -46751,6 +47266,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -46900,6 +47428,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -46915,6 +47456,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -47054,6 +47608,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -47069,6 +47636,19 @@ func TestUpdateRequestSnapshot_CreateFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -47439,15 +48019,28 @@ func TestUpdateRequestSnapshot_CreateImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -47459,15 +48052,28 @@ func TestUpdateRequestSnapshot_CreateImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -48677,6 +49283,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -48694,6 +49313,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -49208,6 +49840,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -49225,6 +49870,19 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						Throughput:               ptr.Int32(1),
 						VolumeInitializationRate: ptr.Int32(1),
 						EbsCardIndex:             ptr.Int32(1),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 					},
 					NoDevice: ptr.String("__NoDevice__"),
 				},
@@ -54365,7 +55023,21 @@ func TestUpdateRequestSnapshot_CreateVolume(t *testing.T) {
 		Operator: &types.OperatorRequest{
 			Principal: ptr.String("__Principal__"),
 		},
-		DryRun: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+			ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
+		DryRun:       ptr.Bool(true),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -70853,6 +71525,37 @@ func TestUpdateRequestSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t
 	}
 }
 
+func TestUpdateRequestSnapshot_FailoverVolumes(t *testing.T) {
+	input := &FailoverVolumesInput{
+		VolumeId:                       ptr.String("__VolumeId__"),
+		InstanceId:                     ptr.String("__InstanceId__"),
+		SourceActiveAvailabilityZone:   ptr.String("__SourceActiveAvailabilityZone__"),
+		SourceActiveAvailabilityZoneId: ptr.String("__SourceActiveAvailabilityZoneId__"),
+		DryRun:                         ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.FailoverVolumes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "FailoverVolumes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	input := &GetActiveVpnTunnelStatusInput{
 		VpnConnectionId:           ptr.String("__VpnConnectionId__"),
@@ -75110,6 +75813,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75125,6 +75841,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75264,6 +75993,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75279,6 +76021,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75428,6 +76183,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75443,6 +76211,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75582,6 +76363,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -75597,6 +76391,19 @@ func TestUpdateRequestSnapshot_ModifyFleet(t *testing.T) {
 									SnapshotId:          ptr.String("__SnapshotId__"),
 									VolumeSize:          ptr.Int32(1),
 									VolumeType:          types.VolumeType("standard"),
+									MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationRequest{
+										ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+										StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+											{
+												AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+												AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+											},
+										},
+									},
 								},
 								NoDevice: ptr.String("__NoDevice__"),
 							},
@@ -78788,6 +79595,21 @@ func TestUpdateRequestSnapshot_ModifyVolume(t *testing.T) {
 		Iops:               ptr.Int32(1),
 		Throughput:         ptr.Int32(1),
 		MultiAttachEnabled: ptr.Bool(true),
+		MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfigurationModifyRequest{
+			ConfigurationType:  types.MultiAzConfigurationType("multi-az-1"),
+			ForceDetachStandby: ptr.Bool(true),
+			StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZoneRequest{
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+				{
+					AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+					AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				},
+			},
+		},
+		TrimOnAttach: types.TrimOnAttach("enabled"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -80161,15 +80983,28 @@ func TestUpdateRequestSnapshot_RegisterImage(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -80181,15 +81016,28 @@ func TestUpdateRequestSnapshot_RegisterImage(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -81105,15 +81953,28 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -81125,15 +81986,28 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -81441,15 +82315,28 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 					BlockDeviceMappings: []types.BlockDeviceMapping{
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -81461,15 +82348,28 @@ func TestUpdateRequestSnapshot_RequestSpotFleet(t *testing.T) {
 						},
 						{
 							Ebs: &types.EbsBlockDevice{
-								DeleteOnTermination:      ptr.Bool(true),
-								Iops:                     ptr.Int32(1),
-								SnapshotId:               ptr.String("__SnapshotId__"),
-								VolumeSize:               ptr.Int32(1),
-								VolumeType:               types.VolumeType("standard"),
-								KmsKeyId:                 ptr.String("__KmsKeyId__"),
-								Throughput:               ptr.Int32(1),
-								OutpostArn:               ptr.String("__OutpostArn__"),
-								AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+								DeleteOnTermination: ptr.Bool(true),
+								Iops:                ptr.Int32(1),
+								SnapshotId:          ptr.String("__SnapshotId__"),
+								VolumeSize:          ptr.Int32(1),
+								VolumeType:          types.VolumeType("standard"),
+								KmsKeyId:            ptr.String("__KmsKeyId__"),
+								Throughput:          ptr.Int32(1),
+								OutpostArn:          ptr.String("__OutpostArn__"),
+								AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+								MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+									ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+									StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+										{
+											AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+											AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+										},
+									},
+								},
 								Encrypted:                ptr.Bool(true),
 								VolumeInitializationRate: ptr.Int32(1),
 								AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -82293,15 +83193,28 @@ func TestUpdateRequestSnapshot_RequestSpotInstances(t *testing.T) {
 			BlockDeviceMappings: []types.BlockDeviceMapping{
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -82313,15 +83226,28 @@ func TestUpdateRequestSnapshot_RequestSpotInstances(t *testing.T) {
 				},
 				{
 					Ebs: &types.EbsBlockDevice{
-						DeleteOnTermination:      ptr.Bool(true),
-						Iops:                     ptr.Int32(1),
-						SnapshotId:               ptr.String("__SnapshotId__"),
-						VolumeSize:               ptr.Int32(1),
-						VolumeType:               types.VolumeType("standard"),
-						KmsKeyId:                 ptr.String("__KmsKeyId__"),
-						Throughput:               ptr.Int32(1),
-						OutpostArn:               ptr.String("__OutpostArn__"),
-						AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+						DeleteOnTermination: ptr.Bool(true),
+						Iops:                ptr.Int32(1),
+						SnapshotId:          ptr.String("__SnapshotId__"),
+						VolumeSize:          ptr.Int32(1),
+						VolumeType:          types.VolumeType("standard"),
+						KmsKeyId:            ptr.String("__KmsKeyId__"),
+						Throughput:          ptr.Int32(1),
+						OutpostArn:          ptr.String("__OutpostArn__"),
+						AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+						MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+							ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+							StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+								{
+									AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+									AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+								},
+							},
+						},
 						Encrypted:                ptr.Bool(true),
 						VolumeInitializationRate: ptr.Int32(1),
 						AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -83271,15 +84197,28 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 		BlockDeviceMappings: []types.BlockDeviceMapping{
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),
@@ -83291,15 +84230,28 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 			},
 			{
 				Ebs: &types.EbsBlockDevice{
-					DeleteOnTermination:      ptr.Bool(true),
-					Iops:                     ptr.Int32(1),
-					SnapshotId:               ptr.String("__SnapshotId__"),
-					VolumeSize:               ptr.Int32(1),
-					VolumeType:               types.VolumeType("standard"),
-					KmsKeyId:                 ptr.String("__KmsKeyId__"),
-					Throughput:               ptr.Int32(1),
-					OutpostArn:               ptr.String("__OutpostArn__"),
-					AvailabilityZone:         ptr.String("__AvailabilityZone__"),
+					DeleteOnTermination: ptr.Bool(true),
+					Iops:                ptr.Int32(1),
+					SnapshotId:          ptr.String("__SnapshotId__"),
+					VolumeSize:          ptr.Int32(1),
+					VolumeType:          types.VolumeType("standard"),
+					KmsKeyId:            ptr.String("__KmsKeyId__"),
+					Throughput:          ptr.Int32(1),
+					OutpostArn:          ptr.String("__OutpostArn__"),
+					AvailabilityZone:    ptr.String("__AvailabilityZone__"),
+					MultiAvailabilityZoneConfiguration: &types.MultiAvailabilityZoneVolumeConfiguration{
+						ConfigurationType: types.MultiAzConfigurationType("multi-az-1"),
+						StandbyAvailabilityZones: []types.StandbyVolumeAvailabilityZone{
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+							{
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+							},
+						},
+					},
 					Encrypted:                ptr.Bool(true),
 					VolumeInitializationRate: ptr.Int32(1),
 					AvailabilityZoneId:       ptr.String("__AvailabilityZoneId__"),

@@ -7,6 +7,7 @@ type AnyResourceSupportedTypes string
 // Enum values for AnyResourceSupportedTypes
 const (
 	AnyResourceSupportedTypesTable AnyResourceSupportedTypes = "TABLE"
+	AnyResourceSupportedTypesAll   AnyResourceSupportedTypes = "ALL"
 )
 
 // Values returns all known values for AnyResourceSupportedTypes. Note that this
@@ -16,6 +17,7 @@ const (
 func (AnyResourceSupportedTypes) Values() []AnyResourceSupportedTypes {
 	return []AnyResourceSupportedTypes{
 		"TABLE",
+		"ALL",
 	}
 }
 
@@ -72,6 +74,26 @@ func (ComparisonOperator) Values() []ComparisonOperator {
 		"BEGINS_WITH",
 		"IN",
 		"BETWEEN",
+	}
+}
+
+type ContextAttributeProviderType string
+
+// Enum values for ContextAttributeProviderType
+const (
+	ContextAttributeProviderTypeIam ContextAttributeProviderType = "IAM"
+	ContextAttributeProviderTypeIdp ContextAttributeProviderType = "IDP"
+)
+
+// Values returns all known values for ContextAttributeProviderType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextAttributeProviderType) Values() []ContextAttributeProviderType {
+	return []ContextAttributeProviderType{
+		"IAM",
+		"IDP",
 	}
 }
 
@@ -147,6 +169,35 @@ func (EnableStatus) Values() []EnableStatus {
 	return []EnableStatus{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type FederationSourceErrorCode string
+
+// Enum values for FederationSourceErrorCode
+const (
+	FederationSourceErrorCodeAccessDeniedException          FederationSourceErrorCode = "AccessDeniedException"
+	FederationSourceErrorCodeThrottlingException            FederationSourceErrorCode = "ThrottlingException"
+	FederationSourceErrorCodeInvalidInputException          FederationSourceErrorCode = "InvalidInputException"
+	FederationSourceErrorCodeInvalidResponseException       FederationSourceErrorCode = "InvalidResponseException"
+	FederationSourceErrorCodeEntityNotFoundException        FederationSourceErrorCode = "EntityNotFoundException"
+	FederationSourceErrorCodeOperationNotSupportedException FederationSourceErrorCode = "OperationNotSupportedException"
+	FederationSourceErrorCodeInternalServiceException       FederationSourceErrorCode = "InternalServiceException"
+)
+
+// Values returns all known values for FederationSourceErrorCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FederationSourceErrorCode) Values() []FederationSourceErrorCode {
+	return []FederationSourceErrorCode{
+		"AccessDeniedException",
+		"ThrottlingException",
+		"InvalidInputException",
+		"InvalidResponseException",
+		"EntityNotFoundException",
+		"OperationNotSupportedException",
+		"InternalServiceException",
 	}
 }
 

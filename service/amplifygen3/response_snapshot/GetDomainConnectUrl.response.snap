@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ProviderDisplayName":"__ProviderDisplayName__","ProviderId":"__ProviderId__","SignedRedirectUrl":"__SignedRedirectUrl__","Status":"SUPPORTED"}

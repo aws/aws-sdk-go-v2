@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NetworkConnectors":[{"NetworkConnectorArn":"__NetworkConnectorArn__","NetworkConnectorName":"__NetworkConnectorName__","Status":"CREATING","StatusReason":"__StatusReason__"},{"NetworkConnectorArn":"__NetworkConnectorArn__","NetworkConnectorName":"__NetworkConnectorName__","Status":"CREATING","StatusReason":"__StatusReason__"}],"NextToken":"__NextToken__"}

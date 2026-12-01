@@ -1,0 +1,3 @@
+GET /branches/api-keys/__ApiKeyId__?branchArn=__BranchArn__
+
+

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ConnectorReferences":[{"AppArn":"__AppArn__","AppName":"__AppName__","ConnectionTypes":["BUILD","BUILD"],"EnvironmentArn":"__EnvironmentArn__","EnvironmentName":"__EnvironmentName__"},{"AppArn":"__AppArn__","AppName":"__AppName__","ConnectionTypes":["BUILD","BUILD"],"EnvironmentArn":"__EnvironmentArn__","EnvironmentName":"__EnvironmentName__"}],"NextToken":"__NextToken__"}

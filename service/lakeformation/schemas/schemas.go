@@ -15,6 +15,13 @@ var AddLFTagsToResource = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/AddLFTagsToResource",
 	Code: 200})
 
+var AnalyzeAccess = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AnalyzeAccess",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/AnalyzeAccess",
+	Code: 200})
+
 var AssumeDecoratedRoleWithSAML = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "AssumeDecoratedRoleWithSAML",
@@ -512,6 +519,40 @@ var _AWSLakeFormation = smithy.NewSchema(smithy.ShapeID{
 
 var AWSLakeFormation = smithy.NewServiceSchema(_AWSLakeFormation, "2017-03-31")
 
+var AccessContribution = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AccessContribution",
+}, smithy.ShapeTypeStructure, 5)
+var AccessContribution_Principal *smithy.Schema
+
+var AccessContribution_Resource *smithy.Schema
+
+var AccessContribution_Actions *smithy.Schema
+
+var AccessContribution_IssuingSource *smithy.Schema
+
+var AccessContribution_Condition *smithy.Schema
+
+var _AccessContributionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AccessContributionList",
+}, smithy.ShapeTypeList, 1)
+var _AccessContributionList_member *smithy.Schema
+
+var AccessDecision = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AccessDecision",
+}, smithy.ShapeTypeStructure, 5)
+var AccessDecision_Principal *smithy.Schema
+
+var AccessDecision_AuthorizedActions *smithy.Schema
+
+var AccessDecision_SelectActionDetails *smithy.Schema
+
+var AccessDecision_ContributingGrants *smithy.Schema
+
+var AccessDecision_ContributingRLSPolicies *smithy.Schema
+
 var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "AccessDeniedException",
@@ -560,6 +601,12 @@ var AlreadyExistsException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var AlreadyExistsException_Message *smithy.Schema
 
+var _AnalyzeAccessGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AnalyzeAccessGroupList",
+}, smithy.ShapeTypeList, 1)
+var _AnalyzeAccessGroupList_member *smithy.Schema
+
 var AnyResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "AnyResource",
@@ -571,8 +618,10 @@ var AnyResource_ResourceType *smithy.Schema
 var AnyResourceSupportedTypes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "AnyResourceSupportedTypes",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var AnyResourceSupportedTypes_TABLE *smithy.Schema
+
+var AnyResourceSupportedTypes_ALL *smithy.Schema
 
 var _ApplicationArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -660,6 +709,20 @@ var CatalogResource = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CatalogResource",
 }, smithy.ShapeTypeStructure, 1)
 var CatalogResource_Id *smithy.Schema
+
+var CellFilter = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "CellFilter",
+}, smithy.ShapeTypeStructure, 2)
+var CellFilter_ColumnName *smithy.Schema
+
+var CellFilter_RowFilterExpression *smithy.Schema
+
+var _CellFilters = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "CellFilters",
+}, smithy.ShapeTypeList, 1)
+var _CellFilters_member *smithy.Schema
 
 var Column = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -749,6 +812,40 @@ var ConflictException = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ConflictException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var ConflictException_Message *smithy.Schema
+
+var ContextAttribute = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "ContextAttribute",
+}, smithy.ShapeTypeStructure, 3)
+var ContextAttribute_Key *smithy.Schema
+
+var ContextAttribute_Value *smithy.Schema
+
+var ContextAttribute_ProviderType *smithy.Schema
+
+var _ContextAttributeKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "ContextAttributeKey",
+}, smithy.ShapeTypeString, 0)
+
+var ContextAttributeProviderType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "ContextAttributeProviderType",
+}, smithy.ShapeTypeEnum, 2)
+var ContextAttributeProviderType_IAM *smithy.Schema
+
+var ContextAttributeProviderType_IDP *smithy.Schema
+
+var _ContextAttributesList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "ContextAttributesList",
+}, smithy.ShapeTypeList, 1)
+var _ContextAttributesList_member *smithy.Schema
+
+var _ContextAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "ContextAttributeValue",
+}, smithy.ShapeTypeString, 0)
 
 var _ContextKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -871,7 +968,7 @@ var DataLakeResourceType_USER_DEFINED_FUNCTION *smithy.Schema
 var DataLakeSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "DataLakeSettings",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var DataLakeSettings_DataLakeAdmins *smithy.Schema
 
 var DataLakeSettings_ReadOnlyAdmins *smithy.Schema
@@ -891,6 +988,8 @@ var DataLakeSettings_AllowFullTableExternalDataAccess *smithy.Schema
 var DataLakeSettings_ExternalDataFilteringAllowList *smithy.Schema
 
 var DataLakeSettings_AuthorizedSessionTagValueList *smithy.Schema
+
+var DataLakeSettings_IdpSettings *smithy.Schema
 
 var DataLocationResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -999,6 +1098,38 @@ var ExternalFilteringConfiguration_Status *smithy.Schema
 
 var ExternalFilteringConfiguration_AuthorizedTargets *smithy.Schema
 
+var FederationSourceErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "FederationSourceErrorCode",
+}, smithy.ShapeTypeEnum, 7)
+var FederationSourceErrorCode_AccessDeniedException *smithy.Schema
+
+var FederationSourceErrorCode_ThrottlingException *smithy.Schema
+
+var FederationSourceErrorCode_InvalidInputException *smithy.Schema
+
+var FederationSourceErrorCode_InvalidResponseException *smithy.Schema
+
+var FederationSourceErrorCode_EntityNotFoundException *smithy.Schema
+
+var FederationSourceErrorCode_OperationNotSupportedException *smithy.Schema
+
+var FederationSourceErrorCode_InternalServiceException *smithy.Schema
+
+var FederationSourceException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "FederationSourceException",
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
+var FederationSourceException_FederationSourceErrorCode *smithy.Schema
+
+var FederationSourceException_Message *smithy.Schema
+
+var FederationSourceRetryableException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "FederationSourceRetryableException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+var FederationSourceRetryableException_Message *smithy.Schema
+
 var FieldNameString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "FieldNameString",
@@ -1085,6 +1216,20 @@ var _IdentityString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "IdentityString",
 }, smithy.ShapeTypeString, 0)
+
+var _IdpScopeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "IdpScopeList",
+}, smithy.ShapeTypeList, 1)
+var _IdpScopeList_member *smithy.Schema
+
+var IdpSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "IdpSettings",
+}, smithy.ShapeTypeStructure, 2)
+var IdpSettings_Scope *smithy.Schema
+
+var IdpSettings_UseIAMRoleGrants *smithy.Schema
 
 var InternalServiceException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -1660,6 +1805,26 @@ var _ResultStream = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ResultStream",
 }, smithy.ShapeTypeBlob, 0, &smithytraits.Streaming{})
 
+var RLSContribution = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "RLSContribution",
+}, smithy.ShapeTypeStructure, 5)
+var RLSContribution_Principal *smithy.Schema
+
+var RLSContribution_Resource *smithy.Schema
+
+var RLSContribution_PolicyName *smithy.Schema
+
+var RLSContribution_IssuingSource *smithy.Schema
+
+var RLSContribution_Condition *smithy.Schema
+
+var _RLSContributionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "RLSContributionList",
+}, smithy.ShapeTypeList, 1)
+var _RLSContributionList_member *smithy.Schema
+
 var RLSPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "RLSPolicy",
@@ -1761,6 +1926,16 @@ var _SecretAccessKeyString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
 	Name:      "SecretAccessKeyString",
 }, smithy.ShapeTypeString, 0)
+
+var SelectActionDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "SelectActionDetails",
+}, smithy.ShapeTypeStructure, 3)
+var SelectActionDetails_AuthorizedColumns *smithy.Schema
+
+var SelectActionDetails_RowFilter *smithy.Schema
+
+var SelectActionDetails_CellFilters *smithy.Schema
 
 var ServiceAuthorization = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -2197,6 +2372,24 @@ var AddLFTagsToResourceResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AddLFTagsToResourceResponse",
 }, smithy.ShapeTypeStructure, 1)
 var AddLFTagsToResourceResponse_Failures *smithy.Schema
+
+var AnalyzeAccessRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AnalyzeAccessRequest",
+}, smithy.ShapeTypeStructure, 4)
+var AnalyzeAccessRequest_Principal *smithy.Schema
+
+var AnalyzeAccessRequest_Groups *smithy.Schema
+
+var AnalyzeAccessRequest_ContextAttributes *smithy.Schema
+
+var AnalyzeAccessRequest_Resource *smithy.Schema
+
+var AnalyzeAccessResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.lakeformation",
+	Name:      "AnalyzeAccessResponse",
+}, smithy.ShapeTypeStructure, 1)
+var AnalyzeAccessResponse_AccessDecision *smithy.Schema
 
 var AssumeDecoratedRoleWithSAMLRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.lakeformation",
@@ -3414,39 +3607,15 @@ var UpdateTableStorageOptimizerResponse_Result *smithy.Schema
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _MessageString)
-
-	_AdditionalContextMap_key = _AdditionalContextMap.AddMember("key", _ContextKey)
-
-	_AdditionalContextMap_value = _AdditionalContextMap.AddMember("value", _ContextValue)
-
-	_PartitionValuesList_member = _PartitionValuesList.AddMember("member", _PartitionValueString)
-
-	AddObjectInput_Uri = AddObjectInput.AddMember("Uri", _URI)
-
-	AddObjectInput_ETag = AddObjectInput.AddMember("ETag", _ETagString)
-
-	AddObjectInput_Size = AddObjectInput.AddMember("Size", _ObjectSize)
-
-	AddObjectInput_PartitionValues = AddObjectInput.AddMember("PartitionValues", _PartitionValuesList)
-
-	AlreadyExistsException_Message = AlreadyExistsException.AddMember("Message", _MessageString)
+	DataLakePrincipal_DataLakePrincipalIdentifier = DataLakePrincipal.AddMember("DataLakePrincipalIdentifier", _DataLakePrincipalString)
 
 	AnyResourceSupportedTypes_TABLE = AnyResourceSupportedTypes.AddMember("TABLE", smithyprelude.Unit)
+
+	AnyResourceSupportedTypes_ALL = AnyResourceSupportedTypes.AddMember("ALL", smithyprelude.Unit)
 
 	AnyResource_CatalogId = AnyResource.AddMember("CatalogId", _CatalogIdString)
 
 	AnyResource_ResourceType = AnyResource.AddMember("ResourceType", AnyResourceSupportedTypes)
-
-	ApplicationStatus_ENABLED = ApplicationStatus.AddMember("ENABLED", smithyprelude.Unit)
-
-	ApplicationStatus_DISABLED = ApplicationStatus.AddMember("DISABLED", smithyprelude.Unit)
-
-	AuditContext_AdditionalAuditContext = AuditContext.AddMember("AdditionalAuditContext", _AuditContextString)
-
-	_AuthorizedSessionTagValueList_member = _AuthorizedSessionTagValueList.AddMember("member", _NameString)
-
-	DataLakePrincipal_DataLakePrincipalIdentifier = DataLakePrincipal.AddMember("DataLakePrincipalIdentifier", _DataLakePrincipalString)
 
 	CatalogResource_Id = CatalogResource.AddMember("Id", _CatalogIdString)
 
@@ -3592,6 +3761,84 @@ func init() {
 
 	Condition_Expression = Condition.AddMember("Expression", _ExpressionString)
 
+	AccessContribution_Principal = AccessContribution.AddMember("Principal", DataLakePrincipal)
+
+	AccessContribution_Resource = AccessContribution.AddMember("Resource", Resource)
+
+	AccessContribution_Actions = AccessContribution.AddMember("Actions", _PermissionList)
+
+	AccessContribution_IssuingSource = AccessContribution.AddMember("IssuingSource", _ValueString)
+
+	AccessContribution_Condition = AccessContribution.AddMember("Condition", Condition)
+
+	_AccessContributionList_member = _AccessContributionList.AddMember("member", AccessContribution)
+
+	RowFilter_FilterExpression = RowFilter.AddMember("FilterExpression", _PredicateString)
+
+	RowFilter_AllRowsWildcard = RowFilter.AddMember("AllRowsWildcard", AllRowsWildcard)
+
+	CellFilter_ColumnName = CellFilter.AddMember("ColumnName", _NameString)
+
+	CellFilter_RowFilterExpression = CellFilter.AddMember("RowFilterExpression", _PredicateString)
+
+	_CellFilters_member = _CellFilters.AddMember("member", CellFilter)
+
+	SelectActionDetails_AuthorizedColumns = SelectActionDetails.AddMember("AuthorizedColumns", _ColumnNames)
+
+	SelectActionDetails_RowFilter = SelectActionDetails.AddMember("RowFilter", RowFilter)
+
+	SelectActionDetails_CellFilters = SelectActionDetails.AddMember("CellFilters", _CellFilters)
+
+	RLSContribution_Principal = RLSContribution.AddMember("Principal", DataLakePrincipal)
+
+	RLSContribution_Resource = RLSContribution.AddMember("Resource", Resource)
+
+	RLSContribution_PolicyName = RLSContribution.AddMember("PolicyName", _ValueString)
+
+	RLSContribution_IssuingSource = RLSContribution.AddMember("IssuingSource", _ValueString)
+
+	RLSContribution_Condition = RLSContribution.AddMember("Condition", Condition)
+
+	_RLSContributionList_member = _RLSContributionList.AddMember("member", RLSContribution)
+
+	AccessDecision_Principal = AccessDecision.AddMember("Principal", DataLakePrincipal)
+
+	AccessDecision_AuthorizedActions = AccessDecision.AddMember("AuthorizedActions", _PermissionList)
+
+	AccessDecision_SelectActionDetails = AccessDecision.AddMember("SelectActionDetails", SelectActionDetails)
+
+	AccessDecision_ContributingGrants = AccessDecision.AddMember("ContributingGrants", _AccessContributionList)
+
+	AccessDecision_ContributingRLSPolicies = AccessDecision.AddMember("ContributingRLSPolicies", _RLSContributionList)
+
+	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _MessageString)
+
+	_AdditionalContextMap_key = _AdditionalContextMap.AddMember("key", _ContextKey)
+
+	_AdditionalContextMap_value = _AdditionalContextMap.AddMember("value", _ContextValue)
+
+	_PartitionValuesList_member = _PartitionValuesList.AddMember("member", _PartitionValueString)
+
+	AddObjectInput_Uri = AddObjectInput.AddMember("Uri", _URI)
+
+	AddObjectInput_ETag = AddObjectInput.AddMember("ETag", _ETagString)
+
+	AddObjectInput_Size = AddObjectInput.AddMember("Size", _ObjectSize)
+
+	AddObjectInput_PartitionValues = AddObjectInput.AddMember("PartitionValues", _PartitionValuesList)
+
+	AlreadyExistsException_Message = AlreadyExistsException.AddMember("Message", _MessageString)
+
+	_AnalyzeAccessGroupList_member = _AnalyzeAccessGroupList.AddMember("member", _ValueString)
+
+	ApplicationStatus_ENABLED = ApplicationStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	ApplicationStatus_DISABLED = ApplicationStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	AuditContext_AdditionalAuditContext = AuditContext.AddMember("AdditionalAuditContext", _AuditContextString)
+
+	_AuthorizedSessionTagValueList_member = _AuthorizedSessionTagValueList.AddMember("member", _NameString)
+
 	BatchPermissionsRequestEntry_Id = BatchPermissionsRequestEntry.AddMember("Id", _Identifier)
 
 	BatchPermissionsRequestEntry_Principal = BatchPermissionsRequestEntry.AddMember("Principal", DataLakePrincipal)
@@ -3662,6 +3909,18 @@ func init() {
 
 	ConflictException_Message = ConflictException.AddMember("Message", _MessageString)
 
+	ContextAttributeProviderType_IAM = ContextAttributeProviderType.AddMember("IAM", smithyprelude.Unit)
+
+	ContextAttributeProviderType_IDP = ContextAttributeProviderType.AddMember("IDP", smithyprelude.Unit)
+
+	ContextAttribute_Key = ContextAttribute.AddMember("Key", _ContextAttributeKey)
+
+	ContextAttribute_Value = ContextAttribute.AddMember("Value", _ContextAttributeValue)
+
+	ContextAttribute_ProviderType = ContextAttribute.AddMember("ProviderType", ContextAttributeProviderType)
+
+	_ContextAttributesList_member = _ContextAttributesList.AddMember("member", ContextAttribute)
+
 	CredentialsScope_READ = CredentialsScope.AddMember("READ", smithyprelude.Unit)
 
 	CredentialsScope_READWRITE = CredentialsScope.AddMember("READWRITE", smithyprelude.Unit)
@@ -3671,10 +3930,6 @@ func init() {
 	TaggedDatabase_LFTags = TaggedDatabase.AddMember("LFTags", _LFTagsList)
 
 	_DatabaseLFTagsList_member = _DatabaseLFTagsList.AddMember("member", TaggedDatabase)
-
-	RowFilter_FilterExpression = RowFilter.AddMember("FilterExpression", _PredicateString)
-
-	RowFilter_AllRowsWildcard = RowFilter.AddMember("AllRowsWildcard", AllRowsWildcard)
 
 	DataCellsFilter_TableCatalogId = DataCellsFilter.AddMember("TableCatalogId", _CatalogIdString)
 
@@ -3730,6 +3985,12 @@ func init() {
 
 	_TrustedResourceOwners_member = _TrustedResourceOwners.AddMember("member", _CatalogIdString)
 
+	_IdpScopeList_member = _IdpScopeList.AddMember("member", DataLakePrincipal)
+
+	IdpSettings_Scope = IdpSettings.AddMember("Scope", _IdpScopeList)
+
+	IdpSettings_UseIAMRoleGrants = IdpSettings.AddMember("UseIAMRoleGrants", _NullableBoolean)
+
 	DataLakeSettings_DataLakeAdmins = DataLakeSettings.AddMember("DataLakeAdmins", _DataLakePrincipalList)
 
 	DataLakeSettings_ReadOnlyAdmins = DataLakeSettings.AddMember("ReadOnlyAdmins", _DataLakePrincipalList)
@@ -3749,6 +4010,8 @@ func init() {
 	DataLakeSettings_ExternalDataFilteringAllowList = DataLakeSettings.AddMember("ExternalDataFilteringAllowList", _DataLakePrincipalList)
 
 	DataLakeSettings_AuthorizedSessionTagValueList = DataLakeSettings.AddMember("AuthorizedSessionTagValueList", _AuthorizedSessionTagValueList)
+
+	DataLakeSettings_IdpSettings = DataLakeSettings.AddMember("IdpSettings", IdpSettings)
 
 	DeleteObjectInput_Uri = DeleteObjectInput.AddMember("Uri", _URI)
 
@@ -3779,6 +4042,26 @@ func init() {
 	ExternalFilteringConfiguration_Status = ExternalFilteringConfiguration.AddMember("Status", EnableStatus)
 
 	ExternalFilteringConfiguration_AuthorizedTargets = ExternalFilteringConfiguration.AddMember("AuthorizedTargets", _ScopeTargets)
+
+	FederationSourceErrorCode_AccessDeniedException = FederationSourceErrorCode.AddMember("AccessDeniedException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_ThrottlingException = FederationSourceErrorCode.AddMember("ThrottlingException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_InvalidInputException = FederationSourceErrorCode.AddMember("InvalidInputException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_InvalidResponseException = FederationSourceErrorCode.AddMember("InvalidResponseException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_EntityNotFoundException = FederationSourceErrorCode.AddMember("EntityNotFoundException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_OperationNotSupportedException = FederationSourceErrorCode.AddMember("OperationNotSupportedException", smithyprelude.Unit)
+
+	FederationSourceErrorCode_InternalServiceException = FederationSourceErrorCode.AddMember("InternalServiceException", smithyprelude.Unit)
+
+	FederationSourceException_FederationSourceErrorCode = FederationSourceException.AddMember("FederationSourceErrorCode", FederationSourceErrorCode)
+
+	FederationSourceException_Message = FederationSourceException.AddMember("Message", _MessageString)
+
+	FederationSourceRetryableException_Message = FederationSourceRetryableException.AddMember("Message", _MessageString)
 
 	FieldNameString_RESOURCE_ARN = FieldNameString.AddMember("RESOURCE_ARN", smithyprelude.Unit)
 
@@ -4123,6 +4406,16 @@ func init() {
 	AddLFTagsToResourceRequest_LFTags = AddLFTagsToResourceRequest.AddMember("LFTags", _LFTagsList)
 
 	AddLFTagsToResourceResponse_Failures = AddLFTagsToResourceResponse.AddMember("Failures", _LFTagErrors)
+
+	AnalyzeAccessRequest_Principal = AnalyzeAccessRequest.AddMember("Principal", DataLakePrincipal)
+
+	AnalyzeAccessRequest_Groups = AnalyzeAccessRequest.AddMember("Groups", _AnalyzeAccessGroupList)
+
+	AnalyzeAccessRequest_ContextAttributes = AnalyzeAccessRequest.AddMember("ContextAttributes", _ContextAttributesList)
+
+	AnalyzeAccessRequest_Resource = AnalyzeAccessRequest.AddMember("Resource", Resource)
+
+	AnalyzeAccessResponse_AccessDecision = AnalyzeAccessResponse.AddMember("AccessDecision", AccessDecision)
 
 	AssumeDecoratedRoleWithSAMLRequest_SAMLAssertion = AssumeDecoratedRoleWithSAMLRequest.AddMember("SAMLAssertion", _SAMLAssertionString)
 

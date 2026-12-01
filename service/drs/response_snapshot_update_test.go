@@ -479,6 +479,7 @@ func TestUpdateResponseSnapshot_CreateExtendedSourceServer(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	proto := restjson1.New(schemas.ElasticDisasterRecoveryService)
@@ -2045,6 +2046,7 @@ func TestUpdateResponseSnapshot_DescribeSourceServers(t *testing.T) {
 				ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 				SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 				AgentVersion:                     ptr.String("__AgentVersion__"),
+				MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 			},
 			{
 				SourceServerID: ptr.String("__SourceServerID__"),
@@ -2181,6 +2183,7 @@ func TestUpdateResponseSnapshot_DescribeSourceServers(t *testing.T) {
 				ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 				SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 				AgentVersion:                     ptr.String("__AgentVersion__"),
+				MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -2363,6 +2366,7 @@ func TestUpdateResponseSnapshot_DisconnectSourceServer(t *testing.T) {
 		ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 		SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 		AgentVersion:                     ptr.String("__AgentVersion__"),
+		MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 	}
 	proto := restjson1.New(schemas.ElasticDisasterRecoveryService)
 	opSchema := smithy.NewOperationSchema(schemas.DisconnectSourceServer, schemas.SourceServer, schemas.SourceServer)
@@ -3379,6 +3383,7 @@ func TestUpdateResponseSnapshot_RetryDataReplication(t *testing.T) {
 		ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 		SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 		AgentVersion:                     ptr.String("__AgentVersion__"),
+		MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 	}
 	proto := restjson1.New(schemas.ElasticDisasterRecoveryService)
 	opSchema := smithy.NewOperationSchema(schemas.RetryDataReplication, schemas.SourceServer, schemas.SourceServer)
@@ -3977,6 +3982,7 @@ func TestUpdateResponseSnapshot_StartReplication(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	proto := restjson1.New(schemas.ElasticDisasterRecoveryService)
@@ -4363,6 +4369,7 @@ func TestUpdateResponseSnapshot_StopReplication(t *testing.T) {
 			ReversedDirectionSourceServerArn: ptr.String("__ReversedDirectionSourceServerArn__"),
 			SourceNetworkID:                  ptr.String("__SourceNetworkID__"),
 			AgentVersion:                     ptr.String("__AgentVersion__"),
+			MultiAzEnabledType:               types.MultiAzEnabledType("MULTI_AZ_ENABLED_VOLUME"),
 		},
 	}
 	proto := restjson1.New(schemas.ElasticDisasterRecoveryService)

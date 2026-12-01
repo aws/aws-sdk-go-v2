@@ -1296,6 +1296,11 @@ var _MaxResultsType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MaxResultsType",
 }, smithy.ShapeTypeInteger, 0)
 
+var _MultiAzEnabledType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.drs",
+	Name:      "MultiAzEnabledType",
+}, smithy.ShapeTypeString, 0)
+
 var NetworkInterface = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.drs",
 	Name:      "NetworkInterface",
@@ -2182,7 +2187,7 @@ var SourceProperties_architecture *smithy.Schema
 var SourceServer = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.drs",
 	Name:      "SourceServer",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var SourceServer_sourceServerID *smithy.Schema
 
 var SourceServer_arn *smithy.Schema
@@ -2210,6 +2215,8 @@ var SourceServer_reversedDirectionSourceServerArn *smithy.Schema
 var SourceServer_sourceNetworkID *smithy.Schema
 
 var SourceServer_agentVersion *smithy.Schema
+
+var SourceServer_multiAzEnabledType *smithy.Schema
 
 var _SourceServerArchitecture = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.drs",
@@ -4442,6 +4449,8 @@ func init() {
 	SourceServer_sourceNetworkID = SourceServer.AddMember("sourceNetworkID", _SourceNetworkID)
 
 	SourceServer_agentVersion = SourceServer.AddMember("agentVersion", _AgentVersion)
+
+	SourceServer_multiAzEnabledType = SourceServer.AddMember("multiAzEnabledType", _MultiAzEnabledType)
 
 	_SourceServersList_member = _SourceServersList.AddMember("member", SourceServer)
 

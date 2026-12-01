@@ -248,6 +248,7 @@ const (
 	EBSMetricNameVolumeWriteBytesPerSecond EBSMetricName = "VolumeWriteBytesPerSecond"
 	EBSMetricNameVolumeIopsExceeded        EBSMetricName = "VolumeIOPSExceeded"
 	EBSMetricNameVolumeThroughputExceeded  EBSMetricName = "VolumeThroughputExceeded"
+	EBSMetricNameVolumeConsumedBytes       EBSMetricName = "VolumeConsumedBytes"
 )
 
 // Values returns all known values for EBSMetricName. Note that this can be
@@ -262,6 +263,7 @@ func (EBSMetricName) Values() []EBSMetricName {
 		"VolumeWriteBytesPerSecond",
 		"VolumeIOPSExceeded",
 		"VolumeThroughputExceeded",
+		"VolumeConsumedBytes",
 	}
 }
 
@@ -747,6 +749,7 @@ const (
 	ExportableIdleFieldFinding                                           ExportableIdleField = "Finding"
 	ExportableIdleFieldFindingDescription                                ExportableIdleField = "FindingDescription"
 	ExportableIdleFieldTags                                              ExportableIdleField = "Tags"
+	ExportableIdleFieldUtilizationMetricsVolumeConsumedBytesMaximum      ExportableIdleField = "UtilizationMetricsVolumeConsumedBytesMaximum"
 )
 
 // Values returns all known values for ExportableIdleField. Note that this can be
@@ -794,6 +797,7 @@ func (ExportableIdleField) Values() []ExportableIdleField {
 		"Finding",
 		"FindingDescription",
 		"Tags",
+		"UtilizationMetricsVolumeConsumedBytesMaximum",
 	}
 }
 
@@ -1310,6 +1314,7 @@ const (
 	ExportableVolumeFieldRecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts ExportableVolumeField = "RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts"
 	ExportableVolumeFieldRecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts    ExportableVolumeField = "RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts"
 	ExportableVolumeFieldEffectiveRecommendationPreferencesLookbackPeriod                   ExportableVolumeField = "EffectiveRecommendationPreferencesLookBackPeriod"
+	ExportableVolumeFieldUtilizationMetricsVolumeConsumedBytesMaximum                       ExportableVolumeField = "UtilizationMetricsVolumeConsumedBytesMaximum"
 )
 
 // Values returns all known values for ExportableVolumeField. Note that this can
@@ -1356,6 +1361,7 @@ func (ExportableVolumeField) Values() []ExportableVolumeField {
 		"RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts",
 		"RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts",
 		"EffectiveRecommendationPreferencesLookBackPeriod",
+		"UtilizationMetricsVolumeConsumedBytesMaximum",
 	}
 }
 
@@ -1571,6 +1577,7 @@ const (
 	IdleMetricNameSetTypeCmds                    IdleMetricName = "SetTypeCmds"
 	IdleMetricNameElastiCacheProcessingUnits     IdleMetricName = "ElastiCacheProcessingUnits"
 	IdleMetricNameCurrConnections                IdleMetricName = "CurrConnections"
+	IdleMetricNameVolumeConsumedBytes            IdleMetricName = "VolumeConsumedBytes"
 )
 
 // Values returns all known values for IdleMetricName. Note that this can be
@@ -1607,6 +1614,7 @@ func (IdleMetricName) Values() []IdleMetricName {
 		"SetTypeCmds",
 		"ElastiCacheProcessingUnits",
 		"CurrConnections",
+		"VolumeConsumedBytes",
 	}
 }
 

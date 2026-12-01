@@ -35,6 +35,14 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.ExpiredException,
 			New:    func() any { return &types.ExpiredException{} },
 		},
+		"com.amazonaws.lakeformation#FederationSourceException": {
+			Schema: schemas.FederationSourceException,
+			New:    func() any { return &types.FederationSourceException{} },
+		},
+		"com.amazonaws.lakeformation#FederationSourceRetryableException": {
+			Schema: schemas.FederationSourceRetryableException,
+			New:    func() any { return &types.FederationSourceRetryableException{} },
+		},
 		"com.amazonaws.lakeformation#GlueEncryptionException": {
 			Schema: schemas.GlueEncryptionException,
 			New:    func() any { return &types.GlueEncryptionException{} },

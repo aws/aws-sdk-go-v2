@@ -1,0 +1,3 @@
+GET /apps/__AppName__/deployments?maxResults=1&nextToken=__NextToken__
+
+

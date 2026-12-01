@@ -1,0 +1,5 @@
+POST /apps/__AppName__/environments
+
+Content-Type: application/json
+
+{"Backend":{"Auth":"__Auth__","Database":{"BackupRetentionDays":1,"MaxBackendCapacityUnits":1}},"EnvironmentName":"__EnvironmentName__","EnvironmentRoleArn":"__EnvironmentRoleArn__","EnvironmentRolePermissionMode":"SCOPED","GradualRolloutConfig":{"PresetConfig":{"Preset":"ALL_AT_ONCE"}},"NetworkConfig":{"BuildNetworkConnectorArn":"__BuildNetworkConnectorArn__","ComputeNetworkConnectorArn":"__ComputeNetworkConnectorArn__"},"SourceConfig":{"GitSource":{"BranchMatchPatterns":["__Member__","__Member__"],"DeploymentTriggerEvents":["PUSH","PUSH"]}},"Tags":{"key0":"__Value__"},"Web":{"EnvironmentAliasConfig":{"RoutingMode":"AUTO_ROUTE_TO_LATEST"},"SkewProtectionConfig":{"CookieMaxAgeSeconds":1,"Status":"ENABLED"}}}

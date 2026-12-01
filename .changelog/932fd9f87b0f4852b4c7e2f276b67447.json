@@ -1,0 +1,8 @@
+{
+    "id": "932fd9f8-7b0f-4852-b4c7-e2f276b67447",
+    "type": "feature",
+    "description": "AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.",
+    "modules": [
+        "service/wafv2"
+    ]
+}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NextToken":"__NextToken__","Repositories":[{"CloneUrl":"__CloneUrl__","DefaultBranch":"__DefaultBranch__","Name":"__Name__","Owner":"__Owner__","Provider":"GITHUB","RepositoryPath":"__RepositoryPath__","UpdatedAt":946684800},{"CloneUrl":"__CloneUrl__","DefaultBranch":"__DefaultBranch__","Name":"__Name__","Owner":"__Owner__","Provider":"GITHUB","RepositoryPath":"__RepositoryPath__","UpdatedAt":946684800}]}

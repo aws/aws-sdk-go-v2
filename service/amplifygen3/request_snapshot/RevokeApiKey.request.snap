@@ -1,0 +1,5 @@
+POST /branches/api-keys/__ApiKeyId__/revoke
+
+Content-Type: application/json
+
+{"BranchArn":"__BranchArn__"}

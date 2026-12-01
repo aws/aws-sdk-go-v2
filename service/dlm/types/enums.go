@@ -2,6 +2,25 @@
 
 package types
 
+type CopyIntervalUnitValues string
+
+// Enum values for CopyIntervalUnitValues
+const (
+	CopyIntervalUnitValuesHours CopyIntervalUnitValues = "HOURS"
+	CopyIntervalUnitValuesDays  CopyIntervalUnitValues = "DAYS"
+)
+
+// Values returns all known values for CopyIntervalUnitValues. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CopyIntervalUnitValues) Values() []CopyIntervalUnitValues {
+	return []CopyIntervalUnitValues{
+		"HOURS",
+		"DAYS",
+	}
+}
+
 type DefaultPoliciesTypeValues string
 
 // Enum values for DefaultPoliciesTypeValues
@@ -150,6 +169,23 @@ func (LocationValues) Values() []LocationValues {
 		"CLOUD",
 		"OUTPOST_LOCAL",
 		"LOCAL_ZONE",
+	}
+}
+
+type PolicyClassValues string
+
+// Enum values for PolicyClassValues
+const (
+	PolicyClassValuesMultiAvailabilityZonePolicy PolicyClassValues = "MULTI_AVAILABILITY_ZONE_POLICY"
+)
+
+// Values returns all known values for PolicyClassValues. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolicyClassValues) Values() []PolicyClassValues {
+	return []PolicyClassValues{
+		"MULTI_AVAILABILITY_ZONE_POLICY",
 	}
 }
 

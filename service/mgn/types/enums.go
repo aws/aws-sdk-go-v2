@@ -1578,6 +1578,8 @@ const (
 	VolumeTypeSt1      VolumeType = "st1"
 	VolumeTypeSc1      VolumeType = "sc1"
 	VolumeTypeStandard VolumeType = "standard"
+	VolumeTypeGp3a     VolumeType = "gp3a"
+	VolumeTypeIo2a     VolumeType = "io2a"
 )
 
 // Values returns all known values for VolumeType. Note that this can be expanded
@@ -1593,6 +1595,8 @@ func (VolumeType) Values() []VolumeType {
 		"st1",
 		"sc1",
 		"standard",
+		"gp3a",
+		"io2a",
 	}
 }
 

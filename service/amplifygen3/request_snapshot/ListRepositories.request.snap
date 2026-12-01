@@ -1,0 +1,3 @@
+GET /git-connections/repositories?maxResults=1&nextToken=__NextToken__&owner=__Owner__&provider=GITHUB
+
+

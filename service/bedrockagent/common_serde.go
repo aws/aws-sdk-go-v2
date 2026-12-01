@@ -586,6 +586,19 @@ func serializeToolInputSchema(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	}
 }
 
+func serializeTrustedIdentitySource(s smithy.ShapeSerializer, schema *smithy.Schema, v types.TrustedIdentitySource) {
+	switch vv := v.(type) {
+	case *types.TrustedIdentitySourceMemberIdentityProviderArn:
+		s.WriteUnion(schema, schemas.TrustedIdentitySource_identityProviderArn)
+		s.WriteString(schemas.TrustedIdentitySource_identityProviderArn, vv.Value)
+		s.CloseUnion()
+	case *types.TrustedIdentitySourceMemberIdentityStoreArn:
+		s.WriteUnion(schema, schemas.TrustedIdentitySource_identityStoreArn)
+		s.WriteString(schemas.TrustedIdentitySource_identityStoreArn, vv.Value)
+		s.CloseUnion()
+	}
+}
+
 func deserializeActionGroupExecutor(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ActionGroupExecutor) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -1075,6 +1088,22 @@ func deserializeToolInputSchema(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 		switch ms {
 		case schemas.ToolInputSchema_json:
 			vv := &types.ToolInputSchemaMemberJson{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeTrustedIdentitySource(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.TrustedIdentitySource) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.TrustedIdentitySource_identityProviderArn:
+			vv := &types.TrustedIdentitySourceMemberIdentityProviderArn{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.TrustedIdentitySource_identityStoreArn:
+			vv := &types.TrustedIdentitySourceMemberIdentityStoreArn{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -1688,6 +1717,14 @@ func serializeTransformations(s smithy.ShapeSerializer, schema *smithy.Schema, v
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTrustedIdentitySources(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.TrustedIdentitySource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeTrustedIdentitySource(s, schema.ListMember(), vv)
 	}
 	s.CloseList()
 }
@@ -3107,6 +3144,27 @@ func deserializeTransformations(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 
 		vv = types.Transformation{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTrustedIdentitySources(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.TrustedIdentitySource) error {
+	*v = make([]types.TrustedIdentitySource, 0)
+	var vv types.TrustedIdentitySource
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.TrustedIdentitySource
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeTrustedIdentitySource(d, s.ListMember(), &vv); err != nil {
 			return err
 		}
 

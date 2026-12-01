@@ -1,0 +1,3 @@
+GET /git-connections/connections?maxResults=1&nextToken=__NextToken__
+
+

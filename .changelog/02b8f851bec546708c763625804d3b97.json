@@ -1,0 +1,8 @@
+{
+    "id": "02b8f851-bec5-4670-8c76-3625804d3b97",
+    "type": "feature",
+    "description": "This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs.",
+    "modules": [
+        "service/computeoptimizer"
+    ]
+}

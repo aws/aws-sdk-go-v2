@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApiKey":"__ApiKey__","ApiKeyId":"__ApiKeyId__","CreatedAt":946684800,"Status":"ACTIVE","UpdatedAt":946684800}

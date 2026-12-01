@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Aliases":[{"AliasArn":"__AliasArn__","AliasName":"__AliasName__","CreatedAt":946684800,"RoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}],"Type":"ENVIRONMENT","UpdatedAt":946684800,"Url":"__Url__"},{"AliasArn":"__AliasArn__","AliasName":"__AliasName__","CreatedAt":946684800,"RoutingConfig":[{"DeploymentId":"__DeploymentId__","Weight":1},{"DeploymentId":"__DeploymentId__","Weight":1}],"Type":"ENVIRONMENT","UpdatedAt":946684800,"Url":"__Url__"}],"NextToken":"__NextToken__"}

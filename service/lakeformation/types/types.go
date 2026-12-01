@@ -9,6 +9,147 @@ import (
 	"time"
 )
 
+// A permission that contributed to a principal's access.
+type AccessContribution struct {
+
+	// The permissions that contributed to the principal's access.
+	Actions []Permission
+
+	// The condition of the permission.
+	Condition *Condition
+
+	// How the permission applies to the principal, for example Explicitly Granted or
+	// Data Lake Administrator .
+	IssuingSource *string
+
+	// The principal that the permission was granted to.
+	Principal *DataLakePrincipal
+
+	// The resource that the permission was granted on.
+	Resource *Resource
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessContribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessContribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessContribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actions != nil {
+		serializePermissionList(s, schemas.AccessContribution_Actions, v.Actions)
+	}
+	if v.Condition != nil {
+		s.WriteStruct(schemas.AccessContribution_Condition)
+		v.Condition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IssuingSource != nil {
+		s.WriteString(schemas.AccessContribution_IssuingSource, *v.IssuingSource)
+	}
+	if v.Principal != nil {
+		s.WriteStruct(schemas.AccessContribution_Principal)
+		v.Principal.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Resource != nil {
+		s.WriteStruct(schemas.AccessContribution_Resource)
+		v.Resource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AccessContribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessContribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessContribution_Actions:
+			return deserializePermissionList(d, schemas.AccessContribution_Actions, &v.Actions)
+		case schemas.AccessContribution_Condition:
+			v.Condition = &Condition{}
+			return v.Condition.Deserialize(d)
+		case schemas.AccessContribution_IssuingSource:
+			v.IssuingSource = new(string)
+			return d.ReadString(schemas.AccessContribution_IssuingSource, v.IssuingSource)
+		case schemas.AccessContribution_Principal:
+			v.Principal = &DataLakePrincipal{}
+			return v.Principal.Deserialize(d)
+		case schemas.AccessContribution_Resource:
+			v.Resource = &Resource{}
+			return v.Resource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A principal's effective access on a resource.
+type AccessDecision struct {
+
+	// The actions the principal is authorized to perform on the resource.
+	AuthorizedActions []Permission
+
+	// The permissions that contributed to the principal's access.
+	ContributingGrants []AccessContribution
+
+	// The row-level security policies that filter the principal's rows.
+	ContributingRLSPolicies []RLSContribution
+
+	// The principal.
+	Principal *DataLakePrincipal
+
+	// Details about the principal's SELECT access on the table.
+	SelectActionDetails *SelectActionDetails
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessDecision) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessDecision)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessDecision) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizedActions != nil {
+		serializePermissionList(s, schemas.AccessDecision_AuthorizedActions, v.AuthorizedActions)
+	}
+	if v.ContributingGrants != nil {
+		serializeAccessContributionList(s, schemas.AccessDecision_ContributingGrants, v.ContributingGrants)
+	}
+	if v.ContributingRLSPolicies != nil {
+		serializeRLSContributionList(s, schemas.AccessDecision_ContributingRLSPolicies, v.ContributingRLSPolicies)
+	}
+	if v.Principal != nil {
+		s.WriteStruct(schemas.AccessDecision_Principal)
+		v.Principal.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SelectActionDetails != nil {
+		s.WriteStruct(schemas.AccessDecision_SelectActionDetails)
+		v.SelectActionDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AccessDecision) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessDecision, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessDecision_AuthorizedActions:
+			return deserializePermissionList(d, schemas.AccessDecision_AuthorizedActions, &v.AuthorizedActions)
+		case schemas.AccessDecision_ContributingGrants:
+			return deserializeAccessContributionList(d, schemas.AccessDecision_ContributingGrants, &v.ContributingGrants)
+		case schemas.AccessDecision_ContributingRLSPolicies:
+			return deserializeRLSContributionList(d, schemas.AccessDecision_ContributingRLSPolicies, &v.ContributingRLSPolicies)
+		case schemas.AccessDecision_Principal:
+			v.Principal = &DataLakePrincipal{}
+			return v.Principal.Deserialize(d)
+		case schemas.AccessDecision_SelectActionDetails:
+			v.SelectActionDetails = &SelectActionDetails{}
+			return v.SelectActionDetails.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A new object to add to the governed table.
 type AddObjectInput struct {
 
@@ -333,6 +474,46 @@ func (v *CatalogResource) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A row filter that applies to a column.
+type CellFilter struct {
+
+	// The name of the column.
+	ColumnName *string
+
+	// The filter expression for the column.
+	RowFilterExpression *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CellFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CellFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CellFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ColumnName != nil {
+		s.WriteString(schemas.CellFilter_ColumnName, *v.ColumnName)
+	}
+	if v.RowFilterExpression != nil {
+		s.WriteString(schemas.CellFilter_RowFilterExpression, *v.RowFilterExpression)
+	}
+}
+func (v *CellFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CellFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CellFilter_ColumnName:
+			v.ColumnName = new(string)
+			return d.ReadString(schemas.CellFilter_ColumnName, v.ColumnName)
+		case schemas.CellFilter_RowFilterExpression:
+			v.RowFilterExpression = new(string)
+			return d.ReadString(schemas.CellFilter_RowFilterExpression, v.RowFilterExpression)
+		}
+		return nil
+	})
+}
+
 // A column in a table that a row-level security policy's filter expression can
 // reference.
 type Column struct {
@@ -475,6 +656,60 @@ func (v *Condition) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Condition_Expression:
 			v.Expression = new(string)
 			return d.ReadString(schemas.Condition_Expression, v.Expression)
+		}
+		return nil
+	})
+}
+
+// An attribute used to analyze a principal's access.
+type ContextAttribute struct {
+
+	// The key of the attribute.
+	Key *string
+
+	// The source of the attribute: IAM for IAM principal tags or IDP for identity
+	// provider claims.
+	ProviderType ContextAttributeProviderType
+
+	// The value of the attribute.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextAttribute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextAttribute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextAttribute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ContextAttribute_Key, *v.Key)
+	}
+	if v.ProviderType != "" {
+		s.WriteString(schemas.ContextAttribute_ProviderType, string(v.ProviderType))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ContextAttribute_Value, *v.Value)
+	}
+}
+func (v *ContextAttribute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextAttribute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextAttribute_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ContextAttribute_Key, v.Key)
+		case schemas.ContextAttribute_ProviderType:
+			var ev string
+			if err := d.ReadString(schemas.ContextAttribute_ProviderType, &ev); err != nil {
+				return err
+			}
+			v.ProviderType = ContextAttributeProviderType(ev)
+			return nil
+		case schemas.ContextAttribute_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ContextAttribute_Value, v.Value)
 		}
 		return nil
 	})
@@ -793,6 +1028,13 @@ type DataLakeSettings struct {
 	// clusters that are to perform data filtering.>
 	ExternalDataFilteringAllowList []DataLakePrincipal
 
+	// Use these settings to control access for a session with a propagated identity
+	// from an external identity provider (IdP).
+	//
+	// If you omit IdpSettings from a PutDataLakeSettings request, Lake Formation
+	// preserves your stored IdP settings.
+	IdpSettings *IdpSettings
+
 	// A key-value map that provides an additional configuration on your data lake.
 	// The following key-value pairs are supported:
 	//
@@ -850,6 +1092,11 @@ func (v *DataLakeSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ExternalDataFilteringAllowList != nil {
 		serializeDataLakePrincipalList(s, schemas.DataLakeSettings_ExternalDataFilteringAllowList, v.ExternalDataFilteringAllowList)
 	}
+	if v.IdpSettings != nil {
+		s.WriteStruct(schemas.DataLakeSettings_IdpSettings)
+		v.IdpSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Parameters != nil {
 		serializeParametersMap(s, schemas.DataLakeSettings_Parameters, v.Parameters)
 	}
@@ -879,6 +1126,9 @@ func (v *DataLakeSettings) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeDataLakePrincipalList(d, schemas.DataLakeSettings_DataLakeAdmins, &v.DataLakeAdmins)
 		case schemas.DataLakeSettings_ExternalDataFilteringAllowList:
 			return deserializeDataLakePrincipalList(d, schemas.DataLakeSettings_ExternalDataFilteringAllowList, &v.ExternalDataFilteringAllowList)
+		case schemas.DataLakeSettings_IdpSettings:
+			v.IdpSettings = &IdpSettings{}
+			return v.IdpSettings.Deserialize(d)
 		case schemas.DataLakeSettings_Parameters:
 			return deserializeParametersMap(d, schemas.DataLakeSettings_Parameters, &v.Parameters)
 		case schemas.DataLakeSettings_ReadOnlyAdmins:
@@ -1208,6 +1458,87 @@ func (v *FilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
 			return nil
 		case schemas.FilterCondition_StringValueList:
 			return deserializeStringValueList(d, schemas.FilterCondition_StringValueList, &v.StringValueList)
+		}
+		return nil
+	})
+}
+
+// This structure contains settings for a session with a propagated identity from
+// an external IdP. It includes Scope and UseIAMRoleGrants .
+//
+// You can update the fields independently with PutDataLakeSettings . If you omit a
+// field, Lake Formation preserves its stored value.
+//
+// If you have not stored IdP settings, GetDataLakeSettings omits IdpSettings .
+// Lake Formation uses an empty Scope and true for UseIAMRoleGrants as defaults.
+type IdpSettings struct {
+
+	// Use this list to identify trusted external accounts whose IAM roles carry a
+	// propagated identity. This trust applies when sessions use permissions that your
+	// account issues. Omit a scope entry for IAM roles in your own account.
+	//
+	// You can include up to 100 unique entries. Each DataLakePrincipalIdentifier must
+	// contain one of the following:
+	//
+	//   - An Amazon Web Services account ID - Identifies a single account.
+	//
+	//   - An organization ARN - Identifies the accounts in an organization.
+	//
+	//   - An organizational unit (OU) ARN - Identifies the accounts in an OU.
+	//
+	// For new organization or OU entries, specify your own organization or one of its
+	// OUs.
+	//
+	// To replace the stored scope, supply a list in PutDataLakeSettings . To preserve
+	// the stored scope, omit Scope . To clear the scope, supply an empty list.
+	Scope []DataLakePrincipal
+
+	// Specifies whether Lake Formation includes IAM role permissions when authorizing
+	// a session with a propagated identity. This setting applies to permissions that
+	// your account grants to the session's IAM role.
+	//
+	// You can specify the following values:
+	//
+	//   - true (default) - Lake Formation combines applicable permissions for the
+	//   session's IAM role with permissions applicable to the propagated identity.
+	//
+	//   - false - Lake Formation excludes the IAM role permissions and continues to
+	//   evaluate permissions applicable to the propagated identity.
+	//
+	// Lake Formation uses the setting of the account that issues each grant. If a
+	// producer account grants permissions directly to a consumer account's IAM role,
+	// Lake Formation uses the producer's setting. If the consumer account re-grants
+	// permissions to that IAM role, Lake Formation uses the consumer's setting.
+	//
+	// To keep the stored value, omit UseIAMRoleGrants from your PutDataLakeSettings
+	// request. Lake Formation preserves Scope unless you also supply that field.
+	UseIAMRoleGrants *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdpSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdpSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdpSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != nil {
+		serializeIdpScopeList(s, schemas.IdpSettings_Scope, v.Scope)
+	}
+	if v.UseIAMRoleGrants != nil {
+		s.WriteBool(schemas.IdpSettings_UseIAMRoleGrants, *v.UseIAMRoleGrants)
+	}
+}
+func (v *IdpSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdpSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdpSettings_Scope:
+			return deserializeIdpScopeList(d, schemas.IdpSettings_Scope, &v.Scope)
+		case schemas.IdpSettings_UseIAMRoleGrants:
+			v.UseIAMRoleGrants = new(bool)
+			return d.ReadBool(schemas.IdpSettings_UseIAMRoleGrants, v.UseIAMRoleGrants)
 		}
 		return nil
 	})
@@ -2433,6 +2764,79 @@ func (v *ResourceInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A row-level security policy attached to a principal.
+type RLSContribution struct {
+
+	// The condition of the attachment.
+	Condition *Condition
+
+	// How the policy applies to the principal, for example Explicitly Attached .
+	IssuingSource *string
+
+	// The name of the row-level security policy.
+	PolicyName *string
+
+	// The principal that the policy is attached to.
+	Principal *DataLakePrincipal
+
+	// The resource that the policy is attached to.
+	Resource *Resource
+
+	noSmithyDocumentSerde
+}
+
+func (v *RLSContribution) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RLSContribution)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RLSContribution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Condition != nil {
+		s.WriteStruct(schemas.RLSContribution_Condition)
+		v.Condition.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IssuingSource != nil {
+		s.WriteString(schemas.RLSContribution_IssuingSource, *v.IssuingSource)
+	}
+	if v.PolicyName != nil {
+		s.WriteString(schemas.RLSContribution_PolicyName, *v.PolicyName)
+	}
+	if v.Principal != nil {
+		s.WriteStruct(schemas.RLSContribution_Principal)
+		v.Principal.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Resource != nil {
+		s.WriteStruct(schemas.RLSContribution_Resource)
+		v.Resource.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RLSContribution) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RLSContribution, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RLSContribution_Condition:
+			v.Condition = &Condition{}
+			return v.Condition.Deserialize(d)
+		case schemas.RLSContribution_IssuingSource:
+			v.IssuingSource = new(string)
+			return d.ReadString(schemas.RLSContribution_IssuingSource, v.IssuingSource)
+		case schemas.RLSContribution_PolicyName:
+			v.PolicyName = new(string)
+			return d.ReadString(schemas.RLSContribution_PolicyName, v.PolicyName)
+		case schemas.RLSContribution_Principal:
+			v.Principal = &DataLakePrincipal{}
+			return v.Principal.Deserialize(d)
+		case schemas.RLSContribution_Resource:
+			v.Resource = &Resource{}
+			return v.Resource.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A structure that describes a row-level security policy, including the columns
 // its filter expression references and the filter expression itself.
 type RLSPolicy struct {
@@ -2693,6 +3097,58 @@ func (v *RowFilter) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.RowFilter_FilterExpression:
 			v.FilterExpression = new(string)
 			return d.ReadString(schemas.RowFilter_FilterExpression, v.FilterExpression)
+		}
+		return nil
+	})
+}
+
+// Details about a principal's SELECT access on a table.
+type SelectActionDetails struct {
+
+	// The columns the principal can access. Present only when access is limited to
+	// some columns.
+	AuthorizedColumns []string
+
+	// The row filter that applies to each column. Present only when different row
+	// filters apply to different columns.
+	CellFilters []CellFilter
+
+	// The row filter that applies to the principal's access. Present only when access
+	// is limited to some rows.
+	RowFilter *RowFilter
+
+	noSmithyDocumentSerde
+}
+
+func (v *SelectActionDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SelectActionDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SelectActionDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizedColumns != nil {
+		serializeColumnNames(s, schemas.SelectActionDetails_AuthorizedColumns, v.AuthorizedColumns)
+	}
+	if v.CellFilters != nil {
+		serializeCellFilters(s, schemas.SelectActionDetails_CellFilters, v.CellFilters)
+	}
+	if v.RowFilter != nil {
+		s.WriteStruct(schemas.SelectActionDetails_RowFilter)
+		v.RowFilter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SelectActionDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SelectActionDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SelectActionDetails_AuthorizedColumns:
+			return deserializeColumnNames(d, schemas.SelectActionDetails_AuthorizedColumns, &v.AuthorizedColumns)
+		case schemas.SelectActionDetails_CellFilters:
+			return deserializeCellFilters(d, schemas.SelectActionDetails_CellFilters, &v.CellFilters)
+		case schemas.SelectActionDetails_RowFilter:
+			v.RowFilter = &RowFilter{}
+			return v.RowFilter.Deserialize(d)
 		}
 		return nil
 	})

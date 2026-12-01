@@ -1868,6 +1868,15 @@ func TestCheckResponseSnapshot_CreateKnowledgeBase(t *testing.T) {
 					Searchability: types.SearchableStatus("ENABLED"),
 				},
 			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateKnowledgeBase.response")
@@ -2171,6 +2180,15 @@ func TestCheckResponseSnapshot_CreateKnowledgeBase(t *testing.T) {
 				VectorBucketArn: ptr.String("__VectorBucketArn__"),
 				IndexArn:        ptr.String("__IndexArn__"),
 				IndexName:       ptr.String("__IndexName__"),
+			},
+		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 			},
 		},
 		Tags: map[string]string{
@@ -4527,6 +4545,15 @@ func TestCheckResponseSnapshot_GetKnowledgeBase(t *testing.T) {
 					Name:          ptr.String("__Name__"),
 					Type:          types.FieldType("STRING"),
 					Searchability: types.SearchableStatus("ENABLED"),
+				},
+			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 				},
 			},
 		},
@@ -7839,6 +7866,15 @@ func TestCheckResponseSnapshot_UpdateKnowledgeBase(t *testing.T) {
 					Searchability: types.SearchableStatus("ENABLED"),
 				},
 			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateKnowledgeBase.response")
@@ -8154,6 +8190,15 @@ func TestCheckResponseSnapshot_UpdateKnowledgeBase(t *testing.T) {
 				Name:          ptr.String("__Name__"),
 				Type:          types.FieldType("STRING"),
 				Searchability: types.SearchableStatus("ENABLED"),
+			},
+		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 			},
 		},
 	})

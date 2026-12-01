@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"CreatedAt":946684800,"SizeInBytes":1,"SourceUploadId":"__SourceUploadId__","UploadExpiresAt":946684800,"ZipUpload":{"Digest":"__Digest__","UploadUrl":"__UploadUrl__","UrlExpiresAt":946684800}}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"IntegrationTypes":[{"EnvironmentVariables":[{"Key":"__Key__"},{"Key":"__Key__"}],"Id":"__Id__","Name":"__Name__"},{"EnvironmentVariables":[{"Key":"__Key__"},{"Key":"__Key__"}],"Id":"__Id__","Name":"__Name__"}],"NextToken":"__NextToken__"}

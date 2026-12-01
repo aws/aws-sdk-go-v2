@@ -1,0 +1,5 @@
+POST /apps/__AppName__/fork-pr-authorizations
+
+Content-Type: application/json
+
+{"CommitSha":"__CommitSha__","EnvironmentName":"__EnvironmentName__","PullRequestNumber":"__PullRequestNumber__"}

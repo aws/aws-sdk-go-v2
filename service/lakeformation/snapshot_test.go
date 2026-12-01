@@ -74,6 +74,18 @@ func TestCheckSnapshot_AddLFTagsToResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AnalyzeAccess(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AnalyzeAccess(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AnalyzeAccess")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssumeDecoratedRoleWithSAML(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssumeDecoratedRoleWithSAML(context.Background(), nil, func(o *Options) {
@@ -918,6 +930,18 @@ func TestUpdateSnapshot_AddLFTagsToResource(t *testing.T) {
 	_, err := svc.AddLFTagsToResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AddLFTagsToResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AnalyzeAccess(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AnalyzeAccess(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AnalyzeAccess")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

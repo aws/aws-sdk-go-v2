@@ -23,10 +23,15 @@ import (
 //
 //   - Default policy for EBS-backed AMIs
 //
+//   - MultiAvailabilityZone policy for EBS snapshots
+//
 // For more information, see [Default policies vs custom policies].
 //
 // If you create a default policy, you can specify the request parameters either
 // in the request body, or in the PolicyDetails request structure, but not both.
+//
+// If you create a MultiAvailabilityZone policy, specify the request parameters in
+// the request body. You can't use the PolicyDetails request structure.
 //
 // [Default policies vs custom policies]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html
 func (c *Client) CreateLifecyclePolicy(ctx context.Context, params *CreateLifecyclePolicyInput, optFns ...func(*Options)) (*CreateLifecyclePolicyOutput, error) {
@@ -63,9 +68,9 @@ type CreateLifecyclePolicyInput struct {
 	// This member is required.
 	State types.SettablePolicyStateValues
 
-	//  [Default policies only] Indicates whether the policy should copy tags from the
-	// source resource to the snapshot or AMI. If you do not specify a value, the
-	// default is false .
+	//  [Default and MultiAvailabilityZone policies only] Indicates whether the policy
+	// should copy tags from the source resource to the snapshot or AMI. If you do not
+	// specify a value, the default is false .
 	//
 	// Default: false
 	CopyTags *bool
@@ -77,9 +82,17 @@ type CreateLifecyclePolicyInput struct {
 	// Default: 1
 	CreateInterval *int32
 
+	//  [MultiAvailabilityZone policies only] Specifies cross-Region copy settings for
+	// the policy. You can copy each snapshot to up to 3 destination Regions, at a
+	// minimum copy interval of 1 hour. If you do not want to create cross-Region
+	// copies, omit this parameter.
+	CrossRegionCopyConfiguration *types.CrossRegionCopyConfiguration
+
 	//  [Default policies only] Specifies destination Regions for snapshot or AMI
 	// copies. You can specify up to 3 destination Regions. If you do not want to
 	// create cross-Region copies, omit this parameter.
+	//
+	// [MultiAvailabilityZone policies only] Use CrossRegionCopyConfiguration instead.
 	CrossRegionCopyTargets []types.CrossRegionCopyTarget
 
 	//  [Default policies only] Specify the type of default policy to create.
@@ -92,10 +105,10 @@ type CreateLifecyclePolicyInput struct {
 	//   INSTANCE .
 	DefaultPolicy types.DefaultPolicyTypeValues
 
-	//  [Default policies only] Specifies exclusion parameters for volumes or
-	// instances for which you do not want to create snapshots or AMIs. The policy will
-	// not create snapshots or AMIs for target resources that match any of the
-	// specified exclusion parameters.
+	//  [Default and MultiAvailabilityZone policies only] Specifies exclusion
+	// parameters for volumes or instances for which you do not want to create
+	// snapshots or AMIs. The policy will not create snapshots or AMIs for target
+	// resources that match any of the specified exclusion parameters.
 	Exclusions *types.Exclusions
 
 	//  [Default policies only] Defines the snapshot or AMI retention behavior for the
@@ -123,10 +136,25 @@ type CreateLifecyclePolicyInput struct {
 	// Default: false
 	ExtendDeletion *bool
 
+	// Specifies the class of the lifecycle policy. A policy's class defines its
+	// overall behavior, including target selection, cadence, and retention. Currently,
+	// the only supported class is:
+	//
+	//   - MULTI_AVAILABILITY_ZONE_POLICY - Creates a MultiAvailabilityZone policy that
+	//   takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the
+	//   most recent completed snapshot. If a snapshot takes longer than 15 minutes, the
+	//   policy creates the next snapshot as soon as the previous one completes.
+	//   MultiAvailabilityZone policies create EBS snapshots only. They do not create
+	//   EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.
+	PolicyClass types.PolicyClassValues
+
 	// The configuration details of the lifecycle policy.
 	//
 	// If you create a default policy, you can specify the request parameters either
 	// in the request body, or in the PolicyDetails request structure, but not both.
+	//
+	// If you create a MultiAvailabilityZone policy, specify the request parameters in
+	// the request body. You can't use the PolicyDetails request structure.
 	PolicyDetails *types.PolicyDetails
 
 	//  [Default policies only] Specifies how long the policy should retain snapshots
@@ -157,6 +185,11 @@ func (v *CreateLifecyclePolicyInput) SerializeMembers(s smithy.ShapeSerializer) 
 	if v.CreateInterval != nil {
 		s.WriteInt32(schemas.CreateLifecyclePolicyRequest_CreateInterval, *v.CreateInterval)
 	}
+	if v.CrossRegionCopyConfiguration != nil {
+		s.WriteStruct(schemas.CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration)
+		v.CrossRegionCopyConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CrossRegionCopyTargets != nil {
 		serializeCrossRegionCopyTargetList(s, schemas.CreateLifecyclePolicyRequest_CrossRegionCopyTargets, v.CrossRegionCopyTargets)
 	}
@@ -176,6 +209,9 @@ func (v *CreateLifecyclePolicyInput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.ExtendDeletion != nil {
 		s.WriteBool(schemas.CreateLifecyclePolicyRequest_ExtendDeletion, *v.ExtendDeletion)
+	}
+	if v.PolicyClass != "" {
+		s.WriteString(schemas.CreateLifecyclePolicyRequest_PolicyClass, string(v.PolicyClass))
 	}
 	if v.PolicyDetails != nil {
 		s.WriteStruct(schemas.CreateLifecyclePolicyRequest_PolicyDetails)

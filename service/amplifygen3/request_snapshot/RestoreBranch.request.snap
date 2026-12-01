@@ -1,0 +1,5 @@
+POST /branches/restore
+
+Content-Type: application/json
+
+{"BranchArn":"__BranchArn__","RestoreToTime":946684800}

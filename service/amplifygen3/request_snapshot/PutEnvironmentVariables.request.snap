@@ -1,0 +1,5 @@
+PUT /apps/__AppName__/environments/__EnvironmentName__/environment-variables
+
+Content-Type: application/json
+
+{"EnvironmentVariables":[{"Comment":"__Comment__","Key":"__Key__","Scope":"BUILD","Type":"PLAINTEXT","Value":"__Value__"},{"Comment":"__Comment__","Key":"__Key__","Scope":"BUILD","Type":"PLAINTEXT","Value":"__Value__"}]}

@@ -1,0 +1,5 @@
+POST /git-connections/authorization/start
+
+Content-Type: application/json
+
+{"Provider":"GITHUB","RedirectUrl":"__RedirectUrl__"}

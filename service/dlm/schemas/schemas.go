@@ -134,6 +134,22 @@ var _CmkArn = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CmkArn",
 }, smithy.ShapeTypeString, 0)
 
+var CopyInterval = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.dlm",
+	Name:      "CopyInterval",
+}, smithy.ShapeTypeStructure, 2)
+var CopyInterval_Interval *smithy.Schema
+
+var CopyInterval_IntervalUnit *smithy.Schema
+
+var CopyIntervalUnitValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.dlm",
+	Name:      "CopyIntervalUnitValues",
+}, smithy.ShapeTypeEnum, 2)
+var CopyIntervalUnitValues_HOURS *smithy.Schema
+
+var CopyIntervalUnitValues_DAYS *smithy.Schema
+
 var _CopyTags = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "CopyTags",
@@ -191,6 +207,14 @@ var _CrossRegionCopyActionList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _CrossRegionCopyActionList_member *smithy.Schema
 
+var CrossRegionCopyConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.dlm",
+	Name:      "CrossRegionCopyConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var CrossRegionCopyConfiguration_CopyInterval *smithy.Schema
+
+var CrossRegionCopyConfiguration_Destinations *smithy.Schema
+
 var CrossRegionCopyDeprecateRule = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "CrossRegionCopyDeprecateRule",
@@ -198,6 +222,12 @@ var CrossRegionCopyDeprecateRule = smithy.NewSchema(smithy.ShapeID{
 var CrossRegionCopyDeprecateRule_Interval *smithy.Schema
 
 var CrossRegionCopyDeprecateRule_IntervalUnit *smithy.Schema
+
+var _CrossRegionCopyDestinationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.dlm",
+	Name:      "CrossRegionCopyDestinationList",
+}, smithy.ShapeTypeList, 1)
+var _CrossRegionCopyDestinationList_member *smithy.Schema
 
 var CrossRegionCopyRetainRule = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
@@ -458,7 +488,7 @@ var InvalidRequestException_MutuallyExclusiveParameters *smithy.Schema
 var LifecyclePolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "LifecyclePolicy",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 12)
 var LifecyclePolicy_PolicyId *smithy.Schema
 
 var LifecyclePolicy_Description *smithy.Schema
@@ -481,10 +511,12 @@ var LifecyclePolicy_PolicyArn *smithy.Schema
 
 var LifecyclePolicy_DefaultPolicy *smithy.Schema
 
+var LifecyclePolicy_PolicyClass *smithy.Schema
+
 var LifecyclePolicySummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "LifecyclePolicySummary",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var LifecyclePolicySummary_PolicyId *smithy.Schema
 
 var LifecyclePolicySummary_Description *smithy.Schema
@@ -496,6 +528,8 @@ var LifecyclePolicySummary_Tags *smithy.Schema
 var LifecyclePolicySummary_PolicyType *smithy.Schema
 
 var LifecyclePolicySummary_DefaultPolicy *smithy.Schema
+
+var LifecyclePolicySummary_PolicyClass *smithy.Schema
 
 var _LifecyclePolicySummaryList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
@@ -555,6 +589,12 @@ var _PolicyArn = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PolicyArn",
 }, smithy.ShapeTypeString, 0)
 
+var PolicyClassValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.dlm",
+	Name:      "PolicyClassValues",
+}, smithy.ShapeTypeEnum, 1)
+var PolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY *smithy.Schema
+
 var _PolicyDescription = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "PolicyDescription",
@@ -563,7 +603,7 @@ var _PolicyDescription = smithy.NewSchema(smithy.ShapeID{
 var PolicyDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "PolicyDetails",
-}, smithy.ShapeTypeStructure, 16)
+}, smithy.ShapeTypeStructure, 17)
 var PolicyDetails_PolicyType *smithy.Schema
 
 var PolicyDetails_ResourceTypes *smithy.Schema
@@ -591,6 +631,8 @@ var PolicyDetails_RetainInterval *smithy.Schema
 var PolicyDetails_CopyTags *smithy.Schema
 
 var PolicyDetails_CrossRegionCopyTargets *smithy.Schema
+
+var PolicyDetails_CrossRegionCopyConfiguration *smithy.Schema
 
 var PolicyDetails_ExtendDeletion *smithy.Schema
 
@@ -945,7 +987,7 @@ var _VolumeTypeValues = smithy.NewSchema(smithy.ShapeID{
 var CreateLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "CreateLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 14)
 var CreateLifecyclePolicyRequest_ExecutionRoleArn *smithy.Schema
 
 var CreateLifecyclePolicyRequest_Description *smithy.Schema
@@ -958,6 +1000,8 @@ var CreateLifecyclePolicyRequest_Tags *smithy.Schema
 
 var CreateLifecyclePolicyRequest_DefaultPolicy *smithy.Schema
 
+var CreateLifecyclePolicyRequest_PolicyClass *smithy.Schema
+
 var CreateLifecyclePolicyRequest_CreateInterval *smithy.Schema
 
 var CreateLifecyclePolicyRequest_RetainInterval *smithy.Schema
@@ -967,6 +1011,8 @@ var CreateLifecyclePolicyRequest_CopyTags *smithy.Schema
 var CreateLifecyclePolicyRequest_ExtendDeletion *smithy.Schema
 
 var CreateLifecyclePolicyRequest_CrossRegionCopyTargets *smithy.Schema
+
+var CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration *smithy.Schema
 
 var CreateLifecyclePolicyRequest_Exclusions *smithy.Schema
 
@@ -990,7 +1036,7 @@ var DeleteLifecyclePolicyResponse = smithy.NewSchema(smithy.ShapeID{
 var GetLifecyclePoliciesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "GetLifecyclePoliciesRequest",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var GetLifecyclePoliciesRequest_PolicyIds *smithy.Schema
 
 var GetLifecyclePoliciesRequest_State *smithy.Schema
@@ -1002,6 +1048,8 @@ var GetLifecyclePoliciesRequest_TargetTags *smithy.Schema
 var GetLifecyclePoliciesRequest_TagsToAdd *smithy.Schema
 
 var GetLifecyclePoliciesRequest_DefaultPolicyType *smithy.Schema
+
+var GetLifecyclePoliciesRequest_PolicyClass *smithy.Schema
 
 var GetLifecyclePoliciesResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
@@ -1062,7 +1110,7 @@ var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
 var UpdateLifecyclePolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.dlm",
 	Name:      "UpdateLifecyclePolicyRequest",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 12)
 var UpdateLifecyclePolicyRequest_PolicyId *smithy.Schema
 
 var UpdateLifecyclePolicyRequest_ExecutionRoleArn *smithy.Schema
@@ -1082,6 +1130,8 @@ var UpdateLifecyclePolicyRequest_CopyTags *smithy.Schema
 var UpdateLifecyclePolicyRequest_ExtendDeletion *smithy.Schema
 
 var UpdateLifecyclePolicyRequest_CrossRegionCopyTargets *smithy.Schema
+
+var UpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration *smithy.Schema
 
 var UpdateLifecyclePolicyRequest_Exclusions *smithy.Schema
 
@@ -1137,6 +1187,14 @@ func init() {
 
 	_AvailabilityZoneList_member = _AvailabilityZoneList.AddMember("member", _AvailabilityZone)
 
+	CopyIntervalUnitValues_HOURS = CopyIntervalUnitValues.AddMember("HOURS", smithyprelude.Unit)
+
+	CopyIntervalUnitValues_DAYS = CopyIntervalUnitValues.AddMember("DAYS", smithyprelude.Unit)
+
+	CopyInterval_Interval = CopyInterval.AddMember("Interval", _Interval)
+
+	CopyInterval_IntervalUnit = CopyInterval.AddMember("IntervalUnit", CopyIntervalUnitValues)
+
 	LocationValues_CLOUD = LocationValues.AddMember("CLOUD", smithyprelude.Unit)
 
 	LocationValues_OUTPOST_LOCAL = LocationValues.AddMember("OUTPOST_LOCAL", smithyprelude.Unit)
@@ -1181,6 +1239,14 @@ func init() {
 
 	CreateRule_Scripts = CreateRule.AddMember("Scripts", _ScriptsList)
 
+	CrossRegionCopyTarget_TargetRegion = CrossRegionCopyTarget.AddMember("TargetRegion", _TargetRegion)
+
+	_CrossRegionCopyDestinationList_member = _CrossRegionCopyDestinationList.AddMember("member", CrossRegionCopyTarget)
+
+	CrossRegionCopyConfiguration_CopyInterval = CrossRegionCopyConfiguration.AddMember("CopyInterval", CopyInterval)
+
+	CrossRegionCopyConfiguration_Destinations = CrossRegionCopyConfiguration.AddMember("Destinations", _CrossRegionCopyDestinationList)
+
 	CrossRegionCopyDeprecateRule_Interval = CrossRegionCopyDeprecateRule.AddMember("Interval", _Interval)
 
 	CrossRegionCopyDeprecateRule_IntervalUnit = CrossRegionCopyDeprecateRule.AddMember("IntervalUnit", RetentionIntervalUnitValues)
@@ -1200,8 +1266,6 @@ func init() {
 	CrossRegionCopyRule_DeprecateRule = CrossRegionCopyRule.AddMember("DeprecateRule", CrossRegionCopyDeprecateRule)
 
 	_CrossRegionCopyRules_member = _CrossRegionCopyRules.AddMember("member", CrossRegionCopyRule)
-
-	CrossRegionCopyTarget_TargetRegion = CrossRegionCopyTarget.AddMember("TargetRegion", _TargetRegion)
 
 	_CrossRegionCopyTargetList_member = _CrossRegionCopyTargetList.AddMember("member", CrossRegionCopyTarget)
 
@@ -1387,6 +1451,8 @@ func init() {
 
 	PolicyDetails_CrossRegionCopyTargets = PolicyDetails.AddMember("CrossRegionCopyTargets", _CrossRegionCopyTargetList)
 
+	PolicyDetails_CrossRegionCopyConfiguration = PolicyDetails.AddMember("CrossRegionCopyConfiguration", CrossRegionCopyConfiguration)
+
 	PolicyDetails_ExtendDeletion = PolicyDetails.AddMember("ExtendDeletion", _ExtendDeletion)
 
 	PolicyDetails_Exclusions = PolicyDetails.AddMember("Exclusions", Exclusions)
@@ -1394,6 +1460,8 @@ func init() {
 	_TagMap_key = _TagMap.AddMember("key", _TagKey)
 
 	_TagMap_value = _TagMap.AddMember("value", _TagValue)
+
+	PolicyClassValues_MULTI_AVAILABILITY_ZONE_POLICY = PolicyClassValues.AddMember("MULTI_AVAILABILITY_ZONE_POLICY", smithyprelude.Unit)
 
 	LifecyclePolicy_PolicyId = LifecyclePolicy.AddMember("PolicyId", _PolicyId)
 
@@ -1417,6 +1485,8 @@ func init() {
 
 	LifecyclePolicy_DefaultPolicy = LifecyclePolicy.AddMember("DefaultPolicy", _DefaultPolicy)
 
+	LifecyclePolicy_PolicyClass = LifecyclePolicy.AddMember("PolicyClass", PolicyClassValues)
+
 	LifecyclePolicySummary_PolicyId = LifecyclePolicySummary.AddMember("PolicyId", _PolicyId)
 
 	LifecyclePolicySummary_Description = LifecyclePolicySummary.AddMember("Description", _PolicyDescription)
@@ -1428,6 +1498,8 @@ func init() {
 	LifecyclePolicySummary_PolicyType = LifecyclePolicySummary.AddMember("PolicyType", PolicyTypeValues)
 
 	LifecyclePolicySummary_DefaultPolicy = LifecyclePolicySummary.AddMember("DefaultPolicy", _DefaultPolicy)
+
+	LifecyclePolicySummary_PolicyClass = LifecyclePolicySummary.AddMember("PolicyClass", PolicyClassValues)
 
 	_LifecyclePolicySummaryList_member = _LifecyclePolicySummaryList.AddMember("member", LifecyclePolicySummary)
 
@@ -1469,6 +1541,8 @@ func init() {
 
 	CreateLifecyclePolicyRequest_DefaultPolicy = CreateLifecyclePolicyRequest.AddMember("DefaultPolicy", DefaultPolicyTypeValues)
 
+	CreateLifecyclePolicyRequest_PolicyClass = CreateLifecyclePolicyRequest.AddMember("PolicyClass", PolicyClassValues)
+
 	CreateLifecyclePolicyRequest_CreateInterval = CreateLifecyclePolicyRequest.AddMember("CreateInterval", _CreateInterval)
 
 	CreateLifecyclePolicyRequest_RetainInterval = CreateLifecyclePolicyRequest.AddMember("RetainInterval", _RetainInterval)
@@ -1478,6 +1552,8 @@ func init() {
 	CreateLifecyclePolicyRequest_ExtendDeletion = CreateLifecyclePolicyRequest.AddMember("ExtendDeletion", _ExtendDeletion)
 
 	CreateLifecyclePolicyRequest_CrossRegionCopyTargets = CreateLifecyclePolicyRequest.AddMember("CrossRegionCopyTargets", _CrossRegionCopyTargetList)
+
+	CreateLifecyclePolicyRequest_CrossRegionCopyConfiguration = CreateLifecyclePolicyRequest.AddMember("CrossRegionCopyConfiguration", CrossRegionCopyConfiguration)
 
 	CreateLifecyclePolicyRequest_Exclusions = CreateLifecyclePolicyRequest.AddMember("Exclusions", Exclusions)
 
@@ -1496,6 +1572,8 @@ func init() {
 	GetLifecyclePoliciesRequest_TagsToAdd = GetLifecyclePoliciesRequest.AddMember("TagsToAdd", _TagsToAddFilterList, &smithytraits.HTTPQuery{Name: "tagsToAdd"})
 
 	GetLifecyclePoliciesRequest_DefaultPolicyType = GetLifecyclePoliciesRequest.AddMember("DefaultPolicyType", DefaultPoliciesTypeValues, &smithytraits.HTTPQuery{Name: "defaultPolicyType"})
+
+	GetLifecyclePoliciesRequest_PolicyClass = GetLifecyclePoliciesRequest.AddMember("PolicyClass", PolicyClassValues, &smithytraits.HTTPQuery{Name: "policyClass"})
 
 	GetLifecyclePoliciesResponse_Policies = GetLifecyclePoliciesResponse.AddMember("Policies", _LifecyclePolicySummaryList)
 
@@ -1534,6 +1612,8 @@ func init() {
 	UpdateLifecyclePolicyRequest_ExtendDeletion = UpdateLifecyclePolicyRequest.AddMember("ExtendDeletion", _ExtendDeletion)
 
 	UpdateLifecyclePolicyRequest_CrossRegionCopyTargets = UpdateLifecyclePolicyRequest.AddMember("CrossRegionCopyTargets", _CrossRegionCopyTargetList)
+
+	UpdateLifecyclePolicyRequest_CrossRegionCopyConfiguration = UpdateLifecyclePolicyRequest.AddMember("CrossRegionCopyConfiguration", CrossRegionCopyConfiguration)
 
 	UpdateLifecyclePolicyRequest_Exclusions = UpdateLifecyclePolicyRequest.AddMember("Exclusions", Exclusions)
 

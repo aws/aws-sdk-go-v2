@@ -632,6 +632,23 @@ func (LaunchStatus) Values() []LaunchStatus {
 	}
 }
 
+type MultiAzEnabledType string
+
+// Enum values for MultiAzEnabledType
+const (
+	MultiAzEnabledTypeMultiAzEnabledVolume MultiAzEnabledType = "MULTI_AZ_ENABLED_VOLUME"
+)
+
+// Values returns all known values for MultiAzEnabledType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultiAzEnabledType) Values() []MultiAzEnabledType {
+	return []MultiAzEnabledType{
+		"MULTI_AZ_ENABLED_VOLUME",
+	}
+}
+
 type OriginEnvironment string
 
 // Enum values for OriginEnvironment
@@ -1065,6 +1082,7 @@ const (
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeGp2      ReplicationConfigurationReplicatedDiskStagingDiskType = "GP2"
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeGp3      ReplicationConfigurationReplicatedDiskStagingDiskType = "GP3"
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeIo1      ReplicationConfigurationReplicatedDiskStagingDiskType = "IO1"
+	ReplicationConfigurationReplicatedDiskStagingDiskTypeIo2      ReplicationConfigurationReplicatedDiskStagingDiskType = "IO2"
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeSc1      ReplicationConfigurationReplicatedDiskStagingDiskType = "SC1"
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeSt1      ReplicationConfigurationReplicatedDiskStagingDiskType = "ST1"
 	ReplicationConfigurationReplicatedDiskStagingDiskTypeStandard ReplicationConfigurationReplicatedDiskStagingDiskType = "STANDARD"
@@ -1081,6 +1099,7 @@ func (ReplicationConfigurationReplicatedDiskStagingDiskType) Values() []Replicat
 		"GP2",
 		"GP3",
 		"IO1",
+		"IO2",
 		"SC1",
 		"ST1",
 		"STANDARD",

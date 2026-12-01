@@ -1381,6 +1381,15 @@ func TestUpdateResponseSnapshot_CreateKnowledgeBase(t *testing.T) {
 					Searchability: types.SearchableStatus("ENABLED"),
 				},
 			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentBuildTimeLambda)
@@ -3582,6 +3591,15 @@ func TestUpdateResponseSnapshot_GetKnowledgeBase(t *testing.T) {
 					Name:          ptr.String("__Name__"),
 					Type:          types.FieldType("STRING"),
 					Searchability: types.SearchableStatus("ENABLED"),
+				},
+			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 				},
 			},
 		},
@@ -6159,6 +6177,15 @@ func TestUpdateResponseSnapshot_UpdateKnowledgeBase(t *testing.T) {
 					Name:          ptr.String("__Name__"),
 					Type:          types.FieldType("STRING"),
 					Searchability: types.SearchableStatus("ENABLED"),
+				},
+			},
+			UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+			TrustedIdentitySources: []types.TrustedIdentitySource{
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+				},
+				&types.TrustedIdentitySourceMemberIdentityStoreArn{
+					Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 				},
 			},
 		},

@@ -1187,6 +1187,11 @@ type EBSUtilizationMetric struct {
 	//   1 means the provisioned throughput was exceeded; a value of 0 means it was not.
 	//
 	// Unit: None
+	//
+	//   - VolumeConsumedBytes - The peak bytes consumed on the volume in a specified
+	//   period of time.
+	//
+	// Unit: Bytes
 	Name EBSMetricName
 
 	// The statistic of the utilization metric.
@@ -7854,9 +7859,9 @@ type VolumeConfiguration struct {
 	//
 	// The volume types can be the following:
 	//
-	//   - General Purpose SSD gp2 and gp3
+	//   - General Purpose SSD gp2 , gp3 , and gp3a
 	//
-	//   - Provisioned IOPS SSD io1 , io2 , and io2 Block Express
+	//   - Provisioned IOPS SSD io1 , io2 , io2 Block Express , and io2a
 	//
 	//   - Throughput Optimized HDD st1
 	//
@@ -7942,9 +7947,10 @@ type VolumeRecommendation struct {
 	//
 	// Findings for volumes include:
 	//
-	//   - NotOptimized —A volume is considered not optimized when Compute Optimizer
-	//   identifies a recommendation that can provide better performance for your
-	//   workload.
+	//   - NotOptimized - A volume is considered not optimized when Compute Optimizer
+	//   identifies a recommendation that can provide better performance or cost for your
+	//   workload. If the top recommendation for a volume is gp3a or io2a , the finding
+	//   is NotOptimized .
 	//
 	//   - Optimized —An volume is considered optimized when Compute Optimizer
 	//   determines that the volume is correctly provisioned to run your workload based

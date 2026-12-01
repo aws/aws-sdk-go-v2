@@ -1275,6 +1275,15 @@ func TestCheckRequestSnapshot_CreateKnowledgeBase(t *testing.T) {
 				IndexName:       ptr.String("__IndexName__"),
 			},
 		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -4522,6 +4531,15 @@ func TestCheckRequestSnapshot_UpdateKnowledgeBase(t *testing.T) {
 				Searchability: types.SearchableStatus("ENABLED"),
 			},
 		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5893,6 +5911,15 @@ func TestUpdateRequestSnapshot_CreateKnowledgeBase(t *testing.T) {
 				VectorBucketArn: ptr.String("__VectorBucketArn__"),
 				IndexArn:        ptr.String("__IndexArn__"),
 				IndexName:       ptr.String("__IndexName__"),
+			},
+		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 			},
 		},
 		Tags: map[string]string{
@@ -9140,6 +9167,15 @@ func TestUpdateRequestSnapshot_UpdateKnowledgeBase(t *testing.T) {
 				Name:          ptr.String("__Name__"),
 				Type:          types.FieldType("STRING"),
 				Searchability: types.SearchableStatus("ENABLED"),
+			},
+		},
+		UserContextModeForRetrieval: types.UserContextModeForRetrieval("API_INPUT_ONLY"),
+		TrustedIdentitySources: []types.TrustedIdentitySource{
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
+			},
+			&types.TrustedIdentitySourceMemberIdentityStoreArn{
+				Value: "__TrustedIdentitySourceMemberIdentityStoreArn__",
 			},
 		},
 	}

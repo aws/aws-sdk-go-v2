@@ -579,7 +579,7 @@ var EBSFinding_NOT_OPTIMIZED *smithy.Schema
 var EBSMetricName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
 	Name:      "EBSMetricName",
-}, smithy.ShapeTypeEnum, 6)
+}, smithy.ShapeTypeEnum, 7)
 var EBSMetricName_VOLUME_READ_OPS_PER_SECOND *smithy.Schema
 
 var EBSMetricName_VOLUME_WRITE_OPS_PER_SECOND *smithy.Schema
@@ -591,6 +591,8 @@ var EBSMetricName_VOLUME_WRITE_BYTES_PER_SECOND *smithy.Schema
 var EBSMetricName_VOLUME_IOPS_EXCEEDED *smithy.Schema
 
 var EBSMetricName_VOLUME_THROUGHPUT_EXCEEDED *smithy.Schema
+
+var EBSMetricName_VOLUME_CONSUMED_BYTES *smithy.Schema
 
 var EBSSavingsEstimationMode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
@@ -1188,7 +1190,7 @@ var _ExportableECSServiceFields_member *smithy.Schema
 var ExportableIdleField = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
 	Name:      "ExportableIdleField",
-}, smithy.ShapeTypeEnum, 39)
+}, smithy.ShapeTypeEnum, 40)
 var ExportableIdleField_ACCOUNT_ID *smithy.Schema
 
 var ExportableIdleField_RESOURCE_ARN *smithy.Schema
@@ -1266,6 +1268,8 @@ var ExportableIdleField_FINDING *smithy.Schema
 var ExportableIdleField_FINDING_DESCRIPTION *smithy.Schema
 
 var ExportableIdleField_TAGS *smithy.Schema
+
+var ExportableIdleField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM *smithy.Schema
 
 var _ExportableIdleFields = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
@@ -1726,7 +1730,7 @@ var _ExportableRDSDBFields_member *smithy.Schema
 var ExportableVolumeField = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
 	Name:      "ExportableVolumeField",
-}, smithy.ShapeTypeEnum, 38)
+}, smithy.ShapeTypeEnum, 39)
 var ExportableVolumeField_ACCOUNT_ID *smithy.Schema
 
 var ExportableVolumeField_VOLUME_ARN *smithy.Schema
@@ -1802,6 +1806,8 @@ var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_CURRE
 var ExportableVolumeField_RECOMMENDATION_OPTIONS_ESTIMATED_MONTHLY_SAVINGS_VALUE_AFTER_DISCOUNTS *smithy.Schema
 
 var ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD *smithy.Schema
+
+var ExportableVolumeField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM *smithy.Schema
 
 var _ExportableVolumeFields = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
@@ -2079,7 +2085,7 @@ var _IdleMaxResults = smithy.NewSchema(smithy.ShapeID{
 var IdleMetricName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
 	Name:      "IdleMetricName",
-}, smithy.ShapeTypeEnum, 28)
+}, smithy.ShapeTypeEnum, 29)
 var IdleMetricName_CPU *smithy.Schema
 
 var IdleMetricName_MEMORY *smithy.Schema
@@ -2135,6 +2141,8 @@ var IdleMetricName_SET_TYPE_CMDS *smithy.Schema
 var IdleMetricName_ELASTI_CACHE_PROCESSING_UNITS *smithy.Schema
 
 var IdleMetricName_CURR_CONNECTIONS *smithy.Schema
+
+var IdleMetricName_VOLUME_CONSUMED_BYTES *smithy.Schema
 
 var IdleRecommendation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.computeoptimizer",
@@ -5380,6 +5388,8 @@ func init() {
 
 	EBSMetricName_VOLUME_THROUGHPUT_EXCEEDED = EBSMetricName.AddMember("VOLUME_THROUGHPUT_EXCEEDED", smithyprelude.Unit)
 
+	EBSMetricName_VOLUME_CONSUMED_BYTES = EBSMetricName.AddMember("VOLUME_CONSUMED_BYTES", smithyprelude.Unit)
+
 	EBSSavingsOpportunityAfterDiscounts_savingsOpportunityPercentage = EBSSavingsOpportunityAfterDiscounts.AddMember("savingsOpportunityPercentage", _SavingsOpportunityPercentage)
 
 	EBSSavingsOpportunityAfterDiscounts_estimatedMonthlySavings = EBSSavingsOpportunityAfterDiscounts.AddMember("estimatedMonthlySavings", EBSEstimatedMonthlySavings)
@@ -5841,6 +5851,8 @@ func init() {
 	ExportableIdleField_FINDING_DESCRIPTION = ExportableIdleField.AddMember("FINDING_DESCRIPTION", smithyprelude.Unit)
 
 	ExportableIdleField_TAGS = ExportableIdleField.AddMember("TAGS", smithyprelude.Unit)
+
+	ExportableIdleField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM = ExportableIdleField.AddMember("UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM", smithyprelude.Unit)
 
 	_ExportableIdleFields_member = _ExportableIdleFields.AddMember("member", ExportableIdleField)
 
@@ -6338,6 +6350,8 @@ func init() {
 
 	ExportableVolumeField_EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD = ExportableVolumeField.AddMember("EFFECTIVE_RECOMMENDATION_PREFERENCES_LOOKBACK_PERIOD", smithyprelude.Unit)
 
+	ExportableVolumeField_UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM = ExportableVolumeField.AddMember("UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM", smithyprelude.Unit)
+
 	_ExportableVolumeFields_member = _ExportableVolumeFields.AddMember("member", ExportableVolumeField)
 
 	S3Destination_bucket = S3Destination.AddMember("bucket", _DestinationBucket)
@@ -6479,6 +6493,8 @@ func init() {
 	IdleMetricName_ELASTI_CACHE_PROCESSING_UNITS = IdleMetricName.AddMember("ELASTI_CACHE_PROCESSING_UNITS", smithyprelude.Unit)
 
 	IdleMetricName_CURR_CONNECTIONS = IdleMetricName.AddMember("CURR_CONNECTIONS", smithyprelude.Unit)
+
+	IdleMetricName_VOLUME_CONSUMED_BYTES = IdleMetricName.AddMember("VOLUME_CONSUMED_BYTES", smithyprelude.Unit)
 
 	IdleRecommendationResourceType_EC2_INSTANCE = IdleRecommendationResourceType.AddMember("EC2_INSTANCE", smithyprelude.Unit)
 

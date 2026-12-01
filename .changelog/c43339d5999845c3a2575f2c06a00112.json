@@ -1,0 +1,8 @@
+{
+    "id": "c43339d5-9998-45c3-a257-5f2c06a00112",
+    "type": "feature",
+    "description": "Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.",
+    "modules": [
+        "service/mgn"
+    ]
+}

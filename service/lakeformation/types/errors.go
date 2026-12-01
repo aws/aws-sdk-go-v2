@@ -290,6 +290,116 @@ func (v *ExpiredException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A generic exception encapsulating exceptions from the federation source that
+// are not actionable by query engines.
+type FederationSourceException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	FederationSourceErrorCode FederationSourceErrorCode
+
+	noSmithyDocumentSerde
+}
+
+func (e *FederationSourceException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *FederationSourceException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *FederationSourceException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "FederationSourceException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *FederationSourceException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *FederationSourceException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FederationSourceException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FederationSourceException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FederationSourceErrorCode != "" {
+		s.WriteString(schemas.FederationSourceException_FederationSourceErrorCode, string(v.FederationSourceErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.FederationSourceException_Message, *v.Message)
+	}
+}
+func (v *FederationSourceException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FederationSourceException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FederationSourceException_FederationSourceErrorCode:
+			var ev string
+			if err := d.ReadString(schemas.FederationSourceException_FederationSourceErrorCode, &ev); err != nil {
+				return err
+			}
+			v.FederationSourceErrorCode = FederationSourceErrorCode(ev)
+			return nil
+		case schemas.FederationSourceException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FederationSourceException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The federation source failed. This failure might be temporary. Retry the
+// request.
+type FederationSourceRetryableException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *FederationSourceRetryableException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *FederationSourceRetryableException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *FederationSourceRetryableException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "FederationSourceRetryableException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *FederationSourceRetryableException) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *FederationSourceRetryableException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FederationSourceRetryableException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FederationSourceRetryableException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.FederationSourceRetryableException_Message, *v.Message)
+	}
+}
+func (v *FederationSourceRetryableException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FederationSourceRetryableException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FederationSourceRetryableException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.FederationSourceRetryableException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // An encryption operation failed.
 type GlueEncryptionException struct {
 	Message *string

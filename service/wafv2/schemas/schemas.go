@@ -3628,7 +3628,7 @@ var _ResourceArns_member *smithy.Schema
 var ResourceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wafv2",
 	Name:      "ResourceType",
-}, smithy.ShapeTypeEnum, 9)
+}, smithy.ShapeTypeEnum, 10)
 var ResourceType_APPLICATION_LOAD_BALANCER *smithy.Schema
 
 var ResourceType_API_GATEWAY *smithy.Schema
@@ -3642,6 +3642,8 @@ var ResourceType_APP_RUNNER_SERVICE *smithy.Schema
 var ResourceType_VERIFIED_ACCESS_INSTANCE *smithy.Schema
 
 var ResourceType_AMPLIFY *smithy.Schema
+
+var ResourceType_AMPLIFY_GEN_3 *smithy.Schema
 
 var ResourceType_ELB_PROXY *smithy.Schema
 
@@ -8083,6 +8085,8 @@ func init() {
 	ResourceType_VERIFIED_ACCESS_INSTANCE = ResourceType.AddMember("VERIFIED_ACCESS_INSTANCE", smithyprelude.Unit)
 
 	ResourceType_AMPLIFY = ResourceType.AddMember("AMPLIFY", smithyprelude.Unit)
+
+	ResourceType_AMPLIFY_GEN_3 = ResourceType.AddMember("AMPLIFY_GEN_3", smithyprelude.Unit)
 
 	ResourceType_ELB_PROXY = ResourceType.AddMember("ELB_PROXY", smithyprelude.Unit)
 

@@ -1,0 +1,3 @@
+GET /git-connections/folder?branch=__Branch__&folderPath=__FolderPath__&owner=__Owner__&provider=GITHUB&repositoryName=__RepositoryName__&repositoryPath=__RepositoryPath__
+
+

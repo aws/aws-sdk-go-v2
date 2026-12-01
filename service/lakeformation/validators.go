@@ -30,6 +30,26 @@ func (m *validateOpAddLFTagsToResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAnalyzeAccess struct {
+}
+
+func (*validateOpAnalyzeAccess) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAnalyzeAccess) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AnalyzeAccessInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAnalyzeAccessInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssumeDecoratedRoleWithSAML struct {
 }
 
@@ -1174,6 +1194,10 @@ func addOpAddLFTagsToResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpAddLFTagsToResource{}, middleware.After)
 }
 
+func addOpAnalyzeAccessValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAnalyzeAccess{}, middleware.After)
+}
+
 func addOpAssumeDecoratedRoleWithSAMLValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssumeDecoratedRoleWithSAML{}, middleware.After)
 }
@@ -2044,6 +2068,28 @@ func validateOpAddLFTagsToResourceInput(v *AddLFTagsToResourceInput) error {
 	} else if v.LFTags != nil {
 		if err := validateLFTagsList(v.LFTags); err != nil {
 			invalidParams.AddNested("LFTags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAnalyzeAccessInput(v *AnalyzeAccessInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AnalyzeAccessInput"}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	}
+	if v.Resource == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Resource"))
+	} else if v.Resource != nil {
+		if err := validateResource(v.Resource); err != nil {
+			invalidParams.AddNested("Resource", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

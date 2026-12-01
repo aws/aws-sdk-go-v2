@@ -1,0 +1,5 @@
+POST /integration-connections
+
+Content-Type: application/json
+
+{"EnvironmentArn":"__EnvironmentArn__","IntegrationArn":"__IntegrationArn__"}

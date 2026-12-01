@@ -1,0 +1,5 @@
+POST /source-uploads
+
+Content-Type: application/json
+
+{"ZipUpload":{"Digest":"__Digest__"}}

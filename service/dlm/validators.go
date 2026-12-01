@@ -251,6 +251,24 @@ func validateArchiveRule(v *types.ArchiveRule) error {
 	}
 }
 
+func validateCopyInterval(v *types.CopyInterval) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CopyInterval"}
+	if v.Interval == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Interval"))
+	}
+	if len(v.IntervalUnit) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntervalUnit"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCreateRule(v *types.CreateRule) error {
 	if v == nil {
 		return nil
@@ -298,6 +316,23 @@ func validateCrossRegionCopyActionList(v []types.CrossRegionCopyAction) error {
 	for i := range v {
 		if err := validateCrossRegionCopyAction(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCrossRegionCopyConfiguration(v *types.CrossRegionCopyConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CrossRegionCopyConfiguration"}
+	if v.CopyInterval != nil {
+		if err := validateCopyInterval(v.CopyInterval); err != nil {
+			invalidParams.AddNested("CopyInterval", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -491,6 +526,11 @@ func validatePolicyDetails(v *types.PolicyDetails) error {
 	if v.Actions != nil {
 		if err := validateActionList(v.Actions); err != nil {
 			invalidParams.AddNested("Actions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CrossRegionCopyConfiguration != nil {
+		if err := validateCrossRegionCopyConfiguration(v.CrossRegionCopyConfiguration); err != nil {
+			invalidParams.AddNested("CrossRegionCopyConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Exclusions != nil {
@@ -716,6 +756,11 @@ func validateOpCreateLifecyclePolicyInput(v *CreateLifecyclePolicyInput) error {
 			invalidParams.AddNested("PolicyDetails", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.CrossRegionCopyConfiguration != nil {
+		if err := validateCrossRegionCopyConfiguration(v.CrossRegionCopyConfiguration); err != nil {
+			invalidParams.AddNested("CrossRegionCopyConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.Exclusions != nil {
 		if err := validateExclusions(v.Exclusions); err != nil {
 			invalidParams.AddNested("Exclusions", err.(smithy.InvalidParamsError))
@@ -820,6 +865,11 @@ func validateOpUpdateLifecyclePolicyInput(v *UpdateLifecyclePolicyInput) error {
 	if v.PolicyDetails != nil {
 		if err := validatePolicyDetails(v.PolicyDetails); err != nil {
 			invalidParams.AddNested("PolicyDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CrossRegionCopyConfiguration != nil {
+		if err := validateCrossRegionCopyConfiguration(v.CrossRegionCopyConfiguration); err != nil {
+			invalidParams.AddNested("CrossRegionCopyConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.Exclusions != nil {

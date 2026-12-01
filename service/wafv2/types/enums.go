@@ -1583,6 +1583,7 @@ const (
 	ResourceTypeAppRunnerService        ResourceType = "APP_RUNNER_SERVICE"
 	ResourceTypeVerifiedAccessInstance  ResourceType = "VERIFIED_ACCESS_INSTANCE"
 	ResourceTypeAmplify                 ResourceType = "AMPLIFY"
+	ResourceTypeAmplifyGen3             ResourceType = "AMPLIFY_GEN_3"
 	ResourceTypeElbProxy                ResourceType = "ELB_PROXY"
 	ResourceTypeAgentcoreGateway        ResourceType = "AGENTCORE_GATEWAY"
 )
@@ -1600,6 +1601,7 @@ func (ResourceType) Values() []ResourceType {
 		"APP_RUNNER_SERVICE",
 		"VERIFIED_ACCESS_INSTANCE",
 		"AMPLIFY",
+		"AMPLIFY_GEN_3",
 		"ELB_PROXY",
 		"AGENTCORE_GATEWAY",
 	}

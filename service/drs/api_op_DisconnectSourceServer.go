@@ -86,6 +86,9 @@ type DisconnectSourceServerOutput struct {
 	// The lifecycle information of this Source Server.
 	LifeCycle *types.LifeCycle
 
+	// Specifies whether Multi-AZ is enabled for the source server.
+	MultiAzEnabledType types.MultiAzEnabledType
+
 	// The ID of the Recovery Instance associated with this Source Server.
 	RecoveryInstanceId *string
 
@@ -147,6 +150,9 @@ func (v *DisconnectSourceServerOutput) SerializeMembers(s smithy.ShapeSerializer
 		v.LifeCycle.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.MultiAzEnabledType != "" {
+		s.WriteString(schemas.SourceServer_multiAzEnabledType, string(v.MultiAzEnabledType))
+	}
 	if v.RecoveryInstanceId != nil {
 		s.WriteString(schemas.SourceServer_recoveryInstanceId, *v.RecoveryInstanceId)
 	}
@@ -203,6 +209,13 @@ func (v *DisconnectSourceServerOutput) Deserialize(d smithy.ShapeDeserializer) e
 		case schemas.SourceServer_lifeCycle:
 			v.LifeCycle = &types.LifeCycle{}
 			return v.LifeCycle.Deserialize(d)
+		case schemas.SourceServer_multiAzEnabledType:
+			var ev string
+			if err := d.ReadString(schemas.SourceServer_multiAzEnabledType, &ev); err != nil {
+				return err
+			}
+			v.MultiAzEnabledType = types.MultiAzEnabledType(ev)
+			return nil
 		case schemas.SourceServer_recoveryInstanceId:
 			v.RecoveryInstanceId = new(string)
 			return d.ReadString(schemas.SourceServer_recoveryInstanceId, v.RecoveryInstanceId)

@@ -7214,6 +7214,18 @@ func TestCheckSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t *testin
 	}
 }
 
+func TestCheckSnapshot_FailoverVolumes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.FailoverVolumes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "FailoverVolumes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetActiveVpnTunnelStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetActiveVpnTunnelStatus(context.Background(), nil, func(o *Options) {
@@ -17538,6 +17550,18 @@ func TestUpdateSnapshot_ExportVerifiedAccessInstanceClientConfiguration(t *testi
 	_, err := svc.ExportVerifiedAccessInstanceClientConfiguration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ExportVerifiedAccessInstanceClientConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_FailoverVolumes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.FailoverVolumes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "FailoverVolumes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
