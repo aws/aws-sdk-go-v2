@@ -848,6 +848,35 @@
                 "smithy.api#pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,47}$"
             }
         },
+        "com.amazonaws.bedrockagentcorecontrol#AgentRuntimeQuarantineStatus": {
+            "type": "enum",
+            "members": {
+                "QUARANTINING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Quarantine is being applied.</p>",
+                        "smithy.api#enumValue": "QUARANTINING"
+                    }
+                },
+                "QUARANTINED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource is quarantined and can't be invoked.</p>",
+                        "smithy.api#enumValue": "QUARANTINED"
+                    }
+                },
+                "UNQUARANTINING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine is being lifted.</p>",
+                        "smithy.api#enumValue": "UNQUARANTINING"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The quarantine status of an AgentCore Runtime or endpoint.</p>"
+            }
+        },
         "com.amazonaws.bedrockagentcorecontrol#AgentRuntimeStatus": {
             "type": "enum",
             "members": {
@@ -5796,6 +5825,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5816,6 +5851,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityDetails",
                     "traits": {
                         "smithy.api#documentation": "<p>The workload identity details for the AgentCore Runtime.</p>"
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>"
                     }
                 },
                 "agentRuntimeId": {
@@ -7481,6 +7522,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
+                    }
                 }
             },
             "traits": {
@@ -7635,6 +7682,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#DomainOverride",
                     "traits": {
                         "smithy.api#documentation": "<p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>"
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
                     }
                 }
             },
@@ -9290,6 +9343,9 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#InternalServerException"
                 },
                 {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#ResourceNotFoundException"
+                },
+                {
                     "target": "com.amazonaws.bedrockagentcorecontrol#ServiceQuotaExceededException"
                 },
                 {
@@ -9341,6 +9397,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#TagsMap",
                     "traits": {
                         "smithy.api#documentation": "<p>A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>"
+                    }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#CreatePolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers\">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>"
                     }
                 }
             },
@@ -9411,10 +9473,52 @@
                         "smithy.api#documentation": "<p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine creation process.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The guardrail providers registered on the new policy engine, keyed by provider ID. They include the third-party providers from the request and the built-in <code>BedrockGuardrails</code> provider.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#CreatePolicyInformationProviderConfiguration": {
+            "type": "structure",
+            "members": {
+                "credentialProvider": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCredentialProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "url": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of your provider endpoint. If you omit it, <code>CheckPoint</code>, <code>PromptSecurity</code>, and <code>Zscaler</code> use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>https://api.lakera.ai</code>, which is also the default.</p> </dd> <dt>Netskope</dt> <dd> <p>The API URL of your Netskope tenant, <code>https://<i>tenant</i>.goskope.com/api/v2</code>. Required.</p> </dd> <dt>PromptSecurity</dt> <dd> <p>The regional host name of your Prompt Security tenant, <code>https://<i>region</i>.prompt.security</code>. The default is <code>https://useast.prompt.security</code>.</p> </dd> <dt>Rubrik</dt> <dd> <p>The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as <code>webhooks.air-prod.predibase.com</code>. Required.</p> </dd> <dt>Zscaler</dt> <dd> <p> <code>https://api.zseclipse.net</code>, which is the default, or a regional host name such as <code>https://api.us1.zseclipse.net</code>.</p> </dd> </dl>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies a third-party guardrail provider to register when you create a policy engine. It includes the API key credential provider that stores your provider API key and, optionally, the URL of your provider endpoint.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#CreatePolicyInformationProviderConfigurations": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderTemplateId"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#CreatePolicyInformationProviderConfiguration"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 7
+                }
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#CreatePolicyRequest": {
@@ -9915,6 +10019,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The IAM credential provider. This provider uses IAM authentication with SigV4 signing to access the target endpoint.</p>"
                     }
+                },
+                "svidCredentialProvider": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#SvidCredentialProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10014,6 +10124,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "JWT_PASSTHROUGH"
+                    }
+                },
+                "JWT_SVID": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JWT_SVID"
                     }
                 }
             }
@@ -13467,6 +13583,12 @@
                         "smithy.api#documentation": "<p>Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>"
+                    }
                 }
             },
             "traits": {
@@ -16643,6 +16765,12 @@
                         "smithy.api#default": "MCP",
                         "smithy.api#documentation": "<p>The protocol type used by the gateway.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
+                    }
                 }
             },
             "traits": {
@@ -17084,6 +17212,12 @@
                         "smithy.api#documentation": "<p>The unique identifier of the AgentCore Runtime endpoint.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#AgentRuntimeQuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>"
+                    }
                 }
             },
             "traits": {
@@ -17209,6 +17343,12 @@
                         "smithy.api#documentation": "<p>The workload identity details for the AgentCore Runtime.</p>"
                     }
                 },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>"
+                    }
+                },
                 "agentRuntimeArtifact": {
                     "target": "com.amazonaws.bedrockagentcorecontrol#AgentRuntimeArtifact",
                     "traits": {
@@ -17279,6 +17419,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#CpuConfigurations",
                     "traits": {
                         "smithy.api#documentation": "<p>The CPU configurations for the AgentCore Runtime.</p>"
+                    }
+                },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#AgentRuntimeQuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>"
                     }
                 }
             },
@@ -19005,6 +19151,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
+                    }
                 }
             },
             "traits": {
@@ -20594,6 +20746,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>"
                     }
                 }
             },
@@ -24883,6 +25041,27 @@
         },
         "com.amazonaws.bedrockagentcorecontrol#IssuerUrlType": {
             "type": "string"
+        },
+        "com.amazonaws.bedrockagentcorecontrol#JWTSvidAudience": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1000
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#JWTSvidAudienceList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#JWTSvidAudience"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
         },
         "com.amazonaws.bedrockagentcorecontrol#KeyType": {
             "type": "enum",
@@ -32939,8 +33118,8 @@
                     "type": "AWS::BedrockAgentCore::Policy"
                 },
                 "smithy.api#length": {
-                    "min": 96,
-                    "max": 203
+                    "min": 95,
+                    "max": 202
                 },
                 "smithy.api#pattern": "^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$"
             }
@@ -33034,6 +33213,12 @@
                         "smithy.api#documentation": "<p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>"
+                    }
                 }
             },
             "traits": {
@@ -33047,8 +33232,8 @@
                     "type": "AWS::BedrockAgentCore::PolicyEngine"
                 },
                 "smithy.api#length": {
-                    "min": 76,
-                    "max": 136
+                    "min": 75,
+                    "max": 135
                 },
                 "smithy.api#pattern": "^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$"
             }
@@ -33312,8 +33497,8 @@
                     "type": "AWS::BedrockAgentCore::PolicyGeneration"
                 },
                 "smithy.api#length": {
-                    "min": 103,
-                    "max": 210
+                    "min": 106,
+                    "max": 213
                 },
                 "smithy.api#pattern": "^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$"
             }
@@ -33544,6 +33729,371 @@
                     "min": 0,
                     "max": 100
                 }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderApiKeyCredentialProvider": {
+            "type": "structure",
+            "members": {
+                "arn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#ApiKeyCredentialProviderArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Identifies the API key credential provider in AgentCore Identity that stores the API key for a third-party guardrail provider.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapabilities": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapabilityName"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapability"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapability": {
+            "type": "structure",
+            "members": {
+                "argumentTypes": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterTypes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The types of the arguments that the check takes, in order. For example, <code>CheckPoint::Custom</code> takes a profile name as a string, followed by the content to assess as a set.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "outputType": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the result that the check returns.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "availableMethods": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethods",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The methods that you can call on the result of the check, keyed by method name. For example, <code>CheckPoint::Custom</code> offers <code>allowed</code>, and checks with categories offer aggregations such as <code>maxConfidenceScore</code> and <code>count</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a check that a guardrail provider offers: the arguments that it takes, the type of its result, and the methods that you can call on the result.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapabilityName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)+$"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfiguration": {
+            "type": "structure",
+            "members": {
+                "credentialProvider": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCredentialProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p> <ul> <li> <p>For a third-party provider, the API key credential provider that stores your provider API key.</p> </li> <li> <p>For the built-in <code>BedrockGuardrails</code> provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "url": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "settings": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderSettings",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The provider settings, keyed by setting name, including <code>windowSize</code>. You can't change these settings.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "providerCapabilities": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The checks that the provider offers, keyed by check name, such as <code>CheckPoint::PromptAttack</code>. Policies call these checks in a guardrails condition block.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderTemplateId"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfiguration"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 7
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCredentialProvider": {
+            "type": "union",
+            "members": {
+                "apiKey": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderApiKeyCredentialProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider.</p>"
+                    }
+                },
+                "iam": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderIamCredentials",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in <code>BedrockGuardrails</code> provider reports this value, and you can't specify it in a request.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the credential provider that a policy engine uses to call a guardrail provider.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderFields": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#String"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 35
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderIamCredentials": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>Represents the IAM credential type, which only the built-in <code>BedrockGuardrails</code> provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethod": {
+            "type": "structure",
+            "members": {
+                "inputType": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the value that the method is called on.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "argumentTypes": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterTypes",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "outputType": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the value that the method returns.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a method that you can call on the result of a guardrail check. Methods include <code>allowed</code>, which reports whether a profile check allows the content, and the aggregations <code>maxConfidenceScore</code>, <code>minConfidenceScore</code>, <code>count</code>, and <code>categories</code>. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations\">Aggregations</a>.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethodName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethods": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethodName"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderMethod"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType": {
+            "type": "structure",
+            "members": {
+                "parameterType": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterTypeName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The kind of value. Valid values:</p> <dl> <dt>string</dt> <dd> <p>A string.</p> </dd> <dt>integer</dt> <dd> <p>An integer.</p> </dd> <dt>long</dt> <dd> <p>A long integer.</p> </dd> <dt>bool</dt> <dd> <p>A Boolean value.</p> </dd> <dt>decimal</dt> <dd> <p>A decimal number.</p> </dd> <dt>set</dt> <dd> <p>A set of values of the type in <code>items</code>.</p> </dd> <dt>record</dt> <dd> <p>A record with the fields in <code>fields</code>.</p> </dd> </dl>",
+                        "smithy.api#jsonName": "paramType",
+                        "smithy.api#required": {}
+                    }
+                },
+                "items": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the elements, when <code>parameterType</code> is <code>set</code>.</p>"
+                    }
+                },
+                "fields": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderFields",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The fields and their types, keyed by field name, when <code>parameterType</code> is <code>record</code>.</p>"
+                    }
+                },
+                "required": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderRequiredFields",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The names of the fields that are always present, when <code>parameterType</code> is <code>record</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the type of an argument or result of a guardrail check or method.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterTypeName": {
+            "type": "enum",
+            "members": {
+                "STRING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "string"
+                    }
+                },
+                "INTEGER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "integer"
+                    }
+                },
+                "LONG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "long"
+                    }
+                },
+                "BOOL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "bool"
+                    }
+                },
+                "DECIMAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "decimal"
+                    }
+                },
+                "SET": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "set"
+                    }
+                },
+                "RECORD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "record"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterTypes": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderParameterType"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderRequiredFields": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#String"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 35
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderSettingName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z][A-Za-z0-9]*$"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderSettings": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderSettingName"
+            },
+            "value": {
+                "target": "smithy.api#Document"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderTemplateId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 48
+                },
+                "smithy.api#pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^https://(?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(?:[/?#]\\S*)?$"
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#PolicyName": {
@@ -37843,6 +38393,43 @@
                 "smithy.api#documentation": "<p>Input for summary override consolidation configuration in a memory strategy.</p>"
             }
         },
+        "com.amazonaws.bedrockagentcorecontrol#SvidCredentialProvider": {
+            "type": "structure",
+            "members": {
+                "audiences": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#JWTSvidAudienceList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.</p>"
+                    }
+                },
+                "signingAlgorithm": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#SvidSigningAlgorithm",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:</p> <ul> <li> <p> <code>RS256</code> - RSA with SHA-256</p> </li> <li> <p> <code>ES384</code> - ECDSA using the P-384 curve with SHA-384</p> </li> </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#SvidSigningAlgorithm": {
+            "type": "enum",
+            "members": {
+                "RS256": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RS256"
+                    }
+                },
+                "ES384": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ES384"
+                    }
+                }
+            }
+        },
         "com.amazonaws.bedrockagentcorecontrol#SynchronizationConfiguration": {
             "type": "structure",
             "members": {
@@ -39473,6 +40060,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>"
+                    }
                 }
             },
             "traits": {
@@ -39500,6 +40093,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityDetails",
                     "traits": {
                         "smithy.api#documentation": "<p>The workload identity details for the updated AgentCore Runtime.</p>"
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.</p>"
                     }
                 },
                 "agentRuntimeVersion": {
@@ -40728,6 +41327,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
+                    }
                 }
             },
             "traits": {
@@ -40879,6 +41484,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#DomainOverride",
                     "traits": {
                         "smithy.api#documentation": "<p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>"
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>"
                     }
                 }
             },
@@ -42504,6 +43115,9 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#ResourceNotFoundException"
                 },
                 {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#ServiceQuotaExceededException"
+                },
+                {
                     "target": "com.amazonaws.bedrockagentcorecontrol#ThrottlingException"
                 },
                 {
@@ -42535,6 +43149,12 @@
                     "target": "com.amazonaws.bedrockagentcorecontrol#UpdatedDescription",
                     "traits": {
                         "smithy.api#documentation": "<p>The new description for the policy engine.</p>"
+                    }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>"
                     }
                 }
             },
@@ -42605,10 +43225,51 @@
                         "smithy.api#documentation": "<p>Additional information about the update status.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "policyInformationProviderConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderConfigurations",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyInformationProviderConfiguration": {
+            "type": "structure",
+            "members": {
+                "credentialProvider": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderCredentialProvider",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>"
+                    }
+                },
+                "url": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#UpdatedPolicyInformationProviderUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The provider URL to set. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies the configuration fields to change for a third-party guardrail provider. Fields that you omit keep their current values. To register a provider that isn't on the policy engine yet, specify <code>credentialProvider</code> in this object.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyInformationProviderConfigurations": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderTemplateId"
+            },
+            "value": {
+                "target": "com.amazonaws.bedrockagentcorecontrol#UpdatedPolicyInformationProviderConfiguration"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 7
+                }
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyRequest": {
@@ -43570,6 +44231,34 @@
                 "smithy.api#documentation": "<p>Individual MCP descriptor fields that can be updated independently.</p>"
             }
         },
+        "com.amazonaws.bedrockagentcorecontrol#UpdatedPolicyInformationProviderConfiguration": {
+            "type": "structure",
+            "members": {
+                "providerConfiguration": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#UpdatePolicyInformationProviderConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An update to one third-party guardrail provider on a policy engine. To register the provider or change its configuration, set the <code>providerConfiguration</code> field of this object. To remove the provider from the policy engine, send an empty object.</p>"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#UpdatedPolicyInformationProviderUrl": {
+            "type": "structure",
+            "members": {
+                "optionalValue": {
+                    "target": "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of your provider endpoint. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>api.lakera.ai</code> </p> </dd> <dt>Netskope</dt> <dd> <p>A subdomain of <code>goskope.com</code> </p> </dd> <dt>PromptSecurity</dt> <dd> <p>A subdomain of <code>prompt.security</code> </p> </dd> <dt>Rubrik</dt> <dd> <p>A Rubrik Agent Cloud webhook host name, such as <code>webhooks.air-prod.predibase.com</code> </p> </dd> <dt>Zscaler</dt> <dd> <p> <code>api.zseclipse.net</code> or a regional host name such as <code>api.us1.zseclipse.net</code> </p> </dd> </dl>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A new URL for a third-party guardrail provider. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>"
+            }
+        },
         "com.amazonaws.bedrockagentcorecontrol#UpdatedServerDefinition": {
             "type": "structure",
             "members": {
@@ -44308,6 +44997,16 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^[A-Za-z0-9_.-]+$"
+            }
+        },
+        "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityTemplateArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$"
             }
         },
         "com.amazonaws.bedrockagentcorecontrol#WorkloadIdentityType": {

@@ -4909,7 +4909,7 @@
                 "principalArn": {
                     "target": "com.amazonaws.eks#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ARN of the IAM principal for the <code>AccessEntry</code>. You can specify one ARN for each access entry. You can't specify the\n            same ARN in more than one access entry. This value can't be changed after access entry\n            creation.</p>\n         <p>The valid principals differ depending on the type of the access entry in the\n                <code>type</code> field. For <code>STANDARD</code> access entries, you can use every\n            IAM principal type. For nodes (<code>EC2</code> (for EKS Auto Mode),\n                <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>, <code>FARGATE_LINUX</code>, and\n                <code>HYBRID_LINUX</code>), the only valid ARN is IAM roles.\n            \n            You can't use the STS session principal type with access entries because this is a\n            temporary principal for each session and not a permanent identity that can be assigned\n            permissions.</p>\n         <p>\n            <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp\">IAM best\n                practices</a> recommend using IAM roles with temporary credentials, rather\n            than IAM users with long-term credentials. </p>",
+                        "smithy.api#documentation": "<p>The ARN of the IAM principal for the <code>AccessEntry</code>. You can specify one ARN for each access entry. You can't specify the\n            same ARN in more than one access entry. This value can't be changed after access entry\n            creation.</p>\n         <p>The valid principals differ depending on the type of the access entry in the\n                <code>type</code> field. For <code>STANDARD</code> access entries, you can use every\n            IAM principal type. For nodes (<code>EC2</code>,\n                <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>, <code>FARGATE_LINUX</code>, and\n                <code>HYBRID_LINUX</code>), the only valid ARN is IAM roles.\n            \n            You can't use the STS session principal type with access entries because this is a\n            temporary principal for each session and not a permanent identity that can be assigned\n            permissions.</p>\n         <p>\n            <a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp\">IAM best\n                practices</a> recommend using IAM roles with temporary credentials, rather\n            than IAM users with long-term credentials. </p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -4941,7 +4941,7 @@
                 "type": {
                     "target": "com.amazonaws.eks#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of the new access entry. Valid values are <code>STANDARD</code>,\n                <code>FARGATE_LINUX</code>, <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>,\n                <code>EC2</code> (for EKS Auto Mode), <code>HYBRID_LINUX</code>, and\n                <code>HYPERPOD_LINUX</code>. </p>\n         <p>If the <code>principalArn</code> is for an IAM role that's used for self-managed\n            Amazon EC2 nodes, specify <code>EC2_LINUX</code> or <code>EC2_WINDOWS</code>. Amazon EKS grants\n            the necessary permissions to the node for you. If the <code>principalArn</code> is for\n            any other purpose, specify <code>STANDARD</code>. If you don't specify a value, Amazon EKS\n            sets the value to <code>STANDARD</code>. If you have the access mode of the cluster set\n            to <code>API_AND_CONFIG_MAP</code>, it's unnecessary to create access entries for IAM\n            roles used with Fargate profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries\n            in the <code>aws-auth</code>\n            <code>ConfigMap</code> for the roles. You can't change this value once you've created\n            the access entry.</p>\n         <p>If you set the value to <code>EC2_LINUX</code> or <code>EC2_WINDOWS</code>, you can't\n            specify values for <code>kubernetesGroups</code>, or associate an\n                <code>AccessPolicy</code> to the access entry.</p>"
+                        "smithy.api#documentation": "<p>The type of the new access entry. Valid values are <code>STANDARD</code>,\n                <code>FARGATE_LINUX</code>, <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>,\n                <code>EC2</code>, <code>HYBRID_LINUX</code>, and\n                <code>HYPERPOD_LINUX</code>. </p>\n         <p>If the <code>principalArn</code> is for an IAM role that's used for self-managed\n            Amazon EC2 nodes, specify <code>EC2_LINUX</code> or <code>EC2_WINDOWS</code>. Amazon EKS grants\n            the necessary permissions to the node for you. If the <code>principalArn</code> is for\n            any other purpose, specify <code>STANDARD</code>. If you don't specify a value, Amazon EKS\n            sets the value to <code>STANDARD</code>. If you have the access mode of the cluster set\n            to <code>API_AND_CONFIG_MAP</code>, it's unnecessary to create access entries for IAM\n            roles used with Fargate profiles or managed Amazon EC2 nodes, because Amazon EKS creates entries\n            in the <code>aws-auth</code>\n            <code>ConfigMap</code> for the roles. You can't change this value once you've created\n            the access entry.</p>\n         <p>If you set the value to <code>EC2_LINUX</code> or <code>EC2_WINDOWS</code>, you can't\n            specify values for <code>kubernetesGroups</code>, or associate an\n                <code>AccessPolicy</code> to the access entry.</p>"
                     }
                 }
             },
@@ -5989,6 +5989,12 @@
                     "target": "com.amazonaws.eks#String",
                     "traits": {
                         "smithy.api#documentation": "<p>An optional IAM policy in JSON format (as an escaped string) that applies additional\n            restrictions to this pod identity association beyond the IAM policies attached to the\n            IAM role. This policy is applied as the intersection of the role's policies and this\n            policy, allowing you to reduce the permissions that applications in the pods can use.\n            Use this policy to enforce least privilege access while still leveraging a shared IAM\n            role across multiple applications.</p>\n         <p>\n            <b>Important considerations</b>\n         </p>\n         <ul>\n            <li>\n               <p>\n                  <b>Session tags:</b> When using this policy,\n                    <code>disableSessionTags</code> must be set to <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Target role permissions:</b> If you specify both\n                    a <code>TargetRoleArn</code> and a policy, the policy restrictions apply only to\n                    the target role's permissions, not to the initial role used for assuming the\n                    target role.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "workloadIdentityConfig": {
+                    "target": "com.amazonaws.eks#WorkloadIdentityConfigRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The workload identity configuration for the association. Workload identity gives each\n            workload a SPIFFE ID in addition to the permissions that the IAM role grants. By\n            default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no\n            additional configuration. It can also be delivered as an X.509 certificate or a JWT.\n            Workload identity applies only to Pods that are created after it's enabled.</p>\n         <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide\n                <code>templateArn</code> and <code>providerArn</code>. You can't enable workload\n            identity on an association that also sets <code>targetRoleArn</code>.</p>\n         <p>You create the workload identity template, its policy, and the IAM Workload Identity\n            Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust\n            policy of the IAM role in <code>roleArn</code> must also allow the\n                <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>.\n            EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads\n            that use this association fail.</p>"
                     }
                 }
             },
@@ -12635,6 +12641,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>An optional IAM policy in JSON format (as an escaped string) that applies additional\n            restrictions to this pod identity association beyond the IAM policies attached to the\n            IAM role. This policy is applied as the intersection of the role's policies and this\n            policy, allowing you to reduce the permissions that applications in the pods can use.\n            Use this policy to enforce least privilege access while still leveraging a shared IAM\n            role across multiple applications.</p>"
                     }
+                },
+                "workloadIdentityConfig": {
+                    "target": "com.amazonaws.eks#WorkloadIdentityConfigResponse",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The workload identity configuration of the association. This object is absent if workload\n            identity was never configured for the association. It shows the stored configuration. After\n            a change, workloads that are already running might use the previous configuration until\n            their current session expires.</p>"
+                    }
                 }
             },
             "traits": {
@@ -15267,7 +15279,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or <code>disableSessionTags</code>.\n            You must change at least one of these in an update. An association can't be moved\n            between clusters, namespaces, or service accounts. If you need to edit the namespace\n            or service account, you need to delete the association and then create a new\n            association with your desired settings.</p>\n         <p>Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are eventually consistent,\n            and may take several seconds to be effective after the initial API call returns\n            successfully. You must design your applications to account for these potential delays.\n            We recommend that you don’t include association create/updates in the\n            critical, high-availability code paths of your application. Instead, make changes in a\n            separate initialization or setup routine that you run less frequently.</p>\n         <p>You can set a <i>target IAM role</i> in the same or a different\n            account for advanced scenarios. With a target role, EKS Pod Identity automatically performs two\n            role assumptions in sequence: first assuming the role in the association that is in this\n            account, then using those credentials to assume the target IAM role. This process\n            provides your Pod with temporary credentials that have the permissions defined in the\n            target role, allowing secure access to resources in another Amazon Web Services account.</p>",
+                "smithy.api#documentation": "<p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role,\n            <code>disableSessionTags</code>, or <code>workloadIdentityConfig</code>.\n            You must change at least one of these in an update. An association can't be moved\n            between clusters, namespaces, or service accounts. If you need to edit the namespace\n            or service account, you need to delete the association and then create a new\n            association with your desired settings.</p>\n         <p>Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are eventually consistent,\n            and may take several seconds to be effective after the initial API call returns\n            successfully. You must design your applications to account for these potential delays.\n            We recommend that you don’t include association create/updates in the\n            critical, high-availability code paths of your application. Instead, make changes in a\n            separate initialization or setup routine that you run less frequently.</p>\n         <p>You can set a <i>target IAM role</i> in the same or a different\n            account for advanced scenarios. With a target role, EKS Pod Identity automatically performs two\n            role assumptions in sequence: first assuming the role in the association that is in this\n            account, then using those credentials to assume the target IAM role. This process\n            provides your Pod with temporary credentials that have the permissions defined in the\n            target role, allowing secure access to resources in another Amazon Web Services account.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/clusters/{clusterName}/pod-identity-associations/{associationId}",
@@ -15323,6 +15335,12 @@
                     "target": "com.amazonaws.eks#String",
                     "traits": {
                         "smithy.api#documentation": "<p>An optional IAM policy in JSON format (as an escaped string) that applies additional\n            restrictions to this pod identity association beyond the IAM policies attached to the\n            IAM role. This policy is applied as the intersection of the role's policies and this\n            policy, allowing you to reduce the permissions that applications in the pods can use.\n            Use this policy to enforce least privilege access while still leveraging a shared IAM\n            role across multiple applications.</p>\n         <p>\n            <b>Important considerations</b>\n         </p>\n         <ul>\n            <li>\n               <p>\n                  <b>Session tags:</b> When using this policy,\n                    <code>disableSessionTags</code> must be set to <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Target role permissions:</b> If you specify both\n                    a <code>TargetRoleArn</code> and a policy, the policy restrictions apply only to\n                    the target role's permissions, not to the initial role used for assuming the\n                    target role.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "workloadIdentityConfig": {
+                    "target": "com.amazonaws.eks#WorkloadIdentityConfigRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The workload identity configuration to change on the association. Omit a member to keep its\n            current value. To change the template or provider, provide both ARNs, even if only one\n            changes. Changing the ARNs doesn't change <code>enabled</code>.</p>\n         <ul>\n            <li>\n               <p>\n                  <b>Enable:</b> Set <code>enabled</code> to\n                        <code>true</code>. Provide <code>templateArn</code> and\n                        <code>providerArn</code> unless the association already has them. The trust\n                    policy of the IAM role must allow <code>sts:SetContext</code>. Workload\n                    identity applies only to Pods that are created after it's enabled. Recreate\n                    existing Pods to have them receive the identity.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Disable:</b> Set <code>enabled</code> to\n                        <code>false</code>. The association keeps its ARNs, so you can enable workload\n                    identity again without providing them.</p>\n            </li>\n            <li>\n               <p>\n                  <b>Clear the ARNs:</b> Set <code>templateArn</code>\n                    and <code>providerArn</code> to an empty string. You can do this only while\n                    workload identity is disabled, or in the same request that disables it.</p>\n            </li>\n         </ul>\n         <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch\n            to workload identity, set <code>enabled</code> to <code>true</code> and clear\n                <code>targetRoleArn</code> in the same request. To switch back, set\n                <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the\n            same request.</p>\n         <p>Changes to workload identity can take several hours to take effect. Workloads that are\n            already running might continue to receive new workload identities until their current\n            session expires, and identities that were already issued remain valid until they\n            expire.</p>"
                     }
                 }
             },
@@ -15762,6 +15780,58 @@
                         "smithy.api#enumValue": "HIBERNATED"
                     }
                 }
+            }
+        },
+        "com.amazonaws.eks#WorkloadIdentityConfigRequest": {
+            "type": "structure",
+            "members": {
+                "enabled": {
+                    "target": "com.amazonaws.eks#BoxedBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether workload identity is enabled for the association. This value is required when you\n            include <code>workloadIdentityConfig</code> in a create request. When you update an\n            association, omit this value to keep the current value.</p>"
+                    }
+                },
+                "templateArn": {
+                    "target": "com.amazonaws.eks#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template to use for the association. The\n            template defines how attested facts about the workload, such as its Kubernetes namespace,\n            service account, and Pod, are rendered into the workload's SPIFFE ID. The template's\n            policy defines the attestation that a Pod must satisfy to receive a workload\n            identity.</p>\n         <p>The template must be in the same Amazon Web Services account as the cluster. Provide\n                <code>templateArn</code> and <code>providerArn</code> together.</p>"
+                    }
+                },
+                "providerArn": {
+                    "target": "com.amazonaws.eks#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for the association. The\n            provider is the authority that issues the workload's identity context. It can be in the\n            same Amazon Web Services account as the cluster, or it can be an organization-level provider. Provide\n                <code>providerArn</code> and <code>templateArn</code> together.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The workload identity configuration for an EKS Pod Identity association.</p>"
+            }
+        },
+        "com.amazonaws.eks#WorkloadIdentityConfigResponse": {
+            "type": "structure",
+            "members": {
+                "enabled": {
+                    "target": "com.amazonaws.eks#BoxedBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether workload identity is enabled for the association. When this value is\n                <code>false</code>, the <code>templateArn</code> and <code>providerArn</code>\n            values, if present, aren't in effect.</p>"
+                    }
+                },
+                "templateArn": {
+                    "target": "com.amazonaws.eks#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template that's stored on the\n            association.</p>"
+                    }
+                },
+                "providerArn": {
+                    "target": "com.amazonaws.eks#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's stored on the\n            association.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The workload identity configuration that's stored on an EKS Pod Identity association.</p>"
             }
         },
         "com.amazonaws.eks#ZeroCapacity": {

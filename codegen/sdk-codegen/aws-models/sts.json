@@ -55,6 +55,9 @@
                     "target": "com.amazonaws.sts#GetCallerIdentity"
                 },
                 {
+                    "target": "com.amazonaws.sts#GetCertificate"
+                },
+                {
                     "target": "com.amazonaws.sts#GetDelegatedAccessToken"
                 },
                 {
@@ -67,7 +70,13 @@
                     "target": "com.amazonaws.sts#GetSessionToken"
                 },
                 {
+                    "target": "com.amazonaws.sts#GetTrustBundles"
+                },
+                {
                     "target": "com.amazonaws.sts#GetWebIdentityToken"
+                },
+                {
+                    "target": "com.amazonaws.sts#IssueWorkloadIdentityContext"
                 }
             ],
             "traits": {
@@ -3601,6 +3610,106 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sts#GetCertificate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sts#GetCertificateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sts#GetCertificateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sts#MalformedCertificateSigningRequestException"
+                },
+                {
+                    "target": "com.amazonaws.sts#RegionalSignerUnavailableException"
+                },
+                {
+                    "target": "com.amazonaws.sts#SignerNotConfiguredException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity\n         of the calling session. Your workload can use the certificate to prove its identity to peers,\n         for example in mutual TLS (mTLS). The X.509 signer of the workload identity provider that issued\n         the workload identity of the session signs the certificate in the Amazon Web Services Region that you send\n         the request to.</p>\n         <p>You can call <code>GetCertificate</code> only with temporary credentials for a role session\n         that has a workload identity, and the workload identity provider must use the SPIFFE naming\n         scheme. You can't call it with long-term IAM user credentials or with federated user\n         credentials from <a>GetFederationToken</a>. Amazon Web Services STS denies the request if the\n         calling session doesn't have a workload identity. Amazon Web Services STS also denies the request if the\n         workload identity template or provider of the session no longer exists.</p>\n         <p>Amazon Web Services STS takes the identity in the certificate from the calling session, not from the\n         request. Amazon Web Services STS uses only the public key from the certificate signing request (CSR) that\n         you provide. The certificate chain in the response can include the root certificate authority\n         (CA) certificate, so don't use it as a source of trust anchors. To verify certificates that\n         Amazon Web Services STS issues, get trust anchors only from <a>GetTrustBundles</a>.</p>\n         <p>To call <code>GetCertificate</code>, you must have permission for the\n            <code>sts:GetCertificate</code> action. Because Amazon Web Services STS issues the certificate on your behalf,\n         you must also have permission for the <code>acm-pca:IssueCertificate</code> and\n            <code>acm-pca:GetCertificate</code> actions on the certificate authority (CA) that the signer\n         of the workload identity provider uses.</p>\n         <p>Amazon Web Services STS returns some errors from Amazon Web Services Private CA to you. If Amazon Web Services Private CA denies the\n         request, the request fails with an access denied error. Check your permissions on the CA. If\n         the account that owns the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates,\n         the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA in that\n         account.</p>\n         <note>\n            <p>The <code>GetCertificate</code> API is not available on the STS global endpoint. Send\n            requests to an STS endpoint in an Amazon Web Services Region.</p>\n         </note>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get an X.509 certificate for the workload identity of the calling session",
+                        "documentation": "",
+                        "input": {
+                            "CertificateSigningRequest": "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----",
+                            "MaxDurationSeconds": 3600
+                        },
+                        "output": {
+                            "Certificate": "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+                            "CertificateChain": "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+                            "NotBefore": "2026-11-12T16:55:00Z",
+                            "NotAfter": "2026-11-12T18:00:00Z",
+                            "Subject": "spiffe://example.org/payments/checkout"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.sts#GetCertificateRequest": {
+            "type": "structure",
+            "members": {
+                "CertificateSigningRequest": {
+                    "target": "com.amazonaws.sts#certificateSigningRequestType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A PEM-encoded PKCS #10 certificate signing request (CSR) that contains the public key for\n      the certificate. The CSR must be signed with the matching private key.</p>\n         <p>Amazon Web Services STS uses only the public key from the CSR. Amazon Web Services STS ignores the subject, subject\n      alternative names (SANs), and requested extensions in the CSR. The signing algorithm of the\n      certificate is set by the signer of the workload identity provider, not by the CSR.</p>\n         <p>The CSR can be up to 32,768 characters long. If the CSR is blank, can't be parsed, has a\n      signature that doesn't verify, or uses a key type or key size that the signer doesn't support,\n      the request fails with <code>MalformedCertificateSigningRequestException</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxDurationSeconds": {
+                    "target": "com.amazonaws.sts#workloadIdentityCertificateMaxDurationSecondsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time, in seconds, that the certificate is valid. The value can range from 3,600 seconds\n      (1 hour) to 43,200 seconds (12 hours). If you don't specify a value, the certificate is valid\n      for 43,200 seconds (12 hours).</p>\n         <p>The expiration of the calling session doesn't limit this value. The certificate can remain\n      valid after the session that requested it expires. This differs from\n      <code>GetWebIdentityToken</code>, which rejects a token duration that ends after the calling\n      session expires.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sts#GetCertificateResponse": {
+            "type": "structure",
+            "members": {
+                "Certificate": {
+                    "target": "com.amazonaws.sts#certificateBodyType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The issued X.509 certificate (X509-SVID), PEM-encoded. The certificate has an empty\n         subject distinguished name (DN) and one URI subject alternative name (SAN) that contains the\n         SPIFFE ID of the workload. You can use the certificate for both client and server\n         authentication.</p>"
+                    }
+                },
+                "CertificateChain": {
+                    "target": "com.amazonaws.sts#certificateBodyType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The PEM-encoded certificate chain that links the certificate to the root certificate\n         authority (CA), in the same format that Amazon Web Services Private CA returns. The chain can include the\n         root CA certificate. Don't use the chain as a source of trust anchors. To get the trust\n         anchors for the provider, call <a>GetTrustBundles</a>.</p>"
+                    }
+                },
+                "NotBefore": {
+                    "target": "com.amazonaws.sts#dateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time, in UTC, when the certificate becomes valid. To allow for differences\n         between clocks, Amazon Web Services STS sets this to five minutes before it issues the certificate.</p>"
+                    }
+                },
+                "NotAfter": {
+                    "target": "com.amazonaws.sts#dateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time, in UTC, when the certificate expires. This is\n         <code>MaxDurationSeconds</code> after Amazon Web Services STS issued the certificate, or 12 hours if you\n         didn't specify <code>MaxDurationSeconds</code>.</p>"
+                    }
+                },
+                "Subject": {
+                    "target": "com.amazonaws.sts#workloadIdentitySubjectType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SPIFFE ID of the workload, for example\n         <code>spiffe://example.org/payments/checkout</code>. This is the same value as the URI\n         subject alternative name (SAN) of the certificate, and comes from the calling session.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the response to a successful <a>GetCertificate</a> request.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sts#GetDelegatedAccessToken": {
             "type": "operation",
             "input": {
@@ -3858,7 +3967,7 @@
                 "Policy": {
                     "target": "com.amazonaws.sts#sessionPolicyDocumentType",
                     "traits": {
-                        "smithy.api#documentation": "<p>An IAM policy in JSON format that you want to use as a scope down policy.</p>\n         <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>.\n      Both parameters are optional individually, but you must specify at least one of them.</p>\n         <p>The resulting session's permissions are the intersection of the calling session's existing\n      permissions and this scope down policy. You cannot use this scope down policy to grant more\n      permissions than the calling session already has.</p>\n         <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy\n      characters can be any ASCII character from the space character to the end of the valid\n      character list (\\u0020 through \\u00FF). It can also include the tab (\\u0009), linefeed\n      (\\u000A), and carriage return (\\u000D) characters.</p>\n         <note>\n            <p>An internal conversion compresses the inline scope down policy into a packed binary\n        format that has a separate limit. If the packed policy exceeds this limit, the request fails\n        with <code>PackedPolicyTooLarge</code>.</p>\n            <p>If the document is not valid IAM policy JSON, the request fails with\n        <code>MalformedPolicyDocument</code>.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>An IAM policy in JSON format that you want to use as a scope down policy.</p>\n         <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>.\n      Both parameters are optional individually, but you must specify at least one of them.</p>\n         <p>The resulting session's permissions are the intersection of the calling session's existing\n      permissions and this scope down policy. You cannot use this scope down policy to grant more\n      permissions than the calling session already has.</p>\n         <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy\n      characters can be any ASCII character from the space character to the end of the valid\n      character list (\\u0020 through \\u00FF). It can also include the tab (\\u0009), linefeed\n      (\\u000A), and carriage return (\\u000D) characters.</p>\n         <note>\n            <p>If the session token exceeds the maximum allowed size,\n        <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the\n        size of the scope down policy and try again.</p>\n            <p>If the document is not valid IAM policy JSON,\n        <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error.\n        Correct the policy document and try again.</p>\n         </note>"
                     }
                 },
                 "DurationSeconds": {
@@ -4006,6 +4115,70 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sts#GetTrustBundles": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sts#GetTrustBundlesRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sts#GetTrustBundlesResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sts#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the trust bundles for a workload identity provider. Relying parties use a trust\n         bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more\n         information, see <a>GetCertificate</a> and\n         <a>GetWebIdentityToken</a>.</p>\n         <p>A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS\n         publishes the key of a new signer before the signer starts signing. After a signer stops\n         signing, Amazon Web Services STS continues to publish its key for at least as long as any certificate or\n         token that it signed is valid. Get the trust bundle again at the interval in its\n         <code>spiffe_refresh_hint</code> value, and trust every key that it contains. If the provider\n         has no signers, the trust bundle contains no keys.</p>\n         <p>You can get the trust bundles for a provider that your account owns. For a provider that\n         an organization owns, you can get its trust bundles from any account in that organization.\n         If you specify a provider that doesn't exist or that is outside that scope, the request fails\n         with <code>ResourceNotFoundException</code>.</p>\n         <p>You can call <code>GetTrustBundles</code> with long-term or temporary credentials. You\n         must have permission for the <code>sts:GetTrustBundles</code> action. The action doesn't\n         support resource-level permissions.</p>\n         <note>\n            <p>The <code>GetTrustBundles</code> API is not available on the STS global endpoint.\n            Send requests to an STS endpoint in an Amazon Web Services Region.</p>\n         </note>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get the trust bundles for a workload identity provider",
+                        "documentation": "",
+                        "input": {
+                            "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id"
+                        },
+                        "output": {
+                            "TrustBundles": [
+                                {
+                                    "TrustDomain": "example.org",
+                                    "Bundle": "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}"
+                                }
+                            ]
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.sts#GetTrustBundlesRequest": {
+            "type": "structure",
+            "members": {
+                "ProviderArn": {
+                    "target": "com.amazonaws.sts#arnType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the workload identity provider. The ARN of a provider\n      that an account owns contains the account ID, and the ARN of a provider that an organization\n      owns contains the organization ID in place of the account ID. For example:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>arn:aws:iam::444455556666:workload-identity-provider/provider-id</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id</code>\n               </p>\n            </li>\n         </ul>\n         <p>If the value isn't a valid workload identity provider ARN, the request fails with a\n      validation error.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sts#GetTrustBundlesResponse": {
+            "type": "structure",
+            "members": {
+                "TrustBundles": {
+                    "target": "com.amazonaws.sts#trustBundleListType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The trust bundles for the provider, one for each trust domain. Currently, this list\n         contains one trust bundle, for the trust domain of the provider.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the response to a successful <a>GetTrustBundles</a> request.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sts#GetWebIdentityToken": {
             "type": "operation",
             "input": {
@@ -4022,11 +4195,17 @@
                     "target": "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException"
                 },
                 {
+                    "target": "com.amazonaws.sts#RegionalSignerUnavailableException"
+                },
+                {
                     "target": "com.amazonaws.sts#SessionDurationEscalationException"
+                },
+                {
+                    "target": "com.amazonaws.sts#SignerNotConfiguredException"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set\n            <code>SubjectMode</code> to <code>OriginIdentity</code>, the human user or workload on whose behalf the\n         calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery.\n         The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.</p>\n         <p>The <code>sub</code> (subject) claim contains the identity that <code>SubjectMode</code> selects. Whichever\n         subject mode you use, the <code>principal_id</code> claim under the <code>https://sts.amazonaws.com/</code>\n         namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a\n         role session, this is the ARN of the role.</p>\n         <note>\n            <p>The <code>GetWebIdentityToken</code> API is not available on the STS Global endpoint.</p>\n         </note>"
+                "smithy.api#documentation": "<p>Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set\n            <code>SubjectMode</code> to <code>OriginIdentity</code>, the human user or workload on whose behalf the\n         calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery.\n         The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.</p>\n         <p>For a token of type <code>AWSIdentity</code> (the default), the <code>sub</code> (subject) claim contains the\n         identity that <code>SubjectMode</code> selects. Whichever\n         subject mode you use, the <code>principal_id</code> claim under the <code>https://sts.amazonaws.com/</code>\n         namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a\n         role session, this is the ARN of the role.</p>\n         <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a\n         JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload\n         identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the\n            <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the workload\n         identity provider, and signs the token with the JWT signer of the provider.</p>\n         <p>A JWT-SVID contains only the\n            <code>sub</code>, <code>aud</code>, <code>iss</code>, <code>iat</code>, <code>exp</code>, and\n            <code>jti</code> claims. You must specify exactly one audience for a JWT-SVID, and you can't specify\n            <code>Tags</code>.</p>\n         <p>The <code>iss</code> claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID\n         Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify\n         the token (relying parties) can verify a JWT-SVID through standard OIDC discovery from the <code>iss</code> value, in the same way as a\n         token of type <code>AWSIdentity</code>. They can also verify it with the trust bundle that\n         <a>GetTrustBundles</a> returns.</p>\n         <p>\n            <code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you\n         specify <code>TokenType</code>, with either value, you can't also specify <code>SubjectMode</code> or\n            <code>Scope</code>.</p>\n         <note>\n            <p>The <code>GetWebIdentityToken</code> API is not available on the STS Global endpoint.</p>\n         </note>"
             }
         },
         "com.amazonaws.sts#GetWebIdentityTokenRequest": {
@@ -4035,39 +4214,45 @@
                 "Audience": {
                     "target": "com.amazonaws.sts#webIdentityTokenAudienceListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The intended recipient of the web identity token. This value populates the\n            <code>aud</code> claim in the JWT and should identify the service or application that\n         will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>",
+                        "smithy.api#documentation": "<p>The intended recipient of the web identity token. This value populates the\n            <code>aud</code> claim in the JWT and should identify the service or application that\n         will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>\n         <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, you must specify exactly one\n         audience.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "DurationSeconds": {
                     "target": "com.amazonaws.sts#webIdentityTokenDurationSecondsType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. \n         The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, \n         the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and \n         should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>"
+                        "smithy.api#documentation": "<p>The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. \n         The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, \n         the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and \n         should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>\n         <p>The token can't remain valid after the calling session expires. If the requested duration ends after the\n         calling session expires, Amazon Web Services STS rejects the request with\n            <code>SessionDurationEscalationException</code>. This applies to both token types. A certificate from\n            <a>GetCertificate</a>, in contrast, can remain valid after the session that requested it\n         expires.</p>"
                     }
                 },
                 "SigningAlgorithm": {
                     "target": "com.amazonaws.sts#jwtAlgorithmType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are \n         RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). </p>",
+                        "smithy.api#documentation": "<p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are \n         RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm\n         with both token types, <code>AWSIdentity</code> and <code>JWT_SVID</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "Scope": {
                     "target": "com.amazonaws.sts#webIdentityTokenScopeType",
                     "traits": {
-                        "smithy.api#documentation": "<p>One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the\n         value exactly as you send it into the top-level <code>scope</code> claim of the token. If you don't\n         specify <code>Scope</code>, the token doesn't include a <code>scope</code> claim.</p>\n         <p>Separate multiple values with a single space, as defined in <a href=\"https://www.rfc-editor.org/rfc/rfc6749#section-3.3\">RFC 6749, section 3.3</a> on the IETF\n         website. Don't begin or end <code>Scope</code> with a space. Each scope value can contain printable\n         ASCII characters except spaces, double quotation marks (<code>\"</code>), commas (<code>,</code>), and\n         backslashes (<code>\\</code>).</p>\n         <p>You can't repeat a scope value. Scope values are case sensitive. This means that\n            <code>read</code> and <code>READ</code> are separate values.</p>\n         <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code>\n         and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have\n         permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to\n            <code>sts:GetWebIdentityToken</code>. You can use the multivalued\n         <code>sts:IdentityTokenScope</code> condition key in a policy to control which scope values a principal\n         can request.</p>"
+                        "smithy.api#documentation": "<p>One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the\n         value exactly as you send it into the top-level <code>scope</code> claim of the token. If you don't\n         specify <code>Scope</code>, the token doesn't include a <code>scope</code> claim.</p>\n         <p>Separate multiple values with a single space, as defined in <a href=\"https://www.rfc-editor.org/rfc/rfc6749#section-3.3\">RFC 6749, section 3.3</a> on the IETF\n         website. Don't begin or end <code>Scope</code> with a space. Each scope value can contain printable\n         ASCII characters except spaces, double quotation marks (<code>\"</code>), commas (<code>,</code>), and\n         backslashes (<code>\\</code>).</p>\n         <p>You can't repeat a scope value. Scope values are case sensitive. This means that\n            <code>read</code> and <code>READ</code> are separate values.</p>\n         <p>\n            <code>Scope</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS\n         rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>\n         <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code>\n         and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have\n         permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to\n            <code>sts:GetWebIdentityToken</code>. You can use the multivalued\n         <code>sts:IdentityTokenScope</code> condition key in a policy to control which scope values a principal\n         can request.</p>"
                     }
                 },
                 "SubjectMode": {
                     "target": "com.amazonaws.sts#webIdentityTokenSubjectModeType",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token\n         (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a\n         value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AWSIdentity</code> – The <code>sub</code> claim contains the ARN of the calling Amazon Web Services principal.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OriginIdentity</code> – The <code>sub</code> claim contains the value of the\n                  <code>aws:OriginIdentity/Subject</code> key in the trusted identity propagation context of the\n               calling session. For example, this can identify the human user or workload on whose behalf the calling\n               session acts.\n               Amazon Web Services STS also adds a <code>subject_mode</code> claim to the token.</p>\n               <p>To use <code>OriginIdentity</code>, the trusted identity propagation context of the calling\n               session must contain the <code>aws:OriginIdentity/Subject</code> key and either the\n                  <code>aws:OriginIdentity/Issuer</code> key or the\n                  <code>aws:OriginIdentity/FederatedProviderArn</code> key. If it doesn't, or if the subject is\n               blank, Amazon Web Services STS rejects the request with a validation error.</p>\n               <p>Amazon Web Services STS denies the request if the subject begins with the text <code>arn:</code>, in any\n               combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject\n               begins or ends with a space, or contains a control, format, or separator character other than a\n               space.</p>\n            </li>\n         </ul>\n         <p>You can use the <code>sts:SubjectMode</code> condition key in a policy to control which subject\n         modes a principal can request.</p>"
+                        "smithy.api#documentation": "<p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token\n         (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a\n         value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>\n         <p>\n            <code>SubjectMode</code> and <code>TokenType</code> are mutually exclusive. If you specify both,\n         Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you\n         specify.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AWSIdentity</code> – The <code>sub</code> claim contains the ARN of the calling Amazon Web Services principal.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OriginIdentity</code> – The <code>sub</code> claim contains the value of the\n                  <code>aws:OriginIdentity/Subject</code> key in the trusted identity propagation context of the\n               calling session. For example, this can identify the human user or workload on whose behalf the calling\n               session acts.\n               Amazon Web Services STS also adds a <code>subject_mode</code> claim to the token.</p>\n               <p>To use <code>OriginIdentity</code>, the trusted identity propagation context of the calling\n               session must contain the <code>aws:OriginIdentity/Subject</code> key and either the\n                  <code>aws:OriginIdentity/Issuer</code> key or the\n                  <code>aws:OriginIdentity/FederatedProviderArn</code> key. If it doesn't, or if the subject is\n               blank, Amazon Web Services STS rejects the request with a validation error.</p>\n               <p>Amazon Web Services STS denies the request if the subject begins with the text <code>arn:</code>, in any\n               combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject\n               begins or ends with a space, or contains a control, format, or separator character other than a\n               space.</p>\n            </li>\n         </ul>\n         <p>You can use the <code>sts:SubjectMode</code> condition key in a policy to control which subject\n         modes a principal can request.</p>"
                     }
                 },
                 "Tags": {
                     "target": "com.amazonaws.sts#tagListType",
                     "traits": {
-                        "smithy.api#documentation": "<p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom \n         claims to the JWT and can be used by the downstream service for authorization decisions. </p>"
+                        "smithy.api#documentation": "<p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom \n         claims to the JWT and can be used by the downstream service for authorization decisions. </p>\n         <p>You can't specify <code>Tags</code> if you set <code>TokenType</code> to <code>JWT_SVID</code>.</p>"
+                    }
+                },
+                "TokenType": {
+                    "target": "com.amazonaws.sts#webIdentityTokenTypeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of token to return. Valid values are <code>AWSIdentity</code> and\n            <code>JWT_SVID</code>. If you don't specify a value, Amazon Web Services STS uses\n            <code>AWSIdentity</code>. Each value returns the following type of token:</p>\n         <dl>\n            <dt>AWSIdentity</dt>\n            <dd>\n               <p>A JSON Web Token (JWT) that represents the calling Amazon Web Services\n               identity. You can verify it with the keys at the\n               issuer's JSON Web Key Set (JWKS) endpoint.</p>\n            </dd>\n            <dt>JWT_SVID</dt>\n            <dd>\n               <p>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the\n               workload identity of the calling session. You can request a JWT-SVID only with temporary\n               credentials for a role session that has a workload identity, and the workload identity\n               provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the\n                  <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim\n               from the workload identity provider. You can't set either value in the request. You can\n               verify a JWT-SVID through OIDC discovery from its <code>iss</code> claim, or with the trust\n               bundle that <code>GetTrustBundles</code> returns.</p>\n               <p>With <code>JWT_SVID</code>, you must specify exactly one audience, and you can't specify\n                  <code>Tags</code>.</p>\n            </dd>\n         </dl>\n         <p>\n            <code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If\n         you specify <code>TokenType</code>, with either value, and also specify <code>SubjectMode</code> or\n            <code>Scope</code>, Amazon Web Services STS rejects the request with a validation error.</p>\n         <p>You can use the <code>sts:TokenType</code> condition key in a policy to control which token\n         types a principal can request.</p>"
                     }
                 }
             },
@@ -4081,7 +4266,7 @@
                 "WebIdentityToken": {
                     "target": "com.amazonaws.sts#webIdentityTokenType",
                     "traits": {
-                        "smithy.api#documentation": "<p>A signed JSON Web Token (JWT) that represents the caller's Amazon Web Services identity or, if you set\n            <code>SubjectMode</code> to <code>OriginIdentity</code>, the human user or workload on whose behalf the\n         calling session acts. The token contains\n         standard JWT claims such as subject, audience, expiration time, and additional identity attributes\n         added by STS as custom claims. These can include the <code>principal_id</code> claim, which contains the ARN of\n         the principal that requested the token, whichever subject mode you use. You can also add your own custom claims to the token by passing tags\n         as request parameters to the <code>GetWebIdentityToken</code> API. The token is signed using the specified signing \n         algorithm and can be verified using the verification keys available at the issuer's JWKS endpoint.</p>"
+                        "smithy.api#documentation": "<p>A signed JSON Web Token (JWT) that represents the caller's Amazon Web Services identity or, if you set\n            <code>SubjectMode</code> to <code>OriginIdentity</code>, the human user or workload on whose behalf the\n         calling session acts. The token contains\n         standard JWT claims such as subject, audience, expiration time, and additional identity attributes\n         added by STS as custom claims. These can include the <code>principal_id</code> claim, which contains the ARN of\n         the principal that requested the token, whichever subject mode you use. You can also add your own custom claims to the token by passing tags\n         as request parameters to the <code>GetWebIdentityToken</code> API. The token is signed using the specified signing \n         algorithm and can be verified using the verification keys available at the issuer's JWKS endpoint.</p>\n         <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, the token is a SPIFFE JWT-SVID instead. A\n         JWT-SVID contains only the <code>sub</code> (the SPIFFE ID of the workload), <code>aud</code>,\n            <code>iss</code>, <code>iat</code>, <code>exp</code>, and <code>jti</code> claims. You can verify it\n         through OIDC discovery from its <code>iss</code> claim, or with the trust bundle that\n            <code>GetTrustBundles</code> returns.</p>"
                     }
                 },
                 "Expiration": {
@@ -4142,6 +4327,34 @@
                     "httpResponseCode": 400
                 },
                 "smithy.api#documentation": "<p>The request was rejected because the requested <code>DurationSeconds</code> is greater\n            than the remaining lifetime of the calling session. <code>GetScopedCredentials</code>\n            cannot extend a session beyond its original expiration. Request a duration that is less\n            than or equal to the calling session's remaining lifetime, or omit\n            <code>DurationSeconds</code> to inherit it.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.sts#InvalidAttestationDocumentException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#invalidAttestationDocumentMessage",
+                    "traits": {
+                        "smithy.api#required": {},
+                        "smithy.api#xmlName": "Message"
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.sts#invalidAttestationDocumentReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why Amazon Web Services STS can't use the attestation document. The value is one of the\n            following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>providerNotFound</code> – Amazon Web Services STS has no attestation rules for the\n                    calling service, so the calling service can't attest workloads.</p>\n            </li>\n            <li>\n               <p>\n                  <code>cannotParse</code> – The document is empty or isn't a single JSON\n                    object.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tooLarge</code> – The document is longer than 2,048 characters. This reason\n                    is also returned when the context assertion built from the document is too\n                    large to pass to <code>AssumeRole</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>invalidKey</code> – A key isn't in a valid format.</p>\n            </li>\n            <li>\n               <p>\n                  <code>unexpectedAttestation</code> – The document contains a key that the\n                    calling service can't attest.</p>\n            </li>\n            <li>\n               <p>\n                  <code>invalidValue</code> – The document has no keys, or a value is empty,\n                    isn't of the type that the key expects, or contains characters that aren't\n                    allowed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>duplicateKey</code> – Two keys are the same when you ignore case. This reason\n                    is also returned when the document repeats a key that the workload identity\n                    template uses.</p>\n            </li>\n            <li>\n               <p>\n                  <code>unresolvedTemplateVariable</code> – The workload identity template uses\n                    an attested value that the document doesn't contain.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "InvalidAttestationDocument",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>Amazon Web Services STS can't use the attestation document in the request. The\n            <code>reason</code> member says why. Correct the attestation document and then retry the\n            request.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
             }
@@ -4220,6 +4433,157 @@
         "com.amazonaws.sts#InvalidSubjectCredentialsMessage": {
             "type": "string"
         },
+        "com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#invalidWorkloadIdentityConfigurationMessage",
+                    "traits": {
+                        "smithy.api#required": {},
+                        "smithy.api#xmlName": "Message"
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why Amazon Web Services STS can't issue the context. The value is one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>unrenderableTemplate</code> – Amazon Web Services STS can't build a valid workload\n                    identifier. For example, the template uses a condition key that isn't available\n                    for the request or that has more than one value, a value isn't a valid path\n                    segment, or the domain of the workload identity provider isn't a valid trust\n                    domain.</p>\n            </li>\n            <li>\n               <p>\n                  <code>identifierTooLarge</code> – The workload identifier is longer than 256\n                    characters.</p>\n            </li>\n            <li>\n               <p>\n                  <code>caseOnlyDuplicateTagKeys</code> – The template has tag keys that differ\n                    only in case.</p>\n            </li>\n            <li>\n               <p>\n                  <code>unsupportedTagKeyCharacters</code> – A tag key on the template contains\n                    a character that Amazon Web Services STS doesn't support.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "InvalidWorkloadIdentityConfiguration",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>Amazon Web Services STS can't issue a workload identity context because the workload identity\n            template or workload identity provider has a configuration that Amazon Web Services STS can't use, or\n            that doesn't work with the values in the request. The <code>reason</code> member says\n            why. Ask the administrator of the resource to correct it, and then retry the\n            request.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.sts#IssueWorkloadIdentityContext": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sts#IssueWorkloadIdentityContextRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sts#IssueWorkloadIdentityContextResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sts#InvalidAttestationDocumentException"
+                },
+                {
+                    "target": "com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Issues a workload identity context for a workload that an Amazon Web Services service runs for you.\n         The service passes the context to <a>AssumeRole</a> in\n            <code>ProvidedContexts</code> to get temporary security credentials for the workload. The\n         resulting role session has the workload identity. If the workload identity provider uses the\n         SPIFFE naming scheme, your workload can then call <a>GetCertificate</a>, or\n            <a>GetWebIdentityToken</a> with a <code>TokenType</code> of\n            <code>JWT_SVID</code>.</p>\n         <p>Amazon Web Services services that run workloads call this operation with their own service\n         credentials. You don't call it yourself. The service describes the workload in an\n         attestation document, and names a workload identity template in\n            <code>WorkloadIdentityTemplateArn</code>. Amazon Web Services STS builds the identity of the workload\n         from the template and the attested values.</p>\n         <p>The service must also name the account and the resource that it acts for, which\n            Amazon Web Services STS makes available as the <code>aws:SourceAccount</code> and\n            <code>aws:SourceArn</code> condition keys. For a template that an account owns, the\n         source account must be that account. For one that an organization owns, the source account\n         must be a member of that organization.</p>\n         <p>Amazon Web Services STS issues the context only if the template has an attestation policy, and that\n         policy allows the calling service to issue it for the attested values. The attestation\n         policy sees each attested value as a condition key whose name begins with\n            <code>aws:WorkloadAttestation/aws/</code>. If the policy doesn't allow the request, or the\n         template doesn't exist, the request fails with <code>AccessDenied</code>.</p>\n         <p>A context can be redeemed only by the service that requested it, with the same source\n         account and source ARN, only for the role in <code>TargetRoleArn</code>, and only until\n            <code>Expiration</code>. The role session that <code>AssumeRole</code> returns ends no later\n         than <code>SessionExpiration</code>. The trust policy of the role must allow the\n            <code>sts:AssumeRole</code> action for the calling service.</p>\n         <note>\n            <p>The <code>IssueWorkloadIdentityContext</code> API is not available on the STS global\n            endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web Services Region\n            where the API is available.</p>\n         </note>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To issue a workload identity context for a workload",
+                        "documentation": "",
+                        "input": {
+                            "WorkloadIdentityTemplateArn": "arn:aws:iam::444455556666:workload-identity-template/checkout",
+                            "AttestationDocument": "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}",
+                            "TargetRoleArn": "arn:aws:iam::444455556666:role/checkout-role",
+                            "DurationSeconds": 60,
+                            "SessionDurationSeconds": 3600
+                        },
+                        "output": {
+                            "ProvidedContext": {
+                                "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id",
+                                "ContextAssertion": "AQoDYXdzEXAMPLE..."
+                            },
+                            "Subject": "spiffe://example.org/payments/checkout",
+                            "Audience": "eks.amazonaws.com",
+                            "Expiration": "2026-11-27T18:01:00Z",
+                            "SessionExpiration": "2026-11-27T19:00:00Z"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.sts#IssueWorkloadIdentityContextRequest": {
+            "type": "structure",
+            "members": {
+                "WorkloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.sts#workloadIdentityTemplateArnType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the workload identity template that Amazon Web Services STS uses to\n      build the identity of the workload from the attested values. The ARN of a template that an\n      organization owns contains the organization ID in place of the account ID.</p>\n         <p>If you don't specify a template, the request fails with a validation error.</p>"
+                    }
+                },
+                "AttestationDocument": {
+                    "target": "com.amazonaws.sts#attestationDocumentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The facts that the calling service attests about the workload, as a JSON object.\n      The keys and value types that the document can contain are set for each calling service. The\n      document must be a single JSON object of up to 2,048 characters, with at least one key. Each\n      value is a non-empty string of printable characters.</p>\n         <p>Amazon Web Services STS records the attestation document in the CloudTrail event for the request, so don't\n      put secrets in it. If the document isn't valid, the request fails with\n      <code>InvalidAttestationDocumentException</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetRoleArn": {
+                    "target": "com.amazonaws.sts#arnType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the role that the calling service assumes with the\n      context. The role must be in the account that owns the template. For a template that an\n      organization owns, the role must be in the source account. If the role doesn't exist or is in\n      another account, the request fails with <code>AccessDenied</code>.</p>\n         <p>If you don't specify a role, the response contains only the <code>Subject</code> and the\n      <code>ProviderArn</code>, with no context assertion to pass to <code>AssumeRole</code>.</p>"
+                    }
+                },
+                "DurationSeconds": {
+                    "target": "com.amazonaws.sts#workloadIdentityContextDurationSecondsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time, in seconds, during which the calling service can pass the context to\n      <code>AssumeRole</code>. The value can range from 60 seconds (1 minute) to 300 seconds (5\n      minutes). If you don't specify a value, the value is 60 seconds.</p>"
+                    }
+                },
+                "SessionDurationSeconds": {
+                    "target": "com.amazonaws.sts#workloadIdentitySessionDurationSecondsType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The longest time, in seconds, that a role session from this context can last, counted from\n      when Amazon Web Services STS issues the context. The value can range from 900 seconds (15 minutes) to 43,200\n      seconds (12 hours). The role session that <code>AssumeRole</code> returns ends at the earlier\n      of this time and the session duration that the <code>AssumeRole</code> request sets.</p>\n         <p>If you don't specify a value, the context doesn't limit the session duration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sts#IssueWorkloadIdentityContextResponse": {
+            "type": "structure",
+            "members": {
+                "ProvidedContext": {
+                    "target": "com.amazonaws.sts#ProvidedContext",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The context to pass to <a>AssumeRole</a> in <code>ProvidedContexts</code>.\n            <code>ProviderArn</code> is the ARN of the workload identity provider that issued the\n         context. <code>ContextAssertion</code> is the signed and encrypted context. It is present only\n         if the request specified <code>TargetRoleArn</code>.</p>\n         <p>Pass the context as the only entry in <code>ProvidedContexts</code>. Treat the context\n         assertion like a credential until it expires.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Subject": {
+                    "target": "com.amazonaws.sts#Subject",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the workload, up to 256 characters. For a workload identity provider\n         that uses the SPIFFE naming scheme, this is the SPIFFE ID of the workload, for example\n            <code>spiffe://example.org/payments/checkout</code>. A role session from this context\n         carries this value as the identity of the workload.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Audience": {
+                    "target": "com.amazonaws.sts#assertionAudienceType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services service principal that can pass the context to <code>AssumeRole</code>. This is\n         the service principal of the caller. Present only if the request specified\n            <code>TargetRoleArn</code>.</p>"
+                    }
+                },
+                "Expiration": {
+                    "target": "com.amazonaws.sts#dateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time, in UTC, after which <code>AssumeRole</code> no longer accepts the\n         context. Present only if the request specified <code>TargetRoleArn</code>.</p>"
+                    }
+                },
+                "SessionExpiration": {
+                    "target": "com.amazonaws.sts#dateType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The latest date and time, in UTC, at which a role session from this context can end.\n         Present only if the request specified both <code>TargetRoleArn</code> and\n            <code>SessionDurationSeconds</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the response to a successful <a>IssueWorkloadIdentityContext</a>\n         request.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sts#Issuer": {
             "type": "string"
         },
@@ -4242,6 +4606,23 @@
         },
         "com.amazonaws.sts#JWTPayloadSizeExceededException2": {
             "type": "string"
+        },
+        "com.amazonaws.sts#MalformedCertificateSigningRequestException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#malformedCertificateSigningRequestMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "MalformedCertificateSigningRequestException",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The certificate signing request (CSR) isn't valid. The CSR is blank, isn't a valid\n            PEM-encoded PKCS #10 request, has a signature that doesn't verify, or uses a key type or key\n            size that the signer doesn't support. Correct the CSR and then retry the request.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
         },
         "com.amazonaws.sts#MalformedPolicyDocumentException": {
             "type": "structure",
@@ -4395,6 +4776,52 @@
                 "smithy.api#httpError": 403
             }
         },
+        "com.amazonaws.sts#RegionalSignerUnavailableException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#regionalSignerUnavailableMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "RegionalSignerUnavailableException",
+                    "httpResponseCode": 404
+                },
+                "smithy.api#documentation": "<p>The workload identity provider has a signer of the requested type, but no signer in the\n            Amazon Web Services Region that you sent the request to can sign it right now. This can happen for the\n            following reasons:</p>\n         <ul>\n            <li>\n               <p>The signer isn't active yet. A newly added signer doesn't start signing until its\n                    scheduled start time. Retry the request after that time.</p>\n            </li>\n            <li>\n               <p>The certificate authority (CA) that the signer uses for <code>GetCertificate</code>\n                    can't issue certificates in this Region, for example because you disabled the CA, it\n                    expired, or it doesn't exist in this Region. Make sure that the signing CA is active and properly configured, or ask your\n                    administrator to check its status.</p>\n            </li>\n            <li>\n               <p>The account that owns the workload identity provider for <code>GetCertificate</code>\n                    isn't active. For example, the account is suspended or closed.</p>\n            </li>\n         </ul>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
+        "com.amazonaws.sts#ResourceNotFoundException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#resourceNotFoundMessage"
+                },
+                "ResourceId": {
+                    "target": "com.amazonaws.sts#resourceIdType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the resource that wasn't found, as you specified it in the\n            request.</p>"
+                    }
+                },
+                "ResourceType": {
+                    "target": "com.amazonaws.sts#resourceTypeType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the resource that wasn't found.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ResourceNotFoundException",
+                    "httpResponseCode": 404
+                },
+                "smithy.api#documentation": "<p>The specified resource doesn't exist, or you don't have access to it. Verify that the\n            resource identifier is correct and that you have permission to access the resource.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
         "com.amazonaws.sts#RootDurationSecondsType": {
             "type": "integer",
             "traits": {
@@ -4456,6 +4883,23 @@
         "com.amazonaws.sts#SessionDurationEscalationException2": {
             "type": "string"
         },
+        "com.amazonaws.sts#SignerNotConfiguredException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.sts#signerNotConfiguredMessage"
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "SignerNotConfiguredException",
+                    "httpResponseCode": 404
+                },
+                "smithy.api#documentation": "<p>The workload identity provider for the calling session doesn't have a signer for the type\n            of credential that you requested. To call <code>GetCertificate</code>, the provider must have\n            an X.509 signer. To call <code>GetWebIdentityToken</code> with a <code>TokenType</code> of\n            <code>JWT_SVID</code>, the provider must have a JWT signer. Add a signer of that type to the\n            provider, or ask your administrator to add one, and then retry the request.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
         "com.amazonaws.sts#Subject": {
             "type": "string"
         },
@@ -4505,6 +4949,28 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The session's <code>aws:TransactionContext/IdentityProvider/*</code> keys.</p>"
+            }
+        },
+        "com.amazonaws.sts#TrustBundleEntry": {
+            "type": "structure",
+            "members": {
+                "TrustDomain": {
+                    "target": "com.amazonaws.sts#trustDomainType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SPIFFE trust domain that the trust bundle is for, for example\n         <code>example.org</code>. The SPIFFE IDs of workloads in this trust domain begin with\n         <code>spiffe://</code> followed by the trust domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Bundle": {
+                    "target": "com.amazonaws.sts#trustBundleDocumentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SPIFFE trust bundle for the trust domain, as a JSON document. The document is a JSON\n         Web Key (JWK) Set, as defined in <a href=\"https://tools.ietf.org/html/rfc7517\">RFC 7517</a>, with the\n         following members:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>spiffe_refresh_hint</code> – How often, in seconds, to get the trust bundle\n               again.</p>\n            </li>\n            <li>\n               <p>\n                  <code>keys</code> – The public keys for the trust domain. A key with a\n                  <code>use</code> value of <code>x509-svid</code> verifies X509-SVIDs, and its\n                  <code>x5c</code> member contains the root certificate authority (CA) certificate. A\n               key with a <code>use</code> value of <code>jwt-svid</code> verifies JWT-SVIDs, and its\n                  <code>kid</code> member matches the <code>kid</code> header of the JWT-SVIDs that it\n               signs.</p>\n            </li>\n         </ul>\n         <p>For more information, see <a href=\"https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Trust_Domain_and_Bundle.md\">SPIFFE Trust Domain and Bundle</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A SPIFFE trust bundle and the trust domain that it belongs to.</p>"
             }
         },
         "com.amazonaws.sts#TrustedIdentityPropagationContext": {
@@ -4557,6 +5023,15 @@
                 "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$"
             }
         },
+        "com.amazonaws.sts#assertionAudienceType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
         "com.amazonaws.sts#assumedRoleIdType": {
             "type": "string",
             "traits": {
@@ -4565,6 +5040,28 @@
                     "max": 193
                 },
                 "smithy.api#pattern": "^[\\w+=,.@:-]*$"
+            }
+        },
+        "com.amazonaws.sts#attestationDocumentType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
+            }
+        },
+        "com.amazonaws.sts#certificateBodyType": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#certificateSigningRequestType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 32768
+                },
+                "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$"
             }
         },
         "com.amazonaws.sts#clientTokenType": {
@@ -4645,11 +5142,99 @@
         "com.amazonaws.sts#insufficientSessionLifetimeMessage": {
             "type": "string"
         },
+        "com.amazonaws.sts#invalidAttestationDocumentMessage": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#invalidAttestationDocumentReason": {
+            "type": "enum",
+            "members": {
+                "PROVIDER_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "providerNotFound"
+                    }
+                },
+                "CANNOT_PARSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "cannotParse"
+                    }
+                },
+                "DUPLICATE_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "duplicateKey"
+                    }
+                },
+                "INVALID_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "invalidKey"
+                    }
+                },
+                "INVALID_VALUE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "invalidValue"
+                    }
+                },
+                "TOO_LARGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "tooLarge"
+                    }
+                },
+                "UNEXPECTED_ATTESTATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "unexpectedAttestation"
+                    }
+                },
+                "UNRESOLVED_TEMPLATE_VARIABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "unresolvedTemplateVariable"
+                    }
+                }
+            }
+        },
         "com.amazonaws.sts#invalidAuthorizationMessage": {
             "type": "string"
         },
         "com.amazonaws.sts#invalidIdentityTokenMessage": {
             "type": "string"
+        },
+        "com.amazonaws.sts#invalidWorkloadIdentityConfigurationMessage": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason": {
+            "type": "enum",
+            "members": {
+                "UNRENDERABLE_TEMPLATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "unrenderableTemplate"
+                    }
+                },
+                "IDENTIFIER_TOO_LARGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "identifierTooLarge"
+                    }
+                },
+                "CASE_ONLY_DUPLICATE_TAG_KEYS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "caseOnlyDuplicateTagKeys"
+                    }
+                },
+                "UNSUPPORTED_TAG_KEY_CHARACTERS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "unsupportedTagKeyCharacters"
+                    }
+                }
+            }
         },
         "com.amazonaws.sts#jwtAlgorithmType": {
             "type": "string",
@@ -4659,6 +5244,9 @@
                     "max": 5
                 }
             }
+        },
+        "com.amazonaws.sts#malformedCertificateSigningRequestMessage": {
+            "type": "string"
         },
         "com.amazonaws.sts#malformedPolicyDocumentMessage": {
             "type": "string"
@@ -4709,6 +5297,18 @@
             }
         },
         "com.amazonaws.sts#regionDisabledMessage": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#regionalSignerUnavailableMessage": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#resourceIdType": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#resourceNotFoundMessage": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#resourceTypeType": {
             "type": "string"
         },
         "com.amazonaws.sts#roleDurationSecondsType": {
@@ -4806,6 +5406,9 @@
                 }
             }
         },
+        "com.amazonaws.sts#signerNotConfiguredMessage": {
+            "type": "string"
+        },
         "com.amazonaws.sts#sourceIdentityType": {
             "type": "string",
             "traits": {
@@ -4900,6 +5503,18 @@
                 },
                 "smithy.api#sensitive": {}
             }
+        },
+        "com.amazonaws.sts#trustBundleDocumentType": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#trustBundleListType": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sts#TrustBundleEntry"
+            }
+        },
+        "com.amazonaws.sts#trustDomainType": {
+            "type": "string"
         },
         "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType": {
             "type": "string",
@@ -5002,6 +5617,63 @@
             "type": "string",
             "traits": {
                 "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.sts#webIdentityTokenTypeType": {
+            "type": "enum",
+            "members": {
+                "AWS_IDENTITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWSIdentity"
+                    }
+                },
+                "JWT_SVID": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JWT_SVID"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.sts#workloadIdentityCertificateMaxDurationSecondsType": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 3600,
+                    "max": 43200
+                }
+            }
+        },
+        "com.amazonaws.sts#workloadIdentityContextDurationSecondsType": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 60,
+                    "max": 300
+                }
+            }
+        },
+        "com.amazonaws.sts#workloadIdentitySessionDurationSecondsType": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 900,
+                    "max": 43200
+                }
+            }
+        },
+        "com.amazonaws.sts#workloadIdentitySubjectType": {
+            "type": "string"
+        },
+        "com.amazonaws.sts#workloadIdentityTemplateArnType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:[^:]+:iam::(\\d{12}|o-[a-z0-9]{10,32}):workload-identity-template/[\\w+=,.@/-]+$"
             }
         }
     }

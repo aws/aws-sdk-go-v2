@@ -6,16 +6,28 @@
             "version": "2017-08-22",
             "operations": [
                 {
+                    "target": "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplica"
+                },
+                {
                     "target": "com.amazonaws.acmpca#CreateCertificateAuthority"
                 },
                 {
+                    "target": "com.amazonaws.acmpca#CreateCertificateAuthorityAssociation"
+                },
+                {
                     "target": "com.amazonaws.acmpca#CreateCertificateAuthorityAuditReport"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#CreateCertificateAuthorityReplica"
                 },
                 {
                     "target": "com.amazonaws.acmpca#CreatePermission"
                 },
                 {
                     "target": "com.amazonaws.acmpca#DeleteCertificateAuthority"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#DeleteCertificateAuthorityAssociation"
                 },
                 {
                     "target": "com.amazonaws.acmpca#DeletePermission"
@@ -49,6 +61,12 @@
                 },
                 {
                     "target": "com.amazonaws.acmpca#ListCertificateAuthorities"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ListCertificateAuthorityAssociations"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ListCertificateAuthorityReplicas"
                 },
                 {
                     "target": "com.amazonaws.acmpca#ListPermissions"
@@ -1472,7 +1490,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 3
+                    "max": 4
                 }
             }
         },
@@ -1495,6 +1513,30 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "ListPermissions"
+                    }
+                },
+                "CreateCertificateAuthorityAssociation": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CreateCertificateAuthorityAssociation"
+                    }
+                },
+                "DescribeCertificateAuthority": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DescribeCertificateAuthority"
+                    }
+                },
+                "GetCertificateAuthorityCertificate": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GetCertificateAuthorityCertificate"
+                    }
+                },
+                "DeleteCertificateAuthorityAssociation": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DeleteCertificateAuthorityAssociation"
                     }
                 }
             }
@@ -1524,6 +1566,48 @@
                     "max": 200
                 },
                 "smithy.api#pattern": "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$"
+            }
+        },
+        "com.amazonaws.acmpca#AssociatedResourceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 5,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$"
+            }
+        },
+        "com.amazonaws.acmpca#Association": {
+            "type": "structure",
+            "members": {
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the service-affiliated private CA.</p>"
+                    }
+                },
+                "AssociatedResourceArn": {
+                    "target": "com.amazonaws.acmpca#AssociatedResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services resource associated with the private CA.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.acmpca#TStamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time at which the association was created.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Represents an association between a service-affiliated private certificate authority (CA) and an Amazon Web Services resource. The affiliated Amazon Web Services service uses the private CA to issue certificates for the associated resource.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#AssociationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.acmpca#Association"
             }
         },
         "com.amazonaws.acmpca#AuditReportId": {
@@ -1576,6 +1660,16 @@
                 }
             }
         },
+        "com.amazonaws.acmpca#AwsRegion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^([a-z]+-){2,3}\\d+$"
+            }
+        },
         "com.amazonaws.acmpca#Base64String1To4096": {
             "type": "string",
             "traits": {
@@ -1584,6 +1678,115 @@
                     "max": 4096
                 },
                 "smithy.api#pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$"
+            }
+        },
+        "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplica": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArgsException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidStateException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates replicas of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.</p> <p>If the request is not valid, for example because the primary CA is not <code>ACTIVE</code>, the operation returns an error and creates no replicas.</p> <p>Amazon Web Services Private CA processes each Region independently and lists the results under <code>Successful</code> or <code>Failed</code>. For more information about failure reasons, see <code>FailedReplica</code>.</p> <p>To use this operation, you must have the <code>acm-pca:CreateCertificateAuthorityReplica</code> permission on the primary CA, and the <code>acm-pca:CreateCertificateAuthority</code> permission in each replica Region. If you tag the replicas, you must also have the <code>acm-pca:TagCertificateAuthority</code> permission in each replica Region. Amazon Web Services Private CA checks <code>acm-pca:CreateCertificateAuthorityReplica</code> once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequest": {
+            "type": "structure",
+            "members": {
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Replicas": {
+                    "target": "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequestEntryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replicas to create, one entry for each replica Region. You can specify up to 20 entries.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequestEntry": {
+            "type": "structure",
+            "members": {
+                "ReplicaRegion": {
+                    "target": "com.amazonaws.acmpca#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.acmpca#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.</p>"
+                    }
+                },
+                "IdempotencyToken": {
+                    "target": "com.amazonaws.acmpca#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive string that ensures the <code>BatchCreateCertificateAuthorityReplica</code> request for this Region completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a replica to create in a <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html\">BatchCreateCertificateAuthorityReplica</a> request.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequestEntryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaRequestEntry"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.acmpca#BatchCreateCertificateAuthorityReplicaResponse": {
+            "type": "structure",
+            "members": {
+                "Successful": {
+                    "target": "com.amazonaws.acmpca#Replicas",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replicas that Amazon Web Services Private CA started to create. A new replica has the status <code>CREATING</code>. If you retry an entry with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.</p>"
+                    }
+                },
+                "Failed": {
+                    "target": "com.amazonaws.acmpca#FailedReplicas",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Regions where the request failed, with the reason for each failure.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.acmpca#Boolean": {
@@ -1688,7 +1891,19 @@
                 "UsageMode": {
                     "target": "com.amazonaws.acmpca#CertificateAuthorityUsageMode",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>"
+                    }
+                },
+                "ServiceAffiliation": {
+                    "target": "com.amazonaws.acmpca#ServiceAffiliation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>"
+                    }
+                },
+                "MultiRegionConfiguration": {
+                    "target": "com.amazonaws.acmpca#MultiRegionConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>"
                     }
                 }
             },
@@ -1809,6 +2024,13 @@
                     "traits": {
                         "smithy.api#enumValue": "SHORT_LIVED_CERTIFICATE"
                     }
+                },
+                "SERVICE_AFFILIATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.</p>",
+                        "smithy.api#enumValue": "SERVICE_AFFILIATED"
+                    }
                 }
             }
         },
@@ -1860,6 +2082,16 @@
                 }
             }
         },
+        "com.amazonaws.acmpca#ClientToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[!-~]+$"
+            }
+        },
         "com.amazonaws.acmpca#CnameString": {
             "type": "string",
             "traits": {
@@ -1879,6 +2111,28 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>A previous update to your private CA is still ongoing.</p>",
+                "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.acmpca#ConflictException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.acmpca#String",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "resourceId": {
+                    "target": "com.amazonaws.acmpca#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the resource involved in the conflict.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The request was rejected because it conflicts with the current state of the specified resource.</p>",
                 "smithy.api#error": "client"
             }
         },
@@ -1919,6 +2173,58 @@
                 "smithy.api#idempotent": {}
             }
         },
+        "com.amazonaws.acmpca#CreateCertificateAuthorityAssociation": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#CreateCertificateAuthorityAssociationRequest"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArgsException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidStateException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.acmpca#CreateCertificateAuthorityAssociationRequest": {
+            "type": "structure",
+            "members": {
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AssociatedResourceArn": {
+                    "target": "com.amazonaws.acmpca#AssociatedResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
         "com.amazonaws.acmpca#CreateCertificateAuthorityAuditReport": {
             "type": "operation",
             "input": {
@@ -1933,6 +2239,9 @@
                 },
                 {
                     "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidRequestException"
                 },
                 {
                     "target": "com.amazonaws.acmpca#InvalidStateException"
@@ -2001,6 +2310,94 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.acmpca#CreateCertificateAuthorityReplica": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#CreateCertificateAuthorityReplicaRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.acmpca#CreateCertificateAuthorityReplicaResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArgsException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidStateException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidTagException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#LimitExceededException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#RequestInProgressException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a replica of an <code>ACTIVE</code> multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a <code>ConflictException</code>.</p> <p>Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the <code>acm-pca:CreateCertificateAuthority</code> permission in the replica Region, and the <code>acm-pca:TagCertificateAuthority</code> permission there if you tag the replica.</p> <p>Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the <code>ListCertificateAuthorityReplicas</code> operation.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.acmpca#CreateCertificateAuthorityReplicaRequest": {
+            "type": "structure",
+            "members": {
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ReplicaRegion": {
+                    "target": "com.amazonaws.acmpca#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.acmpca#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.</p>"
+                    }
+                },
+                "IdempotencyToken": {
+                    "target": "com.amazonaws.acmpca#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.</p> <p>If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.acmpca#CreateCertificateAuthorityReplicaResponse": {
+            "type": "structure",
+            "members": {
+                "Replica": {
+                    "target": "com.amazonaws.acmpca#Replica",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica that Amazon Web Services Private CA started to create. A new replica has the status <code>CREATING</code>. If you retry the request with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.acmpca#CreateCertificateAuthorityRequest": {
             "type": "structure",
             "members": {
@@ -2045,7 +2442,13 @@
                 "UsageMode": {
                     "target": "com.amazonaws.acmpca#CertificateAuthorityUsageMode",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>"
+                    }
+                },
+                "ServiceAffiliation": {
+                    "target": "com.amazonaws.acmpca#ServiceAffiliation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>"
                     }
                 }
             },
@@ -2078,6 +2481,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidRequestException"
                 },
                 {
                     "target": "com.amazonaws.acmpca#InvalidStateException"
@@ -2371,11 +2777,60 @@
                     "target": "com.amazonaws.acmpca#InvalidStateException"
                 },
                 {
+                    "target": "com.amazonaws.acmpca#ResourceInUseException"
+                },
+                {
                     "target": "com.amazonaws.acmpca#ResourceNotFoundException"
                 }
             ],
             "traits": {
                 "smithy.api#documentation": "<p>Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html\">ListCertificateAuthorities</a> action. </p> <note> <p>Deleting a CA will invalidate other CAs and certificates below it in your CA hierarchy.</p> </note> <p>Before you can delete a CA that you have created and activated, you must disable it. To do this, call the <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html\">UpdateCertificateAuthority</a> action and set the <b>CertificateAuthorityStatus</b> parameter to <code>DISABLED</code>. </p> <p>Additionally, you can delete a CA if you are waiting for it to be created (that is, the status of the CA is <code>CREATING</code>). You can also delete it if the CA has been created but you haven't yet imported the signed certificate into Amazon Web Services Private CA (that is, the status of the CA is <code>PENDING_CERTIFICATE</code>). </p> <p>When you successfully call <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html\">DeleteCertificateAuthority</a>, the CA's status changes to <code>DELETED</code>. However, the CA won't be permanently deleted until the restoration period has passed. By default, if you do not set the <code>PermanentDeletionTimeInDays</code> parameter, the CA remains restorable for 30 days. You can set the parameter from 7 to 30 days. The <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html\">DescribeCertificateAuthority</a> action returns the time remaining in the restoration window of a private CA in the <code>DELETED</code> state. To restore an eligible CA, call the <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_RestoreCertificateAuthority.html\">RestoreCertificateAuthority</a> action.</p> <important> <p>A private CA can be deleted if it is in the <code>PENDING_CERTIFICATE</code>, <code>CREATING</code>, <code>EXPIRED</code>, <code>DISABLED</code>, or <code>FAILED</code> state. To delete a CA in the <code>ACTIVE</code> state, you must first disable it, or else the delete request results in an exception. If you are deleting a private CA in the <code>PENDING_CERTIFICATE</code> or <code>DISABLED</code> state, you can set the length of its restoration period to 7-30 days. The default is 30. During this time, the status is set to <code>DELETED</code> and the CA can be restored. A private CA deleted in the <code>CREATING</code> or <code>FAILED</code> state has no assigned restoration period and cannot be restored.</p> </important>"
+            }
+        },
+        "com.amazonaws.acmpca#DeleteCertificateAuthorityAssociation": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#DeleteCertificateAuthorityAssociationRequest"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidStateException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.</p>",
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.acmpca#DeleteCertificateAuthorityAssociationRequest": {
+            "type": "structure",
+            "members": {
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "AssociatedResourceArn": {
+                    "target": "com.amazonaws.acmpca#AssociatedResourceArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
             }
         },
         "com.amazonaws.acmpca#DeleteCertificateAuthorityRequest": {
@@ -2467,6 +2922,9 @@
                 },
                 {
                     "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidRequestException"
                 },
                 {
                     "target": "com.amazonaws.acmpca#InvalidStateException"
@@ -2809,6 +3267,41 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains X.509 extension information for a certificate.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#FailedReplica": {
+            "type": "structure",
+            "members": {
+                "Region": {
+                    "target": "com.amazonaws.acmpca#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Region where the request failed.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailureReason": {
+                    "target": "com.amazonaws.acmpca#ReplicaFailureReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason Amazon Web Services Private CA could not create the replica. Valid values:</p> <ul> <li> <p> <code>CONFLICT</code> – The Region already has a replica of the CA. You don't need to retry this Region.</p> </li> <li> <p> <code>INVALID_TAG</code> – A tag for the replica is not valid. Fix the tag, and then retry the Region.</p> </li> <li> <p> <code>LIMIT_EXCEEDED</code> – The Region is at its quota for CAs. Delete a CA in the Region or request a quota increase, and then retry the Region.</p> </li> <li> <p> <code>OTHER</code> – The request failed for another reason. For details, see <code>Message</code>.</p> </li> <li> <p> <code>REQUEST_IN_PROGRESS</code> – An earlier request with the same idempotency token hasn't finished. Retry the Region later.</p> </li> <li> <p> <code>REQUEST_TIMED_OUT</code> – The request for the Region didn't finish in time. Retry the Region.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.acmpca#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the failure.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a replica Region where a <a href=\"https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html\">BatchCreateCertificateAuthorityReplica</a> request failed.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#FailedReplicas": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.acmpca#FailedReplica"
             }
         },
         "com.amazonaws.acmpca#FailureReason": {
@@ -3383,6 +3876,9 @@
             },
             "errors": [
                 {
+                    "target": "com.amazonaws.acmpca#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.acmpca#InvalidArgsException"
                 },
                 {
@@ -3396,6 +3892,12 @@
                 },
                 {
                     "target": "com.amazonaws.acmpca#MalformedCSRException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#RequestFailedException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#RequestInProgressException"
                 },
                 {
                     "target": "com.amazonaws.acmpca#ResourceNotFoundException"
@@ -3460,6 +3962,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Alphanumeric string that can be used to distinguish between calls to the <b>IssueCertificate</b> action. Idempotency tokens for <b>IssueCertificate</b> time out after five minutes. Therefore, if you call <b>IssueCertificate</b> multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.</p>"
                     }
+                },
+                "ReturnValues": {
+                    "target": "com.amazonaws.acmpca#IssueCertificateReturnValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3474,10 +3982,39 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the issued certificate and the certificate serial number. This is of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i>/certificate/<i>286535153982981100925020015808220737245</i> </code> </p>"
                     }
+                },
+                "Certificate": {
+                    "target": "com.amazonaws.acmpca#CertificateBody",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>"
+                    }
+                },
+                "CertificateChain": {
+                    "target": "com.amazonaws.acmpca#CertificateChain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.acmpca#IssueCertificateReturnValue": {
+            "type": "enum",
+            "members": {
+                "ARN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ARN"
+                    }
+                },
+                "CERTIFICATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CERTIFICATE"
+                    }
+                }
             }
         },
         "com.amazonaws.acmpca#KeyAlgorithm": {
@@ -3720,6 +4257,169 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.acmpca#ListCertificateAuthorityAssociations": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#ListCertificateAuthorityAssociationsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.acmpca#ListCertificateAuthorityAssociationsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidNextTokenException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.</p>",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Associations",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.acmpca#ListCertificateAuthorityAssociationsRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.acmpca#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional associations.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.acmpca#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
+                    }
+                },
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.acmpca#ListCertificateAuthorityAssociationsResponse": {
+            "type": "structure",
+            "members": {
+                "NextToken": {
+                    "target": "com.amazonaws.acmpca#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the list is truncated, this value is present and should be used for the <code>NextToken</code> parameter in a subsequent pagination request.</p>"
+                    }
+                },
+                "Associations": {
+                    "target": "com.amazonaws.acmpca#AssociationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Summary information about each Amazon Web Services resource associated with the private CA.</p>"
+                    }
+                },
+                "ServiceAffiliation": {
+                    "target": "com.amazonaws.acmpca#ServiceAffiliation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Service-affiliation details for the CA whose associations are listed. Present only when the CA is service-affiliated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.acmpca#ListCertificateAuthorityReplicas": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.acmpca#ListCertificateAuthorityReplicasRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.acmpca#ListCertificateAuthorityReplicasResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArgsException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidArnException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#InvalidNextTokenException"
+                },
+                {
+                    "target": "com.amazonaws.acmpca#ResourceNotFoundException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the <code>NextToken</code> value from the response in a subsequent request.</p>",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Replicas",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.acmpca#ListCertificateAuthorityReplicasRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.acmpca#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of replicas to return on each page. If more replicas exist, the response includes a <code>NextToken</code> value that you can use in a subsequent request to retrieve them.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.acmpca#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>"
+                    }
+                },
+                "CertificateAuthorityArn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.acmpca#ListCertificateAuthorityReplicasResponse": {
+            "type": "structure",
+            "members": {
+                "NextToken": {
+                    "target": "com.amazonaws.acmpca#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the list is truncated, the response includes this value. To retrieve the next page, pass it as the <code>NextToken</code> parameter in a subsequent request.</p>"
+                    }
+                },
+                "Replicas": {
+                    "target": "com.amazonaws.acmpca#Replicas",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Summary information about each replica of the primary CA.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.acmpca#ListPermissions": {
             "type": "operation",
             "input": {
@@ -3923,6 +4623,37 @@
                 "smithy.api#range": {
                     "min": 1,
                     "max": 1000
+                }
+            }
+        },
+        "com.amazonaws.acmpca#MultiRegionConfiguration": {
+            "type": "structure",
+            "members": {
+                "MultiRegionType": {
+                    "target": "com.amazonaws.acmpca#MultiRegionType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the private CA is the primary (<code>PRIMARY</code>) or a replica (<code>REPLICA</code>) of a multi-Region CA.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about the role of a private CA in a multi-Region CA.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#MultiRegionType": {
+            "type": "enum",
+            "members": {
+                "PRIMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRIMARY"
+                    }
+                },
+                "REPLICA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REPLICA"
+                    }
                 }
             }
         },
@@ -4158,6 +4889,9 @@
                     "target": "com.amazonaws.acmpca#InvalidPolicyException"
                 },
                 {
+                    "target": "com.amazonaws.acmpca#InvalidRequestException"
+                },
+                {
                     "target": "com.amazonaws.acmpca#InvalidStateException"
                 },
                 {
@@ -4211,6 +4945,85 @@
                 "smithy.api#documentation": "<p>Defines a <code>PolicyInformation</code> qualifier. Amazon Web Services Private CA supports the <a href=\"https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.4\">certification practice statement (CPS) qualifier</a> defined in RFC 5280. </p>"
             }
         },
+        "com.amazonaws.acmpca#Replica": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.acmpca#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the replica.</p>"
+                    }
+                },
+                "Region": {
+                    "target": "com.amazonaws.acmpca#AwsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services Region of the replica.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.acmpca#CertificateAuthorityStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the replica. Valid values:</p> <ul> <li> <p> <code>CREATING</code> – Amazon Web Services Private CA is creating the replica.</p> </li> <li> <p> <code>ACTIVE</code> – The replica is active.</p> </li> <li> <p> <code>DISABLED</code> – The replica is disabled.</p> </li> <li> <p> <code>FAILED</code> – Amazon Web Services Private CA could not create the replica. For the cause, see <code>FailureReason</code>.</p> </li> </ul>"
+                    }
+                },
+                "FailureReason": {
+                    "target": "com.amazonaws.acmpca#FailureReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason Amazon Web Services Private CA could not create the replica.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains information about a replica of a multi-Region private certificate authority (CA).</p>"
+            }
+        },
+        "com.amazonaws.acmpca#ReplicaFailureReason": {
+            "type": "enum",
+            "members": {
+                "REQUEST_TIMED_OUT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REQUEST_TIMED_OUT"
+                    }
+                },
+                "LIMIT_EXCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LIMIT_EXCEEDED"
+                    }
+                },
+                "INVALID_TAG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_TAG"
+                    }
+                },
+                "CONFLICT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONFLICT"
+                    }
+                },
+                "REQUEST_IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REQUEST_IN_PROGRESS"
+                    }
+                },
+                "OTHER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OTHER"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.acmpca#Replicas": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.acmpca#Replica"
+            }
+        },
         "com.amazonaws.acmpca#RequestAlreadyProcessedException": {
             "type": "structure",
             "members": {
@@ -4244,6 +5057,18 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Your request is already in progress.</p>",
+                "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.acmpca#ResourceInUseException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "com.amazonaws.acmpca#String"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The requested resource can not be deleted or modified because it is currently in use.</p>",
                 "smithy.api#error": "client"
             }
         },
@@ -4500,6 +5325,31 @@
                         "smithy.api#enumValue": "BUCKET_OWNER_FULL_CONTROL"
                     }
                 }
+            }
+        },
+        "com.amazonaws.acmpca#ServiceAffiliation": {
+            "type": "structure",
+            "members": {
+                "ServiceAffiliationCode": {
+                    "target": "com.amazonaws.acmpca#ServiceAffiliationCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A code identifying the Amazon Web Services service that the private CA is affiliated with.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains service-affiliation details, such as the affiliated Amazon Web Services service code, for a service-affiliated private certificate authority (CA). Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it. This field is present only for service-affiliated CAs.</p>"
+            }
+        },
+        "com.amazonaws.acmpca#ServiceAffiliationCode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[A-Z][A-Z0-9_]*$"
             }
         },
         "com.amazonaws.acmpca#SigningAlgorithm": {

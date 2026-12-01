@@ -85,6 +85,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The workload identity details for the AgentCore Gateway resource. Present when the gateway has a workload identity configured.</p>"
                     }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>"
+                    }
                 }
             },
             "traits": {
@@ -150,6 +156,12 @@
                     "target": "com.amazonaws.agentregistrycontrol#WorkloadIdentityDetails",
                     "traits": {
                         "smithy.api#documentation": "<p>The workload identity details for the AgentCore Runtime resource. Present when the runtime has a workload identity configured.</p>"
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent.</p>"
                     }
                 }
             },
@@ -640,7 +652,7 @@
                         "agent-registry:GetRegistryRecord"
                     ]
                 },
-                "smithy.api#documentation": "Associate a registry record with a publisher and assign the record a public identifier under the\npublisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A\nregistry record can have only one publisher association. The new association starts in\nPENDING_APPROVAL until a curator approves or rejects it.\nA ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already\nhas an association, or another registry record already holds the public identifier. To retry\nsafely, repeat the request with the same clientToken; a retry returns the original association.\nIf the publisher has reached its association quota, the request fails with\nServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.",
+                "smithy.api#documentation": "<p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p> </li> <li> <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p> </li> <li> <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p> </li> </ul> <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p> <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p> <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p> <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>",
                 "smithy.api#http": {
                     "code": 201,
                     "method": "POST",
@@ -654,33 +666,33 @@
                 "recordArn": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
                     "traits": {
-                        "smithy.api#documentation": "The Record being associated.",
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
-                        "smithy.api#documentation": "The Publisher to associate the Record with.",
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "subdomain": {
                     "target": "com.amazonaws.agentregistrycontrol#Subdomain",
                     "traits": {
-                        "smithy.api#documentation": "Optional single DNS label placed in front of the publisher domain (e.g. \"agents\" ->\nagents.acme.com). Absent means the Record sits directly on the publisher domain."
+                        "smithy.api#documentation": "<p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>"
                     }
                 },
                 "categories": {
                     "target": "com.amazonaws.agentregistrycontrol#CategoryList",
                     "traits": {
-                        "smithy.api#documentation": "Optional categorization/hierarchy applied to the public identifier."
+                        "smithy.api#documentation": "<p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>"
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.agentregistrycontrol#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Optional client-provided idempotency token. Retries carrying the same token return the\noriginally-created association instead of creating a duplicate.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
@@ -695,36 +707,40 @@
                 "recordArn": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the associated registry record.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publicIdentifier": {
                     "target": "com.amazonaws.agentregistrycontrol#PublicIdentifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisher": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#AssociationStatus",
                     "traits": {
+                        "smithy.api#documentation": "<p>The status of the association. A newly created association is <code>PENDING_APPROVAL</code>. A retry with the original <code>clientToken</code> returns the association's current status, which is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The reason for the association's current status, such as why it is suspended. Present only\nwhen a reason is available."
+                        "smithy.api#documentation": "<p>The reason for the association's current status. Present only when a reason is available.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The new association between the registry record and the publisher, including the record's public\nidentifier. A retry with the original clientToken returns the original association.",
+                "smithy.api#documentation": "<p>The association between the registry record and the publisher, including the record's public identifier. A retry with the original <code>clientToken</code> returns the original association.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -745,7 +761,29 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The curator's decision on a Record's Publisher association."
+                "smithy.api#documentation": "<p>A curator's decision on a publisher association: <code>APPROVED</code> or <code>REJECTED</code>.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#AssociationPublicIdentifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The public identifier of a registry record. Identifiers that the registry assigns have the form <code>urn:air:authority:[category/...]name[:kind]</code>, where <code>authority</code> is the publisher's domain, prefixed by the subdomain if one was specified. The value can be any URN of the form <code>urn:air:host:name[?+r-component][?=q-component][#f-component]</code>, where <code>host</code> is a hostname such as the publisher's domain or a subdomain of it, and <code>name</code> is any name that RFC 8141 allows. <code>urn</code> and <code>air</code> aren't case sensitive.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                },
+                "smithy.api#pattern": "^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\\?\\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#AssociationPublisherArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a publisher.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws(-[^:]+)?:[a-z0-9-]+::[0-9]{12}:[a-zA-Z0-9._/-]+$"
             }
         },
         "com.amazonaws.agentregistrycontrol#AssociationResource": {
@@ -799,7 +837,17 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The Record<->Publisher association's status."
+                "smithy.api#documentation": "<p>The status of an association between a registry record and a publisher:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#AssociationStatusReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The reason for an association's current status.</p>",
+                "smithy.api#length": {
+                    "max": 255
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.agentregistrycontrol#AuthorizationAttemptId": {
@@ -919,7 +967,7 @@
                 "scope": {
                     "target": "com.amazonaws.agentregistrycontrol#AutoDetectionScope",
                     "traits": {
-                        "smithy.api#documentation": "<p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>",
+                        "smithy.api#documentation": "<p>The registry detects resources from this source. Valid values are:</p> <ul> <li> <p> <code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p> </li> <li> <p> <code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -942,6 +990,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "ORGANIZATION"
+                    }
+                },
+                "ACCOUNT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCOUNT"
                     }
                 }
             }
@@ -1082,7 +1136,7 @@
         "com.amazonaws.agentregistrycontrol#Category": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "A single category token applied to a public identifier: lower-case letters, digits, `.`, `_` and `-`.",
+                "smithy.api#documentation": "<p>A category in a registry record's public identifier.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 64
@@ -1096,7 +1150,7 @@
                 "target": "com.amazonaws.agentregistrycontrol#Category"
             },
             "traits": {
-                "smithy.api#documentation": "Ordered categories/hierarchy applied to a public identifier. Bounded to keep identifiers small.",
+                "smithy.api#documentation": "<p>The categories in a registry record's public identifier, in order.</p>",
                 "smithy.api#length": {
                     "min": 0,
                     "max": 8
@@ -1233,7 +1287,7 @@
                         "agent-registry:TagResource"
                     ]
                 },
-                "smithy.api#documentation": "Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the\nresponse includes a domainChallenge. To verify the domain, create a DNS TXT record with the\nchallenge's recordName and recordValue. When the registry finds the record, the publisher becomes\nACTIVE and you can associate registry records with it.\nYour account can have one publisher per domain. Creating a second publisher for the same domain\nfails with ConflictException unless the request repeats the original clientToken, which returns the\nexisting publisher. The request also fails with ConflictException when another account has already\nverified the domain.\nIf your account has reached its Publisher quota, the request fails with\nServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.",
+                "smithy.api#documentation": "<p>Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you complete the <code>domainChallenge</code> in the response.</p> <p>Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with <code>ConflictException</code>, unless the request repeats the original <code>clientToken</code>, which returns the existing publisher. The request also fails with <code>ConflictException</code> if another account has already verified the domain. If your account has reached its publisher quota, the request fails with <code>ServiceQuotaExceededException</code>. You can delete an unused publisher or request a quota increase.</p>",
                 "smithy.api#http": {
                     "code": 201,
                     "method": "POST",
@@ -1247,19 +1301,20 @@
                 "value": {
                     "target": "com.amazonaws.agentregistrycontrol#Identifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The domain that the publisher represents.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "tags": {
                     "target": "com.amazonaws.agentregistrycontrol#TagMap",
                     "traits": {
-                        "smithy.api#documentation": "The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to\n50 tags."
+                        "smithy.api#documentation": "<p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>"
                     }
                 },
                 "clientToken": {
                     "target": "com.amazonaws.agentregistrycontrol#ClientToken",
                     "traits": {
-                        "smithy.api#documentation": "Optional client-provided idempotency token. Retries of the same Create request carrying the\nsame token return the originally-created resource instead of creating a duplicate. Forwarded\nto BelfryGlobalCP. Optional and backward-compatible.",
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>",
                         "smithy.api#idempotencyToken": {}
                     }
                 }
@@ -1274,6 +1329,7 @@
                 "value": {
                     "target": "com.amazonaws.agentregistrycontrol#Identifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The domain that the publisher represents.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -1281,54 +1337,58 @@
                     "target": "com.amazonaws.agentregistrycontrol#IdentifierType",
                     "traits": {
                         "smithy.api#default": "DOMAIN",
-                        "smithy.api#documentation": "The identifier type. `DOMAIN` is the only supported value."
+                        "smithy.api#documentation": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#VerificationStatus",
                     "traits": {
-                        "smithy.api#documentation": "The domain verification status of the publisher:\n\n- `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by\n  `domainChallenge`.\n- `ACTIVE`: The domain is verified. You can associate registry records with the publisher.\n- `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or\n  changed. The publisher returns to `ACTIVE` when the record is found again, and becomes\n  `FAILED` if the record stays missing.\n- `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found\n  in time or another account verified the domain first. Call `ValidatePublisher` to try\n  again.\n- `DELETING`: A delete is in progress.",
+                        "smithy.api#documentation": "<p>The domain verification status of the publisher. A newly created publisher is <code>ACTION_REQUIRED</code>. A retry with the original <code>clientToken</code> returns the publisher's current status.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The reason for the publisher's current status, such as why verification failed. Present\nonly when a reason is available."
+                        "smithy.api#documentation": "<p>The reason for the publisher's current status. Present only when a reason is available.</p>"
                     }
                 },
                 "domainChallenge": {
-                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge"
+                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Domain Name System (DNS) TXT record to create to prove that you control the publisher's domain. While the publisher is <code>ACTION_REQUIRED</code>, create a TXT record with this <code>recordName</code> and <code>recordValue</code>. After the registry finds the record, the publisher becomes <code>ACTIVE</code>. You can then associate registry records with it by calling <code>AssociatePublisher</code>.</p>"
+                    }
                 },
                 "tags": {
                     "target": "com.amazonaws.agentregistrycontrol#TagMap",
                     "traits": {
-                        "smithy.api#documentation": "The tags attached to the publisher."
+                        "smithy.api#documentation": "<p>The tags attached to the publisher.</p>"
                     }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was created.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "updatedAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was last updated.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was last updated.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The new publisher, in ACTION_REQUIRED, with the domainChallenge to publish as a DNS TXT record.\nA retry with the original clientToken returns the existing publisher.",
+                "smithy.api#documentation": "<p>The new publisher, in <code>ACTION_REQUIRED</code>, with the <code>domainChallenge</code> to publish as a DNS TXT record. A retry with the original <code>clientToken</code> returns the existing publisher.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -1451,8 +1511,7 @@
                 "descriptors": {
                     "target": "com.amazonaws.agentregistrycontrol#Descriptors",
                     "traits": {
-                        "smithy.api#documentation": "<p>The typed descriptor content for the registry record</p>",
-                        "smithy.api#required": {}
+                        "smithy.api#documentation": "<p>The typed descriptor content for the registry record</p>"
                     }
                 },
                 "artifact": {
@@ -1589,6 +1648,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>"
                     }
+                },
+                "recordVisibilityConfiguration": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -1630,6 +1695,28 @@
                     "max": 2048
                 },
                 "smithy.api#pattern": "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:.*$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#CurrentRecordVisibilityConfiguration": {
+            "type": "structure",
+            "members": {
+                "document": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration document, as a stringified JSON object.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "revision": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The revision of the configuration. Pass it as <code>revision</code> in a <code>put</code> or <code>delete</code> to apply the change only if the configuration hasn't changed since you read it.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The record visibility configuration in force for a registry.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#CustomClaimValidationType": {
@@ -1741,7 +1828,7 @@
         "com.amazonaws.agentregistrycontrol#CustomMetadataDocument": {
             "type": "document",
             "traits": {
-                "smithy.api#documentation": "Free-form JSON document representing custom metadata on a registry record.\nValues may be strings or booleans (native JSON types). Key/value constraints enforced in service code.",
+                "smithy.api#documentation": "<p>Free-form JSON document representing custom metadata on a registry record. Values can be strings or Booleans.</p>",
                 "smithy.api#sensitive": {}
             }
         },
@@ -1862,7 +1949,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "Delete a publisher. A successful call returns an empty response. You can't delete a publisher\nthat has registry record associations; disassociate every registry record from it first. The\nrequest fails with ConflictException while the publisher has associations or another delete is in\nprogress. Association removals can take a few seconds to be reflected, so a delete that follows a\ndisassociation can briefly fail with ConflictException; retry after a short wait. If the publisher\nARN names your account and the publisher doesn't exist, the request fails with\nResourceNotFoundException.",
+                "smithy.api#documentation": "<p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>",
                 "smithy.api#http": {
                     "code": 204,
                     "method": "DELETE",
@@ -1877,6 +1964,7 @@
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher to delete.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -2043,7 +2131,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "This exception is thrown on a database (or other dependency) error. Modeled as a\nserver error so SDKs retry it (5xx) and it feeds server-error alarming. Marked\n@retryable because it represents a transient downstream failure that is safe to retry\n(matches the forwarder's own retry-on-DependencyException behavior).",
+                "smithy.api#documentation": "<p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>",
                 "smithy.api#error": "server",
                 "smithy.api#httpError": 503,
                 "smithy.api#retryable": {}
@@ -2167,6 +2255,26 @@
                 "smithy.api#documentation": "<p>The typed set of descriptors for a registry record. Exactly one descriptor field is populated based on the record type.</p>"
             }
         },
+        "com.amazonaws.agentregistrycontrol#DevOpsAgentAgentSpaceSourceDetails": {
+            "type": "structure",
+            "members": {
+                "createdAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when you created the agent space in Amazon Web Services DevOps Agent. This differs from the creation time of the registry record.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when you last updated the agent space in Amazon Web Services DevOps Agent. This differs from the last update time of the registry record.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space.</p>"
+            }
+        },
         "com.amazonaws.agentregistrycontrol#DisassociatePublisher": {
             "type": "operation",
             "input": {
@@ -2198,7 +2306,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "Remove a registry record's publisher association and release its public identifier. A successful\ncall returns an empty response. Disassociating a registry record that has no association succeeds.\nIf another account created the association, the request fails with AccessDeniedException.",
+                "smithy.api#documentation": "<p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>",
                 "smithy.api#http": {
                     "code": 204,
                     "method": "DELETE",
@@ -2213,6 +2321,7 @@
                 "recordArn": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -2259,31 +2368,89 @@
                 "recordName": {
                     "target": "com.amazonaws.agentregistrycontrol#ChallengeRecordName",
                     "traits": {
-                        "smithy.api#documentation": "The name of the DNS TXT record to create, such as `_acme-challenge.example.com`.",
+                        "smithy.api#documentation": "<p>The name of the DNS TXT record to create, such as <code>_acme-challenge.example.com</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "recordValue": {
                     "target": "com.amazonaws.agentregistrycontrol#ChallengeRecordValue",
                     "traits": {
-                        "smithy.api#documentation": "The value to publish in the DNS TXT record. A new value is issued each time verification\nrestarts, and earlier values no longer verify the domain.",
+                        "smithy.api#documentation": "<p>The value to publish in the DNS TXT record. A new value is issued each time verification restarts, and earlier values no longer verify the domain.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Server-generated DNS-01 challenge the caller must publish to prove ownership."
+                "smithy.api#documentation": "<p>The Domain Name System (DNS) TXT record that you create to prove that you control a publisher's domain.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#DomainName": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "FQDN per RFC-1035/1123, case-insensitive, at least two labels.",
+                "smithy.api#documentation": "<p>A fully qualified domain name, such as <code>example.com</code>. Domain names aren't case sensitive.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 253
                 },
                 "smithy.api#pattern": "^(?=.{1,253}$)([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#EksClusterArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws(-[^:]+)?:eks:[a-z0-9-]+:[0-9]{12}:cluster/[0-9A-Za-z][A-Za-z0-9_-]{0,99}$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#EksDeploymentSourceDetails": {
+            "type": "structure",
+            "members": {
+                "clusterArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#EksClusterArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Elastic Kubernetes Service (Amazon EKS) cluster that runs the Deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "namespace": {
+                    "target": "com.amazonaws.agentregistrycontrol#KubernetesNamespace",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Kubernetes namespace of the Deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "deploymentName": {
+                    "target": "com.amazonaws.agentregistrycontrol#KubernetesObjectName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Kubernetes Deployment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "serviceAccountName": {
+                    "target": "com.amazonaws.agentregistrycontrol#KubernetesObjectName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Kubernetes service account that the Deployment's pods run as. Absent when the pod template does not set one, in which case the pods run as the namespace's default service account.</p>"
+                    }
+                },
+                "workloadType": {
+                    "target": "com.amazonaws.agentregistrycontrol#KubernetesLabelValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the <code>agent-registry.amazonaws.com/workload-type</code> label on the Deployment. The registry record type is derived from this value.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "workloadIdentityTemplateArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#WorkloadIdentityTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM workload identity template of the Amazon EKS Pod Identity association for the Deployment's service account. Absent when the service account has no association, the association has no template, or its workload identity is disabled.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#EncryptionConfiguration": {
@@ -2378,7 +2545,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "Get a publisher, including its verification status and the DNS challenge for its domain. If the\npublisher ARN names your account and the publisher doesn't exist, the request fails with\nResourceNotFoundException.",
+                "smithy.api#documentation": "<p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "GET",
@@ -2393,6 +2560,7 @@
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher to get.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -2734,6 +2902,36 @@
                         "smithy.api#documentation": "<p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>"
                     }
                 },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"
+                    }
+                },
+                "quarantinedBy": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActorAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID that quarantined the workload.</p>"
+                    }
+                },
+                "quarantinedAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the workload was quarantined.</p>"
+                    }
+                },
+                "quarantineReason": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>"
+                    }
+                },
+                "publisherAssociation": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordPublisherAssociation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>"
+                    }
+                },
                 "artifact": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArtifactDownload",
                     "traits": {
@@ -2845,6 +3043,12 @@
                         "smithy.api#documentation": "<p>The registry's auto-detection properties, including the requested configuration and the current detection status. Present only when auto-detection was configured for the registry.</p>"
                     }
                 },
+                "recordVisibilityConfigurationState": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>"
+                    }
+                },
                 "createdAt": {
                     "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
                     "traits": {
@@ -2950,11 +3154,14 @@
             "type": "union",
             "members": {
                 "domain": {
-                    "target": "com.amazonaws.agentregistrycontrol#DomainName"
+                    "target": "com.amazonaws.agentregistrycontrol#DomainName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The fully qualified domain name of the publisher, such as <code>example.com</code>. The name must have at least two labels and can be up to 253 characters long. Domain names aren't case sensitive.</p>"
+                    }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The identifier value. Discriminated union — exactly one member is set.\nGA supports `domain` only; other identifier types are added as new members\n(backward-compatible) in a later task."
+                "smithy.api#documentation": "<p>Identifies a publisher by one of the supported identifier types. A domain name is the only supported type.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#IdentifierType": {
@@ -2966,6 +3173,9 @@
                         "smithy.api#enumValue": "DOMAIN"
                     }
                 }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#InboundTokenClaimNameType": {
@@ -3023,6 +3233,33 @@
                 "smithy.api#pattern": "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$"
             }
         },
+        "com.amazonaws.agentregistrycontrol#KubernetesLabelValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 63
+                }
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#KubernetesNamespace": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 63
+                }
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#KubernetesObjectName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 253
+                }
+            }
+        },
         "com.amazonaws.agentregistrycontrol#ListPublisherAssociations": {
             "type": "operation",
             "input": {
@@ -3054,7 +3291,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "List the registry record associations your account created. Pass publisherArn to list only the\nassociations for that publisher; omit it to list associations across all publishers. Results are\neventually consistent, so an association you just created or removed can take a few seconds to\nappear in or disappear from the list.",
+                "smithy.api#documentation": "<p>Lists the registry record associations that your account created. Specify <code>publisherArn</code> to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "GET",
@@ -3075,18 +3312,21 @@
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>",
                         "smithy.api#httpQuery": "publisherArn"
                     }
                 },
                 "maxResults": {
                     "target": "com.amazonaws.agentregistrycontrol#MaxResults",
                     "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in a single call.</p>",
                         "smithy.api#httpQuery": "maxResults"
                     }
                 },
                 "nextToken": {
                     "target": "com.amazonaws.agentregistrycontrol#NextToken",
                     "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results. Use the value returned in the previous response.</p>",
                         "smithy.api#httpQuery": "nextToken"
                     }
                 }
@@ -3101,12 +3341,15 @@
                 "items": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherAssociationList",
                     "traits": {
-                        "smithy.api#documentation": "The publisher associations on this page of results.",
+                        "smithy.api#documentation": "<p>The publisher associations on this page of results.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "nextToken": {
-                    "target": "com.amazonaws.agentregistrycontrol#NextToken"
+                    "target": "com.amazonaws.agentregistrycontrol#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token to use to get the next page of results. Absent when there are no more results.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3139,7 +3382,7 @@
                 "aws.iam#iamAction": {
                     "documentation": "Grants permission to list the caller's publishers"
                 },
-                "smithy.api#documentation": "List the publishers your account owns, followed by the ACTIVE publishers shared with your account.",
+                "smithy.api#documentation": "<p>Lists the publishers that your account owns, followed by the <code>ACTIVE</code> publishers that are shared with your account.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "GET",
@@ -3160,12 +3403,14 @@
                 "maxResults": {
                     "target": "com.amazonaws.agentregistrycontrol#MaxResults",
                     "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in a single call.</p>",
                         "smithy.api#httpQuery": "maxResults"
                     }
                 },
                 "nextToken": {
                     "target": "com.amazonaws.agentregistrycontrol#NextToken",
                     "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results. Use the value returned in the previous response.</p>",
                         "smithy.api#httpQuery": "nextToken"
                     }
                 }
@@ -3180,12 +3425,15 @@
                 "items": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherSummaryList",
                     "traits": {
-                        "smithy.api#documentation": "Summaries of the publishers on this page of results.",
+                        "smithy.api#documentation": "<p>Summaries of the publishers on this page of results.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "nextToken": {
-                    "target": "com.amazonaws.agentregistrycontrol#NextToken"
+                    "target": "com.amazonaws.agentregistrycontrol#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token to use to get the next page of results. Absent when there are no more results.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3691,6 +3939,27 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.agentregistrycontrol#PendingRecordVisibilityConfiguration": {
+            "type": "structure",
+            "members": {
+                "change": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationChange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of change.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "document": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration document to apply, as a stringified JSON object. Present only for a <code>PUT</code> change.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A record visibility configuration change that hasn't taken effect yet.</p>"
+            }
+        },
         "com.amazonaws.agentregistrycontrol#PresignedDownloadUrl": {
             "type": "string",
             "traits": {
@@ -3864,12 +4133,12 @@
         "com.amazonaws.agentregistrycontrol#PublicIdentifier": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Server-generated public identifier. This is a URN, NOT an ARN: the public identifier is a\npublic-facing, provider-neutral name (a Record may be hosted outside AWS), so it deliberately\ndoes not use the arn: scheme.\n\nLayout: `urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]`\n  - authority `[<subdomain>.]<domain>` — the publisher FQDN, with the optional subdomain folded\n    in as a leading label (e.g. `agents.acme.com`; without a subdomain, just `acme.com`).\n  - `<namespace>` — the association's category values concatenated with `:` (zero-or-more\n    segments; absent when no categories were supplied).\n  - `<identity>` — the Record name: letters, digits, `.`, `_`, `/` and `-`, as Vestry allows.\n  - `<kind>` — the artifact kind from the Record's `recordType` (ai-catalog issue 59): `MCP` is `mcp`,\n    `AGENT` and `CUSTOM` are `agent`, `SKILL` is `skill`, `WEB_BOT` is `webbot`. Absent for `GATEWAY`\n    and when the association carried no `recordType`. The kind is part of the identifier, so\n    `urn:air:acme.com:x;mcp` and `urn:air:acme.com:x` are two identifiers. Belfry mints `;`; the\n    pattern also admits `#`, `+`, `$` and `@`, so identifiers minted with `#` before the delimiter\n    settled on `;` stay valid until they're re-minted.\nExamples: `urn:air:acme.com:finance-agent` (no subdomain/categories),\n`urn:air:agents.acme.com:financial:money:finance-agent`, `urn:air:acme.com:weather;mcp`.",
+                "smithy.api#documentation": "<p>The public identifier of a registry record. Identifiers that the registry assigns have the form <code>urn:air:authority:[category/...]name[:kind]</code>, where <code>authority</code> is the publisher's domain, prefixed by the subdomain if one was specified. The value can be any URN of the form <code>urn:air:host:name[?+r-component][?=q-component][#f-component]</code>, where <code>host</code> is a hostname such as the publisher's domain or a subdomain of it, and <code>name</code> is any name that RFC 8141 allows. <code>urn</code> and <code>air</code> aren't case sensitive.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 512
                 },
-                "smithy.api#pattern": "^urn:air:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}(:[a-z0-9._-]+)*:[a-zA-Z0-9._/-]+([#;+$@][a-z][a-z0-9-]*)?$"
+                "smithy.api#pattern": "^[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\\?\\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?$"
             }
         },
         "com.amazonaws.agentregistrycontrol#Publisher": {
@@ -3878,6 +4147,7 @@
                 "value": {
                     "target": "com.amazonaws.agentregistrycontrol#Identifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The domain that the publisher represents.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -3885,54 +4155,58 @@
                     "target": "com.amazonaws.agentregistrycontrol#IdentifierType",
                     "traits": {
                         "smithy.api#default": "DOMAIN",
-                        "smithy.api#documentation": "The identifier type. `DOMAIN` is the only supported value."
+                        "smithy.api#documentation": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#VerificationStatus",
                     "traits": {
-                        "smithy.api#documentation": "The domain verification status of the publisher:\n\n- `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by\n  `domainChallenge`.\n- `ACTIVE`: The domain is verified. You can associate registry records with the publisher.\n- `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or\n  changed. The publisher returns to `ACTIVE` when the record is found again, and becomes\n  `FAILED` if the record stays missing.\n- `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found\n  in time or another account verified the domain first. Call `ValidatePublisher` to try\n  again.\n- `DELETING`: A delete is in progress.",
+                        "smithy.api#documentation": "<p>The domain verification status of the publisher:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The reason for the publisher's current status, such as why verification failed. Present\nonly when a reason is available."
+                        "smithy.api#documentation": "<p>The reason for the publisher's current status, such as why verification failed. Present only when a reason is available.</p>"
                     }
                 },
                 "domainChallenge": {
-                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge"
+                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The DNS TXT record to create to verify that you control the publisher's domain.</p>"
+                    }
                 },
                 "tags": {
                     "target": "com.amazonaws.agentregistrycontrol#TagMap",
                     "traits": {
-                        "smithy.api#documentation": "The tags attached to the publisher."
+                        "smithy.api#documentation": "<p>The tags attached to the publisher.</p>"
                     }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was created.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "updatedAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was last updated.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was last updated.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "A publisher, including its verification status and the DNS challenge for its domain.",
+                "smithy.api#documentation": "<p>A publisher, including its verification status and the DNS challenge for its domain.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -3942,36 +4216,40 @@
                 "recordArn": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the associated registry record.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publicIdentifier": {
                     "target": "com.amazonaws.agentregistrycontrol#PublicIdentifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisher": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#AssociationStatus",
                     "traits": {
+                        "smithy.api#documentation": "<p>The status of the association is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The reason for the association's current status, such as why it is suspended. Present only\nwhen a reason is available."
+                        "smithy.api#documentation": "<p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "An association between a registry record and a publisher, including the record's public\nidentifier."
+                "smithy.api#documentation": "<p>An association between a registry record and a publisher, including the public identifier assigned to the registry record.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#PublisherAssociationList": {
@@ -3983,7 +4261,7 @@
         "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "ARN for an Identifier resource. Global (region-less) resource, so the region field is\nempty; the resource segment carries the identifier value, which may contain dots.\n\nNamed `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it\nwithout a rename — which keeps its c2j/SDK model (generated from the un-projected\nsource, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the\ncorrect shape name. GlobalCP renames this to `identifierArn` in its own coral-export\nprojection.",
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a publisher.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 2048
@@ -4034,6 +4312,7 @@
                 "value": {
                     "target": "com.amazonaws.agentregistrycontrol#Identifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The domain that the publisher represents.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -4041,33 +4320,34 @@
                     "target": "com.amazonaws.agentregistrycontrol#IdentifierType",
                     "traits": {
                         "smithy.api#default": "DOMAIN",
-                        "smithy.api#documentation": "The identifier type. `DOMAIN` is the only supported value."
+                        "smithy.api#documentation": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#VerificationStatus",
                     "traits": {
-                        "smithy.api#documentation": "The domain verification status of the publisher: `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`,\n`FAILED`, or `DELETING`. Only an `ACTIVE` publisher accepts new registry record associations.",
+                        "smithy.api#documentation": "<p>The domain verification status of the publisher. Only an <code>ACTIVE</code> publisher accepts new registry record associations. The status is one of the following:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the Domain Name System (DNS) TXT record described by the publisher's <code>domainChallenge</code>, which <code>GetPublisher</code> returns.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>",
                         "smithy.api#required": {}
                     }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was created.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "associationCount": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "The number of registry records associated with the publisher, in any association status.\nOmitted when the count isn't available.",
+                        "smithy.api#documentation": "<p>The number of registry records associated with the publisher, in any association status. Absent when the count isn't available.</p>",
                         "smithy.api#range": {
                             "min": 0
                         }
@@ -4076,7 +4356,7 @@
                 "pendingAssociationApprovalCount": {
                     "target": "smithy.api#Integer",
                     "traits": {
-                        "smithy.api#documentation": "The number of the publisher's associations that are in PENDING_APPROVAL. Omitted when the\ncount isn't available.",
+                        "smithy.api#documentation": "<p>The number of the publisher's associations that are <code>PENDING_APPROVAL</code>. Absent when the count isn't available.</p>",
                         "smithy.api#range": {
                             "min": 0
                         }
@@ -4084,13 +4364,204 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "Lightweight projection for list results."
+                "smithy.api#documentation": "<p>Summary information about a publisher.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#PublisherSummaryList": {
             "type": "list",
             "member": {
                 "target": "com.amazonaws.agentregistrycontrol#PublisherSummary"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineActionReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A reason for quarantining a workload, from 1 to 255 characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineActorAccountId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The 12-digit Amazon Web Services account ID that quarantined the workload.</p>",
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 12
+                },
+                "smithy.api#pattern": "^[0-9]{12}$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkload": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkloadRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkloadResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Quarantines the workload that a registry record describes. The service denies invocations of the workload and stops its active sessions. The operation is asynchronous, so call <code>GetRegistryRecord</code> to check the quarantine status.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/registries/{registryId}/records/{recordId}/quarantine",
+                    "code": 202
+                }
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkloadRequest": {
+            "type": "structure",
+            "members": {
+                "registryId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for quarantining the workload.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.agentregistrycontrol#RegistryResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkloadResponse": {
+            "type": "structure",
+            "members": {
+                "registryArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the registry.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the registry record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the registry record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the record. Because the operation is asynchronous, this is <code>QUARANTINING</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason you provided for the quarantine.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "quarantineRequestedAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when you requested the quarantine.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuarantineStatus": {
+            "type": "enum",
+            "members": {
+                "QUARANTINING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUARANTINING"
+                    }
+                },
+                "QUARANTINED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUARANTINED"
+                    }
+                },
+                "UNQUARANTINING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNQUARANTINING"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The quarantine status of the workload that a registry record describes. Valid values are:</p> <ul> <li> <p> <code>QUARANTINING</code>: The quarantine is in progress. Call <code>GetRegistryRecord</code> until the status is <code>QUARANTINED</code>.</p> </li> <li> <p> <code>QUARANTINED</code>: The service denies invocations of the workload and has stopped its active sessions.</p> </li> <li> <p> <code>UNQUARANTINING</code>: The service is lifting the quarantine. When it finishes, the record no longer has a quarantine status.</p> </li> </ul> <p>A record without a quarantine status is not quarantined.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#QuickAgentSourceDetails": {
+            "type": "structure",
+            "members": {
+                "createdAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when you created the agent in Amazon Quick. This differs from the creation time of the registry record.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when you last updated the agent in Amazon Quick. This differs from the last update time of the registry record.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Quick agent.</p>"
             }
         },
         "com.amazonaws.agentregistrycontrol#RecordIdentifier": {
@@ -4179,6 +4650,123 @@
                 "smithy.api#length": {
                     "max": 10
                 }
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationChange": {
+            "type": "enum",
+            "members": {
+                "PUT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PUT"
+                    }
+                },
+                "DELETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a pending record visibility configuration change. It can be one of the following values:</p> <ul> <li> <p> <code>PUT</code> – Adds a configuration or replaces the whole existing configuration.</p> </li> <li> <p> <code>DELETE</code> – Removes the configuration.</p> </li> </ul>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDelete": {
+            "type": "structure",
+            "members": {
+                "revision": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry. If it doesn't match the configuration in force, the request fails with a <code>ConflictException</code>. <code>NO_CONFIG</code> on a delete fails with a <code>ValidationException</code>. Omit the revision to remove the configuration unconditionally.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Removes a registry's record visibility configuration.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDocument": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A registry's record visibility configuration, as a stringified JSON object. For the configuration language, see Entitlement-based discovery in Amazon Web Services Agent Registry in the Amazon Bedrock AgentCore Developer Guide.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20480
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationPut": {
+            "type": "structure",
+            "members": {
+                "document": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDocument",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration document, as a stringified JSON object.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "revision": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationRevision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry, or <code>NO_CONFIG</code> to put the configuration only if the registry has none. If the precondition isn't met, the request fails with a <code>ConflictException</code>. Omit the revision to put the configuration unconditionally.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Adds a record visibility configuration or replaces the whole existing configuration.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationRevision": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The revision of a record visibility configuration. Pass it back unchanged. As a <code>put</code> precondition, <code>NO_CONFIG</code> means that the registry has no configuration.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^([0-9]+|NO_CONFIG)$"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationState": {
+            "type": "structure",
+            "members": {
+                "current": {
+                    "target": "com.amazonaws.agentregistrycontrol#CurrentRecordVisibilityConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration in force. Absent when the registry has no configuration.</p>"
+                    }
+                },
+                "pending": {
+                    "target": "com.amazonaws.agentregistrycontrol#PendingRecordVisibilityConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The change that hasn't taken effect yet. While the registry is <code>UPDATE_FAILED</code> with this change pending, an <code>UpdateRegistry</code> request without <code>recordVisibilityConfiguration</code> fails with a <code>ConflictException</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A registry's record visibility configuration: the configuration in force and any change that hasn't taken effect yet.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationUpdate": {
+            "type": "union",
+            "members": {
+                "put": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationPut",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Adds a record visibility configuration or replaces the whole existing configuration.</p>"
+                    }
+                },
+                "delete": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationDelete",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Removes the record visibility configuration.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A change to a registry's record visibility configuration. Specify exactly one of the following members:</p> <ul> <li> <p> <code>put</code> – Adds a configuration or replaces the whole existing configuration.</p> </li> <li> <p> <code>delete</code> – Removes the configuration.</p> </li> </ul>"
             }
         },
         "com.amazonaws.agentregistrycontrol#RegistryArn": {
@@ -4590,6 +5178,41 @@
                 "smithy.api#documentation": "<p>The OAuth 2.0 grant type that a credential provider uses to obtain access tokens. <code>CLIENT_CREDENTIALS</code> obtains tokens for the client application itself and is the grant for sources such as MCP server and A2A agent card sources. <code>AUTHORIZATION_CODE</code> obtains tokens with a user's approval and is required for GitHub skill sources. A GitHub user approves access once. Later requests from the same IAM principal for the same registry, host, credential provider, scopes, and custom parameters reuse that approval.</p>"
             }
         },
+        "com.amazonaws.agentregistrycontrol#RegistryRecordPublisherAssociation": {
+            "type": "structure",
+            "members": {
+                "publicIdentifier": {
+                    "target": "com.amazonaws.agentregistrycontrol#AssociationPublicIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "publisherArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#AssociationPublisherArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.agentregistrycontrol#AssociationStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the association.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "statusReason": {
+                    "target": "com.amazonaws.agentregistrycontrol#AssociationStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The association between a registry record and a publisher.</p>"
+            }
+        },
         "com.amazonaws.agentregistrycontrol#RegistryRecordResource": {
             "type": "resource",
             "identifiers": {
@@ -4617,7 +5240,13 @@
             },
             "operations": [
                 {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineRegisteredWorkload"
+                },
+                {
                     "target": "com.amazonaws.agentregistrycontrol#SubmitRegistryRecordForApproval"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkload"
                 },
                 {
                     "target": "com.amazonaws.agentregistrycontrol#UpdateRegistryRecordStatus"
@@ -4794,10 +5423,22 @@
                         "smithy.api#documentation": "<p>The condensed provenance lineage for the registry record. Each entry contains the source relation, source identifier, and source type of an auto-detection lineage entry. Populated for records created by auto-detection.</p>"
                     }
                 },
+                "publisherAssociation": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordPublisherAssociation",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>"
+                    }
+                },
                 "customMetadataSchemaComplianceStatus": {
                     "target": "com.amazonaws.agentregistrycontrol#CustomMetadataSchemaComplianceStatus",
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>"
+                    }
+                },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"
                     }
                 }
             },
@@ -4995,7 +5636,7 @@
         "com.amazonaws.agentregistrycontrol#ResourceArn": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "ARN of a taggable Agent Registry resource.",
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a taggable Agent Registry resource.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 1011
@@ -5035,7 +5676,7 @@
                 "target": "com.amazonaws.agentregistrycontrol#TagValue"
             },
             "traits": {
-                "smithy.api#documentation": "A map of tag keys to tag values returned by read operations (may be empty).",
+                "smithy.api#documentation": "<p>A map of tag keys to tag values returned by read operations. The map can be empty.</p>",
                 "smithy.api#length": {
                     "min": 0,
                     "max": 50
@@ -5259,6 +5900,24 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Bedrock AgentCore Gateway resource. Populated when the source type is <code>AWS::BedrockAgentCore::Gateway</code>.</p>"
                     }
+                },
+                "quickAgent": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuickAgentSourceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is <code>AWS::QuickSight::Agent</code>.</p>"
+                    }
+                },
+                "devopsAgentAgentSpace": {
+                    "target": "com.amazonaws.agentregistrycontrol#DevOpsAgentAgentSpaceSourceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space. Populated when the source type is <code>AWS::DevOpsAgent::AgentSpace</code>.</p>"
+                    }
+                },
+                "eksDeployment": {
+                    "target": "com.amazonaws.agentregistrycontrol#EksDeploymentSourceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is <code>AWS::EKS::Deployment</code>.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5289,6 +5948,24 @@
                     "traits": {
                         "smithy.api#enumValue": "AWS::BedrockAgentCore::Gateway"
                     }
+                },
+                "AWS_QUICK_AGENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS::QuickSight::Agent"
+                    }
+                },
+                "AWS_DEVOPSAGENT_AGENTSPACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS::DevOpsAgent::AgentSpace"
+                    }
+                },
+                "AWS_EKS_DEPLOYMENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS::EKS::Deployment"
+                    }
                 }
             }
         },
@@ -5298,13 +5975,15 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 255
-                }
+                },
+                "smithy.api#pattern": "^[\\P{C}\\t\\r\\n]*$",
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.agentregistrycontrol#Subdomain": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "A single DNS label (RFC-1035): letters, digits, hyphens; no leading/trailing hyphen.",
+                "smithy.api#documentation": "<p>A single DNS label, such as <code>agents</code>, that is added in front of the publisher's domain.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 63
@@ -5456,7 +6135,7 @@
         "com.amazonaws.agentregistrycontrol#TagKey": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Key of a tag.",
+                "smithy.api#documentation": "<p>The key of a tag.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 128
@@ -5470,7 +6149,7 @@
                 "target": "com.amazonaws.agentregistrycontrol#TagKey"
             },
             "traits": {
-                "smithy.api#documentation": "A list of tag keys.",
+                "smithy.api#documentation": "<p>A list of tag keys.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 50
@@ -5562,7 +6241,7 @@
         "com.amazonaws.agentregistrycontrol#TagValue": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "Value of a tag.",
+                "smithy.api#documentation": "<p>The value of a tag.</p>",
                 "smithy.api#length": {
                     "min": 0,
                     "max": 256
@@ -5579,7 +6258,7 @@
                 "target": "com.amazonaws.agentregistrycontrol#TagValue"
             },
             "traits": {
-                "smithy.api#documentation": "A map of tag keys to tag values.",
+                "smithy.api#documentation": "<p>A map of tag keys to tag values.</p>",
                 "smithy.api#length": {
                     "min": 1,
                     "max": 50
@@ -5597,6 +6276,108 @@
                 "smithy.api#documentation": "<p>The request was denied due to request throttling; the caller may retry after a delay.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 429
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkload": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkloadRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkloadResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.agentregistrycontrol#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lifts the quarantine on the workload that a registry record describes. You can call this operation from any registry that has auto-detection enabled and whose auto-detected record comes from the quarantined workload. This operation is asynchronous. Call <code>GetRegistryRecord</code> to confirm that the record no longer has a quarantine status.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/registries/{registryId}/records/{recordId}/unquarantine",
+                    "code": 202
+                }
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkloadRequest": {
+            "type": "structure",
+            "members": {
+                "registryId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.agentregistrycontrol#RegistryResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#UnquarantineRegisteredWorkloadResponse": {
+            "type": "structure",
+            "members": {
+                "registryArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the registry.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordArn": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the registry record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "recordId": {
+                    "target": "com.amazonaws.agentregistrycontrol#RegistryRecordId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the registry record.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the record. Because the operation is asynchronous, this is <code>UNQUARANTINING</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.agentregistrycontrol#UntagResource": {
@@ -5699,7 +6480,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.\nA successful call returns an empty response. Repeating the decision the association already holds\nchanges nothing; the same approvalStatus with a different approvalStatusReason updates the reason.\nIf the caller has no publisher association for the registry record, the request fails with\nAccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state\nthat accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the\nrequest was being applied; read it again before deciding whether to resubmit.",
+                "smithy.api#documentation": "<p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "PATCH",
@@ -5714,6 +6495,7 @@
                 "recordArn": {
                     "target": "com.amazonaws.agentregistrycontrol#RegistryRecordArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -5721,13 +6503,14 @@
                 "approvalStatus": {
                     "target": "com.amazonaws.agentregistrycontrol#AssociationApprovalStatus",
                     "traits": {
+                        "smithy.api#documentation": "<p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "approvalStatusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The curator's reason for the decision; may be empty.",
+                        "smithy.api#documentation": "<p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -6034,6 +6817,30 @@
                         "smithy.api#documentation": "<p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>"
                     }
                 },
+                "quarantineStatus": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>"
+                    }
+                },
+                "quarantinedBy": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActorAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID that quarantined the workload.</p>"
+                    }
+                },
+                "quarantinedAt": {
+                    "target": "com.amazonaws.agentregistrycontrol#DateTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the workload was quarantined.</p>"
+                    }
+                },
+                "quarantineReason": {
+                    "target": "com.amazonaws.agentregistrycontrol#QuarantineActionReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>"
+                    }
+                },
                 "authorizationData": {
                     "target": "com.amazonaws.agentregistrycontrol#AuthorizationData",
                     "traits": {
@@ -6230,6 +7037,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>"
                     }
+                },
+                "recordVisibilityConfiguration": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationUpdate",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>"
+                    }
                 }
             },
             "traits": {
@@ -6308,6 +7121,12 @@
                     "target": "com.amazonaws.agentregistrycontrol#AutoDetection",
                     "traits": {
                         "smithy.api#documentation": "<p>The registry's auto-detection properties, including the requested configuration and the current detection status. Present only when auto-detection was configured for the registry.</p>"
+                    }
+                },
+                "recordVisibilityConfigurationState": {
+                    "target": "com.amazonaws.agentregistrycontrol#RecordVisibilityConfigurationState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The registry's record visibility configuration and any pending change, as this update leaves them. Absent when the registry has no configuration and no pending change.</p>"
                     }
                 },
                 "createdAt": {
@@ -7084,7 +7903,7 @@
                         }
                     }
                 },
-                "smithy.api#documentation": "Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to\nACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record\nwith the new recordValue; the previous value no longer verifies the domain. The request fails with\nConflictException when the publisher is ACTIVE, verification is already in progress\n(ACTION_REQUIRED), or the publisher is being deleted.",
+                "smithy.api#documentation": "<p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>",
                 "smithy.api#http": {
                     "code": 200,
                     "method": "POST",
@@ -7098,6 +7917,7 @@
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher to verify again.</p>",
                         "smithy.api#httpLabel": {},
                         "smithy.api#required": {}
                     }
@@ -7113,6 +7933,7 @@
                 "value": {
                     "target": "com.amazonaws.agentregistrycontrol#Identifier",
                     "traits": {
+                        "smithy.api#documentation": "<p>The domain that the publisher represents.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -7120,54 +7941,58 @@
                     "target": "com.amazonaws.agentregistrycontrol#IdentifierType",
                     "traits": {
                         "smithy.api#default": "DOMAIN",
-                        "smithy.api#documentation": "The identifier type. `DOMAIN` is the only supported value."
+                        "smithy.api#documentation": "<p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>"
                     }
                 },
                 "status": {
                     "target": "com.amazonaws.agentregistrycontrol#VerificationStatus",
                     "traits": {
-                        "smithy.api#documentation": "The domain verification status of the publisher:\n\n- `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by\n  `domainChallenge`.\n- `ACTIVE`: The domain is verified. You can associate registry records with the publisher.\n- `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or\n  changed. The publisher returns to `ACTIVE` when the record is found again, and becomes\n  `FAILED` if the record stays missing.\n- `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found\n  in time or another account verified the domain first. Call `ValidatePublisher` to try\n  again.\n- `DELETING`: A delete is in progress.",
+                        "smithy.api#documentation": "<p>The domain verification status of the publisher. After verification restarts, the status is <code>ACTION_REQUIRED</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "com.amazonaws.agentregistrycontrol#StatusReason",
                     "traits": {
-                        "smithy.api#documentation": "The reason for the publisher's current status, such as why verification failed. Present\nonly when a reason is available."
+                        "smithy.api#documentation": "<p>The reason for the publisher's current status. Present only when a reason is available.</p>"
                     }
                 },
                 "domainChallenge": {
-                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge"
+                    "target": "com.amazonaws.agentregistrycontrol#DomainChallenge",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The new DNS TXT record to create to verify that you control the publisher's domain.</p>"
+                    }
                 },
                 "tags": {
                     "target": "com.amazonaws.agentregistrycontrol#TagMap",
                     "traits": {
-                        "smithy.api#documentation": "The tags attached to the publisher."
+                        "smithy.api#documentation": "<p>The tags attached to the publisher.</p>"
                     }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was created.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was created.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "updatedAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
-                        "smithy.api#documentation": "The date and time that the publisher was last updated.",
+                        "smithy.api#documentation": "<p>The date and time that the publisher was last updated.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "publisherArn": {
                     "target": "com.amazonaws.agentregistrycontrol#PublisherIdentifierArn",
                     "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the publisher.</p>",
                         "smithy.api#required": {}
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "The publisher after verification restarts, in ACTION_REQUIRED with a new domainChallenge.",
+                "smithy.api#documentation": "<p>The publisher after verification restarts, in <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -7301,10 +8126,13 @@
                 "DELETING": {
                     "target": "smithy.api#Unit",
                     "traits": {
-                        "smithy.api#documentation": "A delete is in progress.",
+                        "smithy.api#documentation": "<p>A delete is in progress.</p>",
                         "smithy.api#enumValue": "DELETING"
                     }
                 }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The domain verification status of a publisher:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>"
             }
         },
         "com.amazonaws.agentregistrycontrol#VpcIdentifier": {
@@ -7335,6 +8163,15 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The workload identity details associated with a source resource. Present on the source details of a provenance entry when the upstream resource has a workload identity configured.</p>"
+            }
+        },
+        "com.amazonaws.agentregistrycontrol#WorkloadIdentityTemplateArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                }
             }
         },
         "com.amazonaws.agentregistrycontrol#errorMessage": {
