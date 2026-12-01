@@ -15596,13 +15596,13 @@
                 "iops": {
                     "target": "com.amazonaws.mgn#Iops",
                     "traits": {
-                        "smithy.api#documentation": "<p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>"
+                        "smithy.api#documentation": "<p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>"
                     }
                 },
                 "throughput": {
                     "target": "com.amazonaws.mgn#Throughput",
                     "traits": {
-                        "smithy.api#documentation": "<p>Throughput in MiB/s, for gp3 volumes only.</p>"
+                        "smithy.api#documentation": "<p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>"
                     }
                 },
                 "volumeInitializationRate": {
@@ -19445,6 +19445,14 @@
                     {
                         "name": "standard",
                         "value": "standard"
+                    },
+                    {
+                        "name": "gp3a",
+                        "value": "gp3a"
+                    },
+                    {
+                        "name": "io2a",
+                        "value": "io2a"
                     }
                 ]
             }

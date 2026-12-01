@@ -187,7 +187,7 @@
                     "min": 0,
                     "max": 255
                 },
-                "smithy.api#pattern": "^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]$"
+                "smithy.api#pattern": "^(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$"
             }
         },
         "com.amazonaws.drs#AwsRegion": {
@@ -2983,8 +2983,8 @@
             "type": "string",
             "traits": {
                 "smithy.api#length": {
-                    "min": 10,
-                    "max": 19
+                    "min": 12,
+                    "max": 21
                 },
                 "smithy.api#pattern": "^vol-([0-9a-fA-F]{8}|[0-9a-fA-F]{17})$"
             }
@@ -6931,6 +6931,20 @@
                 }
             }
         },
+        "com.amazonaws.drs#MultiAzEnabledType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "MULTI_AZ_ENABLED_VOLUME",
+                        "name": "MULTI_AZ_ENABLED_VOLUME"
+                    }
+                ],
+                "smithy.api#tags": [
+                    "ebs-maz"
+                ]
+            }
+        },
         "com.amazonaws.drs#NetworkInterface": {
             "type": "structure",
             "members": {
@@ -9280,6 +9294,10 @@
                         "name": "IO1"
                     },
                     {
+                        "value": "IO2",
+                        "name": "IO2"
+                    },
+                    {
                         "value": "SC1",
                         "name": "SC1"
                     },
@@ -10193,6 +10211,15 @@
                     "target": "com.amazonaws.drs#AgentVersion",
                     "traits": {
                         "smithy.api#documentation": "<p>The version of the DRS agent installed on the source server</p>"
+                    }
+                },
+                "multiAzEnabledType": {
+                    "target": "com.amazonaws.drs#MultiAzEnabledType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Multi-AZ is enabled for the source server.</p>",
+                        "smithy.api#tags": [
+                            "ebs-maz"
+                        ]
                     }
                 }
             },

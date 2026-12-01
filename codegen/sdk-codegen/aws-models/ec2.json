@@ -4701,6 +4701,9 @@
                     "target": "com.amazonaws.ec2#ExportVerifiedAccessInstanceClientConfiguration"
                 },
                 {
+                    "target": "com.amazonaws.ec2#FailoverVolumes"
+                },
+                {
                     "target": "com.amazonaws.ec2#GetActiveVpnTunnelStatus"
                 },
                 {
@@ -17166,6 +17169,15 @@
                 }
             }
         },
+        "com.amazonaws.ec2#CatchupProgress": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
         "com.amazonaws.ec2#CertificateArn": {
             "type": "string"
         },
@@ -19912,13 +19924,13 @@
                 "Iops": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS) to provision for the volume copy. \n      Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> \n      volumes. Omit for all other volume types. Full provisioned IOPS performance can be \n      achieved only once the volume copy is fully initialized. </p>\n         <p>Valid ranges:</p>\n         <ul>\n            <li>\n               <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io1: <code>100 - 64,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2: <code>100 - 256,000</code> IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS) to provision for the volume copy. \n      Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for \n      <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be \n      achieved only once the volume copy is fully initialized. </p>\n         <p>Valid ranges:</p>\n         <ul>\n            <li>\n               <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code>\n               </p>\n            </li>\n            <li>\n               <p>io1: <code>100 - 64,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2: <code>100 - 256,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2a: <code>100 - 256,000</code> IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>"
                     }
                 },
                 "Size": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The size of the volume copy, in GiBs. The size must be equal to or greater than the \n      size of the source volume. If not specified, the size defaults to the size of the source \n      volume.</p>\n         <p>Maximum supported sizes:</p>\n         <ul>\n            <li>\n               <p>gp2: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io1: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>io2: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>st1 and sc1: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>standard: <code>1024</code> GiB</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The size of the volume copy, in GiBs. The size must be equal to or greater than the \n      size of the source volume. If not specified, the size defaults to the size of the source \n      volume.</p>\n         <p>Maximum supported sizes:</p>\n         <ul>\n            <li>\n               <p>gp2: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3a: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io1: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>io2: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io2a: <code>65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>st1 and sc1: <code>16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>standard: <code>1024</code> GiB</p>\n            </li>\n         </ul>"
                     }
                 },
                 "VolumeType": {
@@ -19943,13 +19955,13 @@
                 "MultiAttachEnabled": {
                     "target": "com.amazonaws.ec2#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable \n      Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same \n      Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more \n      information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n        Amazon EBS Multi-Attach</a>.</p>"
+                        "smithy.api#documentation": "<p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable \n      Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same \n      Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more \n      information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n        Amazon EBS Multi-Attach</a>.</p>"
                     }
                 },
                 "Throughput": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> \n      volumes only. Omit for all other volume types. Full provisioned throughput performance can be \n      achieved only once the volume copy is fully initialized.</p>\n         <p>Valid Range: <code>125 - 2000</code> MiB/s</p>\n         <p></p>"
+                        "smithy.api#documentation": "<p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> \n      and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be \n      achieved only once the volume copy is fully initialized.</p>\n         <p>Valid Range: <code>125 - 2000</code> MiB/s</p>\n         <p></p>"
                     }
                 },
                 "ClientToken": {
@@ -31285,6 +31297,69 @@
                 "smithy.api#documentation": "<p>Creates an EBS volume that can be attached to an instance in the same Availability Zone.</p>\n         <p>You can create a new empty volume or restore a volume from an EBS snapshot.\n      Any Amazon Web Services Marketplace product codes from the snapshot are propagated to the volume.</p>\n         <p>You can create encrypted volumes. Encrypted volumes must be attached to instances that \n      support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically \n      encrypted. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html\">Amazon EBS encryption</a>\n      in the <i>Amazon EBS User Guide</i>.</p>\n         <p>You can tag your volumes during creation. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html\">Tag your Amazon EC2\n        resources</a> in the <i>Amazon EC2 User Guide</i>.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html\">Create an Amazon EBS volume</a> in the\n        <i>Amazon EBS User Guide</i>.</p>",
                 "smithy.api#examples": [
                     {
+                        "title": "To create a volume that reports TRIM support",
+                        "documentation": "This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.",
+                        "input": {
+                            "AvailabilityZone": "us-east-1a",
+                            "Size": 100,
+                            "VolumeType": "gp3a",
+                            "TrimOnAttach": "enabled"
+                        },
+                        "output": {
+                            "AvailabilityZone": "us-east-1a",
+                            "AvailabilityZoneId": "use1-az1",
+                            "VolumeType": "gp3a",
+                            "VolumeId": "vol-1234567890abcdef0",
+                            "State": "creating",
+                            "Iops": 3000,
+                            "Throughput": 125,
+                            "MultiAttachEnabled": false,
+                            "SnapshotId": "",
+                            "CreateTime": "2026-11-23T18:52:32.724Z",
+                            "Size": 100,
+                            "TrimOnAttach": "enabled"
+                        }
+                    },
+                    {
+                        "title": "To create a Multi-AZ volume",
+                        "documentation": "This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.",
+                        "input": {
+                            "AvailabilityZone": "us-east-1a",
+                            "Size": 100,
+                            "VolumeType": "gp3",
+                            "MultiAvailabilityZoneConfiguration": {
+                                "ConfigurationType": "multi-az-1",
+                                "StandbyAvailabilityZones": [
+                                    {
+                                        "AvailabilityZone": "us-east-1b"
+                                    }
+                                ]
+                            }
+                        },
+                        "output": {
+                            "AvailabilityZone": "us-east-1a",
+                            "AvailabilityZoneId": "use1-az1",
+                            "VolumeType": "gp3",
+                            "VolumeId": "vol-1234567890abcdef0",
+                            "State": "creating",
+                            "Iops": 3000,
+                            "Throughput": 125,
+                            "MultiAttachEnabled": false,
+                            "SnapshotId": "",
+                            "CreateTime": "2026-11-11T18:52:32.724Z",
+                            "Size": 100,
+                            "MultiAvailabilityZoneConfiguration": {
+                                "ConfigurationType": "multi-az-1",
+                                "StandbyAvailabilityZones": [
+                                    {
+                                        "AvailabilityZone": "us-east-1b",
+                                        "AvailabilityZoneId": "use1-az2"
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
                         "title": "To create a new Provisioned IOPS (SSD) volume from a snapshot",
                         "documentation": "This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.",
                         "input": {
@@ -31388,7 +31463,7 @@
                 "AvailabilityZone": {
                     "target": "com.amazonaws.ec2#AvailabilityZoneName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>\n         <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified,\n      but not both.</p>"
+                        "smithy.api#documentation": "<p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>\n         <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified,\n      but not both.</p>"
                     }
                 },
                 "AvailabilityZoneId": {
@@ -31408,7 +31483,7 @@
                 "Iops": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS) to provision for the volume. \n      Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> \n      volumes. Omit for all other volume types. </p>\n         <p>Valid ranges:</p>\n         <ul>\n            <li>\n               <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io1: <code>100 - 64,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2: <code>100 - 256,000</code> IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS) to provision for the volume. \n      Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for \n      <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. </p>\n         <p>Valid ranges:</p>\n         <ul>\n            <li>\n               <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code>\n               </p>\n            </li>\n            <li>\n               <p>io1: <code>100 - 64,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2: <code>100 - 256,000</code> IOPS</p>\n            </li>\n            <li>\n               <p>io2a: <code>100 - 256,000</code> IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>"
                     }
                 },
                 "KmsKeyId": {
@@ -31426,7 +31501,7 @@
                 "Size": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size.\n      If you specify a snapshot, the default is the snapshot size, and you can specify a volume size \n      that is equal to or larger than the snapshot size.</p>\n         <p>Valid sizes:</p>\n         <ul>\n            <li>\n               <p>gp2: <code>1 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3: <code>1 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io1: <code>4 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>io2: <code>4 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>st1 and sc1: <code>125 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>standard: <code>1 - 1024</code> GiB</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size.\n      If you specify a snapshot, the default is the snapshot size, and you can specify a volume size \n      that is equal to or larger than the snapshot size.</p>\n         <p>Valid sizes:</p>\n         <ul>\n            <li>\n               <p>gp2: <code>1 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3: <code>1 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>gp3a: <code>1 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io1: <code>4 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>io2: <code>4 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>io2a: <code>4 - 65,536</code> GiB</p>\n            </li>\n            <li>\n               <p>st1 and sc1: <code>125 - 16,384</code> GiB</p>\n            </li>\n            <li>\n               <p>standard: <code>1 - 1024</code> GiB</p>\n            </li>\n         </ul>"
                     }
                 },
                 "SnapshotId": {
@@ -31438,7 +31513,7 @@
                 "VolumeType": {
                     "target": "com.amazonaws.ec2#VolumeType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The volume type. This parameter can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code>\n               </p>\n            </li>\n            <li>\n               <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code>\n               </p>\n            </li>\n            <li>\n               <p>Throughput Optimized HDD: <code>st1</code>\n               </p>\n            </li>\n            <li>\n               <p>Cold HDD: <code>sc1</code>\n               </p>\n            </li>\n            <li>\n               <p>Magnetic: <code>standard</code>\n               </p>\n            </li>\n         </ul>\n         <important>\n            <p>Throughput Optimized HDD (<code>st1</code>) and Cold HDD (<code>sc1</code>) volumes can't be used as boot volumes.</p>\n         </important>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html\">Amazon EBS volume types</a> in the\n      <i>Amazon EBS User Guide</i>.</p>\n         <p>Default: <code>gp2</code>\n         </p>"
+                        "smithy.api#documentation": "<p>The volume type. This parameter can be one of the following values:</p>\n         <ul>\n            <li>\n               <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code>\n               </p>\n            </li>\n            <li>\n               <p>General Purpose Adaptive SSD: <code>gp3a</code>\n               </p>\n            </li>\n            <li>\n               <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code>\n               </p>\n            </li>\n            <li>\n               <p>Provisioned IOPS Adaptive SSD: <code>io2a</code>\n               </p>\n            </li>\n            <li>\n               <p>Throughput Optimized HDD: <code>st1</code>\n               </p>\n            </li>\n            <li>\n               <p>Cold HDD: <code>sc1</code>\n               </p>\n            </li>\n            <li>\n               <p>Magnetic: <code>standard</code>\n               </p>\n            </li>\n         </ul>\n         <important>\n            <p>Throughput Optimized HDD (<code>st1</code>) and Cold HDD (<code>sc1</code>) volumes can't be used as boot volumes.</p>\n         </important>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html\">Amazon EBS volume types</a> in the\n      <i>Amazon EBS User Guide</i>.</p>\n         <p>Default: <code>gp2</code>\n         </p>"
                     }
                 },
                 "TagSpecifications": {
@@ -31451,13 +31526,13 @@
                 "MultiAttachEnabled": {
                     "target": "com.amazonaws.ec2#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the \n      volume to up to 16 <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is \n    \tsupported with <code>io1</code> and <code>io2</code> volumes only. For more information, \n    \tsee <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n    \t\tAmazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the \n      volume to up to 16 <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is \n    \tsupported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, \n    \tsee <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n    \t\tAmazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>"
                     }
                 },
                 "Throughput": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> \n      volumes only. Omit for all other volume types.</p>\n         <p>Valid Range: <code>125 - 2000</code> MiB/s</p>"
+                        "smithy.api#documentation": "<p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> \n      and <code>gp3a</code> volumes only. Omit for all other volume types.</p>\n         <p>Valid Range: <code>125 - 2000</code> MiB/s</p>"
                     }
                 },
                 "ClientToken": {
@@ -31477,6 +31552,18 @@
                     "target": "com.amazonaws.ec2#OperatorRequest",
                     "traits": {
                         "smithy.api#documentation": "<p>Reserved for internal use.</p>"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone\n      volume, specify the configuration type and the standby Availability Zone.</p>"
+                    }
+                },
+                "TrimOnAttach": {
+                    "target": "com.amazonaws.ec2#TrimOnAttach",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html\">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code>: The volume reports TRIM support to the operating system.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>\n            </li>\n         </ul>"
                     }
                 },
                 "DryRun": {
@@ -46253,7 +46340,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>architecture</code> - The image architecture (<code>i386</code> |\n            <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> |\n            <code>arm64_mac</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates\n          whether the Amazon EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.device-name</code> - The device name specified in the block\n          device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in\n          GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume\n            (<code>io1</code> | <code>io2</code> | <code>gp2</code> | <code>gp3</code> | <code>sc1\n          </code>| <code>st1</code> | <code>standard</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS\n          volume is encrypted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> |\n            <code>uefi</code> | <code>uefi-preferred</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>creation-date</code> - The time when the image was created, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,\n            <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for\n          example, <code>2021-09-29T*</code>, which matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>description</code> - The description of the image (provided during image\n          creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>ena-support</code> - A Boolean that indicates whether enhanced networking with\n          ENA is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be\n          used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>hypervisor</code> - The hypervisor type (<code>ovm</code> |\n          <code>xen</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-allowed</code> - A Boolean that indicates whether the image meets the\n          criteria specified for Allowed AMIs.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-id</code> - The ID of the image.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-creation-time</code> - The creation date of the\n          source AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-id</code> - The ID of the AMI to which the\n          watermark was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-region</code> - The Region where the watermark\n          was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-creation-time</code> - The date and time the\n          watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-key</code> - The watermark identifier, in\n            <code>accountId:watermarkName</code> format (for example,\n            <code>123456789012:approvedAmi</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> |\n            <code>ramdisk</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.supported-instance-type</code> – The instance\n          types that are compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.unsupported-instance-type</code> – The instance\n          types that are not compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>is-public</code> - A Boolean that indicates whether the image is public.</p>\n            </li>\n            <li>\n               <p>\n                  <code>kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>manifest-location</code> - The location of the image manifest.</p>\n            </li>\n            <li>\n               <p>\n                  <code>name</code> - The name of the AMI (provided during image creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-alias</code> - The owner alias (<code>amazon</code> |\n            <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are\n          defined in an Amazon-maintained list. This is not the Amazon Web Services account alias\n          that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend\n          that you use the <b>Owner</b> request parameter instead of this\n          filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>platform</code> - The platform. The only supported value is\n          <code>windows</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code</code> - The product code.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code.type</code> - The type of the product code\n          (<code>marketplace</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>public-ssm-parameter-name</code> - The name of a public Systems Manager\n          parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace\n          under <code>aws/service/</code>. Returns all AMIs that have ever been associated with\n          the parameter, including previous versions.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-name</code> - The device name of the root device volume (for example,\n            <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> |\n            <code>instance-store</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>critical</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon\n          Inspector scan of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>high</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.highest-finding-severity-label</code> - The highest severity among\n          the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values\n          are the following Amazon Inspector severity levels:</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>informational</code> - CVSS score of 0.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>low</code> - CVSS score of 0.1 to 3.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>medium</code> - CVSS score of 4.0 to 6.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>high</code> - CVSS score of 7.0 to 8.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>critical</code> - CVSS score of 9.0 to 10.0.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.informational-fix-available-since</code> - The earliest date and\n          time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which\n          Amazon Inspector reported a fix as available for an <code>informational</code> severity\n          finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>low</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>medium</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-id</code> - The ID of the source AMI from which the AMI was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-region</code> - The Region of the source AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-instance-id</code> - The ID of the instance that the AMI was created from\n          if the AMI was created using CreateImage. This filter is applicable only if the AMI was\n          created using <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html\">CreateImage</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the image (<code>available</code> | <code>pending</code>\n          | <code>failed</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-code</code> - The reason code for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-message</code> - The message for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sriov-net-support</code> - A value of <code>simple</code> indicates that\n          enhanced networking with the Intel 82599 VF interface is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> |\n            <code>hvm</code>).</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>architecture</code> - The image architecture (<code>i386</code> |\n            <code>x86_64</code> | <code>arm64</code> | <code>x86_64_mac</code> |\n            <code>arm64_mac</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.delete-on-termination</code> - A Boolean value that indicates\n          whether the Amazon EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.device-name</code> - The device name specified in the block\n          device mapping (for example, <code>/dev/sdh</code> or <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.snapshot-id</code> - The ID of the snapshot used for the Amazon EBS\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-size</code> - The volume size of the Amazon EBS volume, in\n          GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume\n            (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> | \n            <code>gp3a</code> | <code>sc1\n          </code>| <code>st1</code> | <code>standard</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>block-device-mapping.encrypted</code> - A Boolean that indicates whether the Amazon EBS\n          volume is encrypted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>boot-mode</code> – The boot mode of the image (<code>legacy-bios</code> |\n            <code>uefi</code> | <code>uefi-preferred</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>creation-date</code> - The time when the image was created, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example,\n            <code>2021-09-29T11:04:43.305Z</code>. You can use a wildcard (<code>*</code>), for\n          example, <code>2021-09-29T*</code>, which matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>description</code> - The description of the image (provided during image\n          creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>ena-support</code> - A Boolean that indicates whether enhanced networking with\n          ENA is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>free-tier-eligible</code> - A Boolean that indicates whether this image can be\n          used under the Amazon Web Services Free Tier  (<code>true</code> | <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>hypervisor</code> - The hypervisor type (<code>ovm</code> |\n          <code>xen</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-allowed</code> - A Boolean that indicates whether the image meets the\n          criteria specified for Allowed AMIs.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-id</code> - The ID of the image.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-creation-time</code> - The creation date of the\n          source AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-id</code> - The ID of the AMI to which the\n          watermark was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.source-image-region</code> - The Region where the watermark\n          was originally attached.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-creation-time</code> - The date and time the\n          watermark was attached to the AMI, in the ISO 8601 format in the UTC time zone\n            (<code>\n                     <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>.<i>ssssss</i>+<i>HH</i>:<i>MM</i>\n                  </code>).\n          You can use a wildcard (<code>*</code>), for example, <code>2021-09-29T*</code>, which\n          matches an entire day.</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-watermark.watermark-key</code> - The watermark identifier, in\n            <code>accountId:watermarkName</code> format (for example,\n            <code>123456789012:approvedAmi</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>image-type</code> - The image type (<code>machine</code> | <code>kernel</code> |\n            <code>ramdisk</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.supported-instance-type</code> – The instance\n          types that are compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-type-specification.unsupported-instance-type</code> – The instance\n          types that are not compatible with the AMI, as specified by the AMI owner. Values can be\n          individual instance types (for example, <code>t3.micro</code>) or wildcard patterns that\n          match multiple instance types (for example, <code>t3.*</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>is-public</code> - A Boolean that indicates whether the image is public.</p>\n            </li>\n            <li>\n               <p>\n                  <code>kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>manifest-location</code> - The location of the image manifest.</p>\n            </li>\n            <li>\n               <p>\n                  <code>name</code> - The name of the AMI (provided during image creation).</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-alias</code> - The owner alias (<code>amazon</code> |\n            <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are\n          defined in an Amazon-maintained list. This is not the Amazon Web Services account alias\n          that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend\n          that you use the <b>Owner</b> request parameter instead of this\n          filter.</p>\n            </li>\n            <li>\n               <p>\n                  <code>platform</code> - The platform. The only supported value is\n          <code>windows</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code</code> - The product code.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-code.type</code> - The type of the product code\n          (<code>marketplace</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>public-ssm-parameter-name</code> - The name of a public Systems Manager\n          parameter associated with the AMI. The parameter must be in a trusted Amazon Web Services namespace\n          under <code>aws/service/</code>. Returns all AMIs that have ever been associated with\n          the parameter, including previous versions.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-name</code> - The device name of the root device volume (for example,\n            <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>root-device-type</code> - The type of the root device volume (<code>ebs</code> |\n            <code>instance-store</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>critical</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601\n          format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon\n          Inspector scan of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>high</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.highest-finding-severity-label</code> - The highest severity among\n          the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values\n          are the following Amazon Inspector severity levels:</p>\n               <ul>\n                  <li>\n                     <p>\n                        <code>informational</code> - CVSS score of 0.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>low</code> - CVSS score of 0.1 to 3.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>medium</code> - CVSS score of 4.0 to 6.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>high</code> - CVSS score of 7.0 to 8.9.</p>\n                  </li>\n                  <li>\n                     <p>\n                        <code>critical</code> - CVSS score of 9.0 to 10.0.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.informational-fix-available-since</code> - The earliest date and\n          time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which\n          Amazon Inspector reported a fix as available for an <code>informational</code> severity\n          finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the\n          ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector\n          reported a fix as available for a <code>low</code> severity finding on the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in\n          the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon\n          Inspector reported a fix as available for a <code>medium</code> severity finding on the\n          AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-id</code> - The ID of the source AMI from which the AMI was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-image-region</code> - The Region of the source AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>source-instance-id</code> - The ID of the instance that the AMI was created from\n          if the AMI was created using CreateImage. This filter is applicable only if the AMI was\n          created using <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html\">CreateImage</a>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the image (<code>available</code> | <code>pending</code>\n          | <code>failed</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-code</code> - The reason code for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state-reason-message</code> - The message for the state change.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sriov-net-support</code> - A value of <code>simple</code> indicates that\n          enhanced networking with the Intel 82599 VF interface is enabled.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>virtualization-type</code> - The virtualization type (<code>paravirtual</code> |\n            <code>hvm</code>).</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 }
@@ -56197,7 +56284,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>availability-zone-group</code> - The Availability Zone group.</p>\n            </li>\n            <li>\n               <p>\n                  <code>create-time</code> - The time stamp when the Spot Instance request was\n                    created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>fault-code</code> - The fault code related to the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>fault-message</code> - The fault message related to the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-id</code> - The ID of the instance that fulfilled the\n                    request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch-group</code> - The Spot Instance launch group.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.delete-on-termination</code> - Indicates\n                    whether the EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.device-name</code> - The device name for the\n                    volume in the block device mapping (for example, <code>/dev/sdh</code> or\n                        <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.snapshot-id</code> - The ID of the snapshot\n                    for the EBS volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.volume-size</code> - The size of the EBS\n                    volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume:\n                    <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> \n                    or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput\n                    Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for\n                    Magnetic.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.group-id</code> - The ID of the security group for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.group-name</code> - The name of the security group for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.image-id</code> - The ID of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.instance-type</code> - The type of instance (for example,\n                        <code>m3.medium</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.key-name</code> - The name of the key pair the instance launched\n                    with.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.monitoring-enabled</code> - Whether detailed monitoring is\n                    enabled for the Spot Instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launched-availability-zone</code> - The Availability Zone in which the\n                    request is launched.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launched-availability-zone-id</code> - The ID of the Availability Zone\n                    in which the request is launched.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.addresses.primary</code> - Indicates whether the IP\n                    address is the primary private IP address.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.delete-on-termination</code> - Indicates whether the\n                    network interface is deleted when the instance is terminated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.description</code> - A description of the network\n                    interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.device-index</code> - The index of the device for the\n                    network interface attachment on the instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.group-id</code> - The ID of the security group\n                    associated with the network interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.network-interface-id</code> - The ID of the network\n                    interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.private-ip-address</code> - The primary private IP\n                    address of the network interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.subnet-id</code> - The ID of the subnet for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-description</code> - The product description associated with the\n                    instance (<code>Linux/UNIX</code> | <code>Windows</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>spot-instance-request-id</code> - The Spot Instance request ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>spot-price</code> - The maximum hourly price for any Spot Instance\n                    launched to fulfill the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the Spot Instance request (<code>open</code>\n                    | <code>active</code> | <code>closed</code> | <code>cancelled</code> |\n                        <code>failed</code>). Spot request status information can help you track\n                    your Amazon EC2 Spot Instance requests. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html\">Spot\n                        request status</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status-code</code> - The short code describing the most recent\n                    evaluation of your Spot Instance request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status-message</code> - The message explaining the status of the Spot\n                    Instance request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>type</code> - The type of Spot Instance request (<code>one-time</code> |\n                        <code>persistent</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>valid-from</code> - The start date of the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>valid-until</code> - The end date of the request.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>availability-zone-group</code> - The Availability Zone group.</p>\n            </li>\n            <li>\n               <p>\n                  <code>create-time</code> - The time stamp when the Spot Instance request was\n                    created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>fault-code</code> - The fault code related to the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>fault-message</code> - The fault message related to the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>instance-id</code> - The ID of the instance that fulfilled the\n                    request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch-group</code> - The Spot Instance launch group.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.delete-on-termination</code> - Indicates\n                    whether the EBS volume is deleted on instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.device-name</code> - The device name for the\n                    volume in the block device mapping (for example, <code>/dev/sdh</code> or\n                        <code>xvdh</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.snapshot-id</code> - The ID of the snapshot\n                    for the EBS volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.volume-size</code> - The size of the EBS\n                    volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume:\n                    <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> \n                    for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for \n                    Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput\n                    Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for\n                    Magnetic.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.group-id</code> - The ID of the security group for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.group-name</code> - The name of the security group for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.image-id</code> - The ID of the AMI.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.instance-type</code> - The type of instance (for example,\n                        <code>m3.medium</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.kernel-id</code> - The kernel ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.key-name</code> - The name of the key pair the instance launched\n                    with.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.monitoring-enabled</code> - Whether detailed monitoring is\n                    enabled for the Spot Instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launch.ramdisk-id</code> - The RAM disk ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launched-availability-zone</code> - The Availability Zone in which the\n                    request is launched.</p>\n            </li>\n            <li>\n               <p>\n                  <code>launched-availability-zone-id</code> - The ID of the Availability Zone\n                    in which the request is launched.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.addresses.primary</code> - Indicates whether the IP\n                    address is the primary private IP address.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.delete-on-termination</code> - Indicates whether the\n                    network interface is deleted when the instance is terminated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.description</code> - A description of the network\n                    interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.device-index</code> - The index of the device for the\n                    network interface attachment on the instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.group-id</code> - The ID of the security group\n                    associated with the network interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.network-interface-id</code> - The ID of the network\n                    interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.private-ip-address</code> - The primary private IP\n                    address of the network interface.</p>\n            </li>\n            <li>\n               <p>\n                  <code>network-interface.subnet-id</code> - The ID of the subnet for the\n                    instance.</p>\n            </li>\n            <li>\n               <p>\n                  <code>product-description</code> - The product description associated with the\n                    instance (<code>Linux/UNIX</code> | <code>Windows</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>spot-instance-request-id</code> - The Spot Instance request ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>spot-price</code> - The maximum hourly price for any Spot Instance\n                    launched to fulfill the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>state</code> - The state of the Spot Instance request (<code>open</code>\n                    | <code>active</code> | <code>closed</code> | <code>cancelled</code> |\n                        <code>failed</code>). Spot request status information can help you track\n                    your Amazon EC2 Spot Instance requests. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html\">Spot\n                        request status</a> in the <i>Amazon EC2 User Guide</i>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status-code</code> - The short code describing the most recent\n                    evaluation of your Spot Instance request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status-message</code> - The message explaining the status of the Spot\n                    Instance request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>type</code> - The type of Spot Instance request (<code>one-time</code> |\n                        <code>persistent</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>valid-from</code> - The start date of the request.</p>\n            </li>\n            <li>\n               <p>\n                  <code>valid-until</code> - The end date of the request.</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 }
@@ -60162,6 +60249,82 @@
                 "smithy.api#documentation": "<p>Describes the status of the specified volumes. Volume status provides the result of the\n      checks performed on your volumes to determine events that can impair the performance of your\n      volumes. The performance of a volume can be affected if an issue occurs on the volume's\n      underlying host. If the volume's underlying host experiences a power outage or system issue,\n      after the system is restored, there could be data inconsistencies on the volume. Volume events\n      notify you if this occurs. Volume actions notify you if any action needs to be taken in\n      response to the event.</p>\n         <p>The <code>DescribeVolumeStatus</code> operation provides the following information about\n      the specified volumes:</p>\n         <p>\n            <i>Status</i>: Reflects the current status of the volume. The possible\n      values are <code>ok</code>, <code>impaired</code> , <code>warning</code>, or\n        <code>insufficient-data</code>. If all checks pass, the overall status of the volume is\n        <code>ok</code>. If the check fails, the overall status is <code>impaired</code>. If the\n      status is <code>insufficient-data</code>, then the checks might still be taking place on your\n      volume at the time. We recommend that you retry the request. For more information about volume\n      status, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-status.html\">Monitor the status of your volumes</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>\n            <i>Events</i>: Reflect the cause of a volume status and might require you to\n      take action. For example, if your volume returns an <code>impaired</code> status, then the\n      volume event might be <code>potential-data-inconsistency</code>. This means that your volume\n      has been affected by an issue with the underlying host, has all I/O operations disabled, and\n      might have inconsistent data.</p>\n         <p>\n            <i>Actions</i>: Reflect the actions you might have to take in response to an\n      event. For example, if the status of the volume is <code>impaired</code> and the volume event\n      shows <code>potential-data-inconsistency</code>, then the action shows\n        <code>enable-volume-io</code>. This means that you may want to enable the I/O operations for\n      the volume and then check the volume for data consistency. For more information, see \n      <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/work_volumes_impaired.html\">Work with an \n        impaired EBS volume</a>.</p>\n         <p>Volume status is based on the volume status checks, and does not reflect the volume state.\n      Therefore, volume status does not indicate volumes in the <code>error</code> state (for\n      example, when a volume is incapable of accepting I/O.)</p>\n         <note>\n            <p>The order of the elements in the response, including those within nested\n        structures, might vary. Applications should not assume the elements appear in a\n        particular order.</p>\n         </note>",
                 "smithy.api#examples": [
                     {
+                        "title": "To describe the status of a Multi-AZ volume",
+                        "documentation": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "VolumeStatuses": [
+                                {
+                                    "VolumeStatus": {
+                                        "Status": "ok",
+                                        "Details": [
+                                            {
+                                                "Status": "passed",
+                                                "Name": "io-enabled"
+                                            },
+                                            {
+                                                "Status": "not-applicable",
+                                                "Name": "io-performance"
+                                            }
+                                        ]
+                                    },
+                                    "AvailabilityZone": "us-east-1a",
+                                    "AvailabilityZoneId": "use1-az1",
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "Actions": [],
+                                    "Events": [],
+                                    "MultiAvailabilityZoneStatusDetails": {
+                                        "ReplicationDataState": "in-sync",
+                                        "FailoverReadiness": "ready"
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "title": "To describe the status of a Multi-AZ volume that is catching up",
+                        "documentation": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "VolumeStatuses": [
+                                {
+                                    "VolumeStatus": {
+                                        "Status": "ok",
+                                        "Details": [
+                                            {
+                                                "Status": "passed",
+                                                "Name": "io-enabled"
+                                            },
+                                            {
+                                                "Status": "not-applicable",
+                                                "Name": "io-performance"
+                                            }
+                                        ]
+                                    },
+                                    "AvailabilityZone": "us-east-1a",
+                                    "AvailabilityZoneId": "use1-az1",
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "Actions": [],
+                                    "Events": [],
+                                    "MultiAvailabilityZoneStatusDetails": {
+                                        "ReplicationDataState": "catching-up",
+                                        "FailoverReadiness": "not-ready",
+                                        "CatchupProgress": 40,
+                                        "CatchupTotalBytes": 10737418240
+                                    }
+                                }
+                            ]
+                        }
+                    },
+                    {
                         "title": "To describe the status of a single volume",
                         "documentation": "This example describes the status for the volume ``vol-1234567890abcdef0``.",
                         "input": {
@@ -60302,6 +60465,82 @@
             "traits": {
                 "smithy.api#documentation": "<p>Describes the specified EBS volumes or all of your EBS volumes.</p>\n         <p>If you are describing a long list of volumes, we recommend that you paginate the output to make the list\n      more manageable. For more information, see <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination\">Pagination</a>.</p>\n         <p>For more information about EBS volumes, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes.html\">Amazon EBS volumes</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <important>\n            <p>We strongly recommend using only paginated requests. Unpaginated requests are\n        susceptible to throttling and timeouts.</p>\n         </important>\n         <note>\n            <p>The order of the elements in the response, including those within nested\n        structures, might vary. Applications should not assume the elements appear in a\n        particular order.</p>\n         </note>",
                 "smithy.api#examples": [
+                    {
+                        "title": "To describe the TRIM setting and state of a volume",
+                        "documentation": "This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "Volumes": [
+                                {
+                                    "AvailabilityZone": "us-east-1a",
+                                    "AvailabilityZoneId": "use1-az1",
+                                    "Attachments": [
+                                        {
+                                            "AttachTime": "2026-11-23T19:02:11.000Z",
+                                            "Device": "/dev/sdf",
+                                            "InstanceId": "i-1234567890abcdef0",
+                                            "State": "attached",
+                                            "VolumeId": "vol-1234567890abcdef0",
+                                            "DeleteOnTermination": false,
+                                            "TrimState": "enabled"
+                                        }
+                                    ],
+                                    "Encrypted": false,
+                                    "VolumeType": "gp3a",
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "State": "in-use",
+                                    "Iops": 3000,
+                                    "Throughput": 125,
+                                    "MultiAttachEnabled": false,
+                                    "SnapshotId": "",
+                                    "CreateTime": "2026-11-23T18:52:32.724Z",
+                                    "Size": 100,
+                                    "TrimOnAttach": "enabled"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "title": "To describe a Multi-AZ volume",
+                        "documentation": "This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "Volumes": [
+                                {
+                                    "AvailabilityZone": "us-east-1a",
+                                    "AvailabilityZoneId": "use1-az1",
+                                    "Attachments": [],
+                                    "Encrypted": false,
+                                    "VolumeType": "gp3",
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "State": "available",
+                                    "Iops": 3000,
+                                    "Throughput": 125,
+                                    "MultiAttachEnabled": false,
+                                    "SnapshotId": "",
+                                    "CreateTime": "2026-11-11T18:52:32.724Z",
+                                    "Size": 100,
+                                    "MultiAvailabilityZoneConfiguration": {
+                                        "ConfigurationType": "multi-az-1",
+                                        "StandbyAvailabilityZones": [
+                                            {
+                                                "AvailabilityZone": "us-east-1b",
+                                                "AvailabilityZoneId": "use1-az2"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    },
                     {
                         "title": "To describe all volumes",
                         "documentation": "This example describes all of your volumes in the default region.",
@@ -60468,6 +60707,88 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes the most recent volume modification request for the specified EBS volumes.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html\">\n      Monitor the progress of volume modifications</a> in the <i>Amazon EBS User Guide</i>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To describe a modification of the TRIM setting of a volume",
+                        "documentation": "This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "VolumesModifications": [
+                                {
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "ModificationState": "completed",
+                                    "OriginalSize": 100,
+                                    "TargetSize": 100,
+                                    "OriginalVolumeType": "gp3a",
+                                    "TargetVolumeType": "gp3a",
+                                    "OriginalIops": 3000,
+                                    "TargetIops": 3000,
+                                    "OriginalThroughput": 125,
+                                    "TargetThroughput": 125,
+                                    "OriginalMultiAttachEnabled": false,
+                                    "TargetMultiAttachEnabled": false,
+                                    "OriginalTrimOnAttach": "enabled",
+                                    "TargetTrimOnAttach": "disabled",
+                                    "Progress": 100,
+                                    "StartTime": "2026-11-23T20:15:10.000Z",
+                                    "EndTime": "2026-11-23T20:16:37.000Z"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "title": "To describe a modification of a Multi-AZ volume",
+                        "documentation": "This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+                        "input": {
+                            "VolumeIds": [
+                                "vol-1234567890abcdef0"
+                            ]
+                        },
+                        "output": {
+                            "VolumesModifications": [
+                                {
+                                    "VolumeId": "vol-1234567890abcdef0",
+                                    "ModificationState": "completed",
+                                    "OriginalSize": 100,
+                                    "TargetSize": 100,
+                                    "OriginalVolumeType": "gp3",
+                                    "TargetVolumeType": "gp3",
+                                    "OriginalIops": 3000,
+                                    "TargetIops": 3000,
+                                    "OriginalThroughput": 125,
+                                    "TargetThroughput": 125,
+                                    "OriginalMultiAttachEnabled": false,
+                                    "TargetMultiAttachEnabled": false,
+                                    "OriginalMultiAvailabilityZoneConfiguration": {
+                                        "ConfigurationType": "multi-az-1",
+                                        "StandbyAvailabilityZones": [
+                                            {
+                                                "AvailabilityZone": "us-east-1b",
+                                                "AvailabilityZoneId": "use1-az2"
+                                            }
+                                        ]
+                                    },
+                                    "TargetMultiAvailabilityZoneConfiguration": {
+                                        "ConfigurationType": "multi-az-1",
+                                        "StandbyAvailabilityZones": [
+                                            {
+                                                "AvailabilityZone": "us-east-1c",
+                                                "AvailabilityZoneId": "use1-az4"
+                                            }
+                                        ]
+                                    },
+                                    "Progress": 100,
+                                    "StartTime": "2026-11-11T20:15:10.000Z",
+                                    "EndTime": "2026-11-11T20:42:37.000Z"
+                                }
+                            ]
+                        }
+                    }
+                ],
                 "smithy.api#paginated": {
                     "inputToken": "NextToken",
                     "outputToken": "NextToken",
@@ -60495,7 +60816,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>modification-state</code> - The current modification state (modifying | \n          optimizing | completed | failed).</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-iops</code> - The original IOPS rate of the volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-size</code> - The original size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-volume-type</code> - The original volume type of the volume (standard | \n          io1 | io2 | gp2 | sc1 | st1).</p>\n            </li>\n            <li>\n               <p>\n                  <code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p>\n            </li>\n            <li>\n               <p>\n                  <code>start-time</code> - The modification start time.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-iops</code> - The target IOPS rate of the volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-size</code> - The target size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-volume-type</code> - The target volume type of the volume (standard | \n          io1 | io2 | gp2 | sc1 | st1).</p>\n            </li>\n            <li>\n               <p>\n                  <code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-id</code> - The ID of the volume.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>modification-state</code> - The current modification state (modifying | \n          optimizing | completed | failed).</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-iops</code> - The original IOPS rate of the volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-size</code> - The original size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>original-volume-type</code> - The original volume type of the volume (standard | \n          io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p>\n            </li>\n            <li>\n               <p>\n                  <code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p>\n            </li>\n            <li>\n               <p>\n                  <code>start-time</code> - The modification start time.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-iops</code> - The target IOPS rate of the volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-size</code> - The target size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>target-volume-type</code> - The target volume type of the volume (standard | \n          io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p>\n            </li>\n            <li>\n               <p>\n                  <code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-id</code> - The ID of the volume.</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 },
@@ -60573,7 +60894,7 @@
                 "Filters": {
                     "target": "com.amazonaws.ec2#FilterList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>attachment.attach-time</code> - The time stamp when the attachment\n          initiated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.delete-on-termination</code> - Whether the volume is deleted on\n          instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.device</code> - The device name specified in the block device mapping\n          (for example, <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.instance-id</code> - The ID of the instance the volume is attached\n          to.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.status</code> - The attachment state (<code>attaching</code> |\n            <code>attached</code> | <code>detaching</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone</code> - The Availability Zone in which the volume was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone-id</code> - The ID of the Availability Zone in which the\n          volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>create-time</code> - The time stamp when the volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code>\n          | <code>false</code>)</p>\n            </li>\n            <li>\n               <p>\n                  <code>fast-restored</code> - Indicates whether the volume was created from a \n          snapshot that is enabled for fast snapshot restore (<code>true</code> | \n          <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code>\n    \t\t\t| <code>false</code>)</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.managed</code> - A Boolean that indicates whether this is a managed\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.principal</code> - The principal that manages the volume. Only valid\n          for managed volumes, where <code>managed</code> is <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>size</code> - The size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>snapshot-id</code> - The snapshot from which the volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status</code> - The state of the volume (<code>creating</code> |\n            <code>available</code> | <code>in-use</code> | <code>deleting</code> |\n            <code>deleted</code> | <code>error</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-id</code> - The volume ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | \n          <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The filters.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>attachment.attach-time</code> - The time stamp when the attachment\n          initiated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.delete-on-termination</code> - Whether the volume is deleted on\n          instance termination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.device</code> - The device name specified in the block device mapping\n          (for example, <code>/dev/sda1</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.instance-id</code> - The ID of the instance the volume is attached\n          to.</p>\n            </li>\n            <li>\n               <p>\n                  <code>attachment.status</code> - The attachment state (<code>attaching</code> |\n            <code>attached</code> | <code>detaching</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone</code> - The Availability Zone in which the volume was\n          created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>availability-zone-id</code> - The ID of the Availability Zone in which the\n          volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>create-time</code> - The time stamp when the volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>encrypted</code> - Indicates whether the volume is encrypted (<code>true</code>\n          | <code>false</code>)</p>\n            </li>\n            <li>\n               <p>\n                  <code>fast-restored</code> - Indicates whether the volume was created from a \n          snapshot that is enabled for fast snapshot restore (<code>true</code> | \n          <code>false</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>multi-attach-enabled</code> - Indicates whether the volume is enabled for Multi-Attach (<code>true</code>\n    \t\t\t| <code>false</code>)</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.managed</code> - A Boolean that indicates whether this is a managed\n          volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>operator.principal</code> - The principal that manages the volume. Only valid\n          for managed volumes, where <code>managed</code> is <code>true</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>size</code> - The size of the volume, in GiB.</p>\n            </li>\n            <li>\n               <p>\n                  <code>snapshot-id</code> - The snapshot from which the volume was created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>status</code> - The state of the volume (<code>creating</code> |\n            <code>available</code> | <code>in-use</code> | <code>deleting</code> |\n            <code>deleted</code> | <code>error</code>).</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.\n    For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-id</code> - The volume ID.</p>\n            </li>\n            <li>\n               <p>\n                  <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | \n          <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "Filter"
                     }
                 },
@@ -66216,7 +66537,7 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "aws.protocols#ec2QueryName": "Iops",
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,\n            this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n            volumes, this represents the baseline performance of the volume and the rate at which\n            the volume accumulates I/O credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes\n            is 3,000 IOPS.</p>",
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>\n            volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n            volumes, this represents the baseline performance of the volume and the rate at which\n            the volume accumulates I/O credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes\n            is 3,000 IOPS.</p>",
                         "smithy.api#xmlName": "iops"
                     }
                 },
@@ -66232,7 +66553,7 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "aws.protocols#ec2QueryName": "VolumeSize",
-                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n            size. If you specify a snapshot, the default is the snapshot size. You can specify a\n            volume size that is equal to or larger than the snapshot size.</p>\n         <p>The following are the supported sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n            size. If you specify a snapshot, the default is the snapshot size. You can specify a\n            volume size that is equal to or larger than the snapshot size.</p>\n         <p>The following are the supported sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "volumeSize"
                     }
                 },
@@ -66256,7 +66577,7 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "aws.protocols#ec2QueryName": "Throughput",
-                        "smithy.api#documentation": "<p>The throughput that the volume supports, in MiB/s.</p>\n         <p>This parameter is valid only for <code>gp3</code> volumes.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>",
+                        "smithy.api#documentation": "<p>The throughput that the volume supports, in MiB/s.</p>\n         <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>",
                         "smithy.api#xmlName": "throughput"
                     }
                 },
@@ -66274,6 +66595,14 @@
                         "aws.protocols#ec2QueryName": "AvailabilityZone",
                         "smithy.api#documentation": "<p>The Availability Zone where the EBS volume will be created (for example,\n            <code>us-east-1a</code>).</p>\n         <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> can be specified,\n            but not both. If neither is specified, Amazon EC2 automatically selects an Availability Zone within\n            the Region.</p>\n         <p>This parameter is not supported when using \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html\">CreateFleet</a>, \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html\">CreateImage</a>, \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html\">DescribeImages</a>, \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html\">RequestSpotFleet</a>, \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html\">RequestSpotInstances</a>, and \n            <a href=\"https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html\">RunInstances</a>.</p>",
                         "smithy.api#xmlName": "availabilityZone"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone\n            volume, specify the configuration type and the standby Availability Zone.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
                     }
                 },
                 "Encrypted": {
@@ -66330,7 +66659,7 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "aws.protocols#ec2QueryName": "Iops",
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,\n         this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n         volumes, this represents the baseline performance of the volume and the rate at which\n         the volume accumulates I/O credits for bursting.</p>",
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>\n            volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n         volumes, this represents the baseline performance of the volume and the rate at which\n         the volume accumulates I/O credits for bursting.</p>",
                         "smithy.api#xmlName": "iops"
                     }
                 },
@@ -66372,6 +66701,14 @@
                         "aws.protocols#ec2QueryName": "VolumeType",
                         "smithy.api#documentation": "<p>The volume type. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html\">Amazon EBS volume types</a> in the\n         <i>Amazon EBS User Guide</i>.</p>",
                         "smithy.api#xmlName": "volumeType"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone\n         volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
                     }
                 }
             },
@@ -66609,6 +66946,22 @@
                         "aws.protocols#ec2QueryName": "EbsCardIndex",
                         "smithy.api#documentation": "<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>",
                         "smithy.api#xmlName": "ebsCardIndex"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone\n            volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
+                    }
+                },
+                "TrimState": {
+                    "target": "com.amazonaws.ec2#TrimState",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TrimState",
+                        "smithy.api#documentation": "<p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code>: The volume reports TRIM support to the operating system.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "trimState"
                     }
                 }
             },
@@ -70949,6 +71302,128 @@
                 }
             }
         },
+        "com.amazonaws.ec2#FailoverAvailabilityZone": {
+            "type": "structure",
+            "members": {
+                "AvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZone",
+                        "smithy.api#documentation": "<p>The name of the Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZone"
+                    }
+                },
+                "AvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZoneId",
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZoneId"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an Availability Zone by both its name and ID.</p>"
+            }
+        },
+        "com.amazonaws.ec2#FailoverAvailabilityZoneList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#FailoverAvailabilityZone",
+                "traits": {
+                    "smithy.api#xmlName": "item"
+                }
+            }
+        },
+        "com.amazonaws.ec2#FailoverReadiness": {
+            "type": "enum",
+            "members": {
+                "ready": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ready"
+                    }
+                },
+                "not_ready": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "not-ready"
+                    }
+                },
+                "insufficient_data": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "insufficient-data"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.ec2#FailoverVolumes": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.ec2#FailoverVolumesRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.ec2#FailoverVolumesResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails\n      over all Multi-AZ volumes that are attached to an instance and have their active replica in the\n      instance's Availability Zone. During a failover, EBS promotes the standby replica to the active\n      replica. After the failover, the volume's active and standby Availability Zones are swapped.</p>\n         <p>Specify either a <code>VolumeId</code> or an <code>InstanceId</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>VolumeId</code>: Fails over the specified volume.</p>\n            </li>\n            <li>\n               <p>\n                  <code>InstanceId</code>: Fails over all Multi-AZ volumes that are attached to the\n          instance and have their active replica in the instance's Availability Zone. The following\n          attached volumes are not failed over:</p>\n               <ul>\n                  <li>\n                     <p>Volumes that are not Multi-AZ volumes.</p>\n                  </li>\n                  <li>\n                     <p>Multi-AZ volumes whose standby replica is in the instance's Availability Zone.</p>\n                  </li>\n               </ul>\n               <p>When you specify <code>InstanceId</code>, all of the volumes fail over together, and the\n          failover is crash-consistent across all of the volumes. The failover is atomic: either all\n          of the volumes fail over, or none of them do.</p>\n            </li>\n         </ul>"
+            }
+        },
+        "com.amazonaws.ec2#FailoverVolumesRequest": {
+            "type": "structure",
+            "members": {
+                "VolumeId": {
+                    "target": "com.amazonaws.ec2#VolumeId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active replica must be in\n      the Availability Zone specified by <code>SourceActiveAvailabilityZone</code> or\n      <code>SourceActiveAvailabilityZoneId</code>.</p>\n         <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not\n      both.</p>"
+                    }
+                },
+                "InstanceId": {
+                    "target": "com.amazonaws.ec2#InstanceIdWithVolumeResolver",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the instance. The instance must be in the Availability Zone specified by\n      <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code>.\n      EBS fails over all Multi-AZ volumes that are attached to the instance and have their active\n      replica in the specified Availability Zone.</p>\n         <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not\n      both.</p>"
+                    }
+                },
+                "SourceActiveAvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Availability Zone that the volume's active replica is in, or that the\n      instance is in. For example, <code>us-east-1a</code>.</p>\n         <p>Either <code>SourceActiveAvailabilityZone</code> or\n      <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>"
+                    }
+                },
+                "SourceActiveAvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone that the volume's active replica is in, or that the\n      instance is in. For example, <code>use1-az1</code>.</p>\n         <p>Either <code>SourceActiveAvailabilityZone</code> or\n      <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>"
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, \n   and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. \n   Otherwise, it is <code>UnauthorizedOperation</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.ec2#FailoverVolumesResult": {
+            "type": "structure",
+            "members": {
+                "VolumeFailovers": {
+                    "target": "com.amazonaws.ec2#VolumeFailoverInfoList",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "VolumeFailoverSet",
+                        "smithy.api#documentation": "<p>The failover details for each volume that was failed over, including its volume ID and the\n      Availability Zones that it failed over from and to.</p>",
+                        "smithy.api#xmlName": "volumeFailoverSet"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.ec2#FastLaunchImageIdList": {
             "type": "list",
             "member": {
@@ -71983,13 +72458,13 @@
                 "Iops": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,\n         this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n         volumes, this represents the baseline performance of the volume and the rate at which\n         the volume accumulates I/O credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes\n         is 3,000 IOPS.</p>"
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>\n            volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>\n         volumes, this represents the baseline performance of the volume and the rate at which\n         the volume accumulates I/O credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes\n         is 3,000 IOPS.</p>"
                     }
                 },
                 "Throughput": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The throughput that the volume supports, in MiB/s.</p>\n         <p>This parameter is valid only for <code>gp3</code> volumes.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
+                        "smithy.api#documentation": "<p>The throughput that the volume supports, in MiB/s.</p>\n         <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
                     }
                 },
                 "KmsKeyId": {
@@ -72007,13 +72482,19 @@
                 "VolumeSize": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n         size. If you specify a snapshot, the default is the snapshot size. You can specify a\n         volume size that is equal to or larger than the snapshot size.</p>\n         <p>The following are the supported sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n         size. If you specify a snapshot, the default is the snapshot size. You can specify a\n         volume size that is equal to or larger than the snapshot size.</p>\n         <p>The following are the supported sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>"
                     }
                 },
                 "VolumeType": {
                     "target": "com.amazonaws.ec2#VolumeType",
                     "traits": {
                         "smithy.api#documentation": "<p>The volume type. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html\">Amazon EBS volume types</a> in the\n         <i>Amazon EBS User Guide</i>.</p>"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone\n         volume, specify the configuration type and the standby Availability Zone.</p>"
                     }
                 }
             },
@@ -105709,6 +106190,14 @@
                         "smithy.api#documentation": "<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>",
                         "smithy.api#xmlName": "ebsCardIndex"
                     }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone\n            volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
+                    }
                 }
             },
             "traits": {
@@ -105733,7 +106222,7 @@
                 "Iops": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>,\n            <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that\n            are provisioned for the volume. For <code>gp2</code> volumes, this represents the\n            baseline performance of the volume and the rate at which the volume accumulates I/O\n            credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is supported for <code>io1</code>, <code>io2</code>, and <code>gp3</code> volumes only.</p>"
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>,\n            <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that\n            are provisioned for the volume. For <code>gp2</code> volumes, this represents the\n            baseline performance of the volume and the rate at which the volume accumulates I/O\n            credits for bursting.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on \n<a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">instances \nbuilt on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>\n         <p>This parameter is supported for <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, and <code>gp3a</code> volumes only.</p>"
                     }
                 },
                 "KmsKeyId": {
@@ -105751,7 +106240,7 @@
                 "VolumeSize": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n            size. The following are the supported volumes sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The size of the volume, in GiBs. You must specify either a snapshot ID or a volume\n            size. The following are the supported volumes sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>"
                     }
                 },
                 "VolumeType": {
@@ -105763,7 +106252,7 @@
                 "Throughput": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The throughput to provision for a <code>gp3</code> volume, with a maximum of 2,000\n            MiB/s.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
+                        "smithy.api#documentation": "<p>The throughput to provision for a <code>gp3</code> or <code>gp3a</code> volume, with a maximum of 2,000\n            MiB/s.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
                     }
                 },
                 "VolumeInitializationRate": {
@@ -105776,6 +106265,12 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "smithy.api#documentation": "<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone\n            volume, specify the configuration type and the standby Availability Zone.</p>"
                     }
                 }
             },
@@ -117160,7 +117655,138 @@
                 "target": "com.amazonaws.ec2#ModifyVolumeResult"
             },
             "traits": {
-                "smithy.api#documentation": "<p>You can modify several parameters of an existing EBS volume, including volume size, volume\n      type, and IOPS capacity. If your EBS volume is attached to a current-generation EC2 instance\n      type, you might be able to apply these changes without stopping the instance or detaching the\n      volume from it. For more information about modifying EBS volumes, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html\">Amazon EBS Elastic Volumes</a> \n      in the <i>Amazon EBS User Guide</i>.</p>\n         <p>When you complete a resize operation on your volume, you need to extend the volume's\n      file-system size to take advantage of the new storage capacity. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html\">Extend the file system</a>.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html\">Monitor the progress of volume modifications</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>With previous-generation instance types, resizing an EBS volume might require detaching and\n      reattaching the volume or stopping and restarting the instance.</p>\n         <p>After you initiate a volume modification, you must wait for that modification to reach the \n      <code>completed</code> state before you can initiate another modification for the same volume. \n      You can modify a volume up to four times within a rolling 24-hour period, as long as the volume \n      is in the <code>in-use</code> or <code>available</code> state, and all previous modifications \n      for that volume are <code>completed</code>. If you exceed this limit, you get an error message \n      that indicates when you can perform your next modification.</p>"
+                "smithy.api#documentation": "<p>You can modify several parameters of an existing EBS volume, including volume size, volume\n      type, and IOPS capacity. If your EBS volume is attached to a current-generation EC2 instance\n      type, you might be able to apply these changes without stopping the instance or detaching the\n      volume from it. For more information about modifying EBS volumes, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html\">Amazon EBS Elastic Volumes</a> \n      in the <i>Amazon EBS User Guide</i>.</p>\n         <p>When you complete a resize operation on your volume, you need to extend the volume's\n      file-system size to take advantage of the new storage capacity. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html\">Extend the file system</a>.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html\">Monitor the progress of volume modifications</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>With previous-generation instance types, resizing an EBS volume might require detaching and\n      reattaching the volume or stopping and restarting the instance.</p>\n         <p>After you initiate a volume modification, you must wait for that modification to reach the \n      <code>completed</code> state before you can initiate another modification for the same volume. \n      You can modify a volume up to four times within a rolling 24-hour period, as long as the volume \n      is in the <code>in-use</code> or <code>available</code> state, and all previous modifications \n      for that volume are <code>completed</code>. If you exceed this limit, you get an error message \n      that indicates when you can perform your next modification.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To change the TRIM setting of a volume",
+                        "documentation": "This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.",
+                        "input": {
+                            "VolumeId": "vol-1234567890abcdef0",
+                            "TrimOnAttach": "disabled"
+                        },
+                        "output": {
+                            "VolumeModification": {
+                                "VolumeId": "vol-1234567890abcdef0",
+                                "ModificationState": "modifying",
+                                "OriginalSize": 100,
+                                "TargetSize": 100,
+                                "OriginalVolumeType": "gp3a",
+                                "TargetVolumeType": "gp3a",
+                                "OriginalIops": 3000,
+                                "TargetIops": 3000,
+                                "OriginalThroughput": 125,
+                                "TargetThroughput": 125,
+                                "OriginalMultiAttachEnabled": false,
+                                "TargetMultiAttachEnabled": false,
+                                "OriginalTrimOnAttach": "enabled",
+                                "TargetTrimOnAttach": "disabled",
+                                "Progress": 0,
+                                "StartTime": "2026-11-23T20:15:10.000Z"
+                            }
+                        }
+                    },
+                    {
+                        "title": "To move the standby replica of a Multi-AZ volume to a different Availability Zone",
+                        "documentation": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+                        "input": {
+                            "VolumeId": "vol-1234567890abcdef0",
+                            "MultiAvailabilityZoneConfiguration": {
+                                "StandbyAvailabilityZones": [
+                                    {
+                                        "AvailabilityZone": "us-east-1c"
+                                    }
+                                ]
+                            }
+                        },
+                        "output": {
+                            "VolumeModification": {
+                                "VolumeId": "vol-1234567890abcdef0",
+                                "ModificationState": "modifying",
+                                "OriginalSize": 100,
+                                "TargetSize": 100,
+                                "OriginalVolumeType": "gp3",
+                                "TargetVolumeType": "gp3",
+                                "OriginalIops": 3000,
+                                "TargetIops": 3000,
+                                "OriginalThroughput": 125,
+                                "TargetThroughput": 125,
+                                "OriginalMultiAttachEnabled": false,
+                                "TargetMultiAttachEnabled": false,
+                                "OriginalMultiAvailabilityZoneConfiguration": {
+                                    "ConfigurationType": "multi-az-1",
+                                    "StandbyAvailabilityZones": [
+                                        {
+                                            "AvailabilityZone": "us-east-1b",
+                                            "AvailabilityZoneId": "use1-az2"
+                                        }
+                                    ]
+                                },
+                                "TargetMultiAvailabilityZoneConfiguration": {
+                                    "ConfigurationType": "multi-az-1",
+                                    "StandbyAvailabilityZones": [
+                                        {
+                                            "AvailabilityZone": "us-east-1c",
+                                            "AvailabilityZoneId": "use1-az4"
+                                        }
+                                    ]
+                                },
+                                "Progress": 0,
+                                "StartTime": "2026-11-11T20:15:10.000Z"
+                            }
+                        }
+                    },
+                    {
+                        "title": "To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone",
+                        "documentation": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.",
+                        "input": {
+                            "VolumeId": "vol-1234567890abcdef0",
+                            "MultiAvailabilityZoneConfiguration": {
+                                "ForceDetachStandby": true,
+                                "StandbyAvailabilityZones": [
+                                    {
+                                        "AvailabilityZoneId": "use1-az4"
+                                    }
+                                ]
+                            }
+                        },
+                        "output": {
+                            "VolumeModification": {
+                                "VolumeId": "vol-1234567890abcdef0",
+                                "ModificationState": "modifying",
+                                "OriginalSize": 100,
+                                "TargetSize": 100,
+                                "OriginalVolumeType": "gp3",
+                                "TargetVolumeType": "gp3",
+                                "OriginalIops": 3000,
+                                "TargetIops": 3000,
+                                "OriginalThroughput": 125,
+                                "TargetThroughput": 125,
+                                "OriginalMultiAttachEnabled": false,
+                                "TargetMultiAttachEnabled": false,
+                                "OriginalMultiAvailabilityZoneConfiguration": {
+                                    "ConfigurationType": "multi-az-1",
+                                    "StandbyAvailabilityZones": [
+                                        {
+                                            "AvailabilityZone": "us-east-1b",
+                                            "AvailabilityZoneId": "use1-az2"
+                                        }
+                                    ]
+                                },
+                                "TargetMultiAvailabilityZoneConfiguration": {
+                                    "ConfigurationType": "multi-az-1",
+                                    "StandbyAvailabilityZones": [
+                                        {
+                                            "AvailabilityZone": "us-east-1c",
+                                            "AvailabilityZoneId": "use1-az4"
+                                        }
+                                    ]
+                                },
+                                "Progress": 0,
+                                "StartTime": "2026-11-11T20:15:10.000Z"
+                            }
+                        }
+                    }
+                ]
             }
         },
         "com.amazonaws.ec2#ModifyVolumeAttribute": {
@@ -117239,7 +117865,7 @@
                 "Size": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The target size of the volume, in GiB. The target volume size must be greater than or\n      equal to the existing size of the volume.</p>\n         <p>The following are the supported volumes sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>\n         <p>Default: The existing size is retained.</p>"
+                        "smithy.api#documentation": "<p>The target size of the volume, in GiB. The target volume size must be greater than or\n      equal to the existing size of the volume.</p>\n         <p>The following are the supported volumes sizes for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp2</code>: 1 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 4 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 4 - 65,536 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p>\n            </li>\n            <li>\n               <p>\n                  <code>standard</code>: 1 - 1024 GiB</p>\n            </li>\n         </ul>\n         <p>Default: The existing size is retained.</p>"
                     }
                 },
                 "VolumeType": {
@@ -117251,19 +117877,31 @@
                 "Iops": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>\n         <p>Default: The existing value is retained if you keep the same volume type. If you change\n      the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>"
+                        "smithy.api#documentation": "<p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>\n         <p>The following are the supported values for each volume type:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>gp3</code>: 3,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>gp3a</code>: 1,000 - 80,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io1</code>: 100 - 64,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2</code>: 100 - 256,000 IOPS</p>\n            </li>\n            <li>\n               <p>\n                  <code>io2a</code>: 100 - 256,000 IOPS</p>\n            </li>\n         </ul>\n         <note>\n            <p>\n               <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\nInstances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 \nIOPS.</p>\n         </note>\n         <p>Default: The existing value is retained if you keep the same volume type. If you change\n      the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>"
                     }
                 },
                 "Throughput": {
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
-                        "smithy.api#documentation": "<p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. \n      The maximum value is 2,000.</p>\n         <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>.\n      Otherwise, the default value is 125.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
+                        "smithy.api#documentation": "<p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. \n      The maximum value is 2,000.</p>\n         <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>.\n      Otherwise, the default value is 125.</p>\n         <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>"
                     }
                 },
                 "MultiAttachEnabled": {
                     "target": "com.amazonaws.ec2#Boolean",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the \n\t  volume to up to 16 <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\n\t\t\tNitro-based instances</a> in the same Availability Zone. This parameter is \n\t\tsupported with <code>io1</code> and <code>io2</code> volumes only. For more information, see \n\t  <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n\t\t\tAmazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the \n\t  volume to up to 16 <a href=\"https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html\">\n\t\t\tNitro-based instances</a> in the same Availability Zone. This parameter is \n\t\tsupported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see \n\t  <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html\">\n\t\t\tAmazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a\n      different Availability Zone, specify the new standby Availability Zone in\n      <code>StandbyAvailabilityZones</code>.</p>"
+                    }
+                },
+                "TrimOnAttach": {
+                    "target": "com.amazonaws.ec2#TrimOnAttach",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html\">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code>: The volume reports TRIM support to the operating system.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -119064,6 +119702,129 @@
                 }
             }
         },
+        "com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails": {
+            "type": "structure",
+            "members": {
+                "ReplicationDataState": {
+                    "target": "com.amazonaws.ec2#ReplicationDataState",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "ReplicationDataState",
+                        "smithy.api#documentation": "<p>The state of data replication between the active and standby replicas of the volume.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>in-sync</code>: The standby replica maintains the same data as the active\n          replica.</p>\n            </li>\n            <li>\n               <p>\n                  <code>catching-up</code>: Replication has resumed and is catching up on data that was written\n          to the active replica while the volume was out-of-sync.</p>\n            </li>\n            <li>\n               <p>\n                  <code>out-of-sync</code>: Replication has stopped and the volume was\n          out-of-sync.</p>\n            </li>\n            <li>\n               <p>\n                  <code>insufficient-data</code>: There is not enough data to determine the replication data state.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "replicationDataState"
+                    }
+                },
+                "FailoverReadiness": {
+                    "target": "com.amazonaws.ec2#FailoverReadiness",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "FailoverReadiness",
+                        "smithy.api#documentation": "<p>The readiness of the volume to fail over to its standby Availability Zone. Failover readiness\n      reflects both the health of the standby Availability Zone infrastructure and the data replication\n      state. This value is based on the most recent metric view and might not reflect the real-time state.\n      If you need to fail over, call <code>FailoverVolumes</code>, which performs a real-time readiness\n      check.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ready</code>: The volume can fail over to its standby Availability Zone.</p>\n            </li>\n            <li>\n               <p>\n                  <code>not-ready</code>: The volume cannot fail over at this time.</p>\n            </li>\n            <li>\n               <p>\n                  <code>insufficient-data</code>: There is not enough data to determine failover readiness.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "failoverReadiness"
+                    }
+                },
+                "CatchupProgress": {
+                    "target": "com.amazonaws.ec2#CatchupProgress",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "CatchupProgress",
+                        "smithy.api#documentation": "<p>When <code>replicationDataState</code> is <code>catching-up</code>, the data that was written to\n      the active replica while the volume was out-of-sync is being replicated to the\n      standby replica. This value is the percentage of that data that has been replicated, from 0 to\n      100.</p>",
+                        "smithy.api#xmlName": "catchupProgress"
+                    }
+                },
+                "CatchupTotalBytes": {
+                    "target": "com.amazonaws.ec2#Long",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "CatchupTotalBytes",
+                        "smithy.api#documentation": "<p>When <code>replicationDataState</code> is <code>catching-up</code>, the total number of bytes that\n      were written to the active replica while the volume was out-of-sync and must be\n      replicated to the standby replica. This value does not change during the catch-up. Use\n      <code>catchupProgress</code> to monitor how much has been replicated.</p>",
+                        "smithy.api#xmlName": "catchupTotalBytes"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status information related to a Multi-Availability Zone volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration": {
+            "type": "structure",
+            "members": {
+                "ConfigurationType": {
+                    "target": "com.amazonaws.ec2#MultiAzConfigurationType",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "ConfigurationType",
+                        "smithy.api#documentation": "<p>The type of Multi-Availability Zone configuration for the volume.</p>\n         <p>Valid values: <code>multi-az-1</code>. For this configuration, the volume is synchronously\n      replicated to a standby replica in a second Availability Zone.</p>",
+                        "smithy.api#xmlName": "configurationType"
+                    }
+                },
+                "StandbyAvailabilityZones": {
+                    "target": "com.amazonaws.ec2#StandbyVolumeAvailabilityZoneList",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "StandbyAvailabilityZone",
+                        "smithy.api#documentation": "<p>The standby Availability Zone of the Multi-Availability Zone volume.</p>",
+                        "smithy.api#xmlName": "standbyAvailabilityZoneSet"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of a volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationModifyRequest": {
+            "type": "structure",
+            "members": {
+                "ConfigurationType": {
+                    "target": "com.amazonaws.ec2#MultiAzConfigurationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of Multi-Availability Zone configuration for the volume. To change the standby\n      Availability Zone, you do not need to specify this parameter, only\n      <code>StandbyAvailabilityZones</code>.</p>\n         <p>Valid values: <code>multi-az-1</code>\n         </p>"
+                    }
+                },
+                "ForceDetachStandby": {
+                    "target": "com.amazonaws.ec2#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to force-detach the volume from any instance in the current standby Availability\n      Zone as part of relocating the standby replica. Before EBS can relocate the standby replica, the\n      volume must be detached from the current standby Availability Zone. Set this parameter to\n      <code>true</code> to have EBS detach it for you instead of detaching it yourself first. If the volume\n      is attached and you do not set this parameter, the request fails. Setting it to <code>true</code> is\n      highly recommended when the standby Availability Zone is unavailable, because a normal detach might\n      not complete.</p>"
+                    }
+                },
+                "StandbyAvailabilityZones": {
+                    "target": "com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Availability Zone to move the standby replica to. You must specify exactly one.</p>",
+                        "smithy.api#xmlName": "StandbyAvailabilityZone"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Multi-Availability Zone configuration to apply when modifying a volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfigurationRequest": {
+            "type": "structure",
+            "members": {
+                "ConfigurationType": {
+                    "target": "com.amazonaws.ec2#MultiAzConfigurationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of Multi-Availability Zone configuration for the volume.</p>\n         <p>Valid values: <code>multi-az-1</code>. For this configuration, the volume is synchronously\n      replicated to a standby replica in a second Availability Zone.</p>"
+                    }
+                },
+                "StandbyAvailabilityZones": {
+                    "target": "com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly\n      one.</p>",
+                        "smithy.api#xmlName": "StandbyAvailabilityZone"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Multi-Availability Zone configuration to apply to a volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#MultiAzConfigurationType": {
+            "type": "enum",
+            "members": {
+                "MULTI_AZ_1": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "multi-az-1"
+                    }
+                }
+            }
+        },
         "com.amazonaws.ec2#MulticastSupportValue": {
             "type": "enum",
             "members": {
@@ -120122,7 +120883,7 @@
                     "target": "com.amazonaws.ec2#FirewallOnboardingStatus",
                     "traits": {
                         "aws.protocols#ec2QueryName": "FirewallOnboardingStatus",
-                        "smithy.api#documentation": "<p>The status of the firewall for the VPC. Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>active</code>: The firewall inspects traffic for the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The status of the firewall for the VPC. Possible values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>active</code>: The firewall inspects traffic for the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabling</code>: AWS is removing the firewall from the VPC.</p>\n            </li>\n            <li>\n               <p>\n                  <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>\n            </li>\n         </ul>",
                         "smithy.api#xmlName": "firewallOnboardingStatus"
                     }
                 },
@@ -128627,6 +129388,35 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "launch-before-terminate"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.ec2#ReplicationDataState": {
+            "type": "enum",
+            "members": {
+                "in_sync": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "in-sync"
+                    }
+                },
+                "out_of_sync": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "out-of-sync"
+                    }
+                },
+                "catching_up": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "catching-up"
+                    }
+                },
+                "insufficient_data": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "insufficient-data"
                     }
                 }
             }
@@ -142060,6 +142850,68 @@
                 }
             }
         },
+        "com.amazonaws.ec2#StandbyVolumeAvailabilityZone": {
+            "type": "structure",
+            "members": {
+                "AvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZone",
+                        "smithy.api#documentation": "<p>The name of the standby Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZone"
+                    }
+                },
+                "AvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZoneId",
+                        "smithy.api#documentation": "<p>The ID of the standby Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZoneId"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A standby Availability Zone of a Multi-Availability Zone volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#StandbyVolumeAvailabilityZoneList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#StandbyVolumeAvailabilityZone",
+                "traits": {
+                    "smithy.api#xmlName": "item"
+                }
+            }
+        },
+        "com.amazonaws.ec2#StandbyVolumeAvailabilityZoneRequest": {
+            "type": "structure",
+            "members": {
+                "AvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the standby Availability Zone. For example, <code>us-east-1a</code>.</p>\n         <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not\n      both.</p>"
+                    }
+                },
+                "AvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the standby Availability Zone. For example, <code>use1-az1</code>.</p>\n         <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not\n      both.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A standby Availability Zone for a Multi-Availability Zone volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#StandbyVolumeAvailabilityZonesRequestList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#StandbyVolumeAvailabilityZoneRequest",
+                "traits": {
+                    "smithy.api#xmlName": "StandbyAvailabilityZone"
+                }
+            }
+        },
         "com.amazonaws.ec2#StartDeclarativePoliciesReport": {
             "type": "operation",
             "input": {
@@ -143638,6 +144490,12 @@
                     }
                 }
             }
+        },
+        "com.amazonaws.ec2#SupplementaryAvailabilityZoneId": {
+            "type": "string"
+        },
+        "com.amazonaws.ec2#SupplementaryAvailabilityZoneName": {
+            "type": "string"
         },
         "com.amazonaws.ec2#SupportabilityInstanceTypeList": {
             "type": "list",
@@ -149388,6 +150246,40 @@
                 }
             }
         },
+        "com.amazonaws.ec2#TrimOnAttach": {
+            "type": "enum",
+            "members": {
+                "enabled": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "enabled"
+                    }
+                },
+                "disabled": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.ec2#TrimState": {
+            "type": "enum",
+            "members": {
+                "enabled": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "enabled"
+                    }
+                },
+                "disabled": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "disabled"
+                    }
+                }
+            }
+        },
         "com.amazonaws.ec2#TrunkInterfaceAssociation": {
             "type": "structure",
             "members": {
@@ -154657,7 +155549,7 @@
                     "target": "com.amazonaws.ec2#Integer",
                     "traits": {
                         "aws.protocols#ec2QueryName": "Iops",
-                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents \n      the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline \n      performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>",
+                        "smithy.api#documentation": "<p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents \n      the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline \n      performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>",
                         "smithy.api#xmlName": "iops"
                     }
                 },
@@ -154739,6 +155631,22 @@
                         "aws.protocols#ec2QueryName": "OwnerId",
                         "smithy.api#documentation": "<p>The ID of the Amazon Web Services account that owns the volume.</p>",
                         "smithy.api#xmlName": "ownerId"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone\n      volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
+                    }
+                },
+                "TrimOnAttach": {
+                    "target": "com.amazonaws.ec2#TrimOnAttach",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TrimOnAttach",
+                        "smithy.api#documentation": "<p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href=\"https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html\">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code>: The volume reports TRIM support to the operating system.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "trimOnAttach"
                     }
                 },
                 "VolumeId": {
@@ -154851,6 +155759,30 @@
                         "aws.protocols#ec2QueryName": "EbsCardIndex",
                         "smithy.api#documentation": "<p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>",
                         "smithy.api#xmlName": "ebsCardIndex"
+                    }
+                },
+                "AvailabilityZone": {
+                    "target": "com.amazonaws.ec2#String",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZone",
+                        "smithy.api#documentation": "<p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare\n      this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the\n      standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether\n      the instance is in the active or the standby Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZone"
+                    }
+                },
+                "AvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#String",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "AvailabilityZoneId",
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare\n      this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the\n      standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine\n      whether the instance is in the active or the standby Availability Zone.</p>",
+                        "smithy.api#xmlName": "availabilityZoneId"
+                    }
+                },
+                "TrimState": {
+                    "target": "com.amazonaws.ec2#TrimState",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TrimState",
+                        "smithy.api#documentation": "<p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>enabled</code>: The volume reports TRIM support to the operating system.</p>\n            </li>\n            <li>\n               <p>\n                  <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>\n            </li>\n         </ul>",
+                        "smithy.api#xmlName": "trimState"
                     }
                 },
                 "VolumeId": {
@@ -154975,6 +155907,85 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Describes an EBS volume.</p>"
+            }
+        },
+        "com.amazonaws.ec2#VolumeFailoverInfo": {
+            "type": "structure",
+            "members": {
+                "VolumeId": {
+                    "target": "com.amazonaws.ec2#VolumeId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "VolumeId",
+                        "smithy.api#documentation": "<p>The ID of the volume.</p>",
+                        "smithy.api#xmlName": "volumeId"
+                    }
+                },
+                "SourceActiveAvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "SourceActiveAvailabilityZone",
+                        "smithy.api#documentation": "<p>The name of the Availability Zone that was active before the failover.</p>",
+                        "smithy.api#xmlName": "sourceActiveAvailabilityZone"
+                    }
+                },
+                "SourceActiveAvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "SourceActiveAvailabilityZoneId",
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone that was active before the failover.</p>",
+                        "smithy.api#xmlName": "sourceActiveAvailabilityZoneId"
+                    }
+                },
+                "SourceStandbyAvailabilityZones": {
+                    "target": "com.amazonaws.ec2#FailoverAvailabilityZoneList",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "SourceStandbyAvailabilityZoneSet",
+                        "smithy.api#documentation": "<p>The Availability Zone that was standby before the failover. Each entry includes the\n      Availability Zone name and ID.</p>",
+                        "smithy.api#xmlName": "sourceStandbyAvailabilityZoneSet"
+                    }
+                },
+                "TargetActiveAvailabilityZone": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneName",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TargetActiveAvailabilityZone",
+                        "smithy.api#documentation": "<p>The name of the Availability Zone that will become active after the failover.</p>",
+                        "smithy.api#xmlName": "targetActiveAvailabilityZone"
+                    }
+                },
+                "TargetActiveAvailabilityZoneId": {
+                    "target": "com.amazonaws.ec2#SupplementaryAvailabilityZoneId",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TargetActiveAvailabilityZoneId",
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone that will become active after the failover.</p>",
+                        "smithy.api#xmlName": "targetActiveAvailabilityZoneId"
+                    }
+                },
+                "TargetStandbyAvailabilityZones": {
+                    "target": "com.amazonaws.ec2#FailoverAvailabilityZoneList",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TargetStandbyAvailabilityZoneSet",
+                        "smithy.api#documentation": "<p>The Availability Zone that will become standby after the failover. Each entry includes the\n      Availability Zone name and ID.</p>",
+                        "smithy.api#xmlName": "targetStandbyAvailabilityZoneSet"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a single volume that was failed over, including its active and standby\n      Availability Zones before and after the failover.</p>"
+            }
+        },
+        "com.amazonaws.ec2#VolumeFailoverInfoList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.ec2#VolumeFailoverInfo",
+                "traits": {
+                    "smithy.api#xmlName": "item"
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 64
+                }
             }
         },
         "com.amazonaws.ec2#VolumeId": {
@@ -155138,6 +156149,38 @@
                         "aws.protocols#ec2QueryName": "Operator",
                         "smithy.api#documentation": "<p>The service provider that manages the resource.</p>",
                         "smithy.api#xmlName": "operator"
+                    }
+                },
+                "OriginalMultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "OriginalMultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume before the modification.</p>",
+                        "smithy.api#xmlName": "originalMultiAvailabilityZoneConfiguration"
+                    }
+                },
+                "TargetMultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TargetMultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration that the volume is being modified to.</p>",
+                        "smithy.api#xmlName": "targetMultiAvailabilityZoneConfiguration"
+                    }
+                },
+                "TargetTrimOnAttach": {
+                    "target": "com.amazonaws.ec2#TrimOnAttach",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "TargetTrimOnAttach",
+                        "smithy.api#documentation": "<p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>",
+                        "smithy.api#xmlName": "targetTrimOnAttach"
+                    }
+                },
+                "OriginalTrimOnAttach": {
+                    "target": "com.amazonaws.ec2#TrimOnAttach",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "OriginalTrimOnAttach",
+                        "smithy.api#documentation": "<p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>",
+                        "smithy.api#xmlName": "originalTrimOnAttach"
                     }
                 }
             },
@@ -155304,6 +156347,14 @@
                         "aws.protocols#ec2QueryName": "RecycleBinExitTime",
                         "smithy.api#documentation": "<p>The date and time when the volume is to be permanently deleted from the Recycle Bin.</p>",
                         "smithy.api#xmlName": "recycleBinExitTime"
+                    }
+                },
+                "MultiAvailabilityZoneConfiguration": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneVolumeConfiguration",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneConfiguration",
+                        "smithy.api#documentation": "<p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin.\n      Returned only for Multi-Availability Zone volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneConfiguration"
                     }
                 }
             },
@@ -155676,6 +156727,14 @@
                         "smithy.api#documentation": "<p>The service provider that manages the resource.</p>",
                         "smithy.api#xmlName": "operator"
                     }
+                },
+                "MultiAvailabilityZoneStatusDetails": {
+                    "target": "com.amazonaws.ec2#MultiAvailabilityZoneStatusDetails",
+                    "traits": {
+                        "aws.protocols#ec2QueryName": "MultiAvailabilityZoneStatusDetails",
+                        "smithy.api#documentation": "<p>The status information related to the Multi-Availability Zone volume. Returned only for\n      Multi-Availability Zone volumes.</p>",
+                        "smithy.api#xmlName": "multiAvailabilityZoneStatusDetails"
+                    }
                 }
             },
             "traits": {
@@ -155757,6 +156816,18 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "gp3"
+                    }
+                },
+                "gp3a": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "gp3a"
+                    }
+                },
+                "io2a": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "io2a"
                     }
                 }
             }

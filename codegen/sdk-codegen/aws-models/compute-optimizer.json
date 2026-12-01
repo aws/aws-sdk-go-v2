@@ -2160,6 +2160,12 @@
                     "traits": {
                         "smithy.api#enumValue": "VolumeThroughputExceeded"
                     }
+                },
+                "VOLUME_CONSUMED_BYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VolumeConsumedBytes"
+                    }
                 }
             }
         },
@@ -2227,7 +2233,7 @@
                 "name": {
                     "target": "com.amazonaws.computeoptimizer#EBSMetricName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the utilization metric.</p>\n         <p>The following utilization metrics are available:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>VolumeReadOpsPerSecond</code> - The completed read operations per second\n                    from the volume in a specified period of time.</p>\n               <p>Unit: Count</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeWriteOpsPerSecond</code> - The completed write operations per\n                    second to the volume in a specified period of time.</p>\n               <p>Unit: Count</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeReadBytesPerSecond</code> - The bytes read per second from the\n                    volume in a specified period of time.</p>\n               <p>Unit: Bytes</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeWriteBytesPerSecond</code> - The bytes written to the volume in a\n                    specified period of time.</p>\n               <p>Unit: Bytes</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeIOPSExceeded</code> - Indicates whether the volume's\n                    provisioned IOPS performance was exceeded in a specified period of time.\n                    A value of <code>1</code> means the provisioned IOPS were exceeded; a value of\n                    <code>0</code> means they were not.</p>\n               <p>Unit: None</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeThroughputExceeded</code> - Indicates whether the volume's\n                    provisioned throughput performance was exceeded in a specified period of\n                    time. A value of <code>1</code> means the provisioned throughput was exceeded;\n                    a value of <code>0</code> means it was not.</p>\n               <p>Unit: None</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The name of the utilization metric.</p>\n         <p>The following utilization metrics are available:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>VolumeReadOpsPerSecond</code> - The completed read operations per second\n                    from the volume in a specified period of time.</p>\n               <p>Unit: Count</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeWriteOpsPerSecond</code> - The completed write operations per\n                    second to the volume in a specified period of time.</p>\n               <p>Unit: Count</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeReadBytesPerSecond</code> - The bytes read per second from the\n                    volume in a specified period of time.</p>\n               <p>Unit: Bytes</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeWriteBytesPerSecond</code> - The bytes written to the volume in a\n                    specified period of time.</p>\n               <p>Unit: Bytes</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeIOPSExceeded</code> - Indicates whether the volume's\n                    provisioned IOPS performance was exceeded in a specified period of time.\n                    A value of <code>1</code> means the provisioned IOPS were exceeded; a value of\n                    <code>0</code> means they were not.</p>\n               <p>Unit: None</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeThroughputExceeded</code> - Indicates whether the volume's\n                    provisioned throughput performance was exceeded in a specified period of\n                    time. A value of <code>1</code> means the provisioned throughput was exceeded;\n                    a value of <code>0</code> means it was not.</p>\n               <p>Unit: None</p>\n            </li>\n            <li>\n               <p>\n                  <code>VolumeConsumedBytes</code> - The peak bytes consumed on the volume in\n                    a specified period of time.</p>\n               <p>Unit: Bytes</p>\n            </li>\n         </ul>"
                     }
                 },
                 "statistic": {
@@ -4675,6 +4681,12 @@
                     "traits": {
                         "smithy.api#enumValue": "Tags"
                     }
+                },
+                "UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UtilizationMetricsVolumeConsumedBytesMaximum"
+                    }
                 }
             }
         },
@@ -6187,6 +6199,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "EffectiveRecommendationPreferencesLookBackPeriod"
+                    }
+                },
+                "UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UtilizationMetricsVolumeConsumedBytesMaximum"
                     }
                 }
             }
@@ -8410,6 +8428,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "CurrConnections"
+                    }
+                },
+                "VOLUME_CONSUMED_BYTES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VolumeConsumedBytes"
                     }
                 }
             }
@@ -13015,7 +13039,7 @@
                 "volumeType": {
                     "target": "com.amazonaws.computeoptimizer#VolumeType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The volume type.</p>\n         <p>The volume types can be the following:</p>\n         <ul>\n            <li>\n               <p>General Purpose SSD <code>gp2</code> and <code>gp3</code>\n               </p>\n            </li>\n            <li>\n               <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>, and <code>io2 Block Express</code>\n               </p>\n            </li>\n            <li>\n               <p>Throughput Optimized HDD <code>st1</code>\n               </p>\n            </li>\n            <li>\n               <p>Cold HDD <code>sc1</code>\n               </p>\n            </li>\n            <li>\n               <p>Magnetic volumes <code>standard</code>\n               </p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The volume type.</p>\n         <p>The volume types can be the following:</p>\n         <ul>\n            <li>\n               <p>General Purpose SSD <code>gp2</code>, <code>gp3</code>, and <code>gp3a</code>\n               </p>\n            </li>\n            <li>\n               <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>, <code>io2 Block Express</code>, and <code>io2a</code>\n               </p>\n            </li>\n            <li>\n               <p>Throughput Optimized HDD <code>st1</code>\n               </p>\n            </li>\n            <li>\n               <p>Cold HDD <code>sc1</code>\n               </p>\n            </li>\n            <li>\n               <p>Magnetic volumes <code>standard</code>\n               </p>\n            </li>\n         </ul>"
                     }
                 },
                 "volumeSize": {
@@ -13088,7 +13112,7 @@
                 "finding": {
                     "target": "com.amazonaws.computeoptimizer#EBSFinding",
                     "traits": {
-                        "smithy.api#documentation": "<p>The finding classification of the volume.</p>\n         <p>Findings for volumes include:</p>\n         <ul>\n            <li>\n               <p>\n                  <b>\n                     <code>NotOptimized</code>\n                  </b>—A volume is\n                    considered not optimized when Compute Optimizer identifies a recommendation\n                    that can provide better performance for your workload.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>Optimized</code>\n                  </b>—An volume is\n                    considered optimized when Compute Optimizer determines that the volume is\n                    correctly provisioned to run your workload based on the chosen volume type. For\n                    optimized resources, Compute Optimizer might recommend a new generation volume\n                    type.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The finding classification of the volume.</p>\n         <p>Findings for volumes include:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>NotOptimized</code> - A volume is considered not optimized when\n                    Compute Optimizer identifies a recommendation that can provide better\n                    performance or cost for your workload. If the top recommendation for a volume is\n                    <code>gp3a</code> or <code>io2a</code>, the finding is\n                    <code>NotOptimized</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <b>\n                     <code>Optimized</code>\n                  </b>—An volume is\n                    considered optimized when Compute Optimizer determines that the volume is\n                    correctly provisioned to run your workload based on the chosen volume type. For\n                    optimized resources, Compute Optimizer might recommend a new generation volume\n                    type.</p>\n            </li>\n         </ul>"
                     }
                 },
                 "utilizationMetrics": {

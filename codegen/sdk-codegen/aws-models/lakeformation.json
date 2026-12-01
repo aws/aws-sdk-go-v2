@@ -37,6 +37,9 @@
                     "target": "com.amazonaws.lakeformation#AddLFTagsToResource"
                 },
                 {
+                    "target": "com.amazonaws.lakeformation#AnalyzeAccess"
+                },
+                {
                     "target": "com.amazonaws.lakeformation#AssumeDecoratedRoleWithSAML"
                 },
                 {
@@ -1373,6 +1376,91 @@
                 }
             }
         },
+        "com.amazonaws.lakeformation#AccessContribution": {
+            "type": "structure",
+            "members": {
+                "Principal": {
+                    "target": "com.amazonaws.lakeformation#DataLakePrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that the permission was granted to.</p>"
+                    }
+                },
+                "Resource": {
+                    "target": "com.amazonaws.lakeformation#Resource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource that the permission was granted on.</p>"
+                    }
+                },
+                "Actions": {
+                    "target": "com.amazonaws.lakeformation#PermissionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The permissions that contributed to the principal's access.</p>"
+                    }
+                },
+                "IssuingSource": {
+                    "target": "com.amazonaws.lakeformation#ValueString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the permission applies to the principal, for example <code>Explicitly Granted</code> or <code>Data Lake Administrator</code>.</p>"
+                    }
+                },
+                "Condition": {
+                    "target": "com.amazonaws.lakeformation#Condition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The condition of the permission.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A permission that contributed to a principal's access.</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#AccessContributionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#AccessContribution"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of <code>AccessContribution</code> structures.</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#AccessDecision": {
+            "type": "structure",
+            "members": {
+                "Principal": {
+                    "target": "com.amazonaws.lakeformation#DataLakePrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal.</p>"
+                    }
+                },
+                "AuthorizedActions": {
+                    "target": "com.amazonaws.lakeformation#PermissionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The actions the principal is authorized to perform on the resource.</p>"
+                    }
+                },
+                "SelectActionDetails": {
+                    "target": "com.amazonaws.lakeformation#SelectActionDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the principal's <code>SELECT</code> access on the table.</p>"
+                    }
+                },
+                "ContributingGrants": {
+                    "target": "com.amazonaws.lakeformation#AccessContributionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The permissions that contributed to the principal's access.</p>"
+                    }
+                },
+                "ContributingRLSPolicies": {
+                    "target": "com.amazonaws.lakeformation#RLSContributionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The row-level security policies that filter the principal's rows.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A principal's effective access on a resource.</p>"
+            }
+        },
         "com.amazonaws.lakeformation#AccessDeniedException": {
             "type": "structure",
             "members": {
@@ -1544,6 +1632,110 @@
                 "smithy.api#error": "client"
             }
         },
+        "com.amazonaws.lakeformation#AnalyzeAccess": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.lakeformation#AnalyzeAccessRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.lakeformation#AnalyzeAccessResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.lakeformation#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#EntityNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#FederationSourceException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#FederationSourceRetryableException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#GlueEncryptionException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#InternalServiceException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#InvalidInputException"
+                },
+                {
+                    "target": "com.amazonaws.lakeformation#OperationTimeoutException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/AnalyzeAccess",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#AnalyzeAccessGroupList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#ValueString"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list that contains the ARN of one IAM role.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#AnalyzeAccessRequest": {
+            "type": "structure",
+            "members": {
+                "Principal": {
+                    "target": "com.amazonaws.lakeformation#DataLakePrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal whose access to analyze.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Groups": {
+                    "target": "com.amazonaws.lakeformation#AnalyzeAccessGroupList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported.</p>"
+                    }
+                },
+                "ContextAttributes": {
+                    "target": "com.amazonaws.lakeformation#ContextAttributesList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes.</p>"
+                    }
+                },
+                "Resource": {
+                    "target": "com.amazonaws.lakeformation#Resource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource on which to analyze access.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.lakeformation#AnalyzeAccessResponse": {
+            "type": "structure",
+            "members": {
+                "AccessDecision": {
+                    "target": "com.amazonaws.lakeformation#AccessDecision",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal's access on the resource.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.lakeformation#AnyResource": {
             "type": "structure",
             "members": {
@@ -1572,6 +1764,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "TABLE"
+                    }
+                },
+                "ALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL"
                     }
                 }
             }
@@ -2106,6 +2304,35 @@
                 "smithy.api#documentation": "<p>A structure for the catalog object.</p>"
             }
         },
+        "com.amazonaws.lakeformation#CellFilter": {
+            "type": "structure",
+            "members": {
+                "ColumnName": {
+                    "target": "com.amazonaws.lakeformation#NameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the column.</p>"
+                    }
+                },
+                "RowFilterExpression": {
+                    "target": "com.amazonaws.lakeformation#PredicateString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter expression for the column.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A row filter that applies to a column.</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#CellFilters": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#CellFilter"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of <code>CellFilter</code> structures.</p>"
+            }
+        },
         "com.amazonaws.lakeformation#Column": {
             "type": "structure",
             "members": {
@@ -2371,6 +2598,80 @@
             "traits": {
                 "smithy.api#documentation": "<p>Multiple resources exist with the same Amazon S3 location</p>",
                 "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.lakeformation#ContextAttribute": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.lakeformation#ContextAttributeKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The key of the attribute.</p>"
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.lakeformation#ContextAttributeValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the attribute.</p>"
+                    }
+                },
+                "ProviderType": {
+                    "target": "com.amazonaws.lakeformation#ContextAttributeProviderType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source of the attribute: <code>IAM</code> for IAM principal tags or <code>IDP</code> for identity provider claims.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An attribute used to analyze a principal's access.</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#ContextAttributeKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#ContextAttributeProviderType": {
+            "type": "enum",
+            "members": {
+                "IAM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IAM"
+                    }
+                },
+                "IDP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IDP"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#ContextAttributeValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#ContextAttributesList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#ContextAttribute"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of <code>ContextAttribute</code> structures.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                }
             }
         },
         "com.amazonaws.lakeformation#ContextKey": {
@@ -3129,6 +3430,12 @@
                     "target": "com.amazonaws.lakeformation#AuthorizedSessionTagValueList",
                     "traits": {
                         "smithy.api#documentation": "<p>Lake Formation relies on a privileged process secured by Amazon EMR or the third party integrator to tag the user's role while assuming it. Lake Formation will publish the acceptable key-value pair, for example key = \"LakeFormationTrustedCaller\" and value = \"TRUE\" and the third party integrator must properly tag the temporary security credentials that will be used to call Lake Formation's administrative APIs.</p>"
+                    }
+                },
+                "IdpSettings": {
+                    "target": "com.amazonaws.lakeformation#IdpSettings",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>\n         <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>"
                     }
                 }
             },
@@ -4278,6 +4585,89 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Configuration for enabling external data filtering for third-party applications to\n         access data managed by Lake Formation .</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#FederationSourceErrorCode": {
+            "type": "enum",
+            "members": {
+                "AccessDeniedException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AccessDeniedException"
+                    }
+                },
+                "ThrottlingException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ThrottlingException"
+                    }
+                },
+                "InvalidInputException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InvalidInputException"
+                    }
+                },
+                "InvalidResponseException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InvalidResponseException"
+                    }
+                },
+                "EntityNotFoundException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EntityNotFoundException"
+                    }
+                },
+                "OperationNotSupportedException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OperationNotSupportedException"
+                    }
+                },
+                "InternalServiceException": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "InternalServiceException"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#FederationSourceException": {
+            "type": "structure",
+            "members": {
+                "FederationSourceErrorCode": {
+                    "target": "com.amazonaws.lakeformation#FederationSourceErrorCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error code that the federation source returned, such as <code>AccessDeniedException</code> or <code>ThrottlingException</code>.</p>"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.lakeformation#MessageString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message describing the problem.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.</p>",
+                "smithy.api#error": "client"
+            }
+        },
+        "com.amazonaws.lakeformation#FederationSourceRetryableException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.lakeformation#MessageString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error message that the federation source returned, which describes why the request failed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The federation source failed. This failure might be temporary. Retry the request.</p>",
+                "smithy.api#error": "client"
             }
         },
         "com.amazonaws.lakeformation#FieldNameString": {
@@ -6068,6 +6458,39 @@
         },
         "com.amazonaws.lakeformation#IdentityString": {
             "type": "string"
+        },
+        "com.amazonaws.lakeformation#IdpScopeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#DataLakePrincipal"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>This list identifies the trusted external accounts for <code>IdpSettings.Scope</code>.\n      See <code>Scope</code> for supported entry types and restrictions.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.lakeformation#IdpSettings": {
+            "type": "structure",
+            "members": {
+                "Scope": {
+                    "target": "com.amazonaws.lakeformation#IdpScopeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Use this list to identify trusted external accounts whose IAM roles carry a propagated identity. This trust applies when sessions use permissions that your account issues. Omit a scope entry for IAM roles in your own account.</p>\n         <p>You can include up to 100 unique entries. Each <code>DataLakePrincipalIdentifier</code> must contain one of the following:</p>\n         <ul>\n            <li>\n               <p>An Amazon Web Services account ID - Identifies a single account.</p>\n            </li>\n            <li>\n               <p>An organization ARN - Identifies the accounts in an organization.</p>\n            </li>\n            <li>\n               <p>An organizational unit (OU) ARN - Identifies the accounts in an OU.</p>\n            </li>\n         </ul>\n         <p>For new organization or OU entries, specify your own organization or one of its OUs.</p>\n         <p>To replace the stored scope, supply a list in <code>PutDataLakeSettings</code>. To preserve the stored scope, omit <code>Scope</code>. To clear the scope, supply an empty list.</p>"
+                    }
+                },
+                "UseIAMRoleGrants": {
+                    "target": "com.amazonaws.lakeformation#NullableBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether Lake Formation includes IAM role permissions when authorizing a session\n      with a propagated identity. This setting applies to permissions that your account grants\n      to the session's IAM role.</p>\n         <p>You can specify the following values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>true</code> (default) - Lake Formation combines applicable permissions for the session's IAM role\n          with permissions applicable to the propagated identity.</p>\n            </li>\n            <li>\n               <p>\n                  <code>false</code> - Lake Formation excludes the IAM role permissions and continues\n          to evaluate permissions applicable to the propagated identity.</p>\n            </li>\n         </ul>\n         <p>Lake Formation uses the setting of the account that issues each grant.\n      If a producer account grants permissions directly to a consumer account's IAM role,\n      Lake Formation uses the producer's setting. If the consumer account re-grants permissions\n      to that IAM role, Lake Formation uses the consumer's setting.</p>\n         <p>To keep the stored value, omit <code>UseIAMRoleGrants</code> from your\n      <code>PutDataLakeSettings</code> request. Lake Formation preserves <code>Scope</code>\n      unless you also supply that field.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>This structure contains settings for a session with a propagated identity from an external IdP. It includes <code>Scope</code> and <code>UseIAMRoleGrants</code>.</p>\n         <p>You can update the fields independently with <code>PutDataLakeSettings</code>. If you omit a field, Lake Formation preserves its stored value.</p>\n         <p>If you have not stored IdP settings, <code>GetDataLakeSettings</code> omits <code>IdpSettings</code>. Lake Formation uses an empty <code>Scope</code> and <code>true</code> for <code>UseIAMRoleGrants</code> as defaults.</p>"
+            }
         },
         "com.amazonaws.lakeformation#InternalServiceException": {
             "type": "structure",
@@ -7949,6 +8372,53 @@
         "com.amazonaws.lakeformation#RAMResourceShareArn": {
             "type": "string"
         },
+        "com.amazonaws.lakeformation#RLSContribution": {
+            "type": "structure",
+            "members": {
+                "Principal": {
+                    "target": "com.amazonaws.lakeformation#DataLakePrincipal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The principal that the policy is attached to.</p>"
+                    }
+                },
+                "Resource": {
+                    "target": "com.amazonaws.lakeformation#Resource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resource that the policy is attached to.</p>"
+                    }
+                },
+                "PolicyName": {
+                    "target": "com.amazonaws.lakeformation#ValueString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the row-level security policy.</p>"
+                    }
+                },
+                "IssuingSource": {
+                    "target": "com.amazonaws.lakeformation#ValueString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the policy applies to the principal, for example <code>Explicitly Attached</code>.</p>"
+                    }
+                },
+                "Condition": {
+                    "target": "com.amazonaws.lakeformation#Condition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The condition of the attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A row-level security policy attached to a principal.</p>"
+            }
+        },
+        "com.amazonaws.lakeformation#RLSContributionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.lakeformation#RLSContribution"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of <code>RLSContribution</code> structures.</p>"
+            }
+        },
         "com.amazonaws.lakeformation#RLSPolicy": {
             "type": "structure",
             "members": {
@@ -8886,6 +9356,32 @@
         },
         "com.amazonaws.lakeformation#SecretAccessKeyString": {
             "type": "string"
+        },
+        "com.amazonaws.lakeformation#SelectActionDetails": {
+            "type": "structure",
+            "members": {
+                "AuthorizedColumns": {
+                    "target": "com.amazonaws.lakeformation#ColumnNames",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The columns the principal can access. Present only when access is limited to some columns.</p>"
+                    }
+                },
+                "RowFilter": {
+                    "target": "com.amazonaws.lakeformation#RowFilter",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The row filter that applies to the principal's access. Present only when access is limited to some rows.</p>"
+                    }
+                },
+                "CellFilters": {
+                    "target": "com.amazonaws.lakeformation#CellFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The row filter that applies to each column. Present only when different row filters apply to different columns.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Details about a principal's <code>SELECT</code> access on a table.</p>"
+            }
         },
         "com.amazonaws.lakeformation#ServiceAuthorization": {
             "type": "enum",
