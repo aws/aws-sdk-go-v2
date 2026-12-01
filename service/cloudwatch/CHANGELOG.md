@@ -1,3 +1,7 @@
+# v1.77.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.77.0 (2026-11-27)
 
 * **Feature**: CloudWatch OTel enrichment supports a free basic option and a paid tag enrichment option, using the EnableTagEnrichment flag. Set it to true (default) to enrich vended metrics with resource ARN and tag labels for PromQL queries. Set it to false to get the free basic option without resource tags.

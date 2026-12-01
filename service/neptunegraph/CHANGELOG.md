@@ -1,3 +1,7 @@
+# v1.32.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.32.0 (2026-11-27)
 
 * **Feature**: Adds support for Graph Sessions, a new offering backed by on-demand ephemeral compute.

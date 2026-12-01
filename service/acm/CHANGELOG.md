@@ -1,3 +1,7 @@
+# v1.53.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.53.0 (2026-11-29)
 
 * **Feature**: AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.

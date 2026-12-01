@@ -1,3 +1,7 @@
+# v1.48.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.48.0 (2026-11-30)
 
 * **Feature**: ECR Public now supports premium content.

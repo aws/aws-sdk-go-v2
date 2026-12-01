@@ -1,3 +1,8 @@
+# v1.60.0 (2026-12-01)
+
+* **Feature**: AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.59.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

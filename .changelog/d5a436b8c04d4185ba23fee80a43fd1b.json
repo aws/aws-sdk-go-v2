@@ -1,8 +1,0 @@
-{
-    "id": "d5a436b8-c04d-4185-ba23-fee80a43fd1b",
-    "type": "feature",
-    "description": "Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery.",
-    "modules": [
-        "service/dlm"
-    ]
-}

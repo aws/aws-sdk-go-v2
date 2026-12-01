@@ -1,3 +1,7 @@
+# v1.87.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.87.0 (2026-11-30)
 
 * **Feature**: AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).

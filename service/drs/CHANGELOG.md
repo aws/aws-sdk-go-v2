@@ -1,3 +1,8 @@
+# v1.52.0 (2026-12-01)
+
+* **Feature**: AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.51.9 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

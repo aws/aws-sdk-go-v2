@@ -1,8 +1,0 @@
-{
-    "id": "4a0e99d3-3ba8-4845-902d-e62155c827b0",
-    "type": "bugfix",
-    "description": "Revert the change that let `GetObject` and `DownloadObject` accept a short response for any chunk of a ranged download, which could return a successful download with missing bytes.",
-    "modules": [
-        "feature/s3/transfermanager"
-    ]
-}

@@ -1,3 +1,36 @@
+# Release (2026-12-01)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2`: v1.49.0
+  * **Feature**: Add the `S3_CUSTOM_PART_SIZE`, `S3_FILE_PATH`, and `S3_TRANSFER_DIRECT_IO` business metric feature IDs.
+* `github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager`: [v0.6.0](feature/s3/transfermanager/CHANGELOG.md#v060-2026-12-01)
+  * **Feature**: Add DownloadFile API. DownloadFile accepts a filepath and owns the underlying file descriptor, allowing the transfermanager to perform platform-specific optimizations around writing to disk.
+  * **Feature**: Add NewFromConfig constructor, which constructs a transfermanager-owned S3 client and underlying HTTP transport by default. Use of this new constructor is preferred for high-throughput operations, though additional tuning may still be required.
+  * **Feature**: Improve CPU usage of DownloadObject calls by buffering disk writes.
+  * **Bug Fix**: Revert the change that let `GetObject` and `DownloadObject` accept a short response for any chunk of a ranged download, which could return a successful download with missing bytes.
+* `github.com/aws/aws-sdk-go-v2/service/amplifygen3`: [v1.0.0](service/amplifygen3/CHANGELOG.md#v100-2026-12-01)
+  * **Release**: New AWS service client module
+  * **Feature**: Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagent`: [v1.71.0](service/bedrockagent/CHANGELOG.md#v1710-2026-12-01)
+  * **Feature**: Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering.
+* `github.com/aws/aws-sdk-go-v2/service/computeoptimizer`: [v1.63.0](service/computeoptimizer/CHANGELOG.md#v1630-2026-12-01)
+  * **Feature**: This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs.
+* `github.com/aws/aws-sdk-go-v2/service/dlm`: [v1.46.0](service/dlm/CHANGELOG.md#v1460-2026-12-01)
+  * **Feature**: Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery.
+* `github.com/aws/aws-sdk-go-v2/service/drs`: [v1.52.0](service/drs/CHANGELOG.md#v1520-2026-12-01)
+  * **Feature**: AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.352.0](service/ec2/CHANGELOG.md#v13520-2026-12-01)
+  * **Feature**: Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types.
+* `github.com/aws/aws-sdk-go-v2/service/lakeformation`: [v1.60.0](service/lakeformation/CHANGELOG.md#v1600-2026-12-01)
+  * **Feature**: AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units.
+* `github.com/aws/aws-sdk-go-v2/service/mgn`: [v1.59.0](service/mgn/CHANGELOG.md#v1590-2026-12-01)
+  * **Feature**: Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.
+* `github.com/aws/aws-sdk-go-v2/service/wafv2`: [v1.89.0](service/wafv2/CHANGELOG.md#v1890-2026-12-01)
+  * **Feature**: AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.
+
 # Release (2026-11-30)
 
 ## Module Highlights

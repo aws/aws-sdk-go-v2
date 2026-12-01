@@ -1,3 +1,8 @@
+# v1.89.0 (2026-12-01)
+
+* **Feature**: AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.88.1 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,3 +1,8 @@
+# v1.71.0 (2026-12-01)
+
+* **Feature**: Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.70.3 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

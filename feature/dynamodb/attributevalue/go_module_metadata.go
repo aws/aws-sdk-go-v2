@@ -3,4 +3,4 @@
 package attributevalue
 
 // goModuleVersion is the tagged release for this module
-const goModuleVersion = "1.21.25"
+const goModuleVersion = "1.21.26"

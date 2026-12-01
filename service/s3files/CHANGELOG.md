@@ -1,3 +1,7 @@
+# v1.11.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.11.0 (2026-11-29)
 
 * **Feature**: Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).

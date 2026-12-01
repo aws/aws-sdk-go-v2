@@ -1,3 +1,7 @@
+# v1.53.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.53.0 (2026-11-27)
 
 * **Feature**: Catalog APIs for Optimized engine domains

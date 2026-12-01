@@ -1,3 +1,7 @@
+# v1.294.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.294.0 (2026-11-30)
 
 * **Feature**: Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform

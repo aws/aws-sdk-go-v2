@@ -1,3 +1,7 @@
+# v1.54.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.54.0 (2026-11-29)
 
 * **Feature**: This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors

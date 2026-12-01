@@ -1,8 +1,0 @@
-{
-    "id": "151addbe-2bd0-4027-aa05-b0d434b3dcd1",
-    "type": "feature",
-    "description": "Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in.",
-    "modules": [
-        "service/amplifygen3"
-    ]
-}

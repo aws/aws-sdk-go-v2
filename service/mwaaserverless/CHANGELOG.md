@@ -1,3 +1,7 @@
+# v1.16.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.16.0 (2026-11-29)
 
 * **Feature**: Add support of Onbehalf of scheduling

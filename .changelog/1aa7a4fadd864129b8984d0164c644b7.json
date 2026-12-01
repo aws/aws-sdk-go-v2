@@ -1,8 +1,0 @@
-{
-    "id": "1aa7a4fa-dd86-4129-b898-4d0164c644b7",
-    "type": "feature",
-    "description": "Add the `S3_CUSTOM_PART_SIZE`, `S3_FILE_PATH`, and `S3_TRANSFER_DIRECT_IO` business metric feature IDs.",
-    "modules": [
-        "."
-    ]
-}

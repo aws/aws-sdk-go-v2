@@ -1,8 +1,0 @@
-{
-    "id": "366b040b-c5ce-421a-b427-e4a7af9c2266",
-    "type": "feature",
-    "description": "Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering.",
-    "modules": [
-        "service/bedrockagent"
-    ]
-}

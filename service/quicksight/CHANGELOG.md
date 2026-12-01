@@ -1,3 +1,7 @@
+# v1.141.1 (2026-12-01)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.141.0 (2026-11-30)
 
 * **Feature**: This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
