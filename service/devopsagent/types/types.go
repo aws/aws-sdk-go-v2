@@ -15,6 +15,7 @@ import (
 //
 // The following types satisfy this interface:
 //
+//	AdditionalServiceDetailsMemberAgentspace
 //	AdditionalServiceDetailsMemberAzuredevops
 //	AdditionalServiceDetailsMemberAzureidentity
 //	AdditionalServiceDetailsMemberGithub
@@ -32,6 +33,24 @@ import (
 //	AdditionalServiceDetailsMemberSlack
 type AdditionalServiceDetails interface {
 	isAdditionalServiceDetails()
+}
+
+// The registered AgentSpace service details. This member is present when the
+// associated or registered service is of type AgentSpace.
+type AdditionalServiceDetailsMemberAgentspace struct {
+	Value RegisteredAgentSpaceServiceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*AdditionalServiceDetailsMemberAgentspace) isAdditionalServiceDetails() {}
+func (v *AdditionalServiceDetailsMemberAgentspace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AdditionalServiceDetails_agentspace)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AdditionalServiceDetailsMemberAgentspace) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Azure DevOps specific service details.
@@ -430,6 +449,109 @@ func (v *AgentSpace) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AgentSpace_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.AgentSpace_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Configuration for linking this AgentSpace to another AgentSpace. Specify the
+// target AgentSpace and the type of relationship to establish.
+type AgentSpaceConfiguration struct {
+
+	// The type of relationship to establish with the target AgentSpace.
+	//
+	// This member is required.
+	RelationshipType AgentSpaceRelationshipType
+
+	// The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.
+	//
+	// This member is required.
+	TargetAgentSpaceArn *string
+
+	// The description of the target AgentSpace resource.
+	TargetAgentSpaceDescription *string
+
+	// The name of the target AgentSpace resource.
+	TargetAgentSpaceName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentSpaceConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentSpaceConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentSpaceConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RelationshipType != "" {
+		s.WriteString(schemas.AgentSpaceConfiguration_relationshipType, string(v.RelationshipType))
+	}
+	if v.TargetAgentSpaceArn != nil {
+		s.WriteString(schemas.AgentSpaceConfiguration_targetAgentSpaceArn, *v.TargetAgentSpaceArn)
+	}
+	if v.TargetAgentSpaceDescription != nil {
+		s.WriteString(schemas.AgentSpaceConfiguration_targetAgentSpaceDescription, *v.TargetAgentSpaceDescription)
+	}
+	if v.TargetAgentSpaceName != nil {
+		s.WriteString(schemas.AgentSpaceConfiguration_targetAgentSpaceName, *v.TargetAgentSpaceName)
+	}
+}
+func (v *AgentSpaceConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentSpaceConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentSpaceConfiguration_relationshipType:
+			var ev string
+			if err := d.ReadString(schemas.AgentSpaceConfiguration_relationshipType, &ev); err != nil {
+				return err
+			}
+			v.RelationshipType = AgentSpaceRelationshipType(ev)
+			return nil
+		case schemas.AgentSpaceConfiguration_targetAgentSpaceArn:
+			v.TargetAgentSpaceArn = new(string)
+			return d.ReadString(schemas.AgentSpaceConfiguration_targetAgentSpaceArn, v.TargetAgentSpaceArn)
+		case schemas.AgentSpaceConfiguration_targetAgentSpaceDescription:
+			v.TargetAgentSpaceDescription = new(string)
+			return d.ReadString(schemas.AgentSpaceConfiguration_targetAgentSpaceDescription, v.TargetAgentSpaceDescription)
+		case schemas.AgentSpaceConfiguration_targetAgentSpaceName:
+			v.TargetAgentSpaceName = new(string)
+			return d.ReadString(schemas.AgentSpaceConfiguration_targetAgentSpaceName, v.TargetAgentSpaceName)
+		}
+		return nil
+	})
+}
+
+// Contains the service details for an AgentSpace integration, including the role
+// that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked
+// AgentSpaces.
+type AgentSpaceServiceDetails struct {
+
+	// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as
+	// this AgentSpace's identity when it calls linked AgentSpaces.
+	//
+	// This member is required.
+	AssumableRoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentSpaceServiceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentSpaceServiceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentSpaceServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssumableRoleArn != nil {
+		s.WriteString(schemas.AgentSpaceServiceDetails_assumableRoleArn, *v.AssumableRoleArn)
+	}
+}
+func (v *AgentSpaceServiceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentSpaceServiceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentSpaceServiceDetails_assumableRoleArn:
+			v.AssumableRoleArn = new(string)
+			return d.ReadString(schemas.AgentSpaceServiceDetails_assumableRoleArn, v.AssumableRoleArn)
 		}
 		return nil
 	})
@@ -5606,6 +5728,41 @@ func (v *ReferenceOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains the configuration details for a service of type AgentSpace that has
+// been registered.
+type RegisteredAgentSpaceServiceDetails struct {
+
+	// The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as
+	// this AgentSpace's identity when it calls linked AgentSpaces.
+	//
+	// This member is required.
+	AssumableRoleArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegisteredAgentSpaceServiceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegisteredAgentSpaceServiceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegisteredAgentSpaceServiceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssumableRoleArn != nil {
+		s.WriteString(schemas.RegisteredAgentSpaceServiceDetails_assumableRoleArn, *v.AssumableRoleArn)
+	}
+}
+func (v *RegisteredAgentSpaceServiceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegisteredAgentSpaceServiceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegisteredAgentSpaceServiceDetails_assumableRoleArn:
+			v.AssumableRoleArn = new(string)
+			return d.ReadString(schemas.RegisteredAgentSpaceServiceDetails_assumableRoleArn, v.AssumableRoleArn)
+		}
+		return nil
+	})
+}
+
 // Details specific to a registered Azure DevOps service.
 type RegisteredAzureDevOpsServiceDetails struct {
 
@@ -7991,6 +8148,7 @@ func (v *SendMessageUsageInfo) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // The following types satisfy this interface:
 //
+//	ServiceConfigurationMemberAgentspace
 //	ServiceConfigurationMemberAws
 //	ServiceConfigurationMemberAzure
 //	ServiceConfigurationMemberAzuredevops
@@ -8015,6 +8173,24 @@ func (v *SendMessageUsageInfo) Deserialize(d smithy.ShapeDeserializer) error {
 //	ServiceConfigurationMemberSourceAwsOrg
 type ServiceConfiguration interface {
 	isServiceConfiguration()
+}
+
+// The configuration for a service of type AgentSpace. Specify this configuration
+// when associating or registering another AgentSpace as a service.
+type ServiceConfigurationMemberAgentspace struct {
+	Value AgentSpaceConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ServiceConfigurationMemberAgentspace) isServiceConfiguration() {}
+func (v *ServiceConfigurationMemberAgentspace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceConfiguration_agentspace)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ServiceConfigurationMemberAgentspace) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // AWS monitor account configuration.
@@ -8398,6 +8574,7 @@ func (v *ServiceConfigurationMemberSourceAwsOrg) Deserialize(d smithy.ShapeDeser
 //
 // The following types satisfy this interface:
 //
+//	ServiceDetailsMemberAgentspace
 //	ServiceDetailsMemberAzureidentity
 //	ServiceDetailsMemberDynatrace
 //	ServiceDetailsMemberEventChannel
@@ -8414,6 +8591,24 @@ func (v *ServiceConfigurationMemberSourceAwsOrg) Deserialize(d smithy.ShapeDeser
 //	ServiceDetailsMemberServicenow
 type ServiceDetails interface {
 	isServiceDetails()
+}
+
+// The service-specific configuration details to use when registering a service of
+// type AgentSpace.
+type ServiceDetailsMemberAgentspace struct {
+	Value AgentSpaceServiceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ServiceDetailsMemberAgentspace) isServiceDetails() {}
+func (v *ServiceDetailsMemberAgentspace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceDetails_agentspace)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ServiceDetailsMemberAgentspace) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Azure integration with AWS Outbound Identity Federation specific service

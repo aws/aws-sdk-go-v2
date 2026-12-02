@@ -43,6 +43,13 @@ var AssociateLink = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
 	Code: 200})
 
+var AssociateNetworkScopePrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "AssociateNetworkScopePrincipal",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/network-scopes/{NetworkScopeId}/principals",
+	Code: 200})
+
 var AssociateTransitGatewayConnectPeer = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "AssociateTransitGatewayConnectPeer",
@@ -118,6 +125,13 @@ var CreateLink = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateLink",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/global-networks/{GlobalNetworkId}/links",
+	Code: 200})
+
+var CreateNetworkScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateNetworkScope",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/network-scopes",
 	Code: 200})
 
 var CreateSite = smithy.NewSchema(smithy.ShapeID{
@@ -246,6 +260,13 @@ var DeleteLink = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/global-networks/{GlobalNetworkId}/links/{LinkId}",
 	Code: 200})
 
+var DeleteNetworkScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteNetworkScope",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200})
+
 var DeletePeering = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "DeletePeering",
@@ -321,6 +342,13 @@ var DisassociateLink = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisassociateLink",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/global-networks/{GlobalNetworkId}/link-associations",
+	Code: 200})
+
+var DisassociateNetworkScopePrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DisassociateNetworkScopePrincipal",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/network-scopes/{NetworkScopeId}/principals/{Principal}",
 	Code: 200})
 
 var DisassociateTransitGatewayConnectPeer = smithy.NewSchema(smithy.ShapeID{
@@ -477,6 +505,13 @@ var GetNetworkRoutes = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/global-networks/{GlobalNetworkId}/network-routes",
 	Code: 200})
 
+var GetNetworkScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetNetworkScope",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200})
+
 var GetNetworkTelemetry = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "GetNetworkTelemetry",
@@ -631,6 +666,13 @@ var ListContextStores = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/context-stores",
 	Code: 200})
 
+var ListCoreNetworkDryRunRoutes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListCoreNetworkDryRunRoutes",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-dry-run-routes",
+	Code: 200})
+
 var ListCoreNetworkPolicyVersions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ListCoreNetworkPolicyVersions",
@@ -657,6 +699,20 @@ var ListCoreNetworks = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListCoreNetworks",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/core-networks",
+	Code: 200})
+
+var ListNetworkScopePrincipals = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopePrincipals",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes/{NetworkScopeId}/principals",
+	Code: 200})
+
+var ListNetworkScopes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopes",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/network-scopes",
 	Code: 200})
 
 var ListOrganizationServiceAccessStatus = smithy.NewSchema(smithy.ShapeID{
@@ -750,6 +806,13 @@ var RestoreCoreNetworkPolicyVersion = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore",
 	Code: 200})
 
+var StartCoreNetworkPolicyDryRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "StartCoreNetworkPolicyDryRun",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run",
+	Code: 200})
+
 var StartOrganizationServiceAccessUpdate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "StartOrganizationServiceAccessUpdate",
@@ -841,6 +904,13 @@ var UpdateNetworkResourceMetadata = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata",
 	Code: 200})
 
+var UpdateNetworkScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateNetworkScope",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/network-scopes/{NetworkScopeId}",
+	Code: 200})
+
 var UpdateSite = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "UpdateSite",
@@ -872,9 +942,11 @@ var NetworkManager = smithy.NewServiceSchema(_NetworkManager, "2019-07-05")
 var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 403})
 var AccessDeniedException_Message *smithy.Schema
+
+var AccessDeniedException_ReasonCode *smithy.Schema
 
 var _AccountId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -1805,7 +1877,7 @@ var _CoreNetworkNetworkFunctionGroupList_member *smithy.Schema
 var CoreNetworkPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "CoreNetworkPolicy",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 11)
 var CoreNetworkPolicy_CoreNetworkId *smithy.Schema
 
 var CoreNetworkPolicy_PolicyVersionId *smithy.Schema
@@ -1821,6 +1893,12 @@ var CoreNetworkPolicy_ChangeSetState *smithy.Schema
 var CoreNetworkPolicy_PolicyErrors *smithy.Schema
 
 var CoreNetworkPolicy_PolicyDocument *smithy.Schema
+
+var CoreNetworkPolicy_DryRunState *smithy.Schema
+
+var CoreNetworkPolicy_DryRunUpdatedAt *smithy.Schema
+
+var CoreNetworkPolicy_DryRunFailureReason *smithy.Schema
 
 var CoreNetworkPolicyAlias = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -2093,12 +2171,74 @@ var DirectConnectGatewayAttachment_Attachment *smithy.Schema
 
 var DirectConnectGatewayAttachment_DirectConnectGatewayArn *smithy.Schema
 
+var DryRunChangeState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunChangeState",
+}, smithy.ShapeTypeEnum, 4)
+var DryRunChangeState_ADDED *smithy.Schema
+
+var DryRunChangeState_REMOVED *smithy.Schema
+
+var DryRunChangeState_UPDATED *smithy.Schema
+
+var DryRunChangeState_NO_CHANGES *smithy.Schema
+
+var _DryRunFilterMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunFilterMap",
+}, smithy.ShapeTypeMap, 2)
+var _DryRunFilterMap_key *smithy.Schema
+
+var _DryRunFilterMap_value *smithy.Schema
+
+var _DryRunFilterValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunFilterValues",
+}, smithy.ShapeTypeList, 1)
+var _DryRunFilterValues_member *smithy.Schema
+
 var DryRunOperation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "DryRunOperation",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 412})
 var DryRunOperation_Message *smithy.Schema
+
+var _DryRunRouteChangeStateList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunRouteChangeStateList",
+}, smithy.ShapeTypeList, 1)
+var _DryRunRouteChangeStateList_member *smithy.Schema
+
+var _DryRunRouteFilterList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunRouteFilterList",
+}, smithy.ShapeTypeList, 1)
+var _DryRunRouteFilterList_member *smithy.Schema
+
+var _DryRunRouteStateList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunRouteStateList",
+}, smithy.ShapeTypeList, 1)
+var _DryRunRouteStateList_member *smithy.Schema
+
+var _DryRunRouteTypeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunRouteTypeList",
+}, smithy.ShapeTypeList, 1)
+var _DryRunRouteTypeList_member *smithy.Schema
+
+var DryRunState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunState",
+}, smithy.ShapeTypeEnum, 4)
+var DryRunState_PENDING *smithy.Schema
+
+var DryRunState_AVAILABLE *smithy.Schema
+
+var DryRunState_STALE *smithy.Schema
+
+var DryRunState_FAILED *smithy.Schema
 
 var EdgeOverride = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -2119,6 +2259,26 @@ var _EdgeSetList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "EdgeSetList",
 }, smithy.ShapeTypeList, 1)
 var _EdgeSetList_member *smithy.Schema
+
+var ErrorReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ErrorReasonCode",
+}, smithy.ShapeTypeEnum, 8)
+var ErrorReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER *smithy.Schema
+
+var ErrorReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR *smithy.Schema
+
+var ErrorReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED *smithy.Schema
+
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED *smithy.Schema
+
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED *smithy.Schema
+
+var ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED *smithy.Schema
+
+var ErrorReasonCode_NOT_IN_OWNER_ORGANIZATION *smithy.Schema
+
+var ErrorReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE *smithy.Schema
 
 var _ExceptionContextKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -2541,7 +2701,7 @@ var NetworkResourceSummary_IsMiddlebox *smithy.Schema
 var NetworkRoute = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "NetworkRoute",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 7)
 var NetworkRoute_DestinationCidrBlock *smithy.Schema
 
 var NetworkRoute_Destinations *smithy.Schema
@@ -2551,6 +2711,10 @@ var NetworkRoute_PrefixListId *smithy.Schema
 var NetworkRoute_State *smithy.Schema
 
 var NetworkRoute_Type *smithy.Schema
+
+var NetworkRoute_IsOverlappingRoute *smithy.Schema
+
+var NetworkRoute_DryRunChangeState *smithy.Schema
 
 var NetworkRouteDestination = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -2581,6 +2745,184 @@ var _NetworkRouteList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "NetworkRouteList",
 }, smithy.ShapeTypeList, 1)
 var _NetworkRouteList_member *smithy.Schema
+
+var NetworkScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScope",
+}, smithy.ShapeTypeStructure, 8)
+var NetworkScope_NetworkScopeId *smithy.Schema
+
+var NetworkScope_NetworkScopeArn *smithy.Schema
+
+var NetworkScope_Name *smithy.Schema
+
+var NetworkScope_AccessMode *smithy.Schema
+
+var NetworkScope_NetworkScopeRegions *smithy.Schema
+
+var NetworkScope_State *smithy.Schema
+
+var NetworkScope_StateReason *smithy.Schema
+
+var NetworkScope_CreatedAt *smithy.Schema
+
+var NetworkScopeAccessMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeAccessMode",
+}, smithy.ShapeTypeEnum, 2)
+var NetworkScopeAccessMode_ACCOUNTS *smithy.Schema
+
+var NetworkScopeAccessMode_ORGANIZATIONS *smithy.Schema
+
+var _NetworkScopeArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeArn",
+}, smithy.ShapeTypeString, 0)
+
+var _NetworkScopeId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeId",
+}, smithy.ShapeTypeString, 0)
+
+var NetworkScopePrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopePrincipal",
+}, smithy.ShapeTypeStructure, 5)
+var NetworkScopePrincipal_NetworkScopeId *smithy.Schema
+
+var NetworkScopePrincipal_Principal *smithy.Schema
+
+var NetworkScopePrincipal_PrincipalRegions *smithy.Schema
+
+var NetworkScopePrincipal_State *smithy.Schema
+
+var NetworkScopePrincipal_StateReason *smithy.Schema
+
+var _NetworkScopePrincipalList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopePrincipalList",
+}, smithy.ShapeTypeList, 1)
+var _NetworkScopePrincipalList_member *smithy.Schema
+
+var NetworkScopePrincipalState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopePrincipalState",
+}, smithy.ShapeTypeEnum, 6)
+var NetworkScopePrincipalState_ASSOCIATING *smithy.Schema
+
+var NetworkScopePrincipalState_ASSOCIATED *smithy.Schema
+
+var NetworkScopePrincipalState_FAILED *smithy.Schema
+
+var NetworkScopePrincipalState_DISASSOCIATING *smithy.Schema
+
+var NetworkScopePrincipalState_DISASSOCIATED *smithy.Schema
+
+var NetworkScopePrincipalState_INACTIVE *smithy.Schema
+
+var NetworkScopePrincipalStateReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopePrincipalStateReason",
+}, smithy.ShapeTypeStructure, 2)
+var NetworkScopePrincipalStateReason_Code *smithy.Schema
+
+var NetworkScopePrincipalStateReason_Message *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopePrincipalStateReasonCode",
+}, smithy.ShapeTypeEnum, 10)
+var NetworkScopePrincipalStateReasonCode_ORGANIZATION_ACCESS_LOST *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_NOT_IN_OWNER_ORGANIZATION *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_ORGANIZATIONAL_UNIT_DELETED *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_REGION_NOT_ENABLED *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED *smithy.Schema
+
+var NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED *smithy.Schema
+
+var _NetworkScopeRegionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeRegionList",
+}, smithy.ShapeTypeList, 1)
+var _NetworkScopeRegionList_member *smithy.Schema
+
+var NetworkScopeState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeState",
+}, smithy.ShapeTypeEnum, 6)
+var NetworkScopeState_PENDING *smithy.Schema
+
+var NetworkScopeState_AVAILABLE *smithy.Schema
+
+var NetworkScopeState_UPDATING *smithy.Schema
+
+var NetworkScopeState_DELETING *smithy.Schema
+
+var NetworkScopeState_DELETED *smithy.Schema
+
+var NetworkScopeState_FAILED *smithy.Schema
+
+var NetworkScopeStateReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeStateReason",
+}, smithy.ShapeTypeStructure, 2)
+var NetworkScopeStateReason_Code *smithy.Schema
+
+var NetworkScopeStateReason_Message *smithy.Schema
+
+var NetworkScopeStateReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeStateReasonCode",
+}, smithy.ShapeTypeEnum, 7)
+var NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER *smithy.Schema
+
+var NetworkScopeStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED *smithy.Schema
+
+var NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR *smithy.Schema
+
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED *smithy.Schema
+
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED *smithy.Schema
+
+var NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED *smithy.Schema
+
+var NetworkScopeStateReasonCode_PRINCIPALS_NOT_FULLY_COVERED *smithy.Schema
+
+var NetworkScopeSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeSummary",
+}, smithy.ShapeTypeStructure, 7)
+var NetworkScopeSummary_NetworkScopeId *smithy.Schema
+
+var NetworkScopeSummary_NetworkScopeArn *smithy.Schema
+
+var NetworkScopeSummary_Name *smithy.Schema
+
+var NetworkScopeSummary_AccessMode *smithy.Schema
+
+var NetworkScopeSummary_State *smithy.Schema
+
+var NetworkScopeSummary_StateReason *smithy.Schema
+
+var NetworkScopeSummary_CreatedAt *smithy.Schema
+
+var _NetworkScopeSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "NetworkScopeSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _NetworkScopeSummaryList_member *smithy.Schema
 
 var NetworkTelemetry = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -2777,6 +3119,17 @@ var _PrefixListAssociationList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _PrefixListAssociationList_member *smithy.Schema
 
+var _Principal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "Principal",
+}, smithy.ShapeTypeString, 0)
+
+var _PrincipalList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "PrincipalList",
+}, smithy.ShapeTypeList, 1)
+var _PrincipalList_member *smithy.Schema
+
 var ProposedNetworkFunctionGroupChange = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ProposedNetworkFunctionGroupChange",
@@ -2832,6 +3185,11 @@ var _RelationshipList_member *smithy.Schema
 var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ResourceArn",
+}, smithy.ShapeTypeString, 0)
+
+var _ResourceName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ResourceName",
 }, smithy.ShapeTypeString, 0)
 
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
@@ -2961,10 +3319,12 @@ var RouteAnalysisStatus_failed *smithy.Schema
 var RouteState = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "RouteState",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 3)
 var RouteState_ACTIVE *smithy.Schema
 
 var RouteState_BLACKHOLE *smithy.Schema
+
+var RouteState_PENDING_DEPLOYMENT *smithy.Schema
 
 var _RouteStateList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -3673,13 +4033,15 @@ var TunnelProtocol_NO_ENCAP *smithy.Schema
 var ValidationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
+}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 400})
 var ValidationException_Message *smithy.Schema
 
 var ValidationException_Reason *smithy.Schema
 
 var ValidationException_Fields *smithy.Schema
+
+var ValidationException_ReasonCode *smithy.Schema
 
 var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -3842,6 +4204,28 @@ var AssociateLinkResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AssociateLinkResponse",
 }, smithy.ShapeTypeStructure, 1)
 var AssociateLinkResponse_LinkAssociation *smithy.Schema
+
+var AssociateNetworkScopePrincipalRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "AssociateNetworkScopePrincipalRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateNetworkScopePrincipalRequest_NetworkScopeId *smithy.Schema
+
+var AssociateNetworkScopePrincipalRequest_Principal *smithy.Schema
+
+var AssociateNetworkScopePrincipalResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "AssociateNetworkScopePrincipalResponse",
+}, smithy.ShapeTypeStructure, 5)
+var AssociateNetworkScopePrincipalResponse_NetworkScopeId *smithy.Schema
+
+var AssociateNetworkScopePrincipalResponse_Principal *smithy.Schema
+
+var AssociateNetworkScopePrincipalResponse_PrincipalRegions *smithy.Schema
+
+var AssociateNetworkScopePrincipalResponse_State *smithy.Schema
+
+var AssociateNetworkScopePrincipalResponse_StateReason *smithy.Schema
 
 var AssociateTransitGatewayConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -4094,6 +4478,26 @@ var CreateLinkResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateLinkResponse",
 }, smithy.ShapeTypeStructure, 1)
 var CreateLinkResponse_Link *smithy.Schema
+
+var CreateNetworkScopeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateNetworkScopeRequest",
+}, smithy.ShapeTypeStructure, 5)
+var CreateNetworkScopeRequest_Name *smithy.Schema
+
+var CreateNetworkScopeRequest_AccessMode *smithy.Schema
+
+var CreateNetworkScopeRequest_NetworkScopeRegions *smithy.Schema
+
+var CreateNetworkScopeRequest_Tags *smithy.Schema
+
+var CreateNetworkScopeRequest_ClientToken *smithy.Schema
+
+var CreateNetworkScopeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateNetworkScopeResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateNetworkScopeResponse_NetworkScope *smithy.Schema
 
 var CreateSiteRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -4399,6 +4803,18 @@ var DeleteLinkResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DeleteLinkResponse_Link *smithy.Schema
 
+var DeleteNetworkScopeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteNetworkScopeRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteNetworkScopeRequest_NetworkScopeId *smithy.Schema
+
+var DeleteNetworkScopeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteNetworkScopeResponse",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteNetworkScopeResponse_NetworkScope *smithy.Schema
+
 var DeletePeeringRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "DeletePeeringRequest",
@@ -4553,6 +4969,26 @@ var DisassociateLinkResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisassociateLinkResponse",
 }, smithy.ShapeTypeStructure, 1)
 var DisassociateLinkResponse_LinkAssociation *smithy.Schema
+
+var DisassociateNetworkScopePrincipalRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DisassociateNetworkScopePrincipalRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DisassociateNetworkScopePrincipalRequest_NetworkScopeId *smithy.Schema
+
+var DisassociateNetworkScopePrincipalRequest_Principal *smithy.Schema
+
+var DisassociateNetworkScopePrincipalResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DisassociateNetworkScopePrincipalResponse",
+}, smithy.ShapeTypeStructure, 4)
+var DisassociateNetworkScopePrincipalResponse_NetworkScopeId *smithy.Schema
+
+var DisassociateNetworkScopePrincipalResponse_Principal *smithy.Schema
+
+var DisassociateNetworkScopePrincipalResponse_State *smithy.Schema
+
+var DisassociateNetworkScopePrincipalResponse_StateReason *smithy.Schema
 
 var DisassociateTransitGatewayConnectPeerRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -4981,6 +5417,18 @@ var GetNetworkRoutesResponse_NetworkRoutes *smithy.Schema
 
 var GetNetworkRoutesResponse_NextToken *smithy.Schema
 
+var GetNetworkScopeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetNetworkScopeRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetNetworkScopeRequest_NetworkScopeId *smithy.Schema
+
+var GetNetworkScopeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetNetworkScopeResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetNetworkScopeResponse_NetworkScope *smithy.Schema
+
 var GetNetworkTelemetryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "GetNetworkTelemetryRequest",
@@ -5371,6 +5819,52 @@ var ListContextStoresResponse_ContextStores *smithy.Schema
 
 var ListContextStoresResponse_NextToken *smithy.Schema
 
+var ListCoreNetworkDryRunRoutesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListCoreNetworkDryRunRoutesRequest",
+}, smithy.ShapeTypeStructure, 17)
+var ListCoreNetworkDryRunRoutesRequest_CoreNetworkId *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_EdgeLocation *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_SegmentName *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_NetworkFunctionGroupName *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_PolicyVersionId *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_ExactCidrMatches *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_LongestPrefixMatches *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_SubnetOfMatches *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_SupernetOfMatches *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_PrefixListIds *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_States *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_Types *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_DestinationFilters *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_DryRunChangeStates *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_IsOverlappingRoute *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_MaxResults *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesRequest_NextToken *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListCoreNetworkDryRunRoutesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListCoreNetworkDryRunRoutesResponse_NetworkRoutes *smithy.Schema
+
+var ListCoreNetworkDryRunRoutesResponse_NextToken *smithy.Schema
+
 var ListCoreNetworkPolicyVersionsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ListCoreNetworkPolicyVersionsRequest",
@@ -5464,6 +5958,42 @@ var ListCoreNetworksResponse = smithy.NewSchema(smithy.ShapeID{
 var ListCoreNetworksResponse_CoreNetworks *smithy.Schema
 
 var ListCoreNetworksResponse_NextToken *smithy.Schema
+
+var ListNetworkScopePrincipalsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopePrincipalsRequest",
+}, smithy.ShapeTypeStructure, 4)
+var ListNetworkScopePrincipalsRequest_NetworkScopeId *smithy.Schema
+
+var ListNetworkScopePrincipalsRequest_Principals *smithy.Schema
+
+var ListNetworkScopePrincipalsRequest_MaxResults *smithy.Schema
+
+var ListNetworkScopePrincipalsRequest_NextToken *smithy.Schema
+
+var ListNetworkScopePrincipalsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopePrincipalsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListNetworkScopePrincipalsResponse_NetworkScopePrincipals *smithy.Schema
+
+var ListNetworkScopePrincipalsResponse_NextToken *smithy.Schema
+
+var ListNetworkScopesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopesRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListNetworkScopesRequest_MaxResults *smithy.Schema
+
+var ListNetworkScopesRequest_NextToken *smithy.Schema
+
+var ListNetworkScopesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListNetworkScopesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListNetworkScopesResponse_NetworkScopes *smithy.Schema
+
+var ListNetworkScopesResponse_NextToken *smithy.Schema
 
 var ListOrganizationServiceAccessStatusRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -5681,6 +6211,26 @@ var RestoreCoreNetworkPolicyVersionResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RestoreCoreNetworkPolicyVersionResponse",
 }, smithy.ShapeTypeStructure, 1)
 var RestoreCoreNetworkPolicyVersionResponse_CoreNetworkPolicy *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "StartCoreNetworkPolicyDryRunRequest",
+}, smithy.ShapeTypeStructure, 3)
+var StartCoreNetworkPolicyDryRunRequest_CoreNetworkId *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunRequest_PolicyVersionId *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunRequest_ClientToken *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "StartCoreNetworkPolicyDryRunResponse",
+}, smithy.ShapeTypeStructure, 3)
+var StartCoreNetworkPolicyDryRunResponse_CoreNetworkId *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunResponse_PolicyVersionId *smithy.Schema
+
+var StartCoreNetworkPolicyDryRunResponse_DryRunState *smithy.Schema
 
 var StartOrganizationServiceAccessUpdateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -5912,6 +6462,22 @@ var UpdateNetworkResourceMetadataResponse_ResourceArn *smithy.Schema
 
 var UpdateNetworkResourceMetadataResponse_Metadata *smithy.Schema
 
+var UpdateNetworkScopeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateNetworkScopeRequest",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateNetworkScopeRequest_NetworkScopeId *smithy.Schema
+
+var UpdateNetworkScopeRequest_Name *smithy.Schema
+
+var UpdateNetworkScopeRequest_NetworkScopeRegions *smithy.Schema
+
+var UpdateNetworkScopeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateNetworkScopeResponse",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateNetworkScopeResponse_NetworkScope *smithy.Schema
+
 var UpdateSiteRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "UpdateSiteRequest",
@@ -5969,7 +6535,25 @@ var UpdateVpcAttachmentResponse_VpcAttachment *smithy.Schema
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
+	ErrorReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = ErrorReasonCode.AddMember("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", smithyprelude.Unit)
+
+	ErrorReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = ErrorReasonCode.AddMember("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", smithyprelude.Unit)
+
+	ErrorReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = ErrorReasonCode.AddMember("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", smithyprelude.Unit)
+
+	ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED = ErrorReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", smithyprelude.Unit)
+
+	ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED = ErrorReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", smithyprelude.Unit)
+
+	ErrorReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = ErrorReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", smithyprelude.Unit)
+
+	ErrorReasonCode_NOT_IN_OWNER_ORGANIZATION = ErrorReasonCode.AddMember("NOT_IN_OWNER_ORGANIZATION", smithyprelude.Unit)
+
+	ErrorReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE = ErrorReasonCode.AddMember("NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", smithyprelude.Unit)
+
 	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ServerSideString)
+
+	AccessDeniedException_ReasonCode = AccessDeniedException.AddMember("ReasonCode", ErrorReasonCode)
 
 	AccountStatus_AccountId = AccountStatus.AddMember("AccountId", _AccountId)
 
@@ -6701,6 +7285,14 @@ func init() {
 
 	_CoreNetworkPolicyErrorList_member = _CoreNetworkPolicyErrorList.AddMember("member", CoreNetworkPolicyError)
 
+	DryRunState_PENDING = DryRunState.AddMember("PENDING", smithyprelude.Unit)
+
+	DryRunState_AVAILABLE = DryRunState.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	DryRunState_STALE = DryRunState.AddMember("STALE", smithyprelude.Unit)
+
+	DryRunState_FAILED = DryRunState.AddMember("FAILED", smithyprelude.Unit)
+
 	CoreNetworkPolicy_CoreNetworkId = CoreNetworkPolicy.AddMember("CoreNetworkId", _CoreNetworkId)
 
 	CoreNetworkPolicy_PolicyVersionId = CoreNetworkPolicy.AddMember("PolicyVersionId", _Integer)
@@ -6716,6 +7308,12 @@ func init() {
 	CoreNetworkPolicy_PolicyErrors = CoreNetworkPolicy.AddMember("PolicyErrors", _CoreNetworkPolicyErrorList)
 
 	CoreNetworkPolicy_PolicyDocument = CoreNetworkPolicy.AddMember("PolicyDocument", _SynthesizedJsonCoreNetworkPolicyDocument)
+
+	CoreNetworkPolicy_DryRunState = CoreNetworkPolicy.AddMember("DryRunState", DryRunState)
+
+	CoreNetworkPolicy_DryRunUpdatedAt = CoreNetworkPolicy.AddMember("DryRunUpdatedAt", _DateTime)
+
+	CoreNetworkPolicy_DryRunFailureReason = CoreNetworkPolicy.AddMember("DryRunFailureReason", _ServerSideString)
 
 	CoreNetworkPolicyException_Message = CoreNetworkPolicyException.AddMember("Message", _ServerSideString)
 
@@ -6855,7 +7453,41 @@ func init() {
 
 	DirectConnectGatewayAttachment_DirectConnectGatewayArn = DirectConnectGatewayAttachment.AddMember("DirectConnectGatewayArn", _DirectConnectGatewayArn)
 
+	DryRunChangeState_ADDED = DryRunChangeState.AddMember("ADDED", smithyprelude.Unit)
+
+	DryRunChangeState_REMOVED = DryRunChangeState.AddMember("REMOVED", smithyprelude.Unit)
+
+	DryRunChangeState_UPDATED = DryRunChangeState.AddMember("UPDATED", smithyprelude.Unit)
+
+	DryRunChangeState_NO_CHANGES = DryRunChangeState.AddMember("NO_CHANGES", smithyprelude.Unit)
+
+	_DryRunFilterValues_member = _DryRunFilterValues.AddMember("member", _FilterValue)
+
+	_DryRunFilterMap_key = _DryRunFilterMap.AddMember("key", _FilterName)
+
+	_DryRunFilterMap_value = _DryRunFilterMap.AddMember("value", _DryRunFilterValues)
+
 	DryRunOperation_Message = DryRunOperation.AddMember("Message", _ServerSideString)
+
+	_DryRunRouteChangeStateList_member = _DryRunRouteChangeStateList.AddMember("member", DryRunChangeState)
+
+	_DryRunRouteFilterList_member = _DryRunRouteFilterList.AddMember("member", _ConstrainedString)
+
+	RouteState_ACTIVE = RouteState.AddMember("ACTIVE", smithyprelude.Unit)
+
+	RouteState_BLACKHOLE = RouteState.AddMember("BLACKHOLE", smithyprelude.Unit)
+
+	RouteState_PENDING_DEPLOYMENT = RouteState.AddMember("PENDING_DEPLOYMENT", smithyprelude.Unit)
+
+	_DryRunRouteStateList_member = _DryRunRouteStateList.AddMember("member", RouteState)
+
+	RouteType_PROPAGATED = RouteType.AddMember("PROPAGATED", smithyprelude.Unit)
+
+	RouteType_STATIC = RouteType.AddMember("STATIC", smithyprelude.Unit)
+
+	RouteType_SYSTEM = RouteType.AddMember("SYSTEM", smithyprelude.Unit)
+
+	_DryRunRouteTypeList_member = _DryRunRouteTypeList.AddMember("member", RouteType)
 
 	_ExceptionContextMap_key = _ExceptionContextMap.AddMember("key", _ExceptionContextKey)
 
@@ -7021,16 +7653,6 @@ func init() {
 
 	_NetworkRouteDestinationList_member = _NetworkRouteDestinationList.AddMember("member", NetworkRouteDestination)
 
-	RouteState_ACTIVE = RouteState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RouteState_BLACKHOLE = RouteState.AddMember("BLACKHOLE", smithyprelude.Unit)
-
-	RouteType_PROPAGATED = RouteType.AddMember("PROPAGATED", smithyprelude.Unit)
-
-	RouteType_STATIC = RouteType.AddMember("STATIC", smithyprelude.Unit)
-
-	RouteType_SYSTEM = RouteType.AddMember("SYSTEM", smithyprelude.Unit)
-
 	NetworkRoute_DestinationCidrBlock = NetworkRoute.AddMember("DestinationCidrBlock", _ConstrainedString)
 
 	NetworkRoute_Destinations = NetworkRoute.AddMember("Destinations", _NetworkRouteDestinationList)
@@ -7041,7 +7663,127 @@ func init() {
 
 	NetworkRoute_Type = NetworkRoute.AddMember("Type", RouteType)
 
+	NetworkRoute_IsOverlappingRoute = NetworkRoute.AddMember("IsOverlappingRoute", _Boolean)
+
+	NetworkRoute_DryRunChangeState = NetworkRoute.AddMember("DryRunChangeState", DryRunChangeState)
+
 	_NetworkRouteList_member = _NetworkRouteList.AddMember("member", NetworkRoute)
+
+	NetworkScopeAccessMode_ACCOUNTS = NetworkScopeAccessMode.AddMember("ACCOUNTS", smithyprelude.Unit)
+
+	NetworkScopeAccessMode_ORGANIZATIONS = NetworkScopeAccessMode.AddMember("ORGANIZATIONS", smithyprelude.Unit)
+
+	_NetworkScopeRegionList_member = _NetworkScopeRegionList.AddMember("member", _ExternalRegionCode)
+
+	NetworkScopeState_PENDING = NetworkScopeState.AddMember("PENDING", smithyprelude.Unit)
+
+	NetworkScopeState_AVAILABLE = NetworkScopeState.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	NetworkScopeState_UPDATING = NetworkScopeState.AddMember("UPDATING", smithyprelude.Unit)
+
+	NetworkScopeState_DELETING = NetworkScopeState.AddMember("DELETING", smithyprelude.Unit)
+
+	NetworkScopeState_DELETED = NetworkScopeState.AddMember("DELETED", smithyprelude.Unit)
+
+	NetworkScopeState_FAILED = NetworkScopeState.AddMember("FAILED", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = NetworkScopeStateReasonCode.AddMember("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = NetworkScopeStateReasonCode.AddMember("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = NetworkScopeStateReasonCode.AddMember("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED = NetworkScopeStateReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED = NetworkScopeStateReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = NetworkScopeStateReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", smithyprelude.Unit)
+
+	NetworkScopeStateReasonCode_PRINCIPALS_NOT_FULLY_COVERED = NetworkScopeStateReasonCode.AddMember("PRINCIPALS_NOT_FULLY_COVERED", smithyprelude.Unit)
+
+	NetworkScopeStateReason_Code = NetworkScopeStateReason.AddMember("Code", NetworkScopeStateReasonCode)
+
+	NetworkScopeStateReason_Message = NetworkScopeStateReason.AddMember("Message", _ServerSideString)
+
+	NetworkScope_NetworkScopeId = NetworkScope.AddMember("NetworkScopeId", _NetworkScopeId)
+
+	NetworkScope_NetworkScopeArn = NetworkScope.AddMember("NetworkScopeArn", _NetworkScopeArn)
+
+	NetworkScope_Name = NetworkScope.AddMember("Name", _ResourceName)
+
+	NetworkScope_AccessMode = NetworkScope.AddMember("AccessMode", NetworkScopeAccessMode)
+
+	NetworkScope_NetworkScopeRegions = NetworkScope.AddMember("NetworkScopeRegions", _NetworkScopeRegionList)
+
+	NetworkScope_State = NetworkScope.AddMember("State", NetworkScopeState)
+
+	NetworkScope_StateReason = NetworkScope.AddMember("StateReason", NetworkScopeStateReason)
+
+	NetworkScope_CreatedAt = NetworkScope.AddMember("CreatedAt", _DateTime)
+
+	NetworkScopePrincipalState_ASSOCIATING = NetworkScopePrincipalState.AddMember("ASSOCIATING", smithyprelude.Unit)
+
+	NetworkScopePrincipalState_ASSOCIATED = NetworkScopePrincipalState.AddMember("ASSOCIATED", smithyprelude.Unit)
+
+	NetworkScopePrincipalState_FAILED = NetworkScopePrincipalState.AddMember("FAILED", smithyprelude.Unit)
+
+	NetworkScopePrincipalState_DISASSOCIATING = NetworkScopePrincipalState.AddMember("DISASSOCIATING", smithyprelude.Unit)
+
+	NetworkScopePrincipalState_DISASSOCIATED = NetworkScopePrincipalState.AddMember("DISASSOCIATED", smithyprelude.Unit)
+
+	NetworkScopePrincipalState_INACTIVE = NetworkScopePrincipalState.AddMember("INACTIVE", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_ORGANIZATION_ACCESS_LOST = NetworkScopePrincipalStateReasonCode.AddMember("ORGANIZATION_ACCESS_LOST", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_ORGANIZATION_MEMBER = NetworkScopePrincipalStateReasonCode.AddMember("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED = NetworkScopePrincipalStateReasonCode.AddMember("NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR = NetworkScopePrincipalStateReasonCode.AddMember("SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_NOT_IN_OWNER_ORGANIZATION = NetworkScopePrincipalStateReasonCode.AddMember("NOT_IN_OWNER_ORGANIZATION", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_ORGANIZATIONAL_UNIT_DELETED = NetworkScopePrincipalStateReasonCode.AddMember("ORGANIZATIONAL_UNIT_DELETED", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE = NetworkScopePrincipalStateReasonCode.AddMember("NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_REGION_NOT_ENABLED = NetworkScopePrincipalStateReasonCode.AddMember("REGION_NOT_ENABLED", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED = NetworkScopePrincipalStateReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReasonCode_NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED = NetworkScopePrincipalStateReasonCode.AddMember("NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED", smithyprelude.Unit)
+
+	NetworkScopePrincipalStateReason_Code = NetworkScopePrincipalStateReason.AddMember("Code", NetworkScopePrincipalStateReasonCode)
+
+	NetworkScopePrincipalStateReason_Message = NetworkScopePrincipalStateReason.AddMember("Message", _ServerSideString)
+
+	NetworkScopePrincipal_NetworkScopeId = NetworkScopePrincipal.AddMember("NetworkScopeId", _NetworkScopeId)
+
+	NetworkScopePrincipal_Principal = NetworkScopePrincipal.AddMember("Principal", _Principal)
+
+	NetworkScopePrincipal_PrincipalRegions = NetworkScopePrincipal.AddMember("PrincipalRegions", _NetworkScopeRegionList)
+
+	NetworkScopePrincipal_State = NetworkScopePrincipal.AddMember("State", NetworkScopePrincipalState)
+
+	NetworkScopePrincipal_StateReason = NetworkScopePrincipal.AddMember("StateReason", NetworkScopePrincipalStateReason)
+
+	_NetworkScopePrincipalList_member = _NetworkScopePrincipalList.AddMember("member", NetworkScopePrincipal)
+
+	NetworkScopeSummary_NetworkScopeId = NetworkScopeSummary.AddMember("NetworkScopeId", _NetworkScopeId)
+
+	NetworkScopeSummary_NetworkScopeArn = NetworkScopeSummary.AddMember("NetworkScopeArn", _NetworkScopeArn)
+
+	NetworkScopeSummary_Name = NetworkScopeSummary.AddMember("Name", _ResourceName)
+
+	NetworkScopeSummary_AccessMode = NetworkScopeSummary.AddMember("AccessMode", NetworkScopeAccessMode)
+
+	NetworkScopeSummary_State = NetworkScopeSummary.AddMember("State", NetworkScopeState)
+
+	NetworkScopeSummary_StateReason = NetworkScopeSummary.AddMember("StateReason", NetworkScopeStateReason)
+
+	NetworkScopeSummary_CreatedAt = NetworkScopeSummary.AddMember("CreatedAt", _DateTime)
+
+	_NetworkScopeSummaryList_member = _NetworkScopeSummaryList.AddMember("member", NetworkScopeSummary)
 
 	NetworkTelemetry_RegisteredGatewayArn = NetworkTelemetry.AddMember("RegisteredGatewayArn", _ResourceArn)
 
@@ -7152,6 +7894,8 @@ func init() {
 	PrefixListAssociation_PrefixListAlias = PrefixListAssociation.AddMember("PrefixListAlias", _ConstrainedString)
 
 	_PrefixListAssociationList_member = _PrefixListAssociationList.AddMember("member", PrefixListAssociation)
+
+	_PrincipalList_member = _PrincipalList.AddMember("member", _Principal)
 
 	_ReasonContextMap_key = _ReasonContextMap.AddMember("key", _ReasonContextKey)
 
@@ -7543,6 +8287,8 @@ func init() {
 
 	ValidationException_Fields = ValidationException.AddMember("Fields", _ValidationExceptionFieldList)
 
+	ValidationException_ReasonCode = ValidationException.AddMember("ReasonCode", ErrorReasonCode)
+
 	VpcOptions_Ipv6Support = VpcOptions.AddMember("Ipv6Support", _Boolean)
 
 	VpcOptions_ApplianceModeSupport = VpcOptions.AddMember("ApplianceModeSupport", _Boolean)
@@ -7594,6 +8340,20 @@ func init() {
 	AssociateLinkRequest_LinkId = AssociateLinkRequest.AddMember("LinkId", _LinkId)
 
 	AssociateLinkResponse_LinkAssociation = AssociateLinkResponse.AddMember("LinkAssociation", LinkAssociation)
+
+	AssociateNetworkScopePrincipalRequest_NetworkScopeId = AssociateNetworkScopePrincipalRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	AssociateNetworkScopePrincipalRequest_Principal = AssociateNetworkScopePrincipalRequest.AddMember("Principal", _Principal)
+
+	AssociateNetworkScopePrincipalResponse_NetworkScopeId = AssociateNetworkScopePrincipalResponse.AddMember("NetworkScopeId", _NetworkScopeId)
+
+	AssociateNetworkScopePrincipalResponse_Principal = AssociateNetworkScopePrincipalResponse.AddMember("Principal", _Principal)
+
+	AssociateNetworkScopePrincipalResponse_PrincipalRegions = AssociateNetworkScopePrincipalResponse.AddMember("PrincipalRegions", _NetworkScopeRegionList)
+
+	AssociateNetworkScopePrincipalResponse_State = AssociateNetworkScopePrincipalResponse.AddMember("State", NetworkScopePrincipalState)
+
+	AssociateNetworkScopePrincipalResponse_StateReason = AssociateNetworkScopePrincipalResponse.AddMember("StateReason", NetworkScopePrincipalStateReason)
 
 	AssociateTransitGatewayConnectPeerRequest_GlobalNetworkId = AssociateTransitGatewayConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
@@ -7759,6 +8519,18 @@ func init() {
 
 	CreateLinkResponse_Link = CreateLinkResponse.AddMember("Link", Link)
 
+	CreateNetworkScopeRequest_Name = CreateNetworkScopeRequest.AddMember("Name", _ResourceName)
+
+	CreateNetworkScopeRequest_AccessMode = CreateNetworkScopeRequest.AddMember("AccessMode", NetworkScopeAccessMode)
+
+	CreateNetworkScopeRequest_NetworkScopeRegions = CreateNetworkScopeRequest.AddMember("NetworkScopeRegions", _NetworkScopeRegionList)
+
+	CreateNetworkScopeRequest_Tags = CreateNetworkScopeRequest.AddMember("Tags", _TagList)
+
+	CreateNetworkScopeRequest_ClientToken = CreateNetworkScopeRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateNetworkScopeResponse_NetworkScope = CreateNetworkScopeResponse.AddMember("NetworkScope", NetworkScope)
+
 	CreateSiteRequest_GlobalNetworkId = CreateSiteRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
 	CreateSiteRequest_Description = CreateSiteRequest.AddMember("Description", _ConstrainedString)
@@ -7919,6 +8691,10 @@ func init() {
 
 	DeleteLinkResponse_Link = DeleteLinkResponse.AddMember("Link", Link)
 
+	DeleteNetworkScopeRequest_NetworkScopeId = DeleteNetworkScopeRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	DeleteNetworkScopeResponse_NetworkScope = DeleteNetworkScopeResponse.AddMember("NetworkScope", NetworkScope)
+
 	DeletePeeringRequest_PeeringId = DeletePeeringRequest.AddMember("PeeringId", _PeeringId, &smithytraits.HTTPLabel{})
 
 	DeletePeeringResponse_Peering = DeletePeeringResponse.AddMember("Peering", Peering)
@@ -7984,6 +8760,18 @@ func init() {
 	DisassociateLinkRequest_LinkId = DisassociateLinkRequest.AddMember("LinkId", _LinkId, &smithytraits.HTTPQuery{Name: "linkId"})
 
 	DisassociateLinkResponse_LinkAssociation = DisassociateLinkResponse.AddMember("LinkAssociation", LinkAssociation)
+
+	DisassociateNetworkScopePrincipalRequest_NetworkScopeId = DisassociateNetworkScopePrincipalRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	DisassociateNetworkScopePrincipalRequest_Principal = DisassociateNetworkScopePrincipalRequest.AddMember("Principal", _Principal, &smithytraits.HTTPLabel{})
+
+	DisassociateNetworkScopePrincipalResponse_NetworkScopeId = DisassociateNetworkScopePrincipalResponse.AddMember("NetworkScopeId", _NetworkScopeId)
+
+	DisassociateNetworkScopePrincipalResponse_Principal = DisassociateNetworkScopePrincipalResponse.AddMember("Principal", _Principal)
+
+	DisassociateNetworkScopePrincipalResponse_State = DisassociateNetworkScopePrincipalResponse.AddMember("State", NetworkScopePrincipalState)
+
+	DisassociateNetworkScopePrincipalResponse_StateReason = DisassociateNetworkScopePrincipalResponse.AddMember("StateReason", NetworkScopePrincipalStateReason)
 
 	DisassociateTransitGatewayConnectPeerRequest_GlobalNetworkId = DisassociateTransitGatewayConnectPeerRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
@@ -8235,6 +9023,10 @@ func init() {
 
 	GetNetworkRoutesResponse_NextToken = GetNetworkRoutesResponse.AddMember("NextToken", _NextToken)
 
+	GetNetworkScopeRequest_NetworkScopeId = GetNetworkScopeRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	GetNetworkScopeResponse_NetworkScope = GetNetworkScopeResponse.AddMember("NetworkScope", NetworkScope)
+
 	GetNetworkTelemetryRequest_GlobalNetworkId = GetNetworkTelemetryRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
 	GetNetworkTelemetryRequest_CoreNetworkId = GetNetworkTelemetryRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPQuery{Name: "coreNetworkId"})
@@ -8449,6 +9241,44 @@ func init() {
 
 	ListContextStoresResponse_NextToken = ListContextStoresResponse.AddMember("NextToken", _NextToken)
 
+	ListCoreNetworkDryRunRoutesRequest_CoreNetworkId = ListCoreNetworkDryRunRoutesRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
+
+	ListCoreNetworkDryRunRoutesRequest_EdgeLocation = ListCoreNetworkDryRunRoutesRequest.AddMember("EdgeLocation", _ExternalRegionCode)
+
+	ListCoreNetworkDryRunRoutesRequest_SegmentName = ListCoreNetworkDryRunRoutesRequest.AddMember("SegmentName", _ConstrainedString)
+
+	ListCoreNetworkDryRunRoutesRequest_NetworkFunctionGroupName = ListCoreNetworkDryRunRoutesRequest.AddMember("NetworkFunctionGroupName", _ConstrainedString)
+
+	ListCoreNetworkDryRunRoutesRequest_PolicyVersionId = ListCoreNetworkDryRunRoutesRequest.AddMember("PolicyVersionId", _Integer)
+
+	ListCoreNetworkDryRunRoutesRequest_ExactCidrMatches = ListCoreNetworkDryRunRoutesRequest.AddMember("ExactCidrMatches", _DryRunRouteFilterList)
+
+	ListCoreNetworkDryRunRoutesRequest_LongestPrefixMatches = ListCoreNetworkDryRunRoutesRequest.AddMember("LongestPrefixMatches", _DryRunRouteFilterList)
+
+	ListCoreNetworkDryRunRoutesRequest_SubnetOfMatches = ListCoreNetworkDryRunRoutesRequest.AddMember("SubnetOfMatches", _DryRunRouteFilterList)
+
+	ListCoreNetworkDryRunRoutesRequest_SupernetOfMatches = ListCoreNetworkDryRunRoutesRequest.AddMember("SupernetOfMatches", _DryRunRouteFilterList)
+
+	ListCoreNetworkDryRunRoutesRequest_PrefixListIds = ListCoreNetworkDryRunRoutesRequest.AddMember("PrefixListIds", _DryRunRouteFilterList)
+
+	ListCoreNetworkDryRunRoutesRequest_States = ListCoreNetworkDryRunRoutesRequest.AddMember("States", _DryRunRouteStateList)
+
+	ListCoreNetworkDryRunRoutesRequest_Types = ListCoreNetworkDryRunRoutesRequest.AddMember("Types", _DryRunRouteTypeList)
+
+	ListCoreNetworkDryRunRoutesRequest_DestinationFilters = ListCoreNetworkDryRunRoutesRequest.AddMember("DestinationFilters", _DryRunFilterMap)
+
+	ListCoreNetworkDryRunRoutesRequest_DryRunChangeStates = ListCoreNetworkDryRunRoutesRequest.AddMember("DryRunChangeStates", _DryRunRouteChangeStateList)
+
+	ListCoreNetworkDryRunRoutesRequest_IsOverlappingRoute = ListCoreNetworkDryRunRoutesRequest.AddMember("IsOverlappingRoute", _Boolean)
+
+	ListCoreNetworkDryRunRoutesRequest_MaxResults = ListCoreNetworkDryRunRoutesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListCoreNetworkDryRunRoutesRequest_NextToken = ListCoreNetworkDryRunRoutesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListCoreNetworkDryRunRoutesResponse_NetworkRoutes = ListCoreNetworkDryRunRoutesResponse.AddMember("NetworkRoutes", _NetworkRouteList)
+
+	ListCoreNetworkDryRunRoutesResponse_NextToken = ListCoreNetworkDryRunRoutesResponse.AddMember("NextToken", _NextToken)
+
 	ListCoreNetworkPolicyVersionsRequest_CoreNetworkId = ListCoreNetworkPolicyVersionsRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
 
 	ListCoreNetworkPolicyVersionsRequest_MaxResults = ListCoreNetworkPolicyVersionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
@@ -8511,6 +9341,26 @@ func init() {
 
 	ListCoreNetworksResponse_NextToken = ListCoreNetworksResponse.AddMember("NextToken", _NextToken)
 
+	ListNetworkScopePrincipalsRequest_NetworkScopeId = ListNetworkScopePrincipalsRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	ListNetworkScopePrincipalsRequest_Principals = ListNetworkScopePrincipalsRequest.AddMember("Principals", _PrincipalList, &smithytraits.HTTPQuery{Name: "principals"})
+
+	ListNetworkScopePrincipalsRequest_MaxResults = ListNetworkScopePrincipalsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListNetworkScopePrincipalsRequest_NextToken = ListNetworkScopePrincipalsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListNetworkScopePrincipalsResponse_NetworkScopePrincipals = ListNetworkScopePrincipalsResponse.AddMember("NetworkScopePrincipals", _NetworkScopePrincipalList)
+
+	ListNetworkScopePrincipalsResponse_NextToken = ListNetworkScopePrincipalsResponse.AddMember("NextToken", _NextToken)
+
+	ListNetworkScopesRequest_MaxResults = ListNetworkScopesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListNetworkScopesRequest_NextToken = ListNetworkScopesRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListNetworkScopesResponse_NetworkScopes = ListNetworkScopesResponse.AddMember("NetworkScopes", _NetworkScopeSummaryList)
+
+	ListNetworkScopesResponse_NextToken = ListNetworkScopesResponse.AddMember("NextToken", _NextToken)
+
 	ListOrganizationServiceAccessStatusRequest_MaxResults = ListOrganizationServiceAccessStatusRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
 
 	ListOrganizationServiceAccessStatusRequest_NextToken = ListOrganizationServiceAccessStatusRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
@@ -8563,7 +9413,9 @@ func init() {
 
 	ListSSERegionsResponse_NextToken = ListSSERegionsResponse.AddMember("NextToken", _NextToken)
 
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
+	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.ContextParam{},
+
+		&smithytraits.HTTPLabel{})
 
 	ListTagsForResourceResponse_TagList = ListTagsForResourceResponse.AddMember("TagList", _TagList)
 
@@ -8623,6 +9475,18 @@ func init() {
 
 	RestoreCoreNetworkPolicyVersionResponse_CoreNetworkPolicy = RestoreCoreNetworkPolicyVersionResponse.AddMember("CoreNetworkPolicy", CoreNetworkPolicy)
 
+	StartCoreNetworkPolicyDryRunRequest_CoreNetworkId = StartCoreNetworkPolicyDryRunRequest.AddMember("CoreNetworkId", _CoreNetworkId, &smithytraits.HTTPLabel{})
+
+	StartCoreNetworkPolicyDryRunRequest_PolicyVersionId = StartCoreNetworkPolicyDryRunRequest.AddMember("PolicyVersionId", _Integer, &smithytraits.HTTPLabel{})
+
+	StartCoreNetworkPolicyDryRunRequest_ClientToken = StartCoreNetworkPolicyDryRunRequest.AddMember("ClientToken", _ClientToken)
+
+	StartCoreNetworkPolicyDryRunResponse_CoreNetworkId = StartCoreNetworkPolicyDryRunResponse.AddMember("CoreNetworkId", _CoreNetworkId)
+
+	StartCoreNetworkPolicyDryRunResponse_PolicyVersionId = StartCoreNetworkPolicyDryRunResponse.AddMember("PolicyVersionId", _Integer)
+
+	StartCoreNetworkPolicyDryRunResponse_DryRunState = StartCoreNetworkPolicyDryRunResponse.AddMember("DryRunState", DryRunState)
+
 	StartOrganizationServiceAccessUpdateRequest_Action = StartOrganizationServiceAccessUpdateRequest.AddMember("Action", _Action)
 
 	StartOrganizationServiceAccessUpdateResponse_OrganizationStatus = StartOrganizationServiceAccessUpdateResponse.AddMember("OrganizationStatus", OrganizationStatus)
@@ -8639,11 +9503,15 @@ func init() {
 
 	StartRouteAnalysisResponse_RouteAnalysis = StartRouteAnalysisResponse.AddMember("RouteAnalysis", RouteAnalysis)
 
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
+	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.ContextParam{},
+
+		&smithytraits.HTTPLabel{})
 
 	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
 
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
+	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.ContextParam{},
+
+		&smithytraits.HTTPLabel{})
 
 	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
 
@@ -8746,6 +9614,14 @@ func init() {
 	UpdateNetworkResourceMetadataResponse_ResourceArn = UpdateNetworkResourceMetadataResponse.AddMember("ResourceArn", _ResourceArn)
 
 	UpdateNetworkResourceMetadataResponse_Metadata = UpdateNetworkResourceMetadataResponse.AddMember("Metadata", _NetworkResourceMetadataMap)
+
+	UpdateNetworkScopeRequest_NetworkScopeId = UpdateNetworkScopeRequest.AddMember("NetworkScopeId", _NetworkScopeId, &smithytraits.HTTPLabel{})
+
+	UpdateNetworkScopeRequest_Name = UpdateNetworkScopeRequest.AddMember("Name", _ResourceName)
+
+	UpdateNetworkScopeRequest_NetworkScopeRegions = UpdateNetworkScopeRequest.AddMember("NetworkScopeRegions", _NetworkScopeRegionList)
+
+	UpdateNetworkScopeResponse_NetworkScope = UpdateNetworkScopeResponse.AddMember("NetworkScope", NetworkScope)
 
 	UpdateSiteRequest_GlobalNetworkId = UpdateSiteRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 

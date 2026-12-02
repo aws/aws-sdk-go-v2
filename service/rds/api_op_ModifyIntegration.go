@@ -40,6 +40,10 @@ type ModifyIntegrationInput struct {
 	// [Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html
 	DataFilter *string
 
+	// New data rules for the integration, provided as a JSON string. Data rules
+	// define how data is processed for the integration.
+	DataRules *string
+
 	// A new description for the integration.
 	Description *string
 
@@ -58,6 +62,9 @@ func (v *ModifyIntegrationInput) Serialize(s smithy.ShapeSerializer) {
 func (v *ModifyIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataFilter != nil {
 		s.WriteString(schemas.ModifyIntegrationMessage_DataFilter, *v.DataFilter)
+	}
+	if v.DataRules != nil {
+		s.WriteString(schemas.ModifyIntegrationMessage_DataRules, *v.DataRules)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.ModifyIntegrationMessage_Description, *v.Description)
@@ -86,14 +93,23 @@ type ModifyIntegrationOutput struct {
 	// source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter *string
 
+	// Data rules for the integration, provided as a JSON string.
+	DataRules *string
+
 	// A description of the integration.
 	Description *string
+
+	// A message describing any error that occurred for the integration.
+	ErrorMessage *string
 
 	// Any errors associated with the integration.
 	Errors []types.IntegrationError
 
 	// The ARN of the integration.
 	IntegrationArn *string
+
+	// The time when the integration was created, in Universal Coordinated Time (UTC).
+	IntegrationCreateTime *time.Time
 
 	// The name of the integration.
 	IntegrationName *string
@@ -105,6 +121,11 @@ type ModifyIntegrationOutput struct {
 	// The Amazon Resource Name (ARN) of the database used as the source for
 	// replication.
 	SourceArn *string
+
+	// Replication statistics for the integration. The service returns this field only
+	// for integrations with an Amazon S3 Tables target, and only when you describe a
+	// single integration.
+	Statistics *types.IntegrationStatistics
 
 	// The current status of the integration.
 	Status types.IntegrationStatus
@@ -143,14 +164,23 @@ func (v *ModifyIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataFilter != nil {
 		s.WriteString(schemas.Integration_DataFilter, *v.DataFilter)
 	}
+	if v.DataRules != nil {
+		s.WriteString(schemas.Integration_DataRules, *v.DataRules)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.Integration_Description, *v.Description)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.Integration_ErrorMessage, *v.ErrorMessage)
 	}
 	if v.Errors != nil {
 		serializeIntegrationErrorList(s, schemas.Integration_Errors, v.Errors)
 	}
 	if v.IntegrationArn != nil {
 		s.WriteString(schemas.Integration_IntegrationArn, *v.IntegrationArn)
+	}
+	if v.IntegrationCreateTime != nil {
+		s.WriteTime(schemas.Integration_IntegrationCreateTime, *v.IntegrationCreateTime)
 	}
 	if v.IntegrationName != nil {
 		s.WriteString(schemas.Integration_IntegrationName, *v.IntegrationName)
@@ -160,6 +190,11 @@ func (v *ModifyIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SourceArn != nil {
 		s.WriteString(schemas.Integration_SourceArn, *v.SourceArn)
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.Integration_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.Integration_Status, string(v.Status))
@@ -182,14 +217,23 @@ func (v *ModifyIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.Integration_DataFilter:
 			v.DataFilter = new(string)
 			return d.ReadString(schemas.Integration_DataFilter, v.DataFilter)
+		case schemas.Integration_DataRules:
+			v.DataRules = new(string)
+			return d.ReadString(schemas.Integration_DataRules, v.DataRules)
 		case schemas.Integration_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.Integration_Description, v.Description)
+		case schemas.Integration_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.Integration_ErrorMessage, v.ErrorMessage)
 		case schemas.Integration_Errors:
 			return deserializeIntegrationErrorList(d, schemas.Integration_Errors, &v.Errors)
 		case schemas.Integration_IntegrationArn:
 			v.IntegrationArn = new(string)
 			return d.ReadString(schemas.Integration_IntegrationArn, v.IntegrationArn)
+		case schemas.Integration_IntegrationCreateTime:
+			v.IntegrationCreateTime = new(time.Time)
+			return d.ReadTime(schemas.Integration_IntegrationCreateTime, v.IntegrationCreateTime)
 		case schemas.Integration_IntegrationName:
 			v.IntegrationName = new(string)
 			return d.ReadString(schemas.Integration_IntegrationName, v.IntegrationName)
@@ -199,6 +243,9 @@ func (v *ModifyIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.Integration_SourceArn:
 			v.SourceArn = new(string)
 			return d.ReadString(schemas.Integration_SourceArn, v.SourceArn)
+		case schemas.Integration_Statistics:
+			v.Statistics = &types.IntegrationStatistics{}
+			return v.Statistics.Deserialize(d)
 		case schemas.Integration_Status:
 			var ev string
 			if err := d.ReadString(schemas.Integration_Status, &ev); err != nil {

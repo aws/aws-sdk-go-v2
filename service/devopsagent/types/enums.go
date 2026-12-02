@@ -19,6 +19,29 @@ func (AgentSpacePreferenceKey) Values() []AgentSpacePreferenceKey {
 	}
 }
 
+type AgentSpaceRelationshipType string
+
+// Enum values for AgentSpaceRelationshipType
+const (
+	AgentSpaceRelationshipTypeLead       AgentSpaceRelationshipType = "lead"
+	AgentSpaceRelationshipTypeMember     AgentSpaceRelationshipType = "member"
+	AgentSpaceRelationshipTypeDependency AgentSpaceRelationshipType = "dependency"
+	AgentSpaceRelationshipTypeConsumer   AgentSpaceRelationshipType = "consumer"
+)
+
+// Values returns all known values for AgentSpaceRelationshipType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentSpaceRelationshipType) Values() []AgentSpaceRelationshipType {
+	return []AgentSpaceRelationshipType{
+		"lead",
+		"member",
+		"dependency",
+		"consumer",
+	}
+}
+
 type ApprovalActionType string
 
 // Enum values for ApprovalActionType
@@ -532,6 +555,7 @@ const (
 	PostRegisterServiceSupportedServiceRemoteAgent PostRegisterServiceSupportedService = "remoteagent"
 	// Remote A2A agent with SigV4 authentication.
 	PostRegisterServiceSupportedServiceRemoteAgentSigv4 PostRegisterServiceSupportedService = "remoteagentsigv4"
+	PostRegisterServiceSupportedServiceAgentspace       PostRegisterServiceSupportedService = "agentspace"
 )
 
 // Values returns all known values for PostRegisterServiceSupportedService. Note
@@ -555,6 +579,7 @@ func (PostRegisterServiceSupportedService) Values() []PostRegisterServiceSupport
 		"mcpserversigv4",
 		"remoteagent",
 		"remoteagentsigv4",
+		"agentspace",
 	}
 }
 
@@ -789,6 +814,7 @@ const (
 	ServiceRemoteAgent Service = "remoteagent"
 	// Remote A2A agent with SigV4 authentication.
 	ServiceRemoteAgentSigv4 Service = "remoteagentsigv4"
+	ServiceAgentspace       Service = "agentspace"
 )
 
 // Values returns all known values for Service. Note that this can be expanded in
@@ -816,6 +842,7 @@ func (Service) Values() []Service {
 		"mcpserversigv4",
 		"remoteagent",
 		"remoteagentsigv4",
+		"agentspace",
 	}
 }
 

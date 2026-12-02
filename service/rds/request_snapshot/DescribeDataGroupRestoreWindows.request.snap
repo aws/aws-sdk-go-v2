@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DescribeDataGroupRestoreWindows&DBClusterAutomatedBackupsArn=__DBClusterAutomatedBackupsArn__&DataGroupIdentifier=__DataGroupIdentifier__&Marker=__Marker__&MaxRecords=1&RestoreToTime=2000-01-01T00%3A00%3A00Z&Version=2014-10-31

@@ -351,6 +351,13 @@ type CreateCustomDBEngineVersionOutput struct {
 	// without rebooting the DB instance.
 	SupportsCertificateRotationWithoutRestart *bool
 
+	// Indicates whether you can add DB clusters that run this DB engine version to a
+	// DB cluster group.
+	SupportsDBClusterGroup *bool
+
+	// Specifies whether the DB engine version supports data groups.
+	SupportsDataGroups *bool
+
 	// Indicates whether you can use Aurora global databases with a specific DB engine
 	// version.
 	SupportsGlobalDatabases *bool
@@ -495,6 +502,12 @@ func (v *CreateCustomDBEngineVersionOutput) SerializeMembers(s smithy.ShapeSeria
 	if v.SupportsCertificateRotationWithoutRestart != nil {
 		s.WriteBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, *v.SupportsCertificateRotationWithoutRestart)
 	}
+	if v.SupportsDBClusterGroup != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDBClusterGroup, *v.SupportsDBClusterGroup)
+	}
+	if v.SupportsDataGroups != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDataGroups, *v.SupportsDataGroups)
+	}
 	if v.SupportsGlobalDatabases != nil {
 		s.WriteBool(schemas.DBEngineVersion_SupportsGlobalDatabases, *v.SupportsGlobalDatabases)
 	}
@@ -602,6 +615,12 @@ func (v *CreateCustomDBEngineVersionOutput) Deserialize(d smithy.ShapeDeserializ
 		case schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart:
 			v.SupportsCertificateRotationWithoutRestart = new(bool)
 			return d.ReadBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, v.SupportsCertificateRotationWithoutRestart)
+		case schemas.DBEngineVersion_SupportsDBClusterGroup:
+			v.SupportsDBClusterGroup = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDBClusterGroup, v.SupportsDBClusterGroup)
+		case schemas.DBEngineVersion_SupportsDataGroups:
+			v.SupportsDataGroups = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDataGroups, v.SupportsDataGroups)
 		case schemas.DBEngineVersion_SupportsGlobalDatabases:
 			v.SupportsGlobalDatabases = new(bool)
 			return d.ReadBool(schemas.DBEngineVersion_SupportsGlobalDatabases, v.SupportsGlobalDatabases)

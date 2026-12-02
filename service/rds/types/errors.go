@@ -297,6 +297,148 @@ func (v *BlueGreenDeploymentNotFoundFault) Deserialize(d smithy.ShapeDeserialize
 	})
 }
 
+// The DB cluster already has a branch with the specified name.
+type BranchAlreadyExistsFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *BranchAlreadyExistsFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *BranchAlreadyExistsFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *BranchAlreadyExistsFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "BranchAlreadyExists"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *BranchAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BranchAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BranchAlreadyExistsFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BranchAlreadyExistsFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BranchAlreadyExistsFault_message, *v.Message)
+	}
+}
+func (v *BranchAlreadyExistsFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BranchAlreadyExistsFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BranchAlreadyExistsFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BranchAlreadyExistsFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified branch doesn't exist.
+type BranchNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *BranchNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *BranchNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *BranchNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "BranchNotFound"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *BranchNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BranchNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BranchNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BranchNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BranchNotFoundFault_message, *v.Message)
+	}
+}
+func (v *BranchNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BranchNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BranchNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BranchNotFoundFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// You can't create the branch because the quota for branches of the DB cluster,
+// or for branches of the account, has been reached.
+type BranchQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *BranchQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *BranchQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *BranchQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "BranchQuotaExceeded"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *BranchQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *BranchQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BranchQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BranchQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.BranchQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *BranchQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BranchQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BranchQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.BranchQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // CertificateIdentifier doesn't refer to an existing certificate.
 type CertificateNotFoundFault struct {
 	Message *string
@@ -583,6 +725,351 @@ func (v *CustomDBEngineVersionQuotaExceededFault) Deserialize(d smithy.ShapeDese
 		case schemas.CustomDBEngineVersionQuotaExceededFault_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.CustomDBEngineVersionQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified data group endpoint name is already in use in your Amazon Web
+// Services account in the current Amazon Web Services Region. Specify a different
+// name.
+type DataGroupEndpointAlreadyExistsFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupEndpointAlreadyExistsFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupEndpointAlreadyExistsFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupEndpointAlreadyExistsFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupEndpointAlreadyExistsFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupEndpointAlreadyExistsFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DataGroupEndpointAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupEndpointAlreadyExistsFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupEndpointAlreadyExistsFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupEndpointAlreadyExistsFault_message, *v.Message)
+	}
+}
+func (v *DataGroupEndpointAlreadyExistsFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupEndpointAlreadyExistsFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupEndpointAlreadyExistsFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupEndpointAlreadyExistsFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// You must specify DataGroupEndpointName when you enable the data group endpoint.
+type DataGroupEndpointNameRequiredFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupEndpointNameRequiredFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupEndpointNameRequiredFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupEndpointNameRequiredFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupEndpointNameRequiredFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupEndpointNameRequiredFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DataGroupEndpointNameRequiredFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupEndpointNameRequiredFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupEndpointNameRequiredFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupEndpointNameRequiredFault_message, *v.Message)
+	}
+}
+func (v *DataGroupEndpointNameRequiredFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupEndpointNameRequiredFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupEndpointNameRequiredFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupEndpointNameRequiredFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request would result in you exceeding the allowed number of data group
+// endpoints.
+type DataGroupEndpointQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupEndpointQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupEndpointQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupEndpointQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupEndpointQuotaExceededFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupEndpointQuotaExceededFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DataGroupEndpointQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupEndpointQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupEndpointQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupEndpointQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *DataGroupEndpointQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupEndpointQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupEndpointQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupEndpointQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified data group name is already in use on the DB cluster. For a move,
+// the name is in use on the target DB cluster.
+type DataGroupNameInUseFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupNameInUseFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupNameInUseFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupNameInUseFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupNameInUseFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupNameInUseFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DataGroupNameInUseFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupNameInUseFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupNameInUseFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupNameInUseFault_message, *v.Message)
+	}
+}
+func (v *DataGroupNameInUseFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupNameInUseFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupNameInUseFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupNameInUseFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Amazon RDS couldn't find the specified data group. Verify that the data group
+// identifier is correct.
+type DataGroupNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupNotFoundFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DataGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DataGroupNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupNotFoundFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The DB cluster already has the maximum number of data groups. For a move, the
+// target DB cluster already has the maximum number of data groups.
+type DataGroupQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupQuotaExceededFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DataGroupQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *DataGroupQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Amazon RDS didn't find a restore window for the specified data group or
+// automated backup. If you specified RestoreToTime , no restore window contains
+// that time.
+type DataGroupRestoreWindowNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DataGroupRestoreWindowNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DataGroupRestoreWindowNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DataGroupRestoreWindowNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DataGroupRestoreWindowNotFoundFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DataGroupRestoreWindowNotFoundFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DataGroupRestoreWindowNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupRestoreWindowNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupRestoreWindowNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DataGroupRestoreWindowNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DataGroupRestoreWindowNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupRestoreWindowNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupRestoreWindowNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DataGroupRestoreWindowNotFoundFault_message, v.Message)
 		}
 		return nil
 	})
@@ -1076,6 +1563,401 @@ func (v *DBClusterEndpointQuotaExceededFault) Deserialize(d smithy.ShapeDeserial
 	})
 }
 
+// The specified DB cluster group identifier is already in use in your Amazon Web
+// Services account in the current Amazon Web Services Region. Specify a different
+// identifier.
+type DBClusterGroupAlreadyExistsFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupAlreadyExistsFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupAlreadyExistsFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupAlreadyExistsFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupAlreadyExists"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupAlreadyExistsFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DBClusterGroupAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupAlreadyExistsFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupAlreadyExistsFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupAlreadyExistsFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupAlreadyExistsFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupAlreadyExistsFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupAlreadyExistsFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupAlreadyExistsFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified automated backup of the DB cluster group wasn't found. Verify
+// that the DB cluster group identifier or resource ID is correct.
+type DBClusterGroupAutomatedBackupNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupAutomatedBackupNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupAutomatedBackupNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupAutomatedBackupNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupAutomatedBackupNotFound"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupAutomatedBackupNotFoundFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterGroupAutomatedBackupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupAutomatedBackupNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupAutomatedBackupNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupAutomatedBackupNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupAutomatedBackupNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupAutomatedBackupNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackupNotFoundFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The DB cluster group already has the maximum number of member DB clusters.
+type DBClusterGroupMemberQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupMemberQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupMemberQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupMemberQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupMemberQuotaExceeded"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupMemberQuotaExceededFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterGroupMemberQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupMemberQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupMemberQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupMemberQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupMemberQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupMemberQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupMemberQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupMemberQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified DB cluster group wasn't found. Verify that the DB cluster group
+// identifier is correct.
+type DBClusterGroupNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupNotFound"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupNotFoundFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DBClusterGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupNotFoundFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request would result in you exceeding the allowed number of DB cluster
+// groups. Delete DB cluster groups that you no longer need, or request a quota
+// increase.
+type DBClusterGroupQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupQuotaExceeded"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupQuotaExceededFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *DBClusterGroupQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// A DB cluster group snapshot with the specified identifier already exists.
+type DBClusterGroupSnapshotAlreadyExistsFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupSnapshotAlreadyExistsFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupSnapshotAlreadyExistsFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupSnapshotAlreadyExistsFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupSnapshotAlreadyExists"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupSnapshotAlreadyExistsFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterGroupSnapshotAlreadyExistsFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupSnapshotAlreadyExistsFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupSnapshotAlreadyExistsFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshotAlreadyExistsFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupSnapshotAlreadyExistsFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupSnapshotAlreadyExistsFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupSnapshotAlreadyExistsFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshotAlreadyExistsFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The specified DB cluster group snapshot wasn't found. Verify that the DB
+// cluster group snapshot identifier is correct.
+type DBClusterGroupSnapshotNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupSnapshotNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupSnapshotNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupSnapshotNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupSnapshotNotFound"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupSnapshotNotFoundFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterGroupSnapshotNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupSnapshotNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupSnapshotNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshotNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupSnapshotNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupSnapshotNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupSnapshotNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshotNotFoundFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request would result in you exceeding the allowed number of DB cluster
+// group snapshots. Delete DB cluster group snapshots that you no longer need, or
+// request a quota increase.
+type DBClusterGroupSnapshotQuotaExceededFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterGroupSnapshotQuotaExceededFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterGroupSnapshotQuotaExceededFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterGroupSnapshotQuotaExceededFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterGroupSnapshotQuotaExceeded"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterGroupSnapshotQuotaExceededFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterGroupSnapshotQuotaExceededFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupSnapshotQuotaExceededFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupSnapshotQuotaExceededFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshotQuotaExceededFault_message, *v.Message)
+	}
+}
+func (v *DBClusterGroupSnapshotQuotaExceededFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupSnapshotQuotaExceededFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupSnapshotQuotaExceededFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshotQuotaExceededFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // DBClusterIdentifier doesn't refer to an existing DB cluster.
 type DBClusterNotFoundFault struct {
 	Message *string
@@ -1409,6 +2291,55 @@ func (v *DBClusterSnapshotAlreadyExistsFault) Deserialize(d smithy.ShapeDeserial
 		case schemas.DBClusterSnapshotAlreadyExistsFault_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.DBClusterSnapshotAlreadyExistsFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Amazon RDS couldn't find the specified data group in the DB cluster snapshot.
+type DBClusterSnapshotDataGroupNotFoundFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *DBClusterSnapshotDataGroupNotFoundFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *DBClusterSnapshotDataGroupNotFoundFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *DBClusterSnapshotDataGroupNotFoundFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "DBClusterSnapshotDataGroupNotFoundFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *DBClusterSnapshotDataGroupNotFoundFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *DBClusterSnapshotDataGroupNotFoundFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterSnapshotDataGroupNotFoundFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterSnapshotDataGroupNotFoundFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroupNotFoundFault_message, *v.Message)
+	}
+}
+func (v *DBClusterSnapshotDataGroupNotFoundFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterSnapshotDataGroupNotFoundFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterSnapshotDataGroupNotFoundFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroupNotFoundFault_message, v.Message)
 		}
 		return nil
 	})
@@ -3814,6 +4745,53 @@ func (v *InsufficientAvailableIPsInSubnetFault) Deserialize(d smithy.ShapeDeseri
 	})
 }
 
+// There isn't enough capacity to create the branch. Try again later.
+type InsufficientCapacityFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InsufficientCapacityFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InsufficientCapacityFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InsufficientCapacityFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InsufficientCapacity"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InsufficientCapacityFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InsufficientCapacityFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InsufficientCapacityFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InsufficientCapacityFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InsufficientCapacityFault_message, *v.Message)
+	}
+}
+func (v *InsufficientCapacityFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InsufficientCapacityFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InsufficientCapacityFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InsufficientCapacityFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // The DB cluster doesn't have enough capacity for the current operation.
 type InsufficientDBClusterCapacityFault struct {
 	Message *string
@@ -4205,6 +5183,101 @@ func (v *InvalidBlueGreenDeploymentStateFault) Deserialize(d smithy.ShapeDeseria
 	})
 }
 
+// You can't create a branch from the specified source because its configuration
+// doesn't support branches.
+type InvalidBranchSourceFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidBranchSourceFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidBranchSourceFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidBranchSourceFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidBranchSource"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidBranchSourceFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidBranchSourceFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidBranchSourceFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidBranchSourceFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidBranchSourceFault_message, *v.Message)
+	}
+}
+func (v *InvalidBranchSourceFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidBranchSourceFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidBranchSourceFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidBranchSourceFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The branch isn't in a valid state for the operation.
+type InvalidBranchStateFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidBranchStateFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidBranchStateFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidBranchStateFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidBranchState"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidBranchStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidBranchStateFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidBranchStateFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidBranchStateFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidBranchStateFault_message, *v.Message)
+	}
+}
+func (v *InvalidBranchStateFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidBranchStateFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidBranchStateFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidBranchStateFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
 // You can't delete the CEV.
 type InvalidCustomDBEngineVersionStateFault struct {
 	Message *string
@@ -4249,6 +5322,54 @@ func (v *InvalidCustomDBEngineVersionStateFault) Deserialize(d smithy.ShapeDeser
 		case schemas.InvalidCustomDBEngineVersionStateFault_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.InvalidCustomDBEngineVersionStateFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The data group isn't in a valid state for the requested operation. Wait until
+// the data group is in a valid state and try again.
+type InvalidDataGroupStateFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidDataGroupStateFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidDataGroupStateFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidDataGroupStateFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidDataGroupStateFault"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidDataGroupStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidDataGroupStateFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDataGroupStateFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDataGroupStateFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDataGroupStateFault_message, *v.Message)
+	}
+}
+func (v *InvalidDataGroupStateFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDataGroupStateFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDataGroupStateFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDataGroupStateFault_message, v.Message)
 		}
 		return nil
 	})
@@ -4446,6 +5567,151 @@ func (v *InvalidDBClusterEndpointStateFault) Deserialize(d smithy.ShapeDeseriali
 		case schemas.InvalidDBClusterEndpointStateFault_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.InvalidDBClusterEndpointStateFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The automated backup of the DB cluster group isn't in a valid state.
+type InvalidDBClusterGroupAutomatedBackupStateFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidDBClusterGroupAutomatedBackupStateFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidDBClusterGroupAutomatedBackupStateFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidDBClusterGroupAutomatedBackupStateFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidDBClusterGroupAutomatedBackupState"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidDBClusterGroupAutomatedBackupStateFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *InvalidDBClusterGroupAutomatedBackupStateFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDBClusterGroupAutomatedBackupStateFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDBClusterGroupAutomatedBackupStateFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDBClusterGroupAutomatedBackupStateFault_message, *v.Message)
+	}
+}
+func (v *InvalidDBClusterGroupAutomatedBackupStateFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDBClusterGroupAutomatedBackupStateFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDBClusterGroupAutomatedBackupStateFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDBClusterGroupAutomatedBackupStateFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The DB cluster group snapshot isn't in a valid state.
+type InvalidDBClusterGroupSnapshotStateFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidDBClusterGroupSnapshotStateFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidDBClusterGroupSnapshotStateFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidDBClusterGroupSnapshotStateFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidDBClusterGroupSnapshotState"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidDBClusterGroupSnapshotStateFault) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *InvalidDBClusterGroupSnapshotStateFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDBClusterGroupSnapshotStateFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDBClusterGroupSnapshotStateFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDBClusterGroupSnapshotStateFault_message, *v.Message)
+	}
+}
+func (v *InvalidDBClusterGroupSnapshotStateFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDBClusterGroupSnapshotStateFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDBClusterGroupSnapshotStateFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDBClusterGroupSnapshotStateFault_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The DB cluster group isn't in a valid state.
+type InvalidDBClusterGroupStateFault struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *InvalidDBClusterGroupStateFault) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *InvalidDBClusterGroupStateFault) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *InvalidDBClusterGroupStateFault) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "InvalidDBClusterGroupState"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *InvalidDBClusterGroupStateFault) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *InvalidDBClusterGroupStateFault) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InvalidDBClusterGroupStateFault)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InvalidDBClusterGroupStateFault) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InvalidDBClusterGroupStateFault_message, *v.Message)
+	}
+}
+func (v *InvalidDBClusterGroupStateFault) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InvalidDBClusterGroupStateFault, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InvalidDBClusterGroupStateFault_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InvalidDBClusterGroupStateFault_message, v.Message)
 		}
 		return nil
 	})

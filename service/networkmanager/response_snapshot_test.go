@@ -325,6 +325,40 @@ func TestCheckResponseSnapshot_AssociateLink(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateNetworkScopePrincipal(t *testing.T) {
+	want := &AssociateNetworkScopePrincipalOutput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Principal:      ptr.String("__Principal__"),
+		PrincipalRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		State: types.NetworkScopePrincipalState("ASSOCIATING"),
+		StateReason: &types.NetworkScopePrincipalStateReason{
+			Code:    types.NetworkScopePrincipalStateReasonCode("ORGANIZATION_ACCESS_LOST"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateNetworkScopePrincipal.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateNetworkScopePrincipal(context.Background(), &AssociateNetworkScopePrincipalInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Principal:      ptr.String("__Principal__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateNetworkScopePrincipal.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateTransitGatewayConnectPeer(t *testing.T) {
 	want := &AssociateTransitGatewayConnectPeerOutput{
 		TransitGatewayConnectPeerAssociation: &types.TransitGatewayConnectPeerAssociation{
@@ -1176,6 +1210,60 @@ func TestCheckResponseSnapshot_CreateLink(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateLink.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateNetworkScope(t *testing.T) {
+	want := &CreateNetworkScopeOutput{
+		NetworkScope: &types.NetworkScope{
+			NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+			NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+			Name:            ptr.String("__Name__"),
+			AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+			NetworkScopeRegions: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State: types.NetworkScopeState("PENDING"),
+			StateReason: &types.NetworkScopeStateReason{
+				Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateNetworkScope.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateNetworkScope(context.Background(), &CreateNetworkScopeInput{
+		Name:       ptr.String("__Name__"),
+		AccessMode: types.NetworkScopeAccessMode("ACCOUNTS"),
+		NetworkScopeRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateNetworkScope.response", err)
 	}
 }
 
@@ -2344,7 +2432,10 @@ func TestCheckResponseSnapshot_DeleteCoreNetworkPolicyVersion(t *testing.T) {
 					Path:      ptr.String("__Path__"),
 				},
 			},
-			PolicyDocument: ptr.String("__PolicyDocument__"),
+			PolicyDocument:      ptr.String("__PolicyDocument__"),
+			DryRunState:         types.DryRunState("PENDING"),
+			DryRunUpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRunFailureReason: ptr.String("__DryRunFailureReason__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteCoreNetworkPolicyVersion.response")
@@ -2531,6 +2622,44 @@ func TestCheckResponseSnapshot_DeleteLink(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLink.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteNetworkScope(t *testing.T) {
+	want := &DeleteNetworkScopeOutput{
+		NetworkScope: &types.NetworkScope{
+			NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+			NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+			Name:            ptr.String("__Name__"),
+			AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+			NetworkScopeRegions: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State: types.NetworkScopeState("PENDING"),
+			StateReason: &types.NetworkScopeStateReason{
+				Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteNetworkScope.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteNetworkScope(context.Background(), &DeleteNetworkScopeInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteNetworkScope.response", err)
 	}
 }
 
@@ -2984,6 +3113,36 @@ func TestCheckResponseSnapshot_DisassociateLink(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateLink.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateNetworkScopePrincipal(t *testing.T) {
+	want := &DisassociateNetworkScopePrincipalOutput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Principal:      ptr.String("__Principal__"),
+		State:          types.NetworkScopePrincipalState("ASSOCIATING"),
+		StateReason: &types.NetworkScopePrincipalStateReason{
+			Code:    types.NetworkScopePrincipalStateReasonCode("ORGANIZATION_ACCESS_LOST"),
+			Message: ptr.String("__Message__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateNetworkScopePrincipal.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateNetworkScopePrincipal(context.Background(), &DisassociateNetworkScopePrincipalInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Principal:      ptr.String("__Principal__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateNetworkScopePrincipal.response", err)
 	}
 }
 
@@ -4362,7 +4521,10 @@ func TestCheckResponseSnapshot_GetCoreNetworkPolicy(t *testing.T) {
 					Path:      ptr.String("__Path__"),
 				},
 			},
-			PolicyDocument: ptr.String("__PolicyDocument__"),
+			PolicyDocument:      ptr.String("__PolicyDocument__"),
+			DryRunState:         types.DryRunState("PENDING"),
+			DryRunUpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRunFailureReason: ptr.String("__DryRunFailureReason__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCoreNetworkPolicy.response")
@@ -4946,9 +5108,11 @@ func TestCheckResponseSnapshot_GetNetworkRoutes(t *testing.T) {
 						ResourceId:                 ptr.String("__ResourceId__"),
 					},
 				},
-				PrefixListId: ptr.String("__PrefixListId__"),
-				State:        types.RouteState("ACTIVE"),
-				Type:         types.RouteType("PROPAGATED"),
+				PrefixListId:       ptr.String("__PrefixListId__"),
+				State:              types.RouteState("ACTIVE"),
+				Type:               types.RouteType("PROPAGATED"),
+				IsOverlappingRoute: true,
+				DryRunChangeState:  types.DryRunChangeState("ADDED"),
 			},
 			{
 				DestinationCidrBlock: ptr.String("__DestinationCidrBlock__"),
@@ -4972,9 +5136,11 @@ func TestCheckResponseSnapshot_GetNetworkRoutes(t *testing.T) {
 						ResourceId:                 ptr.String("__ResourceId__"),
 					},
 				},
-				PrefixListId: ptr.String("__PrefixListId__"),
-				State:        types.RouteState("ACTIVE"),
-				Type:         types.RouteType("PROPAGATED"),
+				PrefixListId:       ptr.String("__PrefixListId__"),
+				State:              types.RouteState("ACTIVE"),
+				Type:               types.RouteType("PROPAGATED"),
+				IsOverlappingRoute: true,
+				DryRunChangeState:  types.DryRunChangeState("ADDED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -5044,6 +5210,44 @@ func TestCheckResponseSnapshot_GetNetworkRoutes(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetNetworkRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetNetworkScope(t *testing.T) {
+	want := &GetNetworkScopeOutput{
+		NetworkScope: &types.NetworkScope{
+			NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+			NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+			Name:            ptr.String("__Name__"),
+			AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+			NetworkScopeRegions: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State: types.NetworkScopeState("PENDING"),
+			StateReason: &types.NetworkScopeStateReason{
+				Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetNetworkScope.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetNetworkScope(context.Background(), &GetNetworkScopeInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetNetworkScope.response", err)
 	}
 }
 
@@ -6660,6 +6864,132 @@ func TestCheckResponseSnapshot_ListContexts(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListCoreNetworkDryRunRoutes(t *testing.T) {
+	want := &ListCoreNetworkDryRunRoutesOutput{
+		NetworkRoutes: []types.NetworkRoute{
+			{
+				DestinationCidrBlock: ptr.String("__DestinationCidrBlock__"),
+				Destinations: []types.NetworkRouteDestination{
+					{
+						CoreNetworkAttachmentId:    ptr.String("__CoreNetworkAttachmentId__"),
+						TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+						SegmentName:                ptr.String("__SegmentName__"),
+						NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+						EdgeLocation:               ptr.String("__EdgeLocation__"),
+						ResourceType:               ptr.String("__ResourceType__"),
+						ResourceId:                 ptr.String("__ResourceId__"),
+					},
+					{
+						CoreNetworkAttachmentId:    ptr.String("__CoreNetworkAttachmentId__"),
+						TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+						SegmentName:                ptr.String("__SegmentName__"),
+						NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+						EdgeLocation:               ptr.String("__EdgeLocation__"),
+						ResourceType:               ptr.String("__ResourceType__"),
+						ResourceId:                 ptr.String("__ResourceId__"),
+					},
+				},
+				PrefixListId:       ptr.String("__PrefixListId__"),
+				State:              types.RouteState("ACTIVE"),
+				Type:               types.RouteType("PROPAGATED"),
+				IsOverlappingRoute: true,
+				DryRunChangeState:  types.DryRunChangeState("ADDED"),
+			},
+			{
+				DestinationCidrBlock: ptr.String("__DestinationCidrBlock__"),
+				Destinations: []types.NetworkRouteDestination{
+					{
+						CoreNetworkAttachmentId:    ptr.String("__CoreNetworkAttachmentId__"),
+						TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+						SegmentName:                ptr.String("__SegmentName__"),
+						NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+						EdgeLocation:               ptr.String("__EdgeLocation__"),
+						ResourceType:               ptr.String("__ResourceType__"),
+						ResourceId:                 ptr.String("__ResourceId__"),
+					},
+					{
+						CoreNetworkAttachmentId:    ptr.String("__CoreNetworkAttachmentId__"),
+						TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+						SegmentName:                ptr.String("__SegmentName__"),
+						NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+						EdgeLocation:               ptr.String("__EdgeLocation__"),
+						ResourceType:               ptr.String("__ResourceType__"),
+						ResourceId:                 ptr.String("__ResourceId__"),
+					},
+				},
+				PrefixListId:       ptr.String("__PrefixListId__"),
+				State:              types.RouteState("ACTIVE"),
+				Type:               types.RouteType("PROPAGATED"),
+				IsOverlappingRoute: true,
+				DryRunChangeState:  types.DryRunChangeState("ADDED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCoreNetworkDryRunRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCoreNetworkDryRunRoutes(context.Background(), &ListCoreNetworkDryRunRoutesInput{
+		CoreNetworkId:            ptr.String("__CoreNetworkId__"),
+		EdgeLocation:             ptr.String("__EdgeLocation__"),
+		SegmentName:              ptr.String("__SegmentName__"),
+		NetworkFunctionGroupName: ptr.String("__NetworkFunctionGroupName__"),
+		PolicyVersionId:          ptr.Int32(1),
+		ExactCidrMatches: []string{
+			"__Member__",
+			"__Member__",
+		},
+		LongestPrefixMatches: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SubnetOfMatches: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SupernetOfMatches: []string{
+			"__Member__",
+			"__Member__",
+		},
+		PrefixListIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		States: []types.RouteState{
+			types.RouteState("ACTIVE"),
+			types.RouteState("ACTIVE"),
+		},
+		Types: []types.RouteType{
+			types.RouteType("PROPAGATED"),
+			types.RouteType("PROPAGATED"),
+		},
+		DestinationFilters: map[string][]string{
+			"key0": {
+				"__Member__",
+				"__Member__",
+			},
+		},
+		DryRunChangeStates: []types.DryRunChangeState{
+			types.DryRunChangeState("ADDED"),
+			types.DryRunChangeState("ADDED"),
+		},
+		IsOverlappingRoute: true,
+		MaxResults:         ptr.Int32(1),
+		NextToken:          ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCoreNetworkDryRunRoutes.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListCoreNetworkPolicyVersions(t *testing.T) {
 	want := &ListCoreNetworkPolicyVersionsOutput{
 		CoreNetworkPolicyVersions: []types.CoreNetworkPolicyVersion{
@@ -6909,6 +7239,113 @@ func TestCheckResponseSnapshot_ListCoreNetworks(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListCoreNetworks.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListNetworkScopePrincipals(t *testing.T) {
+	want := &ListNetworkScopePrincipalsOutput{
+		NetworkScopePrincipals: []types.NetworkScopePrincipal{
+			{
+				NetworkScopeId: ptr.String("__NetworkScopeId__"),
+				Principal:      ptr.String("__Principal__"),
+				PrincipalRegions: []string{
+					"__Member__",
+					"__Member__",
+				},
+				State: types.NetworkScopePrincipalState("ASSOCIATING"),
+				StateReason: &types.NetworkScopePrincipalStateReason{
+					Code:    types.NetworkScopePrincipalStateReasonCode("ORGANIZATION_ACCESS_LOST"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			{
+				NetworkScopeId: ptr.String("__NetworkScopeId__"),
+				Principal:      ptr.String("__Principal__"),
+				PrincipalRegions: []string{
+					"__Member__",
+					"__Member__",
+				},
+				State: types.NetworkScopePrincipalState("ASSOCIATING"),
+				StateReason: &types.NetworkScopePrincipalStateReason{
+					Code:    types.NetworkScopePrincipalStateReasonCode("ORGANIZATION_ACCESS_LOST"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListNetworkScopePrincipals.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListNetworkScopePrincipals(context.Background(), &ListNetworkScopePrincipalsInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Principals: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListNetworkScopePrincipals.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListNetworkScopes(t *testing.T) {
+	want := &ListNetworkScopesOutput{
+		NetworkScopes: []types.NetworkScopeSummary{
+			{
+				NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+				NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+				Name:            ptr.String("__Name__"),
+				AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+				State:           types.NetworkScopeState("PENDING"),
+				StateReason: &types.NetworkScopeStateReason{
+					Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+					Message: ptr.String("__Message__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+				NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+				Name:            ptr.String("__Name__"),
+				AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+				State:           types.NetworkScopeState("PENDING"),
+				StateReason: &types.NetworkScopeStateReason{
+					Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+					Message: ptr.String("__Message__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListNetworkScopes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListNetworkScopes(context.Background(), &ListNetworkScopesInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListNetworkScopes.response", err)
 	}
 }
 
@@ -7352,7 +7789,10 @@ func TestCheckResponseSnapshot_PutCoreNetworkPolicy(t *testing.T) {
 					Path:      ptr.String("__Path__"),
 				},
 			},
-			PolicyDocument: ptr.String("__PolicyDocument__"),
+			PolicyDocument:      ptr.String("__PolicyDocument__"),
+			DryRunState:         types.DryRunState("PENDING"),
+			DryRunUpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRunFailureReason: ptr.String("__DryRunFailureReason__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutCoreNetworkPolicy.response")
@@ -7573,7 +8013,10 @@ func TestCheckResponseSnapshot_RestoreCoreNetworkPolicyVersion(t *testing.T) {
 					Path:      ptr.String("__Path__"),
 				},
 			},
-			PolicyDocument: ptr.String("__PolicyDocument__"),
+			PolicyDocument:      ptr.String("__PolicyDocument__"),
+			DryRunState:         types.DryRunState("PENDING"),
+			DryRunUpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DryRunFailureReason: ptr.String("__DryRunFailureReason__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RestoreCoreNetworkPolicyVersion.response")
@@ -7593,6 +8036,33 @@ func TestCheckResponseSnapshot_RestoreCoreNetworkPolicyVersion(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RestoreCoreNetworkPolicyVersion.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_StartCoreNetworkPolicyDryRun(t *testing.T) {
+	want := &StartCoreNetworkPolicyDryRunOutput{
+		CoreNetworkId:   ptr.String("__CoreNetworkId__"),
+		PolicyVersionId: ptr.Int32(1),
+		DryRunState:     types.DryRunState("PENDING"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartCoreNetworkPolicyDryRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartCoreNetworkPolicyDryRun(context.Background(), &StartCoreNetworkPolicyDryRunInput{
+		CoreNetworkId:   ptr.String("__CoreNetworkId__"),
+		PolicyVersionId: ptr.Int32(1),
+		ClientToken:     ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartCoreNetworkPolicyDryRun.response", err)
 	}
 }
 
@@ -8369,6 +8839,49 @@ func TestCheckResponseSnapshot_UpdateNetworkResourceMetadata(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateNetworkScope(t *testing.T) {
+	want := &UpdateNetworkScopeOutput{
+		NetworkScope: &types.NetworkScope{
+			NetworkScopeId:  ptr.String("__NetworkScopeId__"),
+			NetworkScopeArn: ptr.String("__NetworkScopeArn__"),
+			Name:            ptr.String("__Name__"),
+			AccessMode:      types.NetworkScopeAccessMode("ACCOUNTS"),
+			NetworkScopeRegions: []string{
+				"__Member__",
+				"__Member__",
+			},
+			State: types.NetworkScopeState("PENDING"),
+			StateReason: &types.NetworkScopeStateReason{
+				Code:    types.NetworkScopeStateReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateNetworkScope.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateNetworkScope(context.Background(), &UpdateNetworkScopeInput{
+		NetworkScopeId: ptr.String("__NetworkScopeId__"),
+		Name:           ptr.String("__Name__"),
+		NetworkScopeRegions: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateNetworkScope.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateSite(t *testing.T) {
 	want := &UpdateSiteOutput{
 		Site: &types.Site{
@@ -8610,7 +9123,8 @@ func TestCheckResponseSnapshot_UpdateVpcAttachment(t *testing.T) {
 
 func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
-		Message: ptr.String("__Message__"),
+		Message:    ptr.String("__Message__"),
+		ReasonCode: types.ErrorReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("AccessDeniedException.error")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -8897,6 +9411,7 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 				Message: ptr.String("__Message__"),
 			},
 		},
+		ReasonCode: types.ErrorReasonCode("SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
 	if errors.Is(err, fs.ErrNotExist) {

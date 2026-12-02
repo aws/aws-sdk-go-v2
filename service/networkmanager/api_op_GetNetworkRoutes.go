@@ -141,7 +141,7 @@ type GetNetworkRoutesOutput struct {
 	// The ARN of the route table.
 	RouteTableArn *string
 
-	// The route table creation time.
+	// The time when Network Manager last collected the routes in the route table.
 	RouteTableTimestamp *time.Time
 
 	// The route table type.

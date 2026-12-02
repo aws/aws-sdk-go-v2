@@ -141,6 +141,33 @@ func (AutomationMode) Values() []AutomationMode {
 	}
 }
 
+type BranchStatus string
+
+// Enum values for BranchStatus
+const (
+	BranchStatusCreating             BranchStatus = "creating"
+	BranchStatusAvailable            BranchStatus = "available"
+	BranchStatusDeleting             BranchStatus = "deleting"
+	BranchStatusFailed               BranchStatus = "failed"
+	BranchStatusInsufficientCapacity BranchStatus = "insufficient-capacity"
+	BranchStatusIncompatibleNetwork  BranchStatus = "incompatible-network"
+)
+
+// Values returns all known values for BranchStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BranchStatus) Values() []BranchStatus {
+	return []BranchStatus{
+		"creating",
+		"available",
+		"deleting",
+		"failed",
+		"insufficient-capacity",
+		"incompatible-network",
+	}
+}
+
 type ClientPasswordAuthType string
 
 // Enum values for ClientPasswordAuthType
@@ -225,6 +252,43 @@ func (DatabaseInsightsMode) Values() []DatabaseInsightsMode {
 	}
 }
 
+type DataGroupStatus string
+
+// Enum values for DataGroupStatus
+const (
+	DataGroupStatusCreating                          DataGroupStatus = "creating"
+	DataGroupStatusCreateFailed                      DataGroupStatus = "create-failed"
+	DataGroupStatusActive                            DataGroupStatus = "active"
+	DataGroupStatusInaccessibleEncryptionCredentials DataGroupStatus = "inaccessible-encryption-credentials"
+	DataGroupStatusPreparingForMove                  DataGroupStatus = "preparing-for-move"
+	DataGroupStatusCancellingMove                    DataGroupStatus = "cancelling-move"
+	DataGroupStatusReadyToMove                       DataGroupStatus = "ready-to-move"
+	DataGroupStatusMoveInProgress                    DataGroupStatus = "move-in-progress"
+	DataGroupStatusDeleting                          DataGroupStatus = "deleting"
+	DataGroupStatusRestoring                         DataGroupStatus = "restoring"
+	DataGroupStatusModifying                         DataGroupStatus = "modifying"
+)
+
+// Values returns all known values for DataGroupStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataGroupStatus) Values() []DataGroupStatus {
+	return []DataGroupStatus{
+		"creating",
+		"create-failed",
+		"active",
+		"inaccessible-encryption-credentials",
+		"preparing-for-move",
+		"cancelling-move",
+		"ready-to-move",
+		"move-in-progress",
+		"deleting",
+		"restoring",
+		"modifying",
+	}
+}
+
 type DBCapacityReservationState string
 
 // Enum values for DBCapacityReservationState
@@ -255,6 +319,119 @@ func (DBCapacityReservationState) Values() []DBCapacityReservationState {
 		"scheduled",
 		"delayed",
 		"unsupported",
+	}
+}
+
+type DBClusterGroupAutomatedBackupStatus string
+
+// Enum values for DBClusterGroupAutomatedBackupStatus
+const (
+	DBClusterGroupAutomatedBackupStatusActive   DBClusterGroupAutomatedBackupStatus = "active"
+	DBClusterGroupAutomatedBackupStatusRetained DBClusterGroupAutomatedBackupStatus = "retained"
+	DBClusterGroupAutomatedBackupStatusDeleting DBClusterGroupAutomatedBackupStatus = "deleting"
+	DBClusterGroupAutomatedBackupStatusCreating DBClusterGroupAutomatedBackupStatus = "creating"
+)
+
+// Values returns all known values for DBClusterGroupAutomatedBackupStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DBClusterGroupAutomatedBackupStatus) Values() []DBClusterGroupAutomatedBackupStatus {
+	return []DBClusterGroupAutomatedBackupStatus{
+		"active",
+		"retained",
+		"deleting",
+		"creating",
+	}
+}
+
+type DBClusterGroupEngine string
+
+// Enum values for DBClusterGroupEngine
+const (
+	DBClusterGroupEngineAuroraPostgresql DBClusterGroupEngine = "aurora-postgresql"
+	DBClusterGroupEngineAuroraMysql      DBClusterGroupEngine = "aurora-mysql"
+)
+
+// Values returns all known values for DBClusterGroupEngine. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DBClusterGroupEngine) Values() []DBClusterGroupEngine {
+	return []DBClusterGroupEngine{
+		"aurora-postgresql",
+		"aurora-mysql",
+	}
+}
+
+type DBClusterGroupSnapshotStatus string
+
+// Enum values for DBClusterGroupSnapshotStatus
+const (
+	DBClusterGroupSnapshotStatusAvailable DBClusterGroupSnapshotStatus = "available"
+	DBClusterGroupSnapshotStatusCreating  DBClusterGroupSnapshotStatus = "creating"
+	DBClusterGroupSnapshotStatusDeleting  DBClusterGroupSnapshotStatus = "deleting"
+	DBClusterGroupSnapshotStatusFailed    DBClusterGroupSnapshotStatus = "failed"
+)
+
+// Values returns all known values for DBClusterGroupSnapshotStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DBClusterGroupSnapshotStatus) Values() []DBClusterGroupSnapshotStatus {
+	return []DBClusterGroupSnapshotStatus{
+		"available",
+		"creating",
+		"deleting",
+		"failed",
+	}
+}
+
+type DBClusterGroupSnapshotType string
+
+// Enum values for DBClusterGroupSnapshotType
+const (
+	DBClusterGroupSnapshotTypeManual    DBClusterGroupSnapshotType = "manual"
+	DBClusterGroupSnapshotTypeAutomated DBClusterGroupSnapshotType = "automated"
+	DBClusterGroupSnapshotTypeAwsBackup DBClusterGroupSnapshotType = "awsbackup"
+)
+
+// Values returns all known values for DBClusterGroupSnapshotType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DBClusterGroupSnapshotType) Values() []DBClusterGroupSnapshotType {
+	return []DBClusterGroupSnapshotType{
+		"manual",
+		"automated",
+		"awsbackup",
+	}
+}
+
+type DBClusterGroupStatus string
+
+// Enum values for DBClusterGroupStatus
+const (
+	DBClusterGroupStatusCreating            DBClusterGroupStatus = "creating"
+	DBClusterGroupStatusAvailable           DBClusterGroupStatus = "available"
+	DBClusterGroupStatusDeleting            DBClusterGroupStatus = "deleting"
+	DBClusterGroupStatusModifying           DBClusterGroupStatus = "modifying"
+	DBClusterGroupStatusIncompatibleRestore DBClusterGroupStatus = "incompatible-restore"
+)
+
+// Values returns all known values for DBClusterGroupStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DBClusterGroupStatus) Values() []DBClusterGroupStatus {
+	return []DBClusterGroupStatus{
+		"creating",
+		"available",
+		"deleting",
+		"modifying",
+		"incompatible-restore",
 	}
 }
 
@@ -622,6 +799,27 @@ func (MasterUserAuthenticationType) Values() []MasterUserAuthenticationType {
 	}
 }
 
+type MoveDataGroupOperation string
+
+// Enum values for MoveDataGroupOperation
+const (
+	MoveDataGroupOperationPrepareMove MoveDataGroupOperation = "prepare-move"
+	MoveDataGroupOperationExecuteMove MoveDataGroupOperation = "execute-move"
+	MoveDataGroupOperationCancelMove  MoveDataGroupOperation = "cancel-move"
+)
+
+// Values returns all known values for MoveDataGroupOperation. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MoveDataGroupOperation) Values() []MoveDataGroupOperation {
+	return []MoveDataGroupOperation{
+		"prepare-move",
+		"execute-move",
+		"cancel-move",
+	}
+}
+
 type ReplicaMode string
 
 // Enum values for ReplicaMode
@@ -641,21 +839,52 @@ func (ReplicaMode) Values() []ReplicaMode {
 	}
 }
 
+type RoutingEndpointStatus string
+
+// Enum values for RoutingEndpointStatus
+const (
+	RoutingEndpointStatusAvailable                  RoutingEndpointStatus = "available"
+	RoutingEndpointStatusModifying                  RoutingEndpointStatus = "modifying"
+	RoutingEndpointStatusIncompatibleNetwork        RoutingEndpointStatus = "incompatible-network"
+	RoutingEndpointStatusInsufficientResourceLimits RoutingEndpointStatus = "insufficient-resource-limits"
+	RoutingEndpointStatusCreating                   RoutingEndpointStatus = "creating"
+	RoutingEndpointStatusDeleting                   RoutingEndpointStatus = "deleting"
+)
+
+// Values returns all known values for RoutingEndpointStatus. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RoutingEndpointStatus) Values() []RoutingEndpointStatus {
+	return []RoutingEndpointStatus{
+		"available",
+		"modifying",
+		"incompatible-network",
+		"insufficient-resource-limits",
+		"creating",
+		"deleting",
+	}
+}
+
 type SourceType string
 
 // Enum values for SourceType
 const (
-	SourceTypeDbInstance          SourceType = "db-instance"
-	SourceTypeDbParameterGroup    SourceType = "db-parameter-group"
-	SourceTypeDbSecurityGroup     SourceType = "db-security-group"
-	SourceTypeDbSnapshot          SourceType = "db-snapshot"
-	SourceTypeDbCluster           SourceType = "db-cluster"
-	SourceTypeDbClusterSnapshot   SourceType = "db-cluster-snapshot"
-	SourceTypeCustomEngineVersion SourceType = "custom-engine-version"
-	SourceTypeDbProxy             SourceType = "db-proxy"
-	SourceTypeBlueGreenDeployment SourceType = "blue-green-deployment"
-	SourceTypeDbShardGroup        SourceType = "db-shard-group"
-	SourceTypeZeroEtl             SourceType = "zero-etl"
+	SourceTypeDbInstance             SourceType = "db-instance"
+	SourceTypeDbParameterGroup       SourceType = "db-parameter-group"
+	SourceTypeDbSecurityGroup        SourceType = "db-security-group"
+	SourceTypeDbSnapshot             SourceType = "db-snapshot"
+	SourceTypeDbCluster              SourceType = "db-cluster"
+	SourceTypeDbClusterSnapshot      SourceType = "db-cluster-snapshot"
+	SourceTypeCustomEngineVersion    SourceType = "custom-engine-version"
+	SourceTypeDbProxy                SourceType = "db-proxy"
+	SourceTypeBlueGreenDeployment    SourceType = "blue-green-deployment"
+	SourceTypeDbShardGroup           SourceType = "db-shard-group"
+	SourceTypeZeroEtl                SourceType = "zero-etl"
+	SourceTypeDbClusterGroup         SourceType = "db-cluster-group"
+	SourceTypeIntegrationS3tables    SourceType = "integration-s3tables"
+	SourceTypeDbClusterGroupSnapshot SourceType = "db-cluster-group-snapshot"
+	SourceTypeDataGroup              SourceType = "data-group"
 )
 
 // Values returns all known values for SourceType. Note that this can be expanded
@@ -675,6 +904,10 @@ func (SourceType) Values() []SourceType {
 		"blue-green-deployment",
 		"db-shard-group",
 		"zero-etl",
+		"db-cluster-group",
+		"integration-s3tables",
+		"db-cluster-group-snapshot",
+		"data-group",
 	}
 }
 

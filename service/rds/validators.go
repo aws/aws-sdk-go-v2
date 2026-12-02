@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAddDBClusterToDBClusterGroup struct {
+}
+
+func (*validateOpAddDBClusterToDBClusterGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAddDBClusterToDBClusterGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AddDBClusterToDBClusterGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAddDBClusterToDBClusterGroupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAddRoleToDBCluster struct {
 }
 
@@ -310,6 +330,26 @@ func (m *validateOpCreateBlueGreenDeployment) HandleInitialize(ctx context.Conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateBranch struct {
+}
+
+func (*validateOpCreateBranch) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBranch) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBranchInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBranchInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateCustomDBEngineVersion struct {
 }
 
@@ -325,6 +365,26 @@ func (m *validateOpCreateCustomDBEngineVersion) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateCustomDBEngineVersionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateDataGroup struct {
+}
+
+func (*validateOpCreateDataGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDataGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDataGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDataGroupInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -365,6 +425,46 @@ func (m *validateOpCreateDBClusterEndpoint) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateDBClusterEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateDBClusterGroup struct {
+}
+
+func (*validateOpCreateDBClusterGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDBClusterGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDBClusterGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDBClusterGroupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateDBClusterGroupSnapshot struct {
+}
+
+func (*validateOpCreateDBClusterGroupSnapshot) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDBClusterGroupSnapshot) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDBClusterGroupSnapshotInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDBClusterGroupSnapshotInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -730,6 +830,26 @@ func (m *validateOpDeleteBlueGreenDeployment) HandleInitialize(ctx context.Conte
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteBranch struct {
+}
+
+func (*validateOpDeleteBranch) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteBranch) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteBranchInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteBranchInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteCustomDBEngineVersion struct {
 }
 
@@ -745,6 +865,26 @@ func (m *validateOpDeleteCustomDBEngineVersion) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteCustomDBEngineVersionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDataGroup struct {
+}
+
+func (*validateOpDeleteDataGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDataGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDataGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDataGroupInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -785,6 +925,66 @@ func (m *validateOpDeleteDBClusterEndpoint) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteDBClusterEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDBClusterGroupAutomatedBackup struct {
+}
+
+func (*validateOpDeleteDBClusterGroupAutomatedBackup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDBClusterGroupAutomatedBackup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDBClusterGroupAutomatedBackupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDBClusterGroupAutomatedBackupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDBClusterGroup struct {
+}
+
+func (*validateOpDeleteDBClusterGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDBClusterGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDBClusterGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDBClusterGroupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteDBClusterGroupSnapshot struct {
+}
+
+func (*validateOpDeleteDBClusterGroupSnapshot) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteDBClusterGroupSnapshot) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteDBClusterGroupSnapshotInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteDBClusterGroupSnapshotInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1150,6 +1350,26 @@ func (m *validateOpDescribeBlueGreenDeployments) HandleInitialize(ctx context.Co
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeBranches struct {
+}
+
+func (*validateOpDescribeBranches) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeBranches) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeBranchesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeBranchesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeCertificates struct {
 }
 
@@ -1165,6 +1385,26 @@ func (m *validateOpDescribeCertificates) HandleInitialize(ctx context.Context, i
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeCertificatesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeDataGroups struct {
+}
+
+func (*validateOpDescribeDataGroups) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeDataGroups) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeDataGroupsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeDataGroupsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1245,6 +1485,66 @@ func (m *validateOpDescribeDBClusterEndpoints) HandleInitialize(ctx context.Cont
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDescribeDBClusterEndpointsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeDBClusterGroupAutomatedBackups struct {
+}
+
+func (*validateOpDescribeDBClusterGroupAutomatedBackups) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeDBClusterGroupAutomatedBackups) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeDBClusterGroupAutomatedBackupsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeDBClusterGroupAutomatedBackupsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeDBClusterGroups struct {
+}
+
+func (*validateOpDescribeDBClusterGroups) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeDBClusterGroups) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeDBClusterGroupsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeDBClusterGroupsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeDBClusterGroupSnapshots struct {
+}
+
+func (*validateOpDescribeDBClusterGroupSnapshots) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeDBClusterGroupSnapshots) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeDBClusterGroupSnapshotsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeDBClusterGroupSnapshotsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2210,6 +2510,26 @@ func (m *validateOpModifyCustomDBEngineVersion) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpModifyDataGroup struct {
+}
+
+func (*validateOpModifyDataGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyDataGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyDataGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyDataGroupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpModifyDBCapacityReservation struct {
 }
 
@@ -2245,6 +2565,26 @@ func (m *validateOpModifyDBClusterEndpoint) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpModifyDBClusterEndpointInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpModifyDBClusterGroup struct {
+}
+
+func (*validateOpModifyDBClusterGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpModifyDBClusterGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ModifyDBClusterGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpModifyDBClusterGroupInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2610,6 +2950,26 @@ func (m *validateOpModifyTenantDatabase) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpMoveDataGroup struct {
+}
+
+func (*validateOpMoveDataGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpMoveDataGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*MoveDataGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpMoveDataGroupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPromoteReadReplicaDBCluster struct {
 }
 
@@ -2745,6 +3105,26 @@ func (m *validateOpRegisterDBProxyTargets) HandleInitialize(ctx context.Context,
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRegisterDBProxyTargetsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRemoveDBClusterFromDBClusterGroup struct {
+}
+
+func (*validateOpRemoveDBClusterFromDBClusterGroup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRemoveDBClusterFromDBClusterGroup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RemoveDBClusterFromDBClusterGroupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRemoveDBClusterFromDBClusterGroupInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2930,6 +3310,46 @@ func (m *validateOpRestoreDBClusterFromSnapshot) HandleInitialize(ctx context.Co
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpRestoreDBClusterGroupFromSnapshot struct {
+}
+
+func (*validateOpRestoreDBClusterGroupFromSnapshot) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRestoreDBClusterGroupFromSnapshot) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RestoreDBClusterGroupFromSnapshotInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRestoreDBClusterGroupFromSnapshotInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpRestoreDBClusterGroupToPointInTime struct {
+}
+
+func (*validateOpRestoreDBClusterGroupToPointInTime) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpRestoreDBClusterGroupToPointInTime) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*RestoreDBClusterGroupToPointInTimeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpRestoreDBClusterGroupToPointInTimeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpRestoreDBClusterToPointInTime struct {
 }
 
@@ -3005,6 +3425,26 @@ func (m *validateOpRestoreDBInstanceToPointInTime) HandleInitialize(ctx context.
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRestoreDBInstanceToPointInTimeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpResyncIntegration struct {
+}
+
+func (*validateOpResyncIntegration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpResyncIntegration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ResyncIntegrationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpResyncIntegrationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3270,6 +3710,10 @@ func (m *validateOpSwitchoverReadReplica) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAddDBClusterToDBClusterGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAddDBClusterToDBClusterGroup{}, middleware.After)
+}
+
 func addOpAddRoleToDBClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAddRoleToDBCluster{}, middleware.After)
 }
@@ -3330,8 +3774,16 @@ func addOpCreateBlueGreenDeploymentValidationMiddleware(stack *middleware.Stack)
 	return stack.Initialize.Add(&validateOpCreateBlueGreenDeployment{}, middleware.After)
 }
 
+func addOpCreateBranchValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBranch{}, middleware.After)
+}
+
 func addOpCreateCustomDBEngineVersionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateCustomDBEngineVersion{}, middleware.After)
+}
+
+func addOpCreateDataGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDataGroup{}, middleware.After)
 }
 
 func addOpCreateDBCapacityReservationValidationMiddleware(stack *middleware.Stack) error {
@@ -3340,6 +3792,14 @@ func addOpCreateDBCapacityReservationValidationMiddleware(stack *middleware.Stac
 
 func addOpCreateDBClusterEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDBClusterEndpoint{}, middleware.After)
+}
+
+func addOpCreateDBClusterGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDBClusterGroup{}, middleware.After)
+}
+
+func addOpCreateDBClusterGroupSnapshotValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDBClusterGroupSnapshot{}, middleware.After)
 }
 
 func addOpCreateDBClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -3414,8 +3874,16 @@ func addOpDeleteBlueGreenDeploymentValidationMiddleware(stack *middleware.Stack)
 	return stack.Initialize.Add(&validateOpDeleteBlueGreenDeployment{}, middleware.After)
 }
 
+func addOpDeleteBranchValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteBranch{}, middleware.After)
+}
+
 func addOpDeleteCustomDBEngineVersionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteCustomDBEngineVersion{}, middleware.After)
+}
+
+func addOpDeleteDataGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDataGroup{}, middleware.After)
 }
 
 func addOpDeleteDBClusterAutomatedBackupValidationMiddleware(stack *middleware.Stack) error {
@@ -3424,6 +3892,18 @@ func addOpDeleteDBClusterAutomatedBackupValidationMiddleware(stack *middleware.S
 
 func addOpDeleteDBClusterEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDBClusterEndpoint{}, middleware.After)
+}
+
+func addOpDeleteDBClusterGroupAutomatedBackupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDBClusterGroupAutomatedBackup{}, middleware.After)
+}
+
+func addOpDeleteDBClusterGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDBClusterGroup{}, middleware.After)
+}
+
+func addOpDeleteDBClusterGroupSnapshotValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteDBClusterGroupSnapshot{}, middleware.After)
 }
 
 func addOpDeleteDBClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -3498,8 +3978,16 @@ func addOpDescribeBlueGreenDeploymentsValidationMiddleware(stack *middleware.Sta
 	return stack.Initialize.Add(&validateOpDescribeBlueGreenDeployments{}, middleware.After)
 }
 
+func addOpDescribeBranchesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeBranches{}, middleware.After)
+}
+
 func addOpDescribeCertificatesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeCertificates{}, middleware.After)
+}
+
+func addOpDescribeDataGroupsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeDataGroups{}, middleware.After)
 }
 
 func addOpDescribeDBCapacityReservationsValidationMiddleware(stack *middleware.Stack) error {
@@ -3516,6 +4004,18 @@ func addOpDescribeDBClusterBacktracksValidationMiddleware(stack *middleware.Stac
 
 func addOpDescribeDBClusterEndpointsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeDBClusterEndpoints{}, middleware.After)
+}
+
+func addOpDescribeDBClusterGroupAutomatedBackupsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeDBClusterGroupAutomatedBackups{}, middleware.After)
+}
+
+func addOpDescribeDBClusterGroupsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeDBClusterGroups{}, middleware.After)
+}
+
+func addOpDescribeDBClusterGroupSnapshotsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeDBClusterGroupSnapshots{}, middleware.After)
 }
 
 func addOpDescribeDBClusterParameterGroupsValidationMiddleware(stack *middleware.Stack) error {
@@ -3710,12 +4210,20 @@ func addOpModifyCustomDBEngineVersionValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpModifyCustomDBEngineVersion{}, middleware.After)
 }
 
+func addOpModifyDataGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyDataGroup{}, middleware.After)
+}
+
 func addOpModifyDBCapacityReservationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyDBCapacityReservation{}, middleware.After)
 }
 
 func addOpModifyDBClusterEndpointValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyDBClusterEndpoint{}, middleware.After)
+}
+
+func addOpModifyDBClusterGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpModifyDBClusterGroup{}, middleware.After)
 }
 
 func addOpModifyDBClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -3790,6 +4298,10 @@ func addOpModifyTenantDatabaseValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpModifyTenantDatabase{}, middleware.After)
 }
 
+func addOpMoveDataGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpMoveDataGroup{}, middleware.After)
+}
+
 func addOpPromoteReadReplicaDBClusterValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPromoteReadReplicaDBCluster{}, middleware.After)
 }
@@ -3816,6 +4328,10 @@ func addOpRebootDBShardGroupValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpRegisterDBProxyTargetsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRegisterDBProxyTargets{}, middleware.After)
+}
+
+func addOpRemoveDBClusterFromDBClusterGroupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRemoveDBClusterFromDBClusterGroup{}, middleware.After)
 }
 
 func addOpRemoveFromGlobalClusterValidationMiddleware(stack *middleware.Stack) error {
@@ -3854,6 +4370,14 @@ func addOpRestoreDBClusterFromSnapshotValidationMiddleware(stack *middleware.Sta
 	return stack.Initialize.Add(&validateOpRestoreDBClusterFromSnapshot{}, middleware.After)
 }
 
+func addOpRestoreDBClusterGroupFromSnapshotValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRestoreDBClusterGroupFromSnapshot{}, middleware.After)
+}
+
+func addOpRestoreDBClusterGroupToPointInTimeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpRestoreDBClusterGroupToPointInTime{}, middleware.After)
+}
+
 func addOpRestoreDBClusterToPointInTimeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRestoreDBClusterToPointInTime{}, middleware.After)
 }
@@ -3868,6 +4392,10 @@ func addOpRestoreDBInstanceFromS3ValidationMiddleware(stack *middleware.Stack) e
 
 func addOpRestoreDBInstanceToPointInTimeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRestoreDBInstanceToPointInTime{}, middleware.After)
+}
+
+func addOpResyncIntegrationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpResyncIntegration{}, middleware.After)
 }
 
 func addOpRevokeDBSecurityGroupIngressValidationMiddleware(stack *middleware.Stack) error {
@@ -3954,6 +4482,38 @@ func validateAdditionalStorageVolumesList(v []types.AdditionalStorageVolume) err
 	}
 }
 
+func validateDataGroupRestoreConfiguration(v *types.DataGroupRestoreConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataGroupRestoreConfiguration"}
+	if v.DataGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataGroupIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDataGroupRestoreConfigurationList(v []types.DataGroupRestoreConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataGroupRestoreConfigurationList"}
+	for i := range v {
+		if err := validateDataGroupRestoreConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDBClusterAssociatedRole(v *types.DBClusterAssociatedRole) error {
 	if v == nil {
 		return nil
@@ -4011,6 +4571,38 @@ func validateFilterList(v []types.Filter) error {
 	invalidParams := smithy.InvalidParamsError{Context: "FilterList"}
 	for i := range v {
 		if err := validateFilter(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMemberClusterOverride(v *types.MemberClusterOverride) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MemberClusterOverride"}
+	if v.SourceDBClusterResourceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceDBClusterResourceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMemberClusterOverrideList(v []types.MemberClusterOverride) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MemberClusterOverrideList"}
+	for i := range v {
+		if err := validateMemberClusterOverride(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
@@ -4144,6 +4736,24 @@ func validateTargetResourceConfigurationList(v []types.TargetResourceConfigurati
 		if err := validateTargetResourceConfiguration(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAddDBClusterToDBClusterGroupInput(v *AddDBClusterToDBClusterGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AddDBClusterToDBClusterGroupInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.DBClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4433,6 +5043,24 @@ func validateOpCreateBlueGreenDeploymentInput(v *CreateBlueGreenDeploymentInput)
 	}
 }
 
+func validateOpCreateBranchInput(v *CreateBranchInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBranchInput"}
+	if v.BranchName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BranchName"))
+	}
+	if v.SourceDBClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SourceDBClusterIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateCustomDBEngineVersionInput(v *CreateCustomDBEngineVersionInput) error {
 	if v == nil {
 		return nil
@@ -4443,6 +5071,24 @@ func validateOpCreateCustomDBEngineVersionInput(v *CreateCustomDBEngineVersionIn
 	}
 	if v.EngineVersion == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EngineVersion"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateDataGroupInput(v *CreateDataGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDataGroupInput"}
+	if v.DBClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterIdentifier"))
+	}
+	if v.DataGroupName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataGroupName"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4491,6 +5137,42 @@ func validateOpCreateDBClusterEndpointInput(v *CreateDBClusterEndpointInput) err
 	}
 	if v.EndpointType == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EndpointType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateDBClusterGroupInput(v *CreateDBClusterGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDBClusterGroupInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.Engine == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Engine"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateDBClusterGroupSnapshotInput(v *CreateDBClusterGroupSnapshotInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDBClusterGroupSnapshotInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.DBClusterGroupSnapshotIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupSnapshotIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4865,6 +5547,24 @@ func validateOpDeleteBlueGreenDeploymentInput(v *DeleteBlueGreenDeploymentInput)
 	}
 }
 
+func validateOpDeleteBranchInput(v *DeleteBranchInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteBranchInput"}
+	if v.BranchName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BranchName"))
+	}
+	if v.DBClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteCustomDBEngineVersionInput(v *DeleteCustomDBEngineVersionInput) error {
 	if v == nil {
 		return nil
@@ -4875,6 +5575,21 @@ func validateOpDeleteCustomDBEngineVersionInput(v *DeleteCustomDBEngineVersionIn
 	}
 	if v.EngineVersion == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EngineVersion"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDataGroupInput(v *DeleteDataGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDataGroupInput"}
+	if v.DataGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataGroupIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4905,6 +5620,51 @@ func validateOpDeleteDBClusterEndpointInput(v *DeleteDBClusterEndpointInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteDBClusterEndpointInput"}
 	if v.DBClusterEndpointIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DBClusterEndpointIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDBClusterGroupAutomatedBackupInput(v *DeleteDBClusterGroupAutomatedBackupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDBClusterGroupAutomatedBackupInput"}
+	if v.DBClusterGroupResourceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupResourceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDBClusterGroupInput(v *DeleteDBClusterGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDBClusterGroupInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteDBClusterGroupSnapshotInput(v *DeleteDBClusterGroupSnapshotInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteDBClusterGroupSnapshotInput"}
+	if v.DBClusterGroupSnapshotIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupSnapshotIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5188,11 +5948,45 @@ func validateOpDescribeBlueGreenDeploymentsInput(v *DescribeBlueGreenDeployments
 	}
 }
 
+func validateOpDescribeBranchesInput(v *DescribeBranchesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeBranchesInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDescribeCertificatesInput(v *DescribeCertificatesInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeCertificatesInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeDataGroupsInput(v *DescribeDataGroupsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeDataGroupsInput"}
 	if v.Filters != nil {
 		if err := validateFilterList(v.Filters); err != nil {
 			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
@@ -5264,6 +6058,57 @@ func validateOpDescribeDBClusterEndpointsInput(v *DescribeDBClusterEndpointsInpu
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeDBClusterEndpointsInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeDBClusterGroupAutomatedBackupsInput(v *DescribeDBClusterGroupAutomatedBackupsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeDBClusterGroupAutomatedBackupsInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeDBClusterGroupsInput(v *DescribeDBClusterGroupsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeDBClusterGroupsInput"}
+	if v.Filters != nil {
+		if err := validateFilterList(v.Filters); err != nil {
+			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeDBClusterGroupSnapshotsInput(v *DescribeDBClusterGroupSnapshotsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeDBClusterGroupSnapshotsInput"}
 	if v.Filters != nil {
 		if err := validateFilterList(v.Filters); err != nil {
 			invalidParams.AddNested("Filters", err.(smithy.InvalidParamsError))
@@ -6111,6 +6956,21 @@ func validateOpModifyCustomDBEngineVersionInput(v *ModifyCustomDBEngineVersionIn
 	}
 }
 
+func validateOpModifyDataGroupInput(v *ModifyDataGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyDataGroupInput"}
+	if v.DataGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataGroupIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpModifyDBCapacityReservationInput(v *ModifyDBCapacityReservationInput) error {
 	if v == nil {
 		return nil
@@ -6133,6 +6993,21 @@ func validateOpModifyDBClusterEndpointInput(v *ModifyDBClusterEndpointInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "ModifyDBClusterEndpointInput"}
 	if v.DBClusterEndpointIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DBClusterEndpointIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpModifyDBClusterGroupInput(v *ModifyDBClusterGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ModifyDBClusterGroupInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6447,6 +7322,24 @@ func validateOpModifyTenantDatabaseInput(v *ModifyTenantDatabaseInput) error {
 	}
 }
 
+func validateOpMoveDataGroupInput(v *MoveDataGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MoveDataGroupInput"}
+	if v.DataGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataGroupIdentifier"))
+	}
+	if len(v.MoveOperation) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("MoveOperation"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPromoteReadReplicaDBClusterInput(v *PromoteReadReplicaDBClusterInput) error {
 	if v == nil {
 		return nil
@@ -6544,6 +7437,24 @@ func validateOpRegisterDBProxyTargetsInput(v *RegisterDBProxyTargetsInput) error
 	invalidParams := smithy.InvalidParamsError{Context: "RegisterDBProxyTargetsInput"}
 	if v.DBProxyName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DBProxyName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRemoveDBClusterFromDBClusterGroupInput(v *RemoveDBClusterFromDBClusterGroupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RemoveDBClusterFromDBClusterGroupInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.DBClusterIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6732,6 +7643,54 @@ func validateOpRestoreDBClusterFromSnapshotInput(v *RestoreDBClusterFromSnapshot
 			invalidParams.AddNested("AssociatedRoles", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.DataGroupRestoreConfigurations != nil {
+		if err := validateDataGroupRestoreConfigurationList(v.DataGroupRestoreConfigurations); err != nil {
+			invalidParams.AddNested("DataGroupRestoreConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRestoreDBClusterGroupFromSnapshotInput(v *RestoreDBClusterGroupFromSnapshotInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RestoreDBClusterGroupFromSnapshotInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.MemberClusterOverrides != nil {
+		if err := validateMemberClusterOverrideList(v.MemberClusterOverrides); err != nil {
+			invalidParams.AddNested("MemberClusterOverrides", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DBClusterGroupSnapshotIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupSnapshotIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpRestoreDBClusterGroupToPointInTimeInput(v *RestoreDBClusterGroupToPointInTimeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RestoreDBClusterGroupToPointInTimeInput"}
+	if v.DBClusterGroupIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DBClusterGroupIdentifier"))
+	}
+	if v.MemberClusterOverrides != nil {
+		if err := validateMemberClusterOverrideList(v.MemberClusterOverrides); err != nil {
+			invalidParams.AddNested("MemberClusterOverrides", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -6750,6 +7709,11 @@ func validateOpRestoreDBClusterToPointInTimeInput(v *RestoreDBClusterToPointInTi
 	if v.AssociatedRoles != nil {
 		if err := validateDBClusterAssociatedRoles(v.AssociatedRoles); err != nil {
 			invalidParams.AddNested("AssociatedRoles", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DataGroupRestoreConfigurations != nil {
+		if err := validateDataGroupRestoreConfigurationList(v.DataGroupRestoreConfigurations); err != nil {
+			invalidParams.AddNested("DataGroupRestoreConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -6829,6 +7793,21 @@ func validateOpRestoreDBInstanceToPointInTimeInput(v *RestoreDBInstanceToPointIn
 		if err := validateAdditionalStorageVolumesList(v.AdditionalStorageVolumes); err != nil {
 			invalidParams.AddNested("AdditionalStorageVolumes", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpResyncIntegrationInput(v *ResyncIntegrationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ResyncIntegrationInput"}
+	if v.IntegrationIdentifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IntegrationIdentifier"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

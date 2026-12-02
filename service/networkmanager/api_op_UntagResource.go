@@ -7,6 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/networkmanager/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"github.com/aws/smithy-go/ptr"
 )
 
 // Removes tags from a specified resource.
@@ -53,6 +54,11 @@ func (v *UntagResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TagKeys != nil {
 		serializeTagKeyList(s, schemas.UntagResourceRequest_TagKeys, v.TagKeys)
 	}
+}
+func (in *UntagResourceInput) bindEndpointParams(p *EndpointParameters) {
+
+	p.ResourceARN = in.ResourceArn
+	p.OperationType = ptr.String("TAGGING")
 }
 
 type UntagResourceOutput struct {

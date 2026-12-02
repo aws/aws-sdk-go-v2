@@ -35,6 +35,18 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.BlueGreenDeploymentNotFoundFault,
 			New:    func() any { return &types.BlueGreenDeploymentNotFoundFault{} },
 		},
+		"com.amazonaws.rds#BranchAlreadyExistsFault": {
+			Schema: schemas.BranchAlreadyExistsFault,
+			New:    func() any { return &types.BranchAlreadyExistsFault{} },
+		},
+		"com.amazonaws.rds#BranchNotFoundFault": {
+			Schema: schemas.BranchNotFoundFault,
+			New:    func() any { return &types.BranchNotFoundFault{} },
+		},
+		"com.amazonaws.rds#BranchQuotaExceededFault": {
+			Schema: schemas.BranchQuotaExceededFault,
+			New:    func() any { return &types.BranchQuotaExceededFault{} },
+		},
 		"com.amazonaws.rds#CertificateNotFoundFault": {
 			Schema: schemas.CertificateNotFoundFault,
 			New:    func() any { return &types.CertificateNotFoundFault{} },
@@ -58,6 +70,34 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.rds#CustomDBEngineVersionQuotaExceededFault": {
 			Schema: schemas.CustomDBEngineVersionQuotaExceededFault,
 			New:    func() any { return &types.CustomDBEngineVersionQuotaExceededFault{} },
+		},
+		"com.amazonaws.rds#DataGroupEndpointAlreadyExistsFault": {
+			Schema: schemas.DataGroupEndpointAlreadyExistsFault,
+			New:    func() any { return &types.DataGroupEndpointAlreadyExistsFault{} },
+		},
+		"com.amazonaws.rds#DataGroupEndpointNameRequiredFault": {
+			Schema: schemas.DataGroupEndpointNameRequiredFault,
+			New:    func() any { return &types.DataGroupEndpointNameRequiredFault{} },
+		},
+		"com.amazonaws.rds#DataGroupEndpointQuotaExceededFault": {
+			Schema: schemas.DataGroupEndpointQuotaExceededFault,
+			New:    func() any { return &types.DataGroupEndpointQuotaExceededFault{} },
+		},
+		"com.amazonaws.rds#DataGroupNameInUseFault": {
+			Schema: schemas.DataGroupNameInUseFault,
+			New:    func() any { return &types.DataGroupNameInUseFault{} },
+		},
+		"com.amazonaws.rds#DataGroupNotFoundFault": {
+			Schema: schemas.DataGroupNotFoundFault,
+			New:    func() any { return &types.DataGroupNotFoundFault{} },
+		},
+		"com.amazonaws.rds#DataGroupQuotaExceededFault": {
+			Schema: schemas.DataGroupQuotaExceededFault,
+			New:    func() any { return &types.DataGroupQuotaExceededFault{} },
+		},
+		"com.amazonaws.rds#DataGroupRestoreWindowNotFoundFault": {
+			Schema: schemas.DataGroupRestoreWindowNotFoundFault,
+			New:    func() any { return &types.DataGroupRestoreWindowNotFoundFault{} },
 		},
 		"com.amazonaws.rds#DBCapacityReservationAlreadyExistsFault": {
 			Schema: schemas.DBCapacityReservationAlreadyExistsFault,
@@ -99,6 +139,38 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.DBClusterEndpointQuotaExceededFault,
 			New:    func() any { return &types.DBClusterEndpointQuotaExceededFault{} },
 		},
+		"com.amazonaws.rds#DBClusterGroupAlreadyExistsFault": {
+			Schema: schemas.DBClusterGroupAlreadyExistsFault,
+			New:    func() any { return &types.DBClusterGroupAlreadyExistsFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupAutomatedBackupNotFoundFault": {
+			Schema: schemas.DBClusterGroupAutomatedBackupNotFoundFault,
+			New:    func() any { return &types.DBClusterGroupAutomatedBackupNotFoundFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupMemberQuotaExceededFault": {
+			Schema: schemas.DBClusterGroupMemberQuotaExceededFault,
+			New:    func() any { return &types.DBClusterGroupMemberQuotaExceededFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupNotFoundFault": {
+			Schema: schemas.DBClusterGroupNotFoundFault,
+			New:    func() any { return &types.DBClusterGroupNotFoundFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupQuotaExceededFault": {
+			Schema: schemas.DBClusterGroupQuotaExceededFault,
+			New:    func() any { return &types.DBClusterGroupQuotaExceededFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupSnapshotAlreadyExistsFault": {
+			Schema: schemas.DBClusterGroupSnapshotAlreadyExistsFault,
+			New:    func() any { return &types.DBClusterGroupSnapshotAlreadyExistsFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupSnapshotNotFoundFault": {
+			Schema: schemas.DBClusterGroupSnapshotNotFoundFault,
+			New:    func() any { return &types.DBClusterGroupSnapshotNotFoundFault{} },
+		},
+		"com.amazonaws.rds#DBClusterGroupSnapshotQuotaExceededFault": {
+			Schema: schemas.DBClusterGroupSnapshotQuotaExceededFault,
+			New:    func() any { return &types.DBClusterGroupSnapshotQuotaExceededFault{} },
+		},
 		"com.amazonaws.rds#DBClusterNotFoundFault": {
 			Schema: schemas.DBClusterNotFoundFault,
 			New:    func() any { return &types.DBClusterNotFoundFault{} },
@@ -126,6 +198,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.rds#DBClusterSnapshotAlreadyExistsFault": {
 			Schema: schemas.DBClusterSnapshotAlreadyExistsFault,
 			New:    func() any { return &types.DBClusterSnapshotAlreadyExistsFault{} },
+		},
+		"com.amazonaws.rds#DBClusterSnapshotDataGroupNotFoundFault": {
+			Schema: schemas.DBClusterSnapshotDataGroupNotFoundFault,
+			New:    func() any { return &types.DBClusterSnapshotDataGroupNotFoundFault{} },
 		},
 		"com.amazonaws.rds#DBClusterSnapshotNotFoundFault": {
 			Schema: schemas.DBClusterSnapshotNotFoundFault,
@@ -327,6 +403,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.InsufficientAvailableIPsInSubnetFault,
 			New:    func() any { return &types.InsufficientAvailableIPsInSubnetFault{} },
 		},
+		"com.amazonaws.rds#InsufficientCapacityFault": {
+			Schema: schemas.InsufficientCapacityFault,
+			New:    func() any { return &types.InsufficientCapacityFault{} },
+		},
 		"com.amazonaws.rds#InsufficientDBClusterCapacityFault": {
 			Schema: schemas.InsufficientDBClusterCapacityFault,
 			New:    func() any { return &types.InsufficientDBClusterCapacityFault{} },
@@ -359,9 +439,21 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.InvalidBlueGreenDeploymentStateFault,
 			New:    func() any { return &types.InvalidBlueGreenDeploymentStateFault{} },
 		},
+		"com.amazonaws.rds#InvalidBranchSourceFault": {
+			Schema: schemas.InvalidBranchSourceFault,
+			New:    func() any { return &types.InvalidBranchSourceFault{} },
+		},
+		"com.amazonaws.rds#InvalidBranchStateFault": {
+			Schema: schemas.InvalidBranchStateFault,
+			New:    func() any { return &types.InvalidBranchStateFault{} },
+		},
 		"com.amazonaws.rds#InvalidCustomDBEngineVersionStateFault": {
 			Schema: schemas.InvalidCustomDBEngineVersionStateFault,
 			New:    func() any { return &types.InvalidCustomDBEngineVersionStateFault{} },
+		},
+		"com.amazonaws.rds#InvalidDataGroupStateFault": {
+			Schema: schemas.InvalidDataGroupStateFault,
+			New:    func() any { return &types.InvalidDataGroupStateFault{} },
 		},
 		"com.amazonaws.rds#InvalidDBCapacityReservationStateFault": {
 			Schema: schemas.InvalidDBCapacityReservationStateFault,
@@ -378,6 +470,18 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.rds#InvalidDBClusterEndpointStateFault": {
 			Schema: schemas.InvalidDBClusterEndpointStateFault,
 			New:    func() any { return &types.InvalidDBClusterEndpointStateFault{} },
+		},
+		"com.amazonaws.rds#InvalidDBClusterGroupAutomatedBackupStateFault": {
+			Schema: schemas.InvalidDBClusterGroupAutomatedBackupStateFault,
+			New:    func() any { return &types.InvalidDBClusterGroupAutomatedBackupStateFault{} },
+		},
+		"com.amazonaws.rds#InvalidDBClusterGroupSnapshotStateFault": {
+			Schema: schemas.InvalidDBClusterGroupSnapshotStateFault,
+			New:    func() any { return &types.InvalidDBClusterGroupSnapshotStateFault{} },
+		},
+		"com.amazonaws.rds#InvalidDBClusterGroupStateFault": {
+			Schema: schemas.InvalidDBClusterGroupStateFault,
+			New:    func() any { return &types.InvalidDBClusterGroupStateFault{} },
 		},
 		"com.amazonaws.rds#InvalidDBClusterSnapshotStateFault": {
 			Schema: schemas.InvalidDBClusterSnapshotStateFault,

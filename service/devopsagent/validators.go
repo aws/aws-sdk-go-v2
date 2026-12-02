@@ -1450,6 +1450,39 @@ func addOpValidateAwsAssociationsValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpValidateAwsAssociations{}, middleware.After)
 }
 
+func validateAgentSpaceConfiguration(v *types.AgentSpaceConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentSpaceConfiguration"}
+	if v.TargetAgentSpaceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetAgentSpaceArn"))
+	}
+	if len(v.RelationshipType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("RelationshipType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentSpaceServiceDetails(v *types.AgentSpaceServiceDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentSpaceServiceDetails"}
+	if v.AssumableRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AssumableRoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateApprovalPattern(v *types.ApprovalPattern) error {
 	if v == nil {
 		return nil
@@ -2904,6 +2937,11 @@ func validateServiceConfiguration(v types.ServiceConfiguration) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ServiceConfiguration"}
 	switch uv := v.(type) {
+	case *types.ServiceConfigurationMemberAgentspace:
+		if err := validateAgentSpaceConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentspace]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ServiceConfigurationMemberAws:
 		if err := validateAWSConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[aws]", err.(smithy.InvalidParamsError))
@@ -3003,6 +3041,11 @@ func validateServiceDetails(v types.ServiceDetails) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ServiceDetails"}
 	switch uv := v.(type) {
+	case *types.ServiceDetailsMemberAgentspace:
+		if err := validateAgentSpaceServiceDetails(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentspace]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.ServiceDetailsMemberAzureidentity:
 		if err := validateRegisteredAzureIdentityDetails(&uv.Value); err != nil {
 			invalidParams.AddNested("[azureidentity]", err.(smithy.InvalidParamsError))

@@ -522,6 +522,83 @@ func (DeviceState) Values() []DeviceState {
 	}
 }
 
+type DryRunChangeState string
+
+// Enum values for DryRunChangeState
+const (
+	DryRunChangeStateAdded     DryRunChangeState = "ADDED"
+	DryRunChangeStateRemoved   DryRunChangeState = "REMOVED"
+	DryRunChangeStateUpdated   DryRunChangeState = "UPDATED"
+	DryRunChangeStateNoChanges DryRunChangeState = "NO_CHANGES"
+)
+
+// Values returns all known values for DryRunChangeState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DryRunChangeState) Values() []DryRunChangeState {
+	return []DryRunChangeState{
+		"ADDED",
+		"REMOVED",
+		"UPDATED",
+		"NO_CHANGES",
+	}
+}
+
+type DryRunState string
+
+// Enum values for DryRunState
+const (
+	DryRunStatePending   DryRunState = "PENDING"
+	DryRunStateAvailable DryRunState = "AVAILABLE"
+	DryRunStateStale     DryRunState = "STALE"
+	DryRunStateFailed    DryRunState = "FAILED"
+)
+
+// Values returns all known values for DryRunState. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DryRunState) Values() []DryRunState {
+	return []DryRunState{
+		"PENDING",
+		"AVAILABLE",
+		"STALE",
+		"FAILED",
+	}
+}
+
+type ErrorReasonCode string
+
+// Enum values for ErrorReasonCode
+const (
+	ErrorReasonCodeScopeOwnerNotOrganizationMember                     ErrorReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	ErrorReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator   ErrorReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	ErrorReasonCodeNetworkManagerServiceAccessNotEnabled               ErrorReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisServiceAccessNotEnabled      ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisPolicyTypeNotEnabled         ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+	ErrorReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated ErrorReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	ErrorReasonCodeNotInOwnerOrganization                              ErrorReasonCode = "NOT_IN_OWNER_ORGANIZATION"
+	ErrorReasonCodeNetworkManagerServiceLinkedRoleNotAssumable         ErrorReasonCode = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+)
+
+// Values returns all known values for ErrorReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ErrorReasonCode) Values() []ErrorReasonCode {
+	return []ErrorReasonCode{
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"NOT_IN_OWNER_ORGANIZATION",
+		"NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+	}
+}
+
 type GlobalNetworkState string
 
 // Enum values for GlobalNetworkState
@@ -687,6 +764,144 @@ func (NatRuleState) Values() []NatRuleState {
 	}
 }
 
+type NetworkScopeAccessMode string
+
+// Enum values for NetworkScopeAccessMode
+const (
+	NetworkScopeAccessModeAccounts      NetworkScopeAccessMode = "ACCOUNTS"
+	NetworkScopeAccessModeOrganizations NetworkScopeAccessMode = "ORGANIZATIONS"
+)
+
+// Values returns all known values for NetworkScopeAccessMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeAccessMode) Values() []NetworkScopeAccessMode {
+	return []NetworkScopeAccessMode{
+		"ACCOUNTS",
+		"ORGANIZATIONS",
+	}
+}
+
+type NetworkScopePrincipalState string
+
+// Enum values for NetworkScopePrincipalState
+const (
+	NetworkScopePrincipalStateAssociating    NetworkScopePrincipalState = "ASSOCIATING"
+	NetworkScopePrincipalStateAssociated     NetworkScopePrincipalState = "ASSOCIATED"
+	NetworkScopePrincipalStateFailed         NetworkScopePrincipalState = "FAILED"
+	NetworkScopePrincipalStateDisassociating NetworkScopePrincipalState = "DISASSOCIATING"
+	NetworkScopePrincipalStateDisassociated  NetworkScopePrincipalState = "DISASSOCIATED"
+	NetworkScopePrincipalStateInactive       NetworkScopePrincipalState = "INACTIVE"
+)
+
+// Values returns all known values for NetworkScopePrincipalState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopePrincipalState) Values() []NetworkScopePrincipalState {
+	return []NetworkScopePrincipalState{
+		"ASSOCIATING",
+		"ASSOCIATED",
+		"FAILED",
+		"DISASSOCIATING",
+		"DISASSOCIATED",
+		"INACTIVE",
+	}
+}
+
+type NetworkScopePrincipalStateReasonCode string
+
+// Enum values for NetworkScopePrincipalStateReasonCode
+const (
+	NetworkScopePrincipalStateReasonCodeOrganizationAccessLost                               NetworkScopePrincipalStateReasonCode = "ORGANIZATION_ACCESS_LOST"
+	NetworkScopePrincipalStateReasonCodeScopeOwnerNotOrganizationMember                      NetworkScopePrincipalStateReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	NetworkScopePrincipalStateReasonCodeNetworkManagerServiceAccessNotEnabled                NetworkScopePrincipalStateReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopePrincipalStateReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator    NetworkScopePrincipalStateReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	NetworkScopePrincipalStateReasonCodeNotInOwnerOrganization                               NetworkScopePrincipalStateReasonCode = "NOT_IN_OWNER_ORGANIZATION"
+	NetworkScopePrincipalStateReasonCodeOrganizationalUnitDeleted                            NetworkScopePrincipalStateReasonCode = "ORGANIZATIONAL_UNIT_DELETED"
+	NetworkScopePrincipalStateReasonCodeNetworkManagerServiceLinkedRoleNotAssumable          NetworkScopePrincipalStateReasonCode = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+	NetworkScopePrincipalStateReasonCodeRegionNotEnabled                                     NetworkScopePrincipalStateReasonCode = "REGION_NOT_ENABLED"
+	NetworkScopePrincipalStateReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated  NetworkScopePrincipalStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	NetworkScopePrincipalStateReasonCodeNetworkSecurityAnalysisPolicyAttachmentLimitExceeded NetworkScopePrincipalStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+)
+
+// Values returns all known values for NetworkScopePrincipalStateReasonCode. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopePrincipalStateReasonCode) Values() []NetworkScopePrincipalStateReasonCode {
+	return []NetworkScopePrincipalStateReasonCode{
+		"ORGANIZATION_ACCESS_LOST",
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NOT_IN_OWNER_ORGANIZATION",
+		"ORGANIZATIONAL_UNIT_DELETED",
+		"NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE",
+		"REGION_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED",
+	}
+}
+
+type NetworkScopeState string
+
+// Enum values for NetworkScopeState
+const (
+	NetworkScopeStatePending   NetworkScopeState = "PENDING"
+	NetworkScopeStateAvailable NetworkScopeState = "AVAILABLE"
+	NetworkScopeStateUpdating  NetworkScopeState = "UPDATING"
+	NetworkScopeStateDeleting  NetworkScopeState = "DELETING"
+	NetworkScopeStateDeleted   NetworkScopeState = "DELETED"
+	NetworkScopeStateFailed    NetworkScopeState = "FAILED"
+)
+
+// Values returns all known values for NetworkScopeState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeState) Values() []NetworkScopeState {
+	return []NetworkScopeState{
+		"PENDING",
+		"AVAILABLE",
+		"UPDATING",
+		"DELETING",
+		"DELETED",
+		"FAILED",
+	}
+}
+
+type NetworkScopeStateReasonCode string
+
+// Enum values for NetworkScopeStateReasonCode
+const (
+	NetworkScopeStateReasonCodeScopeOwnerNotOrganizationMember                     NetworkScopeStateReasonCode = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+	NetworkScopeStateReasonCodeNetworkManagerServiceAccessNotEnabled               NetworkScopeStateReasonCode = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopeStateReasonCodeScopeOwnerNotNetworkManagerDelegatedAdministrator   NetworkScopeStateReasonCode = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisServiceAccessNotEnabled      NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisPolicyTypeNotEnabled         NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+	NetworkScopeStateReasonCodeNetworkSecurityAnalysisPolicyManagementNotDelegated NetworkScopeStateReasonCode = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+	NetworkScopeStateReasonCodePrincipalsNotFullyCovered                           NetworkScopeStateReasonCode = "PRINCIPALS_NOT_FULLY_COVERED"
+)
+
+// Values returns all known values for NetworkScopeStateReasonCode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NetworkScopeStateReasonCode) Values() []NetworkScopeStateReasonCode {
+	return []NetworkScopeStateReasonCode{
+		"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER",
+		"NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED",
+		"SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR",
+		"NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED",
+		"NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED",
+		"PRINCIPALS_NOT_FULLY_COVERED",
+	}
+}
+
 type PeeringErrorCode string
 
 // Enum values for PeeringErrorCode
@@ -843,8 +1058,9 @@ type RouteState string
 
 // Enum values for RouteState
 const (
-	RouteStateActive    RouteState = "ACTIVE"
-	RouteStateBlackhole RouteState = "BLACKHOLE"
+	RouteStateActive            RouteState = "ACTIVE"
+	RouteStateBlackhole         RouteState = "BLACKHOLE"
+	RouteStatePendingDeployment RouteState = "PENDING_DEPLOYMENT"
 )
 
 // Values returns all known values for RouteState. Note that this can be expanded
@@ -855,6 +1071,7 @@ func (RouteState) Values() []RouteState {
 	return []RouteState{
 		"ACTIVE",
 		"BLACKHOLE",
+		"PENDING_DEPLOYMENT",
 	}
 }
 

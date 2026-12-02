@@ -14,6 +14,8 @@ type AccessDeniedException struct {
 
 	ErrorCodeOverride *string
 
+	ReasonCode ErrorReasonCode
+
 	noSmithyDocumentSerde
 }
 
@@ -43,6 +45,9 @@ func (v *AccessDeniedException) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Message != nil {
 		s.WriteString(schemas.AccessDeniedException_Message, *v.Message)
 	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.AccessDeniedException_ReasonCode, string(v.ReasonCode))
+	}
 }
 func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccessDeniedException, func(s *smithy.Schema) error {
@@ -50,6 +55,13 @@ func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AccessDeniedException_Message:
 			v.Message = new(string)
 			return d.ReadString(schemas.AccessDeniedException_Message, v.Message)
+		case schemas.AccessDeniedException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.AccessDeniedException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
+			return nil
 		}
 		return nil
 	})
@@ -480,8 +492,9 @@ type ValidationException struct {
 
 	ErrorCodeOverride *string
 
-	Reason ValidationExceptionReason
-	Fields []ValidationExceptionField
+	Reason     ValidationExceptionReason
+	Fields     []ValidationExceptionField
+	ReasonCode ErrorReasonCode
 
 	noSmithyDocumentSerde
 }
@@ -518,6 +531,9 @@ func (v *ValidationException) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Reason != "" {
 		s.WriteString(schemas.ValidationException_Reason, string(v.Reason))
 	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.ValidationException_ReasonCode, string(v.ReasonCode))
+	}
 }
 func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationException, func(s *smithy.Schema) error {
@@ -533,6 +549,13 @@ func (v *ValidationException) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.Reason = ValidationExceptionReason(ev)
+			return nil
+		case schemas.ValidationException_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ValidationException_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ErrorReasonCode(ev)
 			return nil
 		}
 		return nil

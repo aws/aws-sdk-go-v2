@@ -178,6 +178,15 @@ type ModifyDBClusterInput struct {
 	// Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters
 	CopyTagsToSnapshot *bool
 
+	// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster
+	// group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in
+	// ascending order of wave number.
+	//
+	// You can set this only for a DB cluster that belongs to a DB cluster group.
+	//
+	// Constraints: Must be a value from 1 to 10.
+	DBClusterGroupUpgradeWave *int32
+
 	// The compute and memory capacity of each DB instance in the Multi-AZ DB cluster,
 	// for example db.m6gd.xlarge . Not all DB instance classes are available in all
 	// Amazon Web Services Regions, or for all database engines.
@@ -867,6 +876,9 @@ func (v *ModifyDBClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CopyTagsToSnapshot != nil {
 		s.WriteBool(schemas.ModifyDBClusterMessage_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.DBClusterGroupUpgradeWave != nil {
+		s.WriteInt32(schemas.ModifyDBClusterMessage_DBClusterGroupUpgradeWave, *v.DBClusterGroupUpgradeWave)
 	}
 	if v.DBClusterIdentifier != nil {
 		s.WriteString(schemas.ModifyDBClusterMessage_DBClusterIdentifier, *v.DBClusterIdentifier)

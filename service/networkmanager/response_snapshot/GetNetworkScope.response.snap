@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"NetworkScope":{"AccessMode":"ACCOUNTS","CreatedAt":946684800,"Name":"__Name__","NetworkScopeArn":"__NetworkScopeArn__","NetworkScopeId":"__NetworkScopeId__","NetworkScopeRegions":["__Member__","__Member__"],"State":"PENDING","StateReason":{"Code":"SCOPE_OWNER_NOT_ORGANIZATION_MEMBER","Message":"__Message__"}}}

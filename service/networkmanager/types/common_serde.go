@@ -296,6 +296,46 @@ func serializeDeviceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []De
 	s.CloseList()
 }
 
+func serializeDryRunFilterValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeDryRunRouteChangeStateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DryRunChangeState) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeDryRunRouteFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeDryRunRouteStateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RouteState) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeDryRunRouteTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []RouteType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeEdgeSet(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -444,6 +484,34 @@ func serializeNetworkRouteList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	s.CloseList()
 }
 
+func serializeNetworkScopePrincipalList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NetworkScopePrincipal) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeNetworkScopeRegionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeNetworkScopeSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NetworkScopeSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeNetworkTelemetryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []NetworkTelemetry) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -490,6 +558,14 @@ func serializePrefixListAssociationList(s smithy.ShapeSerializer, schema *smithy
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePrincipalList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -1387,6 +1463,111 @@ func deserializeDeviceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]De
 	})
 }
 
+func deserializeDryRunFilterValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDryRunRouteChangeStateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DryRunChangeState) error {
+	*v = make([]DryRunChangeState, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DryRunChangeState
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, DryRunChangeState(vv))
+		return nil
+	})
+}
+
+func deserializeDryRunRouteFilterList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDryRunRouteStateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RouteState) error {
+	*v = make([]RouteState, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RouteState
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, RouteState(vv))
+		return nil
+	})
+}
+
+func deserializeDryRunRouteTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]RouteType) error {
+	*v = make([]RouteType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero RouteType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, RouteType(vv))
+		return nil
+	})
+}
+
 func deserializeEdgeSet(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -1734,6 +1915,71 @@ func deserializeNetworkRouteList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	})
 }
 
+func deserializeNetworkScopePrincipalList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NetworkScopePrincipal) error {
+	*v = make([]NetworkScopePrincipal, 0)
+	var vv NetworkScopePrincipal
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NetworkScopePrincipal
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = NetworkScopePrincipal{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeNetworkScopeRegionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeNetworkScopeSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NetworkScopeSummary) error {
+	*v = make([]NetworkScopeSummary, 0)
+	var vv NetworkScopeSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero NetworkScopeSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = NetworkScopeSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeNetworkTelemetryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]NetworkTelemetry) error {
 	*v = make([]NetworkTelemetry, 0)
 	var vv NetworkTelemetry
@@ -1836,6 +2082,27 @@ func deserializePrefixListAssociationList(d smithy.ShapeDeserializer, s *smithy.
 
 		vv = PrefixListAssociation{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePrincipalList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -2405,6 +2672,15 @@ func deserializeWithEdgeOverridesList(d smithy.ShapeDeserializer, s *smithy.Sche
 	})
 }
 
+func serializeDryRunFilterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string][]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		serializeDryRunFilterValues(s, schema.MapValue(), vv)
+	}
+	s.CloseMap()
+}
+
 func serializeExceptionContextMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -2448,6 +2724,28 @@ func serializeSseConnectRouteDestinationFilterMap(s smithy.ShapeSerializer, sche
 		serializeSseConnectRouteFilterValues(s, schema.MapValue(), vv)
 	}
 	s.CloseMap()
+}
+
+func deserializeDryRunFilterMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string][]string) error {
+	*v = make(map[string][]string)
+	var vv []string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero []string
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = nil
+		if err := deserializeDryRunFilterValues(d, s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
 }
 
 func deserializeExceptionContextMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {

@@ -8,6 +8,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/networkmanager/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"github.com/aws/smithy-go/ptr"
 )
 
 // Lists the tags for a specified resource.
@@ -46,6 +47,11 @@ func (v *ListTagsForResourceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ResourceArn != nil {
 		s.WriteString(schemas.ListTagsForResourceRequest_ResourceArn, *v.ResourceArn)
 	}
+}
+func (in *ListTagsForResourceInput) bindEndpointParams(p *EndpointParameters) {
+
+	p.ResourceARN = in.ResourceArn
+	p.OperationType = ptr.String("TAGGING")
 }
 
 type ListTagsForResourceOutput struct {

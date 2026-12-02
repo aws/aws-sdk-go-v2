@@ -120,6 +120,16 @@ func serializeBlueGreenDeploymentTaskList(s smithy.ShapeSerializer, schema *smit
 	s.CloseList()
 }
 
+func serializeBranchList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Branch) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeCACertificateIdentifiersList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -139,6 +149,36 @@ func serializeCertificateList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 }
 
 func serializeContextAttributeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ContextAttribute) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDataGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDataGroupRestoreConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataGroupRestoreConfiguration) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDataGroupRestoreWindowList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DataGroupRestoreWindow) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -189,6 +229,66 @@ func serializeDBClusterBacktrackList(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeDBClusterEndpointList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterEndpoint) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupAutomatedBackupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroupAutomatedBackup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupAutomatedBackupMemberList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroupAutomatedBackupMember) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupMemberList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroupMember) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupMemberSnapshotList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroupMemberSnapshot) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterGroupSnapshotList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterGroupSnapshot) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -249,6 +349,16 @@ func serializeDBClusterRoles(s smithy.ShapeSerializer, schema *smithy.Schema, v 
 }
 
 func serializeDBClusterSnapshotAttributeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterSnapshotAttribute) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeDBClusterSnapshotDataGroupsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DBClusterSnapshotDataGroup) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -674,6 +784,16 @@ func serializeLogTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []s
 	s.CloseList()
 }
 
+func serializeMemberClusterOverrideList(s smithy.ShapeSerializer, schema *smithy.Schema, v []MemberClusterOverride) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeMetricList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Metric) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1074,6 +1194,14 @@ func serializeSwitchoverDetailList(s smithy.ShapeSerializer, schema *smithy.Sche
 	s.CloseList()
 }
 
+func serializeTableIdentifierList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1463,6 +1591,28 @@ func deserializeBlueGreenDeploymentTaskList(d smithy.ShapeDeserializer, s *smith
 	})
 }
 
+func deserializeBranchList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Branch) error {
+	*v = make([]Branch, 0)
+	var vv Branch
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Branch
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Branch{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeCACertificateIdentifiersList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -1519,6 +1669,72 @@ func deserializeContextAttributeList(d smithy.ShapeDeserializer, s *smithy.Schem
 		}
 
 		vv = ContextAttribute{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDataGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DataGroup) error {
+	*v = make([]DataGroup, 0)
+	var vv DataGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DataGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDataGroupRestoreConfigurationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DataGroupRestoreConfiguration) error {
+	*v = make([]DataGroupRestoreConfiguration, 0)
+	var vv DataGroupRestoreConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataGroupRestoreConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DataGroupRestoreConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDataGroupRestoreWindowList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DataGroupRestoreWindow) error {
+	*v = make([]DataGroupRestoreWindow, 0)
+	var vv DataGroupRestoreWindow
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DataGroupRestoreWindow
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DataGroupRestoreWindow{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -1629,6 +1845,138 @@ func deserializeDBClusterEndpointList(d smithy.ShapeDeserializer, s *smithy.Sche
 		}
 
 		vv = DBClusterEndpoint{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupAutomatedBackupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroupAutomatedBackup) error {
+	*v = make([]DBClusterGroupAutomatedBackup, 0)
+	var vv DBClusterGroupAutomatedBackup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroupAutomatedBackup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroupAutomatedBackup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupAutomatedBackupMemberList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroupAutomatedBackupMember) error {
+	*v = make([]DBClusterGroupAutomatedBackupMember, 0)
+	var vv DBClusterGroupAutomatedBackupMember
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroupAutomatedBackupMember
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroupAutomatedBackupMember{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroup) error {
+	*v = make([]DBClusterGroup, 0)
+	var vv DBClusterGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupMemberList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroupMember) error {
+	*v = make([]DBClusterGroupMember, 0)
+	var vv DBClusterGroupMember
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroupMember
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroupMember{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupMemberSnapshotList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroupMemberSnapshot) error {
+	*v = make([]DBClusterGroupMemberSnapshot, 0)
+	var vv DBClusterGroupMemberSnapshot
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroupMemberSnapshot
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroupMemberSnapshot{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterGroupSnapshotList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterGroupSnapshot) error {
+	*v = make([]DBClusterGroupSnapshot, 0)
+	var vv DBClusterGroupSnapshot
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterGroupSnapshot
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterGroupSnapshot{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -1761,6 +2109,28 @@ func deserializeDBClusterSnapshotAttributeList(d smithy.ShapeDeserializer, s *sm
 		}
 
 		vv = DBClusterSnapshotAttribute{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDBClusterSnapshotDataGroupsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DBClusterSnapshotDataGroup) error {
+	*v = make([]DBClusterSnapshotDataGroup, 0)
+	var vv DBClusterSnapshotDataGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DBClusterSnapshotDataGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DBClusterSnapshotDataGroup{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -2709,6 +3079,28 @@ func deserializeLogTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]s
 	})
 }
 
+func deserializeMemberClusterOverrideList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]MemberClusterOverride) error {
+	*v = make([]MemberClusterOverride, 0)
+	var vv MemberClusterOverride
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MemberClusterOverride
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = MemberClusterOverride{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeMetricList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Metric) error {
 	*v = make([]Metric, 0)
 	var vv Metric
@@ -3623,6 +4015,27 @@ func deserializeSwitchoverDetailList(d smithy.ShapeDeserializer, s *smithy.Schem
 	})
 }
 
+func deserializeTableIdentifierList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeTagList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Tag) error {
 	*v = make([]Tag, 0)
 	var vv Tag
@@ -3917,7 +4330,37 @@ func serializeEncryptionContextMap(s smithy.ShapeSerializer, schema *smithy.Sche
 	s.CloseMap()
 }
 
+func serializeRoutingEndpointConfigurationParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
 func deserializeEncryptionContextMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
+	*v = make(map[string]string)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeRoutingEndpointConfigurationParameterMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {

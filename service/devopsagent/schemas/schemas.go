@@ -486,7 +486,7 @@ var _AccountIdList_member *smithy.Schema
 var AdditionalServiceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "AdditionalServiceDetails",
-}, smithy.ShapeTypeUnion, 15)
+}, smithy.ShapeTypeUnion, 16)
 var AdditionalServiceDetails_github *smithy.Schema
 
 var AdditionalServiceDetails_slack *smithy.Schema
@@ -517,6 +517,8 @@ var AdditionalServiceDetails_remoteagent *smithy.Schema
 
 var AdditionalServiceDetails_remoteagentsigv4 *smithy.Schema
 
+var AdditionalServiceDetails_agentspace *smithy.Schema
+
 var AdditionalServiceRegistrationStep = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "AdditionalServiceRegistrationStep",
@@ -544,6 +546,23 @@ var AgentSpace_agentSpaceId *smithy.Schema
 var AgentSpace_preferences *smithy.Schema
 
 var AgentSpace_awsSourceMode *smithy.Schema
+
+var _AgentSpaceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.devopsagent",
+	Name:      "AgentSpaceArn",
+}, smithy.ShapeTypeString, 0)
+
+var AgentSpaceConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.devopsagent",
+	Name:      "AgentSpaceConfiguration",
+}, smithy.ShapeTypeStructure, 4)
+var AgentSpaceConfiguration_targetAgentSpaceArn *smithy.Schema
+
+var AgentSpaceConfiguration_relationshipType *smithy.Schema
+
+var AgentSpaceConfiguration_targetAgentSpaceName *smithy.Schema
+
+var AgentSpaceConfiguration_targetAgentSpaceDescription *smithy.Schema
 
 var _AgentSpaceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
@@ -579,6 +598,24 @@ var _AgentSpacePreferences = smithy.NewSchema(smithy.ShapeID{
 var _AgentSpacePreferences_key *smithy.Schema
 
 var _AgentSpacePreferences_value *smithy.Schema
+
+var AgentSpaceRelationshipType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.devopsagent",
+	Name:      "AgentSpaceRelationshipType",
+}, smithy.ShapeTypeEnum, 4)
+var AgentSpaceRelationshipType_LEAD *smithy.Schema
+
+var AgentSpaceRelationshipType_MEMBER *smithy.Schema
+
+var AgentSpaceRelationshipType_DEPENDENCY *smithy.Schema
+
+var AgentSpaceRelationshipType_CONSUMER *smithy.Schema
+
+var AgentSpaceServiceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.devopsagent",
+	Name:      "AgentSpaceServiceDetails",
+}, smithy.ShapeTypeStructure, 1)
+var AgentSpaceServiceDetails_assumableRoleArn *smithy.Schema
 
 var _ApiKeyValue = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
@@ -2103,7 +2140,7 @@ var _PortRanges_member *smithy.Schema
 var PostRegisterServiceSupportedService = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "PostRegisterServiceSupportedService",
-}, smithy.ShapeTypeEnum, 14)
+}, smithy.ShapeTypeEnum, 15)
 var PostRegisterServiceSupportedService_DYNATRACE *smithy.Schema
 
 var PostRegisterServiceSupportedService_SERVICENOW *smithy.Schema
@@ -2131,6 +2168,8 @@ var PostRegisterServiceSupportedService_MCP_SERVER_SIGV4 *smithy.Schema
 var PostRegisterServiceSupportedService_REMOTE_AGENT *smithy.Schema
 
 var PostRegisterServiceSupportedService_REMOTE_AGENT_SIGV4 *smithy.Schema
+
+var PostRegisterServiceSupportedService_AGENTSPACE *smithy.Schema
 
 var Priority = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
@@ -2336,6 +2375,12 @@ var ReferenceOutput_referenceId *smithy.Schema
 var ReferenceOutput_referenceUrl *smithy.Schema
 
 var ReferenceOutput_associationId *smithy.Schema
+
+var RegisteredAgentSpaceServiceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.devopsagent",
+	Name:      "RegisteredAgentSpaceServiceDetails",
+}, smithy.ShapeTypeStructure, 1)
+var RegisteredAgentSpaceServiceDetails_assumableRoleArn *smithy.Schema
 
 var RegisteredAzureDevOpsServiceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
@@ -2864,7 +2909,7 @@ var SendMessageUsageInfo_totalTokens *smithy.Schema
 var Service = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "Service",
-}, smithy.ShapeTypeEnum, 19)
+}, smithy.ShapeTypeEnum, 20)
 var Service_GITHUB *smithy.Schema
 
 var Service_SLACK *smithy.Schema
@@ -2903,10 +2948,12 @@ var Service_REMOTE_AGENT *smithy.Schema
 
 var Service_REMOTE_AGENT_SIGV4 *smithy.Schema
 
+var Service_AGENTSPACE *smithy.Schema
+
 var ServiceConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "ServiceConfiguration",
-}, smithy.ShapeTypeUnion, 22)
+}, smithy.ShapeTypeUnion, 23)
 var ServiceConfiguration_sourceAws *smithy.Schema
 
 var ServiceConfiguration_sourceAwsOrg *smithy.Schema
@@ -2949,12 +2996,14 @@ var ServiceConfiguration_remoteagentsigv4 *smithy.Schema
 
 var ServiceConfiguration_msteams *smithy.Schema
 
+var ServiceConfiguration_agentspace *smithy.Schema
+
 var ServiceConfiguration_releaseManagement *smithy.Schema
 
 var ServiceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
 	Name:      "ServiceDetails",
-}, smithy.ShapeTypeUnion, 14)
+}, smithy.ShapeTypeUnion, 15)
 var ServiceDetails_dynatrace *smithy.Schema
 
 var ServiceDetails_servicenow *smithy.Schema
@@ -2982,6 +3031,8 @@ var ServiceDetails_mcpserversigv4 *smithy.Schema
 var ServiceDetails_remoteagent *smithy.Schema
 
 var ServiceDetails_remoteagentsigv4 *smithy.Schema
+
+var ServiceDetails_agentspace *smithy.Schema
 
 var _ServiceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.devopsagent",
@@ -4965,6 +5016,8 @@ func init() {
 
 	RegisteredRemoteAgentSigV4Details_roleArn = RegisteredRemoteAgentSigV4Details.AddMember("roleArn", _RoleArn)
 
+	RegisteredAgentSpaceServiceDetails_assumableRoleArn = RegisteredAgentSpaceServiceDetails.AddMember("assumableRoleArn", _RoleArn)
+
 	AdditionalServiceDetails_github = AdditionalServiceDetails.AddMember("github", RegisteredGithubServiceDetails)
 
 	AdditionalServiceDetails_slack = AdditionalServiceDetails.AddMember("slack", RegisteredSlackServiceDetails)
@@ -4994,6 +5047,8 @@ func init() {
 	AdditionalServiceDetails_remoteagent = AdditionalServiceDetails.AddMember("remoteagent", RegisteredRemoteAgentDetails)
 
 	AdditionalServiceDetails_remoteagentsigv4 = AdditionalServiceDetails.AddMember("remoteagentsigv4", RegisteredRemoteAgentSigV4Details)
+
+	AdditionalServiceDetails_agentspace = AdditionalServiceDetails.AddMember("agentspace", RegisteredAgentSpaceServiceDetails)
 
 	OAuthAdditionalStepDetails_authorizationUrl = OAuthAdditionalStepDetails.AddMember("authorizationUrl", smithyprelude.String)
 
@@ -5027,7 +5082,25 @@ func init() {
 
 	AgentSpace_awsSourceMode = AgentSpace.AddMember("awsSourceMode", AwsSourceMode)
 
+	AgentSpaceRelationshipType_LEAD = AgentSpaceRelationshipType.AddMember("LEAD", smithyprelude.Unit)
+
+	AgentSpaceRelationshipType_MEMBER = AgentSpaceRelationshipType.AddMember("MEMBER", smithyprelude.Unit)
+
+	AgentSpaceRelationshipType_DEPENDENCY = AgentSpaceRelationshipType.AddMember("DEPENDENCY", smithyprelude.Unit)
+
+	AgentSpaceRelationshipType_CONSUMER = AgentSpaceRelationshipType.AddMember("CONSUMER", smithyprelude.Unit)
+
+	AgentSpaceConfiguration_targetAgentSpaceArn = AgentSpaceConfiguration.AddMember("targetAgentSpaceArn", _AgentSpaceArn)
+
+	AgentSpaceConfiguration_relationshipType = AgentSpaceConfiguration.AddMember("relationshipType", AgentSpaceRelationshipType)
+
+	AgentSpaceConfiguration_targetAgentSpaceName = AgentSpaceConfiguration.AddMember("targetAgentSpaceName", _AgentSpaceName)
+
+	AgentSpaceConfiguration_targetAgentSpaceDescription = AgentSpaceConfiguration.AddMember("targetAgentSpaceDescription", _Description)
+
 	_AgentSpaceList_member = _AgentSpaceList.AddMember("member", AgentSpace)
+
+	AgentSpaceServiceDetails_assumableRoleArn = AgentSpaceServiceDetails.AddMember("assumableRoleArn", _RoleArn)
 
 	ApprovalActionType_APPROVED = ApprovalActionType.AddMember("APPROVED", smithyprelude.Unit)
 
@@ -5392,6 +5465,8 @@ func init() {
 	ServiceConfiguration_remoteagentsigv4 = ServiceConfiguration.AddMember("remoteagentsigv4", RemoteAgentSigV4Configuration)
 
 	ServiceConfiguration_msteams = ServiceConfiguration.AddMember("msteams", MSTeamsConfiguration)
+
+	ServiceConfiguration_agentspace = ServiceConfiguration.AddMember("agentspace", AgentSpaceConfiguration)
 
 	ServiceConfiguration_releaseManagement = ServiceConfiguration.AddMember("releaseManagement", ReleaseManagementConfiguration)
 
@@ -5895,6 +5970,8 @@ func init() {
 
 	PostRegisterServiceSupportedService_REMOTE_AGENT_SIGV4 = PostRegisterServiceSupportedService.AddMember("REMOTE_AGENT_SIGV4", smithyprelude.Unit)
 
+	PostRegisterServiceSupportedService_AGENTSPACE = PostRegisterServiceSupportedService.AddMember("AGENTSPACE", smithyprelude.Unit)
+
 	Priority_CRITICAL = Priority.AddMember("CRITICAL", smithyprelude.Unit)
 
 	Priority_HIGH = Priority.AddMember("HIGH", smithyprelude.Unit)
@@ -6092,6 +6169,8 @@ func init() {
 	Service_REMOTE_AGENT = Service.AddMember("REMOTE_AGENT", smithyprelude.Unit)
 
 	Service_REMOTE_AGENT_SIGV4 = Service.AddMember("REMOTE_AGENT_SIGV4", smithyprelude.Unit)
+
+	Service_AGENTSPACE = Service.AddMember("AGENTSPACE", smithyprelude.Unit)
 
 	RegisteredService_serviceId = RegisteredService.AddMember("serviceId", _ServiceId)
 
@@ -6314,6 +6393,8 @@ func init() {
 	ServiceDetails_remoteagent = ServiceDetails.AddMember("remoteagent", RemoteAgentServiceDetails)
 
 	ServiceDetails_remoteagentsigv4 = ServiceDetails.AddMember("remoteagentsigv4", RemoteAgentSigV4ServiceDetails)
+
+	ServiceDetails_agentspace = ServiceDetails.AddMember("agentspace", AgentSpaceServiceDetails)
 
 	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
 

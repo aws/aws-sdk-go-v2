@@ -110,6 +110,26 @@ func (m *validateOpAssociateLink) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateNetworkScopePrincipal struct {
+}
+
+func (*validateOpAssociateNetworkScopePrincipal) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateNetworkScopePrincipal) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateNetworkScopePrincipalInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateNetworkScopePrincipalInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssociateTransitGatewayConnectPeer struct {
 }
 
@@ -305,6 +325,26 @@ func (m *validateOpCreateLink) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateLinkInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateNetworkScope struct {
+}
+
+func (*validateOpCreateNetworkScope) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateNetworkScope) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateNetworkScopeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateNetworkScopeInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -670,6 +710,26 @@ func (m *validateOpDeleteLink) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteNetworkScope struct {
+}
+
+func (*validateOpDeleteNetworkScope) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteNetworkScope) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteNetworkScopeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteNetworkScopeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeletePeering struct {
 }
 
@@ -865,6 +925,26 @@ func (m *validateOpDisassociateLink) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDisassociateLinkInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateNetworkScopePrincipal struct {
+}
+
+func (*validateOpDisassociateNetworkScopePrincipal) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateNetworkScopePrincipal) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateNetworkScopePrincipalInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateNetworkScopePrincipalInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1310,6 +1390,26 @@ func (m *validateOpGetNetworkRoutes) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetNetworkScope struct {
+}
+
+func (*validateOpGetNetworkScope) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetNetworkScope) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetNetworkScopeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetNetworkScopeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetNetworkTelemetry struct {
 }
 
@@ -1670,6 +1770,26 @@ func (m *validateOpListContextStoreAssociations) HandleInitialize(ctx context.Co
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListCoreNetworkDryRunRoutes struct {
+}
+
+func (*validateOpListCoreNetworkDryRunRoutes) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListCoreNetworkDryRunRoutes) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListCoreNetworkDryRunRoutesInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListCoreNetworkDryRunRoutesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListCoreNetworkPolicyVersions struct {
 }
 
@@ -1725,6 +1845,26 @@ func (m *validateOpListCoreNetworkRoutingInformation) HandleInitialize(ctx conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListCoreNetworkRoutingInformationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListNetworkScopePrincipals struct {
+}
+
+func (*validateOpListNetworkScopePrincipals) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListNetworkScopePrincipals) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListNetworkScopePrincipalsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListNetworkScopePrincipalsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1905,6 +2045,26 @@ func (m *validateOpRestoreCoreNetworkPolicyVersion) HandleInitialize(ctx context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpRestoreCoreNetworkPolicyVersionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStartCoreNetworkPolicyDryRun struct {
+}
+
+func (*validateOpStartCoreNetworkPolicyDryRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartCoreNetworkPolicyDryRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartCoreNetworkPolicyDryRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartCoreNetworkPolicyDryRunInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2170,6 +2330,26 @@ func (m *validateOpUpdateNetworkResourceMetadata) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateNetworkScope struct {
+}
+
+func (*validateOpUpdateNetworkScope) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateNetworkScope) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateNetworkScopeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateNetworkScopeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateSite struct {
 }
 
@@ -2250,6 +2430,10 @@ func addOpAssociateLinkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateLink{}, middleware.After)
 }
 
+func addOpAssociateNetworkScopePrincipalValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateNetworkScopePrincipal{}, middleware.After)
+}
+
 func addOpAssociateTransitGatewayConnectPeerValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateTransitGatewayConnectPeer{}, middleware.After)
 }
@@ -2288,6 +2472,10 @@ func addOpCreateDirectConnectGatewayAttachmentValidationMiddleware(stack *middle
 
 func addOpCreateLinkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLink{}, middleware.After)
+}
+
+func addOpCreateNetworkScopeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateNetworkScope{}, middleware.After)
 }
 
 func addOpCreateSiteValidationMiddleware(stack *middleware.Stack) error {
@@ -2362,6 +2550,10 @@ func addOpDeleteLinkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteLink{}, middleware.After)
 }
 
+func addOpDeleteNetworkScopeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteNetworkScope{}, middleware.After)
+}
+
 func addOpDeletePeeringValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeletePeering{}, middleware.After)
 }
@@ -2400,6 +2592,10 @@ func addOpDisassociateCustomerGatewayValidationMiddleware(stack *middleware.Stac
 
 func addOpDisassociateLinkValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateLink{}, middleware.After)
+}
+
+func addOpDisassociateNetworkScopePrincipalValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateNetworkScopePrincipal{}, middleware.After)
 }
 
 func addOpDisassociateTransitGatewayConnectPeerValidationMiddleware(stack *middleware.Stack) error {
@@ -2490,6 +2686,10 @@ func addOpGetNetworkRoutesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetNetworkRoutes{}, middleware.After)
 }
 
+func addOpGetNetworkScopeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetNetworkScope{}, middleware.After)
+}
+
 func addOpGetNetworkTelemetryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetNetworkTelemetry{}, middleware.After)
 }
@@ -2562,6 +2762,10 @@ func addOpListContextStoreAssociationsValidationMiddleware(stack *middleware.Sta
 	return stack.Initialize.Add(&validateOpListContextStoreAssociations{}, middleware.After)
 }
 
+func addOpListCoreNetworkDryRunRoutesValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListCoreNetworkDryRunRoutes{}, middleware.After)
+}
+
 func addOpListCoreNetworkPolicyVersionsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListCoreNetworkPolicyVersions{}, middleware.After)
 }
@@ -2572,6 +2776,10 @@ func addOpListCoreNetworkPrefixListAssociationsValidationMiddleware(stack *middl
 
 func addOpListCoreNetworkRoutingInformationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListCoreNetworkRoutingInformation{}, middleware.After)
+}
+
+func addOpListNetworkScopePrincipalsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListNetworkScopePrincipals{}, middleware.After)
 }
 
 func addOpListSSERegionsValidationMiddleware(stack *middleware.Stack) error {
@@ -2608,6 +2816,10 @@ func addOpRemoveAttachmentRoutingPolicyLabelValidationMiddleware(stack *middlewa
 
 func addOpRestoreCoreNetworkPolicyVersionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpRestoreCoreNetworkPolicyVersion{}, middleware.After)
+}
+
+func addOpStartCoreNetworkPolicyDryRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartCoreNetworkPolicyDryRun{}, middleware.After)
 }
 
 func addOpStartOrganizationServiceAccessUpdateValidationMiddleware(stack *middleware.Stack) error {
@@ -2660,6 +2872,10 @@ func addOpUpdateLinkValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateNetworkResourceMetadataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateNetworkResourceMetadata{}, middleware.After)
+}
+
+func addOpUpdateNetworkScopeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateNetworkScope{}, middleware.After)
 }
 
 func addOpUpdateSiteValidationMiddleware(stack *middleware.Stack) error {
@@ -2797,6 +3013,24 @@ func validateOpAssociateLinkInput(v *AssociateLinkInput) error {
 	}
 	if v.LinkId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("LinkId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateNetworkScopePrincipalInput(v *AssociateNetworkScopePrincipalInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateNetworkScopePrincipalInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
+	}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2999,6 +3233,27 @@ func validateOpCreateLinkInput(v *CreateLinkInput) error {
 	}
 	if v.SiteId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SiteId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateNetworkScopeInput(v *CreateNetworkScopeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateNetworkScopeInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.AccessMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("AccessMode"))
+	}
+	if v.NetworkScopeRegions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeRegions"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3326,6 +3581,21 @@ func validateOpDeleteLinkInput(v *DeleteLinkInput) error {
 	}
 }
 
+func validateOpDeleteNetworkScopeInput(v *DeleteNetworkScopeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteNetworkScopeInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeletePeeringInput(v *DeletePeeringInput) error {
 	if v == nil {
 		return nil
@@ -3489,6 +3759,24 @@ func validateOpDisassociateLinkInput(v *DisassociateLinkInput) error {
 	}
 	if v.LinkId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("LinkId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateNetworkScopePrincipalInput(v *DisassociateNetworkScopePrincipalInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateNetworkScopePrincipalInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
+	}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3845,6 +4133,21 @@ func validateOpGetNetworkRoutesInput(v *GetNetworkRoutesInput) error {
 	}
 }
 
+func validateOpGetNetworkScopeInput(v *GetNetworkScopeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetNetworkScopeInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetNetworkTelemetryInput(v *GetNetworkTelemetryInput) error {
 	if v == nil {
 		return nil
@@ -4124,6 +4427,27 @@ func validateOpListContextStoreAssociationsInput(v *ListContextStoreAssociations
 	}
 }
 
+func validateOpListCoreNetworkDryRunRoutesInput(v *ListCoreNetworkDryRunRoutesInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListCoreNetworkDryRunRoutesInput"}
+	if v.CoreNetworkId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CoreNetworkId"))
+	}
+	if v.EdgeLocation == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EdgeLocation"))
+	}
+	if v.PolicyVersionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyVersionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListCoreNetworkPolicyVersionsInput(v *ListCoreNetworkPolicyVersionsInput) error {
 	if v == nil {
 		return nil
@@ -4167,6 +4491,21 @@ func validateOpListCoreNetworkRoutingInformationInput(v *ListCoreNetworkRoutingI
 	}
 	if v.EdgeLocation == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EdgeLocation"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListNetworkScopePrincipalsInput(v *ListNetworkScopePrincipalsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListNetworkScopePrincipalsInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4318,6 +4657,24 @@ func validateOpRestoreCoreNetworkPolicyVersionInput(v *RestoreCoreNetworkPolicyV
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "RestoreCoreNetworkPolicyVersionInput"}
+	if v.CoreNetworkId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CoreNetworkId"))
+	}
+	if v.PolicyVersionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyVersionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStartCoreNetworkPolicyDryRunInput(v *StartCoreNetworkPolicyDryRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartCoreNetworkPolicyDryRunInput"}
 	if v.CoreNetworkId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("CoreNetworkId"))
 	}
@@ -4550,6 +4907,21 @@ func validateOpUpdateNetworkResourceMetadataInput(v *UpdateNetworkResourceMetada
 	}
 	if v.Metadata == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Metadata"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateNetworkScopeInput(v *UpdateNetworkScopeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateNetworkScopeInput"}
+	if v.NetworkScopeId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("NetworkScopeId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

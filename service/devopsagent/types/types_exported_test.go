@@ -12,6 +12,9 @@ func ExampleAdditionalServiceDetails_outputUsage() {
 	var union types.AdditionalServiceDetails
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.AdditionalServiceDetailsMemberAgentspace:
+		_ = v.Value // Value is types.RegisteredAgentSpaceServiceDetails
+
 	case *types.AdditionalServiceDetailsMemberAzuredevops:
 		_ = v.Value // Value is types.RegisteredAzureDevOpsServiceDetails
 
@@ -69,6 +72,7 @@ func ExampleAdditionalServiceDetails_outputUsage() {
 var _ *types.RegisteredRemoteAgentDetails
 var _ *types.RegisteredNewRelicDetails
 var _ *types.RegisteredGithubServiceDetails
+var _ *types.RegisteredAgentSpaceServiceDetails
 var _ *types.RegisteredGitLabServiceDetails
 var _ *types.RegisteredMCPServerDetails
 var _ *types.RegisteredRemoteAgentSigV4Details
@@ -490,6 +494,9 @@ func ExampleServiceConfiguration_outputUsage() {
 	var union types.ServiceConfiguration
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.ServiceConfigurationMemberAgentspace:
+		_ = v.Value // Value is types.AgentSpaceConfiguration
+
 	case *types.ServiceConfigurationMemberAws:
 		_ = v.Value // Value is types.AWSConfiguration
 
@@ -578,6 +585,7 @@ var _ *types.GitLabConfiguration
 var _ *types.MCPServerConfiguration
 var _ *types.MSTeamsConfiguration
 var _ *types.AzureConfiguration
+var _ *types.AgentSpaceConfiguration
 var _ *types.SlackConfiguration
 var _ *types.MCPServerDatadogConfiguration
 var _ *types.RemoteAgentConfiguration
@@ -592,6 +600,9 @@ func ExampleServiceDetails_outputUsage() {
 	var union types.ServiceDetails
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.ServiceDetailsMemberAgentspace:
+		_ = v.Value // Value is types.AgentSpaceServiceDetails
+
 	case *types.ServiceDetailsMemberAzureidentity:
 		_ = v.Value // Value is types.RegisteredAzureIdentityDetails
 
@@ -645,6 +656,7 @@ func ExampleServiceDetails_outputUsage() {
 
 var _ *types.GrafanaServiceDetails
 var _ *types.MCPServerSigV4ServiceDetails
+var _ *types.AgentSpaceServiceDetails
 var _ *types.DynatraceServiceDetails
 var _ *types.ServiceNowServiceDetails
 var _ *types.RemoteAgentServiceDetails

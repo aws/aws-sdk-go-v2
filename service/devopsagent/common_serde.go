@@ -13,6 +13,12 @@ import (
 
 func serializeAdditionalServiceDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v types.AdditionalServiceDetails) {
 	switch vv := v.(type) {
+	case *types.AdditionalServiceDetailsMemberAgentspace:
+		s.WriteUnion(schema, schemas.AdditionalServiceDetails_agentspace)
+		s.WriteStruct(schemas.AdditionalServiceDetails_agentspace)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.AdditionalServiceDetailsMemberAzuredevops:
 		s.WriteUnion(schema, schemas.AdditionalServiceDetails_azuredevops)
 		s.WriteStruct(schemas.AdditionalServiceDetails_azuredevops)
@@ -374,6 +380,12 @@ func serializeSendMessageContentBlockDelta(s smithy.ShapeSerializer, schema *smi
 
 func serializeServiceConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ServiceConfiguration) {
 	switch vv := v.(type) {
+	case *types.ServiceConfigurationMemberAgentspace:
+		s.WriteUnion(schema, schemas.ServiceConfiguration_agentspace)
+		s.WriteStruct(schemas.ServiceConfiguration_agentspace)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.ServiceConfigurationMemberAws:
 		s.WriteUnion(schema, schemas.ServiceConfiguration_aws)
 		s.WriteStruct(schemas.ServiceConfiguration_aws)
@@ -511,6 +523,12 @@ func serializeServiceConfiguration(s smithy.ShapeSerializer, schema *smithy.Sche
 
 func serializeServiceDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ServiceDetails) {
 	switch vv := v.(type) {
+	case *types.ServiceDetailsMemberAgentspace:
+		s.WriteUnion(schema, schemas.ServiceDetails_agentspace)
+		s.WriteStruct(schemas.ServiceDetails_agentspace)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *types.ServiceDetailsMemberAzureidentity:
 		s.WriteUnion(schema, schemas.ServiceDetails_azureidentity)
 		s.WriteStruct(schemas.ServiceDetails_azureidentity)
@@ -636,6 +654,10 @@ func serializeUserMessageBlock(s smithy.ShapeSerializer, schema *smithy.Schema, 
 func deserializeAdditionalServiceDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.AdditionalServiceDetails) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.AdditionalServiceDetails_agentspace:
+			vv := &types.AdditionalServiceDetailsMemberAgentspace{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.AdditionalServiceDetails_azuredevops:
 			vv := &types.AdditionalServiceDetailsMemberAzuredevops{}
 			*v = vv
@@ -964,6 +986,10 @@ func deserializeSendMessageContentBlockDelta(d smithy.ShapeDeserializer, s *smit
 func deserializeServiceConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ServiceConfiguration) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.ServiceConfiguration_agentspace:
+			vv := &types.ServiceConfigurationMemberAgentspace{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.ServiceConfiguration_aws:
 			vv := &types.ServiceConfigurationMemberAws{}
 			*v = vv
@@ -1060,6 +1086,10 @@ func deserializeServiceConfiguration(d smithy.ShapeDeserializer, s *smithy.Schem
 func deserializeServiceDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ServiceDetails) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.ServiceDetails_agentspace:
+			vv := &types.ServiceDetailsMemberAgentspace{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.ServiceDetails_azureidentity:
 			vv := &types.ServiceDetailsMemberAzureidentity{}
 			*v = vv

@@ -858,6 +858,300 @@ func (v *BlueGreenDeploymentTask) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Contains the details of a branch of an Aurora PostgreSQL DB cluster.
+//
+// This data type is used as a response element in the CreateBranch , DeleteBranch
+// , and DescribeBranches actions.
+type Branch struct {
+
+	// The Amazon Resource Name (ARN) of the branch.
+	BranchArn *string
+
+	// The time when the branch was created, in Universal Coordinated Time (UTC).
+	BranchCreateTime *time.Time
+
+	// The time when the branch expires, in Universal Coordinated Time (UTC). Amazon
+	// RDS deletes the branch at this time.
+	BranchExpiryTime *time.Time
+
+	// The name of the branch.
+	BranchName *string
+
+	// The Amazon Web Services Region-unique, immutable identifier of the branch.
+	BranchResourceId *string
+
+	// The name of the DB cluster parameter group of the branch.
+	DBClusterParameterGroup *string
+
+	// The name of the DB subnet group of the branch.
+	DBSubnetGroup *string
+
+	// The DNS address of the branch. Connect to the branch at this address.
+	Endpoint *string
+
+	// The database engine of the branch.
+	Engine *string
+
+	// The version of the database engine of the branch.
+	EngineVersion *string
+
+	// Indicates whether you can use the RDS Data API through the HTTP endpoint of the
+	// branch.
+	HttpEndpointEnabled *bool
+
+	// Indicates whether mapping of Amazon Web Services Identity and Access Management
+	// (IAM) accounts to database accounts is enabled for the branch.
+	IAMDatabaseAuthenticationEnabled *bool
+
+	// Indicates whether the branch has internet-based connectivity enabled through an
+	// internet access gateway. With an internet access gateway, you connect to the
+	// branch over the internet without a VPC.
+	InternetAccessGatewayEnabled *bool
+
+	// The port that the branch listens on.
+	Port *int32
+
+	// The Amazon Resource Name (ARN) of the root DB cluster of the branch.
+	RootArn *string
+
+	// The capacity settings of the branch.
+	ScalingConfiguration *BranchScalingConfiguration
+
+	// The Amazon Resource Name (ARN) of the source of the branch: the root DB
+	// cluster, or the branch that the branch was created from.
+	SourceArn *string
+
+	// The status of the branch.
+	//
+	// The branch status can be one of the following values:
+	//
+	// creating The branch is being created.
+	//
+	// available The branch is ready for use.
+	//
+	// deleting The branch is being deleted.
+	//
+	// failed The branch couldn't be created.
+	//
+	// insufficient-capacity The branch couldn't be created because there wasn't
+	// enough capacity. Delete the branch and try again later.
+	//
+	// incompatible-network The branch couldn't be created because of the network
+	// configuration of the source DB cluster.
+	Status BranchStatus
+
+	// The tags assigned to the branch.
+	TagList []Tag
+
+	// The time to live (TTL) of the branch, in seconds after the branch was created.
+	TtlSeconds *int64
+
+	// The VPC security groups of the branch.
+	VpcSecurityGroups []VpcSecurityGroupMembership
+
+	noSmithyDocumentSerde
+}
+
+func (v *Branch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Branch)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Branch) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BranchArn != nil {
+		s.WriteString(schemas.Branch_BranchArn, *v.BranchArn)
+	}
+	if v.BranchCreateTime != nil {
+		s.WriteTime(schemas.Branch_BranchCreateTime, *v.BranchCreateTime)
+	}
+	if v.BranchExpiryTime != nil {
+		s.WriteTime(schemas.Branch_BranchExpiryTime, *v.BranchExpiryTime)
+	}
+	if v.BranchName != nil {
+		s.WriteString(schemas.Branch_BranchName, *v.BranchName)
+	}
+	if v.BranchResourceId != nil {
+		s.WriteString(schemas.Branch_BranchResourceId, *v.BranchResourceId)
+	}
+	if v.DBClusterParameterGroup != nil {
+		s.WriteString(schemas.Branch_DBClusterParameterGroup, *v.DBClusterParameterGroup)
+	}
+	if v.DBSubnetGroup != nil {
+		s.WriteString(schemas.Branch_DBSubnetGroup, *v.DBSubnetGroup)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.Branch_Endpoint, *v.Endpoint)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.Branch_Engine, *v.Engine)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.Branch_EngineVersion, *v.EngineVersion)
+	}
+	if v.HttpEndpointEnabled != nil {
+		s.WriteBool(schemas.Branch_HttpEndpointEnabled, *v.HttpEndpointEnabled)
+	}
+	if v.IAMDatabaseAuthenticationEnabled != nil {
+		s.WriteBool(schemas.Branch_IAMDatabaseAuthenticationEnabled, *v.IAMDatabaseAuthenticationEnabled)
+	}
+	if v.InternetAccessGatewayEnabled != nil {
+		s.WriteBool(schemas.Branch_InternetAccessGatewayEnabled, *v.InternetAccessGatewayEnabled)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.Branch_Port, *v.Port)
+	}
+	if v.RootArn != nil {
+		s.WriteString(schemas.Branch_RootArn, *v.RootArn)
+	}
+	if v.ScalingConfiguration != nil {
+		s.WriteStruct(schemas.Branch_ScalingConfiguration)
+		v.ScalingConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceArn != nil {
+		s.WriteString(schemas.Branch_SourceArn, *v.SourceArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Branch_Status, string(v.Status))
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.Branch_TagList, v.TagList)
+	}
+	if v.TtlSeconds != nil {
+		s.WriteInt64(schemas.Branch_TtlSeconds, *v.TtlSeconds)
+	}
+	if v.VpcSecurityGroups != nil {
+		serializeVpcSecurityGroupMembershipList(s, schemas.Branch_VpcSecurityGroups, v.VpcSecurityGroups)
+	}
+}
+func (v *Branch) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Branch, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Branch_BranchArn:
+			v.BranchArn = new(string)
+			return d.ReadString(schemas.Branch_BranchArn, v.BranchArn)
+		case schemas.Branch_BranchCreateTime:
+			v.BranchCreateTime = new(time.Time)
+			return d.ReadTime(schemas.Branch_BranchCreateTime, v.BranchCreateTime)
+		case schemas.Branch_BranchExpiryTime:
+			v.BranchExpiryTime = new(time.Time)
+			return d.ReadTime(schemas.Branch_BranchExpiryTime, v.BranchExpiryTime)
+		case schemas.Branch_BranchName:
+			v.BranchName = new(string)
+			return d.ReadString(schemas.Branch_BranchName, v.BranchName)
+		case schemas.Branch_BranchResourceId:
+			v.BranchResourceId = new(string)
+			return d.ReadString(schemas.Branch_BranchResourceId, v.BranchResourceId)
+		case schemas.Branch_DBClusterParameterGroup:
+			v.DBClusterParameterGroup = new(string)
+			return d.ReadString(schemas.Branch_DBClusterParameterGroup, v.DBClusterParameterGroup)
+		case schemas.Branch_DBSubnetGroup:
+			v.DBSubnetGroup = new(string)
+			return d.ReadString(schemas.Branch_DBSubnetGroup, v.DBSubnetGroup)
+		case schemas.Branch_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.Branch_Endpoint, v.Endpoint)
+		case schemas.Branch_Engine:
+			v.Engine = new(string)
+			return d.ReadString(schemas.Branch_Engine, v.Engine)
+		case schemas.Branch_EngineVersion:
+			v.EngineVersion = new(string)
+			return d.ReadString(schemas.Branch_EngineVersion, v.EngineVersion)
+		case schemas.Branch_HttpEndpointEnabled:
+			v.HttpEndpointEnabled = new(bool)
+			return d.ReadBool(schemas.Branch_HttpEndpointEnabled, v.HttpEndpointEnabled)
+		case schemas.Branch_IAMDatabaseAuthenticationEnabled:
+			v.IAMDatabaseAuthenticationEnabled = new(bool)
+			return d.ReadBool(schemas.Branch_IAMDatabaseAuthenticationEnabled, v.IAMDatabaseAuthenticationEnabled)
+		case schemas.Branch_InternetAccessGatewayEnabled:
+			v.InternetAccessGatewayEnabled = new(bool)
+			return d.ReadBool(schemas.Branch_InternetAccessGatewayEnabled, v.InternetAccessGatewayEnabled)
+		case schemas.Branch_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.Branch_Port, v.Port)
+		case schemas.Branch_RootArn:
+			v.RootArn = new(string)
+			return d.ReadString(schemas.Branch_RootArn, v.RootArn)
+		case schemas.Branch_ScalingConfiguration:
+			v.ScalingConfiguration = &BranchScalingConfiguration{}
+			return v.ScalingConfiguration.Deserialize(d)
+		case schemas.Branch_SourceArn:
+			v.SourceArn = new(string)
+			return d.ReadString(schemas.Branch_SourceArn, v.SourceArn)
+		case schemas.Branch_Status:
+			var ev string
+			if err := d.ReadString(schemas.Branch_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = BranchStatus(ev)
+			return nil
+		case schemas.Branch_TagList:
+			return deserializeTagList(d, schemas.Branch_TagList, &v.TagList)
+		case schemas.Branch_TtlSeconds:
+			v.TtlSeconds = new(int64)
+			return d.ReadInt64(schemas.Branch_TtlSeconds, v.TtlSeconds)
+		case schemas.Branch_VpcSecurityGroups:
+			return deserializeVpcSecurityGroupMembershipList(d, schemas.Branch_VpcSecurityGroups, &v.VpcSecurityGroups)
+		}
+		return nil
+	})
+}
+
+// Specifies the capacity settings of a branch: its maximum capacity in Aurora
+// capacity units (ACUs), and how long it can be idle before it pauses. The minimum
+// capacity of a branch is always 0 ACUs.
+type BranchScalingConfiguration struct {
+
+	// The maximum capacity of the branch, in Aurora capacity units (ACUs).
+	//
+	// Default: 16
+	//
+	// The following constraints apply to this parameter:
+	//
+	//   - Must be a value from 1 to 64, in steps of 0.5.
+	//
+	//   - For a free plan account, must be a value from 1 to 4. The default is 4.
+	MaxCapacity *float64
+
+	// The number of seconds the branch can be idle before it pauses.
+	//
+	// Default: 300 (5 minutes)
+	//
+	// Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours).
+	SecondsUntilAutoPause *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *BranchScalingConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BranchScalingConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BranchScalingConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxCapacity != nil {
+		s.WriteFloat64(schemas.BranchScalingConfiguration_MaxCapacity, *v.MaxCapacity)
+	}
+	if v.SecondsUntilAutoPause != nil {
+		s.WriteInt32(schemas.BranchScalingConfiguration_SecondsUntilAutoPause, *v.SecondsUntilAutoPause)
+	}
+}
+func (v *BranchScalingConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BranchScalingConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BranchScalingConfiguration_MaxCapacity:
+			v.MaxCapacity = new(float64)
+			return d.ReadFloat64(schemas.BranchScalingConfiguration_MaxCapacity, v.MaxCapacity)
+		case schemas.BranchScalingConfiguration_SecondsUntilAutoPause:
+			v.SecondsUntilAutoPause = new(int32)
+			return d.ReadInt32(schemas.BranchScalingConfiguration_SecondsUntilAutoPause, v.SecondsUntilAutoPause)
+		}
+		return nil
+	})
+}
+
 // A CA certificate for an Amazon Web Services account.
 //
 // For more information, see [Using SSL/TLS to encrypt a connection to a DB instance] in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster] in the Amazon
@@ -1579,6 +1873,376 @@ func (v *CustomDBEngineVersionAMI) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// Describes a data group. A data group is a container for one or more databases
+// in an Aurora DB cluster that you manage as a single unit.
+//
+// This data type is used as a response element in the CreateDataGroup ,
+// DeleteDataGroup , DescribeDataGroups , ModifyDataGroup , and MoveDataGroup
+// actions.
+type DataGroup struct {
+
+	// The encryption context for the data group. For more information, see [Encryption context] in the
+	// Amazon Web Services Key Management Service Developer Guide.
+	//
+	// [Encryption context]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+	AdditionalEncryptionContext map[string]string
+
+	// The identifier of the DB cluster that contains the data group.
+	DBClusterIdentifier *string
+
+	// The Amazon Resource Name (ARN) for the data group.
+	DataGroupArn *string
+
+	// The time when the data group was created, in Universal Coordinated Time (UTC).
+	DataGroupCreateTime *time.Time
+
+	// The identifier of the data group.
+	DataGroupIdentifier *string
+
+	// The name of the data group.
+	DataGroupName *string
+
+	// The writer endpoint of the data group. This value is returned only when the
+	// data group endpoint is enabled.
+	Endpoint *string
+
+	// The ID of the Amazon Route 53 hosted zone of the data group endpoint.
+	HostedZoneId *string
+
+	// The Amazon Web Services KMS key identifier for the key used to encrypt the data
+	// group.
+	KmsKeyId *string
+
+	// The reader endpoint of the data group. This value is returned only when the
+	// data group endpoint is enabled.
+	ReaderEndpoint *string
+
+	// The status of the data group.
+	//
+	// Valid Values:
+	//
+	//   - creating – Amazon RDS is creating the data group.
+	//
+	//   - create-failed – Amazon RDS couldn't create the data group. This status is
+	//   final. Delete the data group and create it again.
+	//
+	//   - active – The data group is ready to use.
+	//
+	//   - modifying – Amazon RDS is modifying the data group.
+	//
+	//   - preparing-for-move – Amazon RDS is preparing to move the data group to the
+	//   target DB cluster. Schema changes (DDL) are refused until the move ends or is
+	//   canceled. You can run cancel-move .
+	//
+	//   - ready-to-move – The data group is ready to move. You can run execute-move or
+	//   cancel-move .
+	//
+	//   - move-in-progress – Amazon RDS is moving the data group to the target DB
+	//   cluster. Writes to the data group are refused. You can't cancel the move.
+	//
+	//   - cancelling-move – Amazon RDS is canceling the move.
+	//
+	//   - restoring – Amazon RDS is restoring the data group in a restored DB cluster.
+	//   The data group becomes active after the DB cluster has an available writer DB
+	//   instance.
+	//
+	//   - inaccessible-encryption-credentials – Amazon RDS can't access the KMS key
+	//   for the data group. This status is final. Enabling the KMS key again doesn't
+	//   recover the data group. You can delete the data group, or restore the DB cluster
+	//   from a backup.
+	//
+	//   - deleting – Amazon RDS is deleting the data group.
+	Status DataGroupStatus
+
+	// The type of encryption used to protect data at rest in the data group. Possible
+	// values:
+	//
+	//   - none – The data group isn't encrypted.
+	//
+	//   - sse-rds – The data group is encrypted using an Amazon Web Services owned KMS
+	//   key.
+	//
+	//   - sse-kms – The data group is encrypted using a customer managed KMS key or
+	//   Amazon Web Services managed KMS key.
+	StorageEncryptionType StorageEncryptionType
+
+	// The tags assigned to the data group.
+	TagList []Tag
+
+	// The identifier of the DB cluster that the data group is moving to. This value
+	// is returned only while a move is pending.
+	TargetDBClusterIdentifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.DataGroup_AdditionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DataGroup_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DataGroupArn != nil {
+		s.WriteString(schemas.DataGroup_DataGroupArn, *v.DataGroupArn)
+	}
+	if v.DataGroupCreateTime != nil {
+		s.WriteTime(schemas.DataGroup_DataGroupCreateTime, *v.DataGroupCreateTime)
+	}
+	if v.DataGroupIdentifier != nil {
+		s.WriteString(schemas.DataGroup_DataGroupIdentifier, *v.DataGroupIdentifier)
+	}
+	if v.DataGroupName != nil {
+		s.WriteString(schemas.DataGroup_DataGroupName, *v.DataGroupName)
+	}
+	if v.Endpoint != nil {
+		s.WriteString(schemas.DataGroup_Endpoint, *v.Endpoint)
+	}
+	if v.HostedZoneId != nil {
+		s.WriteString(schemas.DataGroup_HostedZoneId, *v.HostedZoneId)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DataGroup_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.ReaderEndpoint != nil {
+		s.WriteString(schemas.DataGroup_ReaderEndpoint, *v.ReaderEndpoint)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DataGroup_Status, string(v.Status))
+	}
+	if v.StorageEncryptionType != "" {
+		s.WriteString(schemas.DataGroup_StorageEncryptionType, string(v.StorageEncryptionType))
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.DataGroup_TagList, v.TagList)
+	}
+	if v.TargetDBClusterIdentifier != nil {
+		s.WriteString(schemas.DataGroup_TargetDBClusterIdentifier, *v.TargetDBClusterIdentifier)
+	}
+}
+func (v *DataGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroup_AdditionalEncryptionContext:
+			return deserializeEncryptionContextMap(d, schemas.DataGroup_AdditionalEncryptionContext, &v.AdditionalEncryptionContext)
+		case schemas.DataGroup_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DataGroup_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DataGroup_DataGroupArn:
+			v.DataGroupArn = new(string)
+			return d.ReadString(schemas.DataGroup_DataGroupArn, v.DataGroupArn)
+		case schemas.DataGroup_DataGroupCreateTime:
+			v.DataGroupCreateTime = new(time.Time)
+			return d.ReadTime(schemas.DataGroup_DataGroupCreateTime, v.DataGroupCreateTime)
+		case schemas.DataGroup_DataGroupIdentifier:
+			v.DataGroupIdentifier = new(string)
+			return d.ReadString(schemas.DataGroup_DataGroupIdentifier, v.DataGroupIdentifier)
+		case schemas.DataGroup_DataGroupName:
+			v.DataGroupName = new(string)
+			return d.ReadString(schemas.DataGroup_DataGroupName, v.DataGroupName)
+		case schemas.DataGroup_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.DataGroup_Endpoint, v.Endpoint)
+		case schemas.DataGroup_HostedZoneId:
+			v.HostedZoneId = new(string)
+			return d.ReadString(schemas.DataGroup_HostedZoneId, v.HostedZoneId)
+		case schemas.DataGroup_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DataGroup_KmsKeyId, v.KmsKeyId)
+		case schemas.DataGroup_ReaderEndpoint:
+			v.ReaderEndpoint = new(string)
+			return d.ReadString(schemas.DataGroup_ReaderEndpoint, v.ReaderEndpoint)
+		case schemas.DataGroup_Status:
+			var ev string
+			if err := d.ReadString(schemas.DataGroup_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DataGroupStatus(ev)
+			return nil
+		case schemas.DataGroup_StorageEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DataGroup_StorageEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.StorageEncryptionType = StorageEncryptionType(ev)
+			return nil
+		case schemas.DataGroup_TagList:
+			return deserializeTagList(d, schemas.DataGroup_TagList, &v.TagList)
+		case schemas.DataGroup_TargetDBClusterIdentifier:
+			v.TargetDBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DataGroup_TargetDBClusterIdentifier, v.TargetDBClusterIdentifier)
+		}
+		return nil
+	})
+}
+
+// Specifies a data group to restore with a DB cluster, and its encryption
+// settings.
+//
+// This data type is used as a request parameter in the
+// RestoreDBClusterFromSnapshot and RestoreDBClusterToPointInTime actions.
+type DataGroupRestoreConfiguration struct {
+
+	// The identifier of the data group in the source DB cluster snapshot or automated
+	// backup.
+	//
+	// This member is required.
+	DataGroupIdentifier *string
+
+	// An optional set of non-secret key-value pairs that contains additional
+	// contextual information about the data. For more information, see [Encryption context]in the Amazon
+	// Web Services Key Management Service Developer Guide.
+	//
+	// [Encryption context]: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context
+	AdditionalEncryptionContext map[string]string
+
+	// The Amazon Web Services KMS key identifier for the key to use to encrypt the
+	// restored data group. The Amazon Web Services KMS key identifier is the key ARN,
+	// key ID, alias ARN, or alias name for the KMS key.
+	//
+	// If you don't specify a KMS key, a data group that has its own KMS key keeps
+	// that key, and a data group that uses the KMS key of the DB cluster uses the KMS
+	// key of the restored DB cluster.
+	KmsKeyId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataGroupRestoreConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupRestoreConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupRestoreConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.DataGroupRestoreConfiguration_AdditionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.DataGroupIdentifier != nil {
+		s.WriteString(schemas.DataGroupRestoreConfiguration_DataGroupIdentifier, *v.DataGroupIdentifier)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DataGroupRestoreConfiguration_KmsKeyId, *v.KmsKeyId)
+	}
+}
+func (v *DataGroupRestoreConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupRestoreConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupRestoreConfiguration_AdditionalEncryptionContext:
+			return deserializeEncryptionContextMap(d, schemas.DataGroupRestoreConfiguration_AdditionalEncryptionContext, &v.AdditionalEncryptionContext)
+		case schemas.DataGroupRestoreConfiguration_DataGroupIdentifier:
+			v.DataGroupIdentifier = new(string)
+			return d.ReadString(schemas.DataGroupRestoreConfiguration_DataGroupIdentifier, v.DataGroupIdentifier)
+		case schemas.DataGroupRestoreConfiguration_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DataGroupRestoreConfiguration_KmsKeyId, v.KmsKeyId)
+		}
+		return nil
+	})
+}
+
+// Describes a time range to which you can restore a data group from an automated
+// backup of a DB cluster.
+//
+// This data type is used as a response element in the
+// DescribeDataGroupRestoreWindows action.
+type DataGroupRestoreWindow struct {
+
+	// The encryption context for the data group.
+	AdditionalEncryptionContext map[string]string
+
+	// The Amazon Resource Name (ARN) of the automated backup that contains the data
+	// group.
+	DBClusterAutomatedBackupsArn *string
+
+	// The identifier of the data group.
+	DataGroupIdentifier *string
+
+	// The Amazon Web Services KMS key ARN for the key used to encrypt the data group.
+	KmsKeyId *string
+
+	// The earliest and latest times to which you can restore the data group from the
+	// automated backup.
+	RestoreWindow *RestoreWindow
+
+	// The type of encryption used to protect data at rest in the data group. Possible
+	// values:
+	//
+	//   - none – The data group isn't encrypted.
+	//
+	//   - sse-rds – The data group is encrypted using an Amazon Web Services owned KMS
+	//   key.
+	//
+	//   - sse-kms – The data group is encrypted using a customer managed KMS key or
+	//   Amazon Web Services managed KMS key.
+	StorageEncryptionType StorageEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataGroupRestoreWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataGroupRestoreWindow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataGroupRestoreWindow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.DataGroupRestoreWindow_AdditionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.DBClusterAutomatedBackupsArn != nil {
+		s.WriteString(schemas.DataGroupRestoreWindow_DBClusterAutomatedBackupsArn, *v.DBClusterAutomatedBackupsArn)
+	}
+	if v.DataGroupIdentifier != nil {
+		s.WriteString(schemas.DataGroupRestoreWindow_DataGroupIdentifier, *v.DataGroupIdentifier)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DataGroupRestoreWindow_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.RestoreWindow != nil {
+		s.WriteStruct(schemas.DataGroupRestoreWindow_RestoreWindow)
+		v.RestoreWindow.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageEncryptionType != "" {
+		s.WriteString(schemas.DataGroupRestoreWindow_StorageEncryptionType, string(v.StorageEncryptionType))
+	}
+}
+func (v *DataGroupRestoreWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataGroupRestoreWindow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataGroupRestoreWindow_AdditionalEncryptionContext:
+			return deserializeEncryptionContextMap(d, schemas.DataGroupRestoreWindow_AdditionalEncryptionContext, &v.AdditionalEncryptionContext)
+		case schemas.DataGroupRestoreWindow_DBClusterAutomatedBackupsArn:
+			v.DBClusterAutomatedBackupsArn = new(string)
+			return d.ReadString(schemas.DataGroupRestoreWindow_DBClusterAutomatedBackupsArn, v.DBClusterAutomatedBackupsArn)
+		case schemas.DataGroupRestoreWindow_DataGroupIdentifier:
+			v.DataGroupIdentifier = new(string)
+			return d.ReadString(schemas.DataGroupRestoreWindow_DataGroupIdentifier, v.DataGroupIdentifier)
+		case schemas.DataGroupRestoreWindow_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DataGroupRestoreWindow_KmsKeyId, v.KmsKeyId)
+		case schemas.DataGroupRestoreWindow_RestoreWindow:
+			v.RestoreWindow = &RestoreWindow{}
+			return v.RestoreWindow.Deserialize(d)
+		case schemas.DataGroupRestoreWindow_StorageEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DataGroupRestoreWindow_StorageEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.StorageEncryptionType = StorageEncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Contains the details of a DB capacity reservation.
 //
 // This data type is used as a response element in the following operations:
@@ -2020,11 +2684,26 @@ type DBCluster struct {
 	// different Amazon Web Services account.
 	CrossAccountClone *bool
 
+	// Specifies whether the DB cluster contains data groups that you created.
+	CustomDataGroupPresent *bool
+
 	// The custom endpoints associated with the DB cluster.
 	CustomEndpoints []string
 
 	// The Amazon Resource Name (ARN) for the DB cluster.
 	DBClusterArn *string
+
+	// The identifier of the DB cluster group that the DB cluster belongs to.
+	//
+	// This value is returned only for a DB cluster that belongs to a DB cluster group.
+	DBClusterGroupIdentifier *string
+
+	// The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster
+	// group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in
+	// ascending order of wave number.
+	//
+	// This value is returned only for a DB cluster that belongs to a DB cluster group.
+	DBClusterGroupUpgradeWave *int32
 
 	// The user-supplied identifier for the DB cluster. This identifier is the unique
 	// key that identifies a DB cluster.
@@ -2050,6 +2729,10 @@ type DBCluster struct {
 
 	// Reserved for future use.
 	DBSystemId *string
+
+	// The identifier of the data group domain of the DB cluster. You can move data
+	// groups only between DB clusters in the same data group domain.
+	DataGroupDomainIdentifier *string
 
 	// The mode of Database Insights that is enabled for the DB cluster.
 	DatabaseInsightsMode DatabaseInsightsMode
@@ -2464,11 +3147,20 @@ func (v *DBCluster) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CrossAccountClone != nil {
 		s.WriteBool(schemas.DBCluster_CrossAccountClone, *v.CrossAccountClone)
 	}
+	if v.CustomDataGroupPresent != nil {
+		s.WriteBool(schemas.DBCluster_CustomDataGroupPresent, *v.CustomDataGroupPresent)
+	}
 	if v.CustomEndpoints != nil {
 		serializeStringList(s, schemas.DBCluster_CustomEndpoints, v.CustomEndpoints)
 	}
 	if v.DBClusterArn != nil {
 		s.WriteString(schemas.DBCluster_DBClusterArn, *v.DBClusterArn)
+	}
+	if v.DBClusterGroupIdentifier != nil {
+		s.WriteString(schemas.DBCluster_DBClusterGroupIdentifier, *v.DBClusterGroupIdentifier)
+	}
+	if v.DBClusterGroupUpgradeWave != nil {
+		s.WriteInt32(schemas.DBCluster_DBClusterGroupUpgradeWave, *v.DBClusterGroupUpgradeWave)
 	}
 	if v.DBClusterIdentifier != nil {
 		s.WriteString(schemas.DBCluster_DBClusterIdentifier, *v.DBClusterIdentifier)
@@ -2490,6 +3182,9 @@ func (v *DBCluster) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.DBSystemId != nil {
 		s.WriteString(schemas.DBCluster_DBSystemId, *v.DBSystemId)
+	}
+	if v.DataGroupDomainIdentifier != nil {
+		s.WriteString(schemas.DBCluster_DataGroupDomainIdentifier, *v.DataGroupDomainIdentifier)
 	}
 	if v.DatabaseInsightsMode != "" {
 		s.WriteString(schemas.DBCluster_DatabaseInsightsMode, string(v.DatabaseInsightsMode))
@@ -2754,11 +3449,20 @@ func (v *DBCluster) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DBCluster_CrossAccountClone:
 			v.CrossAccountClone = new(bool)
 			return d.ReadBool(schemas.DBCluster_CrossAccountClone, v.CrossAccountClone)
+		case schemas.DBCluster_CustomDataGroupPresent:
+			v.CustomDataGroupPresent = new(bool)
+			return d.ReadBool(schemas.DBCluster_CustomDataGroupPresent, v.CustomDataGroupPresent)
 		case schemas.DBCluster_CustomEndpoints:
 			return deserializeStringList(d, schemas.DBCluster_CustomEndpoints, &v.CustomEndpoints)
 		case schemas.DBCluster_DBClusterArn:
 			v.DBClusterArn = new(string)
 			return d.ReadString(schemas.DBCluster_DBClusterArn, v.DBClusterArn)
+		case schemas.DBCluster_DBClusterGroupIdentifier:
+			v.DBClusterGroupIdentifier = new(string)
+			return d.ReadString(schemas.DBCluster_DBClusterGroupIdentifier, v.DBClusterGroupIdentifier)
+		case schemas.DBCluster_DBClusterGroupUpgradeWave:
+			v.DBClusterGroupUpgradeWave = new(int32)
+			return d.ReadInt32(schemas.DBCluster_DBClusterGroupUpgradeWave, v.DBClusterGroupUpgradeWave)
 		case schemas.DBCluster_DBClusterIdentifier:
 			v.DBClusterIdentifier = new(string)
 			return d.ReadString(schemas.DBCluster_DBClusterIdentifier, v.DBClusterIdentifier)
@@ -2778,6 +3482,9 @@ func (v *DBCluster) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DBCluster_DBSystemId:
 			v.DBSystemId = new(string)
 			return d.ReadString(schemas.DBCluster_DBSystemId, v.DBSystemId)
+		case schemas.DBCluster_DataGroupDomainIdentifier:
+			v.DataGroupDomainIdentifier = new(string)
+			return d.ReadString(schemas.DBCluster_DataGroupDomainIdentifier, v.DataGroupDomainIdentifier)
 		case schemas.DBCluster_DatabaseInsightsMode:
 			var ev string
 			if err := d.ReadString(schemas.DBCluster_DatabaseInsightsMode, &ev); err != nil {
@@ -3043,6 +3750,9 @@ type DBClusterAutomatedBackup struct {
 	// The time when the DB cluster was created, in Universal Coordinated Time (UTC).
 	ClusterCreateTime *time.Time
 
+	// Specifies whether the automated backup contains data groups that you created.
+	CustomDataGroupPresent *bool
+
 	// The Amazon Resource Name (ARN) for the source DB cluster.
 	DBClusterArn *string
 
@@ -3172,6 +3882,9 @@ func (v *DBClusterAutomatedBackup) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClusterCreateTime != nil {
 		s.WriteTime(schemas.DBClusterAutomatedBackup_ClusterCreateTime, *v.ClusterCreateTime)
 	}
+	if v.CustomDataGroupPresent != nil {
+		s.WriteBool(schemas.DBClusterAutomatedBackup_CustomDataGroupPresent, *v.CustomDataGroupPresent)
+	}
 	if v.DBClusterArn != nil {
 		s.WriteString(schemas.DBClusterAutomatedBackup_DBClusterArn, *v.DBClusterArn)
 	}
@@ -3261,6 +3974,9 @@ func (v *DBClusterAutomatedBackup) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.DBClusterAutomatedBackup_ClusterCreateTime:
 			v.ClusterCreateTime = new(time.Time)
 			return d.ReadTime(schemas.DBClusterAutomatedBackup_ClusterCreateTime, v.ClusterCreateTime)
+		case schemas.DBClusterAutomatedBackup_CustomDataGroupPresent:
+			v.CustomDataGroupPresent = new(bool)
+			return d.ReadBool(schemas.DBClusterAutomatedBackup_CustomDataGroupPresent, v.CustomDataGroupPresent)
 		case schemas.DBClusterAutomatedBackup_DBClusterArn:
 			v.DBClusterArn = new(string)
 			return d.ReadString(schemas.DBClusterAutomatedBackup_DBClusterArn, v.DBClusterArn)
@@ -3559,6 +4275,818 @@ func (v *DBClusterEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes a DB cluster group, including its settings, status, member DB
+// clusters, and routing endpoint.
+//
+// This data type is used as a response element in the CreateDBClusterGroup ,
+// DeleteDBClusterGroup , DescribeDBClusterGroups , ModifyDBClusterGroup ,
+// RestoreDBClusterGroupFromSnapshot , and RestoreDBClusterGroupToPointInTime
+// actions.
+type DBClusterGroup struct {
+
+	// The name of the admin user that the routing endpoint uses to connect to the
+	// member DB clusters.
+	AdminUsername *string
+
+	// The number of days for which automated backups of the DB cluster group are
+	// retained.
+	BackupRetentionPeriod *int32
+
+	// Specifies whether tags are copied from the DB cluster group to snapshots of the
+	// DB cluster group.
+	CopyTagsToSnapshot *bool
+
+	// The Amazon Resource Name (ARN) for the DB cluster group.
+	DBClusterGroupArn *string
+
+	// The time when the DB cluster group was created, in Universal Coordinated Time
+	// (UTC).
+	DBClusterGroupCreateTime *time.Time
+
+	// The identifier of the DB cluster group.
+	DBClusterGroupIdentifier *string
+
+	// The DB clusters that are members of the DB cluster group.
+	DBClusterGroupMembers []DBClusterGroupMember
+
+	// The Amazon Web Services Region-unique, immutable identifier for the DB cluster
+	// group.
+	DBClusterGroupResourceId *string
+
+	// Specifies whether the DB cluster group has deletion protection enabled. You
+	// can't delete the DB cluster group when deletion protection is enabled.
+	DeletionProtection *bool
+
+	// The earliest time to which the DB cluster group can be restored with
+	// point-in-time restore.
+	EarliestRestorableTime *time.Time
+
+	// The database engine used by the DB cluster group.
+	Engine *string
+
+	// The latest time to which the DB cluster group can be restored with
+	// point-in-time restore.
+	LatestRestorableTime *time.Time
+
+	// The highest engine version among the member DB clusters of the DB cluster group.
+	MaxEngineVersion *string
+
+	// The lowest engine version among the member DB clusters of the DB cluster group.
+	MinEngineVersion *string
+
+	// Changes to the DB cluster group that are pending.
+	PendingModifiedValues *DBClusterGroupPendingModifiedValues
+
+	// The daily time range during which automated backups are created, in Universal
+	// Coordinated Time (UTC).
+	PreferredBackupWindow *string
+
+	// The weekly time range during which system maintenance can occur, in Universal
+	// Coordinated Time (UTC).
+	PreferredMaintenanceWindow *string
+
+	// Specifies whether routing is enabled for the DB cluster group.
+	RoutingEnabled *bool
+
+	// The details of the routing endpoint of the DB cluster group. This element is
+	// returned only when routing is enabled.
+	RoutingEndpointConfigurationInfo *RoutingEndpointConfigurationInfo
+
+	// The status of the DB cluster group.
+	//
+	// Valid Values:
+	//
+	//   - creating - Amazon RDS is creating the DB cluster group.
+	//
+	//   - available - The DB cluster group is ready to use.
+	//
+	//   - modifying - Amazon RDS is applying a change to the DB cluster group.
+	//
+	//   - deleting - Amazon RDS is deleting the DB cluster group.
+	//
+	//   - incompatible-restore - Amazon RDS couldn't restore the DB cluster group.
+	Status DBClusterGroupStatus
+
+	// The tags assigned to the DB cluster group.
+	TagList []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminUsername != nil {
+		s.WriteString(schemas.DBClusterGroup_AdminUsername, *v.AdminUsername)
+	}
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.DBClusterGroup_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.CopyTagsToSnapshot != nil {
+		s.WriteBool(schemas.DBClusterGroup_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.DBClusterGroupArn != nil {
+		s.WriteString(schemas.DBClusterGroup_DBClusterGroupArn, *v.DBClusterGroupArn)
+	}
+	if v.DBClusterGroupCreateTime != nil {
+		s.WriteTime(schemas.DBClusterGroup_DBClusterGroupCreateTime, *v.DBClusterGroupCreateTime)
+	}
+	if v.DBClusterGroupIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroup_DBClusterGroupIdentifier, *v.DBClusterGroupIdentifier)
+	}
+	if v.DBClusterGroupMembers != nil {
+		serializeDBClusterGroupMemberList(s, schemas.DBClusterGroup_DBClusterGroupMembers, v.DBClusterGroupMembers)
+	}
+	if v.DBClusterGroupResourceId != nil {
+		s.WriteString(schemas.DBClusterGroup_DBClusterGroupResourceId, *v.DBClusterGroupResourceId)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.DBClusterGroup_DeletionProtection, *v.DeletionProtection)
+	}
+	if v.EarliestRestorableTime != nil {
+		s.WriteTime(schemas.DBClusterGroup_EarliestRestorableTime, *v.EarliestRestorableTime)
+	}
+	if v.Engine != nil {
+		s.WriteString(schemas.DBClusterGroup_Engine, *v.Engine)
+	}
+	if v.LatestRestorableTime != nil {
+		s.WriteTime(schemas.DBClusterGroup_LatestRestorableTime, *v.LatestRestorableTime)
+	}
+	if v.MaxEngineVersion != nil {
+		s.WriteString(schemas.DBClusterGroup_MaxEngineVersion, *v.MaxEngineVersion)
+	}
+	if v.MinEngineVersion != nil {
+		s.WriteString(schemas.DBClusterGroup_MinEngineVersion, *v.MinEngineVersion)
+	}
+	if v.PendingModifiedValues != nil {
+		s.WriteStruct(schemas.DBClusterGroup_PendingModifiedValues)
+		v.PendingModifiedValues.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.DBClusterGroup_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.PreferredMaintenanceWindow != nil {
+		s.WriteString(schemas.DBClusterGroup_PreferredMaintenanceWindow, *v.PreferredMaintenanceWindow)
+	}
+	if v.RoutingEnabled != nil {
+		s.WriteBool(schemas.DBClusterGroup_RoutingEnabled, *v.RoutingEnabled)
+	}
+	if v.RoutingEndpointConfigurationInfo != nil {
+		s.WriteStruct(schemas.DBClusterGroup_RoutingEndpointConfigurationInfo)
+		v.RoutingEndpointConfigurationInfo.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DBClusterGroup_Status, string(v.Status))
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.DBClusterGroup_TagList, v.TagList)
+	}
+}
+func (v *DBClusterGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroup_AdminUsername:
+			v.AdminUsername = new(string)
+			return d.ReadString(schemas.DBClusterGroup_AdminUsername, v.AdminUsername)
+		case schemas.DBClusterGroup_BackupRetentionPeriod:
+			v.BackupRetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.DBClusterGroup_BackupRetentionPeriod, v.BackupRetentionPeriod)
+		case schemas.DBClusterGroup_CopyTagsToSnapshot:
+			v.CopyTagsToSnapshot = new(bool)
+			return d.ReadBool(schemas.DBClusterGroup_CopyTagsToSnapshot, v.CopyTagsToSnapshot)
+		case schemas.DBClusterGroup_DBClusterGroupArn:
+			v.DBClusterGroupArn = new(string)
+			return d.ReadString(schemas.DBClusterGroup_DBClusterGroupArn, v.DBClusterGroupArn)
+		case schemas.DBClusterGroup_DBClusterGroupCreateTime:
+			v.DBClusterGroupCreateTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroup_DBClusterGroupCreateTime, v.DBClusterGroupCreateTime)
+		case schemas.DBClusterGroup_DBClusterGroupIdentifier:
+			v.DBClusterGroupIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroup_DBClusterGroupIdentifier, v.DBClusterGroupIdentifier)
+		case schemas.DBClusterGroup_DBClusterGroupMembers:
+			return deserializeDBClusterGroupMemberList(d, schemas.DBClusterGroup_DBClusterGroupMembers, &v.DBClusterGroupMembers)
+		case schemas.DBClusterGroup_DBClusterGroupResourceId:
+			v.DBClusterGroupResourceId = new(string)
+			return d.ReadString(schemas.DBClusterGroup_DBClusterGroupResourceId, v.DBClusterGroupResourceId)
+		case schemas.DBClusterGroup_DeletionProtection:
+			v.DeletionProtection = new(bool)
+			return d.ReadBool(schemas.DBClusterGroup_DeletionProtection, v.DeletionProtection)
+		case schemas.DBClusterGroup_EarliestRestorableTime:
+			v.EarliestRestorableTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroup_EarliestRestorableTime, v.EarliestRestorableTime)
+		case schemas.DBClusterGroup_Engine:
+			v.Engine = new(string)
+			return d.ReadString(schemas.DBClusterGroup_Engine, v.Engine)
+		case schemas.DBClusterGroup_LatestRestorableTime:
+			v.LatestRestorableTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroup_LatestRestorableTime, v.LatestRestorableTime)
+		case schemas.DBClusterGroup_MaxEngineVersion:
+			v.MaxEngineVersion = new(string)
+			return d.ReadString(schemas.DBClusterGroup_MaxEngineVersion, v.MaxEngineVersion)
+		case schemas.DBClusterGroup_MinEngineVersion:
+			v.MinEngineVersion = new(string)
+			return d.ReadString(schemas.DBClusterGroup_MinEngineVersion, v.MinEngineVersion)
+		case schemas.DBClusterGroup_PendingModifiedValues:
+			v.PendingModifiedValues = &DBClusterGroupPendingModifiedValues{}
+			return v.PendingModifiedValues.Deserialize(d)
+		case schemas.DBClusterGroup_PreferredBackupWindow:
+			v.PreferredBackupWindow = new(string)
+			return d.ReadString(schemas.DBClusterGroup_PreferredBackupWindow, v.PreferredBackupWindow)
+		case schemas.DBClusterGroup_PreferredMaintenanceWindow:
+			v.PreferredMaintenanceWindow = new(string)
+			return d.ReadString(schemas.DBClusterGroup_PreferredMaintenanceWindow, v.PreferredMaintenanceWindow)
+		case schemas.DBClusterGroup_RoutingEnabled:
+			v.RoutingEnabled = new(bool)
+			return d.ReadBool(schemas.DBClusterGroup_RoutingEnabled, v.RoutingEnabled)
+		case schemas.DBClusterGroup_RoutingEndpointConfigurationInfo:
+			v.RoutingEndpointConfigurationInfo = &RoutingEndpointConfigurationInfo{}
+			return v.RoutingEndpointConfigurationInfo.Deserialize(d)
+		case schemas.DBClusterGroup_Status:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroup_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DBClusterGroupStatus(ev)
+			return nil
+		case schemas.DBClusterGroup_TagList:
+			return deserializeTagList(d, schemas.DBClusterGroup_TagList, &v.TagList)
+		}
+		return nil
+	})
+}
+
+// Contains the details of the automated backups of a DB cluster group, including
+// the restore window, retention period, and status.
+type DBClusterGroupAutomatedBackup struct {
+
+	// The number of days for which the automated backups are retained.
+	BackupRetentionPeriod *int32
+
+	// The Amazon Resource Name (ARN) for the DB cluster group.
+	DBClusterGroupArn *string
+
+	// The Amazon Resource Name (ARN) for the automated backups of the DB cluster
+	// group.
+	DBClusterGroupAutomatedBackupArn *string
+
+	// The time when the DB cluster group was created, in Universal Coordinated Time
+	// (UTC).
+	DBClusterGroupCreateTime *time.Time
+
+	// The identifier of the DB cluster group.
+	DBClusterGroupIdentifier *string
+
+	// The resource ID of the DB cluster group.
+	DBClusterGroupResourceId *string
+
+	// The database engine used by the DB cluster group.
+	Engine DBClusterGroupEngine
+
+	// The daily time range during which automated backups are created, in Universal
+	// Coordinated Time (UTC).
+	PreferredBackupWindow *string
+
+	// The Amazon Web Services Region of the automated backups.
+	Region *string
+
+	// The earliest and latest times to which you can restore the DB cluster group
+	// from these automated backups.
+	RestoreWindow *RestoreWindow
+
+	// The status of the automated backups.
+	//
+	// Valid Values:
+	//
+	//   - creating - Amazon RDS is creating the automated backups.
+	//
+	//   - active - Amazon RDS is backing up the DB cluster group.
+	//
+	//   - retained - The DB cluster group was deleted and Amazon RDS kept its
+	//   automated backups.
+	//
+	//   - deleting - Amazon RDS is deleting the automated backups.
+	//
+	// The status is retained for the automated backups of a deleted DB cluster group.
+	Status DBClusterGroupAutomatedBackupStatus
+
+	// The tags assigned to the automated backups of the DB cluster group.
+	TagList []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupAutomatedBackup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupAutomatedBackup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupAutomatedBackup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.DBClusterGroupAutomatedBackup_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.DBClusterGroupArn != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupArn, *v.DBClusterGroupArn)
+	}
+	if v.DBClusterGroupAutomatedBackupArn != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupAutomatedBackupArn, *v.DBClusterGroupAutomatedBackupArn)
+	}
+	if v.DBClusterGroupCreateTime != nil {
+		s.WriteTime(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupCreateTime, *v.DBClusterGroupCreateTime)
+	}
+	if v.DBClusterGroupIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupIdentifier, *v.DBClusterGroupIdentifier)
+	}
+	if v.DBClusterGroupResourceId != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupResourceId, *v.DBClusterGroupResourceId)
+	}
+	if v.Engine != "" {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_Engine, string(v.Engine))
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_Region, *v.Region)
+	}
+	if v.RestoreWindow != nil {
+		s.WriteStruct(schemas.DBClusterGroupAutomatedBackup_RestoreWindow)
+		v.RestoreWindow.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackup_Status, string(v.Status))
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.DBClusterGroupAutomatedBackup_TagList, v.TagList)
+	}
+}
+func (v *DBClusterGroupAutomatedBackup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupAutomatedBackup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupAutomatedBackup_BackupRetentionPeriod:
+			v.BackupRetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.DBClusterGroupAutomatedBackup_BackupRetentionPeriod, v.BackupRetentionPeriod)
+		case schemas.DBClusterGroupAutomatedBackup_DBClusterGroupArn:
+			v.DBClusterGroupArn = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupArn, v.DBClusterGroupArn)
+		case schemas.DBClusterGroupAutomatedBackup_DBClusterGroupAutomatedBackupArn:
+			v.DBClusterGroupAutomatedBackupArn = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupAutomatedBackupArn, v.DBClusterGroupAutomatedBackupArn)
+		case schemas.DBClusterGroupAutomatedBackup_DBClusterGroupCreateTime:
+			v.DBClusterGroupCreateTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupCreateTime, v.DBClusterGroupCreateTime)
+		case schemas.DBClusterGroupAutomatedBackup_DBClusterGroupIdentifier:
+			v.DBClusterGroupIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupIdentifier, v.DBClusterGroupIdentifier)
+		case schemas.DBClusterGroupAutomatedBackup_DBClusterGroupResourceId:
+			v.DBClusterGroupResourceId = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_DBClusterGroupResourceId, v.DBClusterGroupResourceId)
+		case schemas.DBClusterGroupAutomatedBackup_Engine:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupAutomatedBackup_Engine, &ev); err != nil {
+				return err
+			}
+			v.Engine = DBClusterGroupEngine(ev)
+			return nil
+		case schemas.DBClusterGroupAutomatedBackup_PreferredBackupWindow:
+			v.PreferredBackupWindow = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_PreferredBackupWindow, v.PreferredBackupWindow)
+		case schemas.DBClusterGroupAutomatedBackup_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackup_Region, v.Region)
+		case schemas.DBClusterGroupAutomatedBackup_RestoreWindow:
+			v.RestoreWindow = &RestoreWindow{}
+			return v.RestoreWindow.Deserialize(d)
+		case schemas.DBClusterGroupAutomatedBackup_Status:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupAutomatedBackup_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DBClusterGroupAutomatedBackupStatus(ev)
+			return nil
+		case schemas.DBClusterGroupAutomatedBackup_TagList:
+			return deserializeTagList(d, schemas.DBClusterGroupAutomatedBackup_TagList, &v.TagList)
+		}
+		return nil
+	})
+}
+
+// Contains the details of a DB cluster that is covered by the automated backups
+// of a DB cluster group.
+type DBClusterGroupAutomatedBackupMember struct {
+
+	// The identifier of the DB cluster.
+	DBClusterIdentifier *string
+
+	// The resource ID of the DB cluster.
+	DBClusterResourceId *string
+
+	// Specifies whether mapping of Identity and Access Management (IAM) accounts to
+	// database accounts is enabled for the DB cluster.
+	EnableIAMDatabaseAuthentication *bool
+
+	// The engine version of the DB cluster.
+	EngineVersion *string
+
+	// The Amazon Web Services Key Management Service (Amazon Web Services KMS) key
+	// identifier for the encrypted DB cluster.
+	KmsKeyId *string
+
+	// The time interval during which the DB cluster was a member of the DB cluster
+	// group.
+	MembershipInterval *MembershipInterval
+
+	// The type of encryption used to protect the storage of the DB cluster.
+	StorageEncryptionType StorageEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupAutomatedBackupMember) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupAutomatedBackupMember)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupAutomatedBackupMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupMember_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DBClusterResourceId != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupMember_DBClusterResourceId, *v.DBClusterResourceId)
+	}
+	if v.EnableIAMDatabaseAuthentication != nil {
+		s.WriteBool(schemas.DBClusterGroupAutomatedBackupMember_EnableIAMDatabaseAuthentication, *v.EnableIAMDatabaseAuthentication)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupMember_EngineVersion, *v.EngineVersion)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupMember_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.MembershipInterval != nil {
+		s.WriteStruct(schemas.DBClusterGroupAutomatedBackupMember_MembershipInterval)
+		v.MembershipInterval.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageEncryptionType != "" {
+		s.WriteString(schemas.DBClusterGroupAutomatedBackupMember_StorageEncryptionType, string(v.StorageEncryptionType))
+	}
+}
+func (v *DBClusterGroupAutomatedBackupMember) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupAutomatedBackupMember, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupAutomatedBackupMember_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackupMember_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DBClusterGroupAutomatedBackupMember_DBClusterResourceId:
+			v.DBClusterResourceId = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackupMember_DBClusterResourceId, v.DBClusterResourceId)
+		case schemas.DBClusterGroupAutomatedBackupMember_EnableIAMDatabaseAuthentication:
+			v.EnableIAMDatabaseAuthentication = new(bool)
+			return d.ReadBool(schemas.DBClusterGroupAutomatedBackupMember_EnableIAMDatabaseAuthentication, v.EnableIAMDatabaseAuthentication)
+		case schemas.DBClusterGroupAutomatedBackupMember_EngineVersion:
+			v.EngineVersion = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackupMember_EngineVersion, v.EngineVersion)
+		case schemas.DBClusterGroupAutomatedBackupMember_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DBClusterGroupAutomatedBackupMember_KmsKeyId, v.KmsKeyId)
+		case schemas.DBClusterGroupAutomatedBackupMember_MembershipInterval:
+			v.MembershipInterval = &MembershipInterval{}
+			return v.MembershipInterval.Deserialize(d)
+		case schemas.DBClusterGroupAutomatedBackupMember_StorageEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupAutomatedBackupMember_StorageEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.StorageEncryptionType = StorageEncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains the details of a DB cluster that is a member of a DB cluster group.
+type DBClusterGroupMember struct {
+
+	// The Amazon Resource Name (ARN) for the DB cluster.
+	DBClusterArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupMember) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupMember)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterArn != nil {
+		s.WriteString(schemas.DBClusterGroupMember_DBClusterArn, *v.DBClusterArn)
+	}
+}
+func (v *DBClusterGroupMember) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupMember, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupMember_DBClusterArn:
+			v.DBClusterArn = new(string)
+			return d.ReadString(schemas.DBClusterGroupMember_DBClusterArn, v.DBClusterArn)
+		}
+		return nil
+	})
+}
+
+// Contains the details of the snapshot of a member DB cluster in a DB cluster
+// group snapshot.
+type DBClusterGroupMemberSnapshot struct {
+
+	// The identifier of the DB cluster.
+	DBClusterIdentifier *string
+
+	// The resource ID of the DB cluster.
+	DBClusterResourceId *string
+
+	// The engine version of the DB cluster.
+	EngineVersion *string
+
+	// The Amazon Web Services KMS key identifier for the encrypted DB cluster
+	// snapshot.
+	KmsKeyId *string
+
+	// The type of encryption used to protect the storage of the DB cluster snapshot.
+	StorageEncryptionType StorageEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupMemberSnapshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupMemberSnapshot)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupMemberSnapshot) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroupMemberSnapshot_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DBClusterResourceId != nil {
+		s.WriteString(schemas.DBClusterGroupMemberSnapshot_DBClusterResourceId, *v.DBClusterResourceId)
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.DBClusterGroupMemberSnapshot_EngineVersion, *v.EngineVersion)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DBClusterGroupMemberSnapshot_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.StorageEncryptionType != "" {
+		s.WriteString(schemas.DBClusterGroupMemberSnapshot_StorageEncryptionType, string(v.StorageEncryptionType))
+	}
+}
+func (v *DBClusterGroupMemberSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupMemberSnapshot, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupMemberSnapshot_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroupMemberSnapshot_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DBClusterGroupMemberSnapshot_DBClusterResourceId:
+			v.DBClusterResourceId = new(string)
+			return d.ReadString(schemas.DBClusterGroupMemberSnapshot_DBClusterResourceId, v.DBClusterResourceId)
+		case schemas.DBClusterGroupMemberSnapshot_EngineVersion:
+			v.EngineVersion = new(string)
+			return d.ReadString(schemas.DBClusterGroupMemberSnapshot_EngineVersion, v.EngineVersion)
+		case schemas.DBClusterGroupMemberSnapshot_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DBClusterGroupMemberSnapshot_KmsKeyId, v.KmsKeyId)
+		case schemas.DBClusterGroupMemberSnapshot_StorageEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupMemberSnapshot_StorageEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.StorageEncryptionType = StorageEncryptionType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains changes to a DB cluster group that are pending.
+type DBClusterGroupPendingModifiedValues struct {
+
+	// The engine version that the member DB clusters of the DB cluster group will be
+	// upgraded to.
+	EngineVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupPendingModifiedValues) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupPendingModifiedValues)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupPendingModifiedValues) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.DBClusterGroupPendingModifiedValues_EngineVersion, *v.EngineVersion)
+	}
+}
+func (v *DBClusterGroupPendingModifiedValues) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupPendingModifiedValues, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupPendingModifiedValues_EngineVersion:
+			v.EngineVersion = new(string)
+			return d.ReadString(schemas.DBClusterGroupPendingModifiedValues_EngineVersion, v.EngineVersion)
+		}
+		return nil
+	})
+}
+
+// Contains the details of a DB cluster group snapshot, including its type,
+// status, and the snapshots of its member DB clusters.
+type DBClusterGroupSnapshot struct {
+
+	// The name of the admin user of the DB cluster group when the snapshot was taken.
+	AdminUsername *string
+
+	// The backup retention period of the DB cluster group when the snapshot was taken.
+	BackupRetentionPeriod *int32
+
+	// The identifier of the DB cluster group that the snapshot was created from.
+	DBClusterGroupIdentifier *string
+
+	// The snapshots of the member DB clusters.
+	DBClusterGroupMemberSnapshots []DBClusterGroupMemberSnapshot
+
+	// The resource ID of the DB cluster group that the snapshot was created from.
+	DBClusterGroupResourceId *string
+
+	// The Amazon Resource Name (ARN) for the DB cluster group snapshot.
+	DBClusterGroupSnapshotArn *string
+
+	// The identifier of the DB cluster group snapshot.
+	DBClusterGroupSnapshotIdentifier *string
+
+	// The database engine of the DB cluster group that the snapshot was created from.
+	Engine DBClusterGroupEngine
+
+	// The preferred backup window of the DB cluster group when the snapshot was taken.
+	PreferredBackupWindow *string
+
+	// The time when the snapshot was taken, in Universal Coordinated Time (UTC).
+	SnapshotCreateTime *time.Time
+
+	// The point in time that the data in the snapshot reflects, in Universal
+	// Coordinated Time (UTC).
+	SnapshotDatabaseTime *time.Time
+
+	// The type of the DB cluster group snapshot.
+	//
+	// Valid Values:
+	//
+	//   - manual - You created the snapshot.
+	//
+	//   - automated - Amazon RDS created the snapshot as an automated backup.
+	//
+	//   - awsbackup - Amazon Web Services Backup created the snapshot.
+	SnapshotType DBClusterGroupSnapshotType
+
+	// The status of the DB cluster group snapshot.
+	//
+	// Valid Values:
+	//
+	//   - creating - Amazon RDS is creating the snapshot.
+	//
+	//   - available - The snapshot is ready to use.
+	//
+	//   - deleting - Amazon RDS is deleting the snapshot.
+	//
+	//   - failed - Amazon RDS couldn't create the snapshot.
+	Status DBClusterGroupSnapshotStatus
+
+	// The tags assigned to the DB cluster group snapshot.
+	TagList []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterGroupSnapshot) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterGroupSnapshot)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterGroupSnapshot) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminUsername != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_AdminUsername, *v.AdminUsername)
+	}
+	if v.BackupRetentionPeriod != nil {
+		s.WriteInt32(schemas.DBClusterGroupSnapshot_BackupRetentionPeriod, *v.BackupRetentionPeriod)
+	}
+	if v.DBClusterGroupIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_DBClusterGroupIdentifier, *v.DBClusterGroupIdentifier)
+	}
+	if v.DBClusterGroupMemberSnapshots != nil {
+		serializeDBClusterGroupMemberSnapshotList(s, schemas.DBClusterGroupSnapshot_DBClusterGroupMemberSnapshots, v.DBClusterGroupMemberSnapshots)
+	}
+	if v.DBClusterGroupResourceId != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_DBClusterGroupResourceId, *v.DBClusterGroupResourceId)
+	}
+	if v.DBClusterGroupSnapshotArn != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotArn, *v.DBClusterGroupSnapshotArn)
+	}
+	if v.DBClusterGroupSnapshotIdentifier != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotIdentifier, *v.DBClusterGroupSnapshotIdentifier)
+	}
+	if v.Engine != "" {
+		s.WriteString(schemas.DBClusterGroupSnapshot_Engine, string(v.Engine))
+	}
+	if v.PreferredBackupWindow != nil {
+		s.WriteString(schemas.DBClusterGroupSnapshot_PreferredBackupWindow, *v.PreferredBackupWindow)
+	}
+	if v.SnapshotCreateTime != nil {
+		s.WriteTime(schemas.DBClusterGroupSnapshot_SnapshotCreateTime, *v.SnapshotCreateTime)
+	}
+	if v.SnapshotDatabaseTime != nil {
+		s.WriteTime(schemas.DBClusterGroupSnapshot_SnapshotDatabaseTime, *v.SnapshotDatabaseTime)
+	}
+	if v.SnapshotType != "" {
+		s.WriteString(schemas.DBClusterGroupSnapshot_SnapshotType, string(v.SnapshotType))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.DBClusterGroupSnapshot_Status, string(v.Status))
+	}
+	if v.TagList != nil {
+		serializeTagList(s, schemas.DBClusterGroupSnapshot_TagList, v.TagList)
+	}
+}
+func (v *DBClusterGroupSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterGroupSnapshot, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterGroupSnapshot_AdminUsername:
+			v.AdminUsername = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_AdminUsername, v.AdminUsername)
+		case schemas.DBClusterGroupSnapshot_BackupRetentionPeriod:
+			v.BackupRetentionPeriod = new(int32)
+			return d.ReadInt32(schemas.DBClusterGroupSnapshot_BackupRetentionPeriod, v.BackupRetentionPeriod)
+		case schemas.DBClusterGroupSnapshot_DBClusterGroupIdentifier:
+			v.DBClusterGroupIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_DBClusterGroupIdentifier, v.DBClusterGroupIdentifier)
+		case schemas.DBClusterGroupSnapshot_DBClusterGroupMemberSnapshots:
+			return deserializeDBClusterGroupMemberSnapshotList(d, schemas.DBClusterGroupSnapshot_DBClusterGroupMemberSnapshots, &v.DBClusterGroupMemberSnapshots)
+		case schemas.DBClusterGroupSnapshot_DBClusterGroupResourceId:
+			v.DBClusterGroupResourceId = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_DBClusterGroupResourceId, v.DBClusterGroupResourceId)
+		case schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotArn:
+			v.DBClusterGroupSnapshotArn = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotArn, v.DBClusterGroupSnapshotArn)
+		case schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotIdentifier:
+			v.DBClusterGroupSnapshotIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_DBClusterGroupSnapshotIdentifier, v.DBClusterGroupSnapshotIdentifier)
+		case schemas.DBClusterGroupSnapshot_Engine:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupSnapshot_Engine, &ev); err != nil {
+				return err
+			}
+			v.Engine = DBClusterGroupEngine(ev)
+			return nil
+		case schemas.DBClusterGroupSnapshot_PreferredBackupWindow:
+			v.PreferredBackupWindow = new(string)
+			return d.ReadString(schemas.DBClusterGroupSnapshot_PreferredBackupWindow, v.PreferredBackupWindow)
+		case schemas.DBClusterGroupSnapshot_SnapshotCreateTime:
+			v.SnapshotCreateTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroupSnapshot_SnapshotCreateTime, v.SnapshotCreateTime)
+		case schemas.DBClusterGroupSnapshot_SnapshotDatabaseTime:
+			v.SnapshotDatabaseTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterGroupSnapshot_SnapshotDatabaseTime, v.SnapshotDatabaseTime)
+		case schemas.DBClusterGroupSnapshot_SnapshotType:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupSnapshot_SnapshotType, &ev); err != nil {
+				return err
+			}
+			v.SnapshotType = DBClusterGroupSnapshotType(ev)
+			return nil
+		case schemas.DBClusterGroupSnapshot_Status:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterGroupSnapshot_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = DBClusterGroupSnapshotStatus(ev)
+			return nil
+		case schemas.DBClusterGroupSnapshot_TagList:
+			return deserializeTagList(d, schemas.DBClusterGroupSnapshot_TagList, &v.TagList)
+		}
+		return nil
+	})
+}
+
 // Contains information about an instance that is part of a DB cluster.
 type DBClusterMember struct {
 
@@ -3807,6 +5335,9 @@ type DBClusterSnapshot struct {
 	// The time when the DB cluster was created, in Universal Coordinated Time (UTC).
 	ClusterCreateTime *time.Time
 
+	// Specifies whether the DB cluster snapshot contains data groups that you created.
+	CustomDataGroupPresent *bool
+
 	// The DB cluster identifier of the DB cluster that this DB cluster snapshot was
 	// created from.
 	DBClusterIdentifier *string
@@ -3878,6 +5409,10 @@ type DBClusterSnapshot struct {
 	//   - copying
 	//
 	//   - creating
+	//
+	//   - deleted
+	//
+	//   - failed
 	Status *string
 
 	// Specifies whether the DB cluster snapshot is encrypted with an Amazon Web
@@ -3945,6 +5480,9 @@ func (v *DBClusterSnapshot) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ClusterCreateTime != nil {
 		s.WriteTime(schemas.DBClusterSnapshot_ClusterCreateTime, *v.ClusterCreateTime)
+	}
+	if v.CustomDataGroupPresent != nil {
+		s.WriteBool(schemas.DBClusterSnapshot_CustomDataGroupPresent, *v.CustomDataGroupPresent)
 	}
 	if v.DBClusterIdentifier != nil {
 		s.WriteString(schemas.DBClusterSnapshot_DBClusterIdentifier, *v.DBClusterIdentifier)
@@ -4036,6 +5574,9 @@ func (v *DBClusterSnapshot) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DBClusterSnapshot_ClusterCreateTime:
 			v.ClusterCreateTime = new(time.Time)
 			return d.ReadTime(schemas.DBClusterSnapshot_ClusterCreateTime, v.ClusterCreateTime)
+		case schemas.DBClusterSnapshot_CustomDataGroupPresent:
+			v.CustomDataGroupPresent = new(bool)
+			return d.ReadBool(schemas.DBClusterSnapshot_CustomDataGroupPresent, v.CustomDataGroupPresent)
 		case schemas.DBClusterSnapshot_DBClusterIdentifier:
 			v.DBClusterIdentifier = new(string)
 			return d.ReadString(schemas.DBClusterSnapshot_DBClusterIdentifier, v.DBClusterIdentifier)
@@ -4211,6 +5752,116 @@ func (v *DBClusterSnapshotAttributesResult) Deserialize(d smithy.ShapeDeserializ
 		case schemas.DBClusterSnapshotAttributesResult_DBClusterSnapshotIdentifier:
 			v.DBClusterSnapshotIdentifier = new(string)
 			return d.ReadString(schemas.DBClusterSnapshotAttributesResult_DBClusterSnapshotIdentifier, v.DBClusterSnapshotIdentifier)
+		}
+		return nil
+	})
+}
+
+// Describes a data group in a DB cluster snapshot.
+//
+// This data type is used as a response element in the
+// DescribeDBClusterSnapshotDataGroups action.
+type DBClusterSnapshotDataGroup struct {
+
+	// The encryption context for the data group.
+	AdditionalEncryptionContext map[string]string
+
+	// The identifier of the DB cluster that the snapshot was created from.
+	DBClusterIdentifier *string
+
+	// The time when the DB cluster snapshot was created, in Universal Coordinated
+	// Time (UTC).
+	DBClusterSnapshotCreateTime *time.Time
+
+	// The identifier of the DB cluster snapshot.
+	DBClusterSnapshotIdentifier *string
+
+	// The identifier of the data group.
+	DataGroupIdentifier *string
+
+	// The name of the data group.
+	DataGroupName *string
+
+	// The Amazon Web Services KMS key ARN for the key used to encrypt the data group.
+	KmsKeyId *string
+
+	// The type of encryption used to protect data at rest in the data group. Possible
+	// values:
+	//
+	//   - none – The data group isn't encrypted.
+	//
+	//   - sse-rds – The data group is encrypted using an Amazon Web Services owned KMS
+	//   key.
+	//
+	//   - sse-kms – The data group is encrypted using a customer managed KMS key or
+	//   Amazon Web Services managed KMS key.
+	StorageEncryptionType StorageEncryptionType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DBClusterSnapshotDataGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DBClusterSnapshotDataGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DBClusterSnapshotDataGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdditionalEncryptionContext != nil {
+		serializeEncryptionContextMap(s, schemas.DBClusterSnapshotDataGroup_AdditionalEncryptionContext, v.AdditionalEncryptionContext)
+	}
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.DBClusterSnapshotCreateTime != nil {
+		s.WriteTime(schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotCreateTime, *v.DBClusterSnapshotCreateTime)
+	}
+	if v.DBClusterSnapshotIdentifier != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotIdentifier, *v.DBClusterSnapshotIdentifier)
+	}
+	if v.DataGroupIdentifier != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_DataGroupIdentifier, *v.DataGroupIdentifier)
+	}
+	if v.DataGroupName != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_DataGroupName, *v.DataGroupName)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.StorageEncryptionType != "" {
+		s.WriteString(schemas.DBClusterSnapshotDataGroup_StorageEncryptionType, string(v.StorageEncryptionType))
+	}
+}
+func (v *DBClusterSnapshotDataGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DBClusterSnapshotDataGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DBClusterSnapshotDataGroup_AdditionalEncryptionContext:
+			return deserializeEncryptionContextMap(d, schemas.DBClusterSnapshotDataGroup_AdditionalEncryptionContext, &v.AdditionalEncryptionContext)
+		case schemas.DBClusterSnapshotDataGroup_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroup_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotCreateTime:
+			v.DBClusterSnapshotCreateTime = new(time.Time)
+			return d.ReadTime(schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotCreateTime, v.DBClusterSnapshotCreateTime)
+		case schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotIdentifier:
+			v.DBClusterSnapshotIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroup_DBClusterSnapshotIdentifier, v.DBClusterSnapshotIdentifier)
+		case schemas.DBClusterSnapshotDataGroup_DataGroupIdentifier:
+			v.DataGroupIdentifier = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroup_DataGroupIdentifier, v.DataGroupIdentifier)
+		case schemas.DBClusterSnapshotDataGroup_DataGroupName:
+			v.DataGroupName = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroup_DataGroupName, v.DataGroupName)
+		case schemas.DBClusterSnapshotDataGroup_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.DBClusterSnapshotDataGroup_KmsKeyId, v.KmsKeyId)
+		case schemas.DBClusterSnapshotDataGroup_StorageEncryptionType:
+			var ev string
+			if err := d.ReadString(schemas.DBClusterSnapshotDataGroup_StorageEncryptionType, &ev); err != nil {
+				return err
+			}
+			v.StorageEncryptionType = StorageEncryptionType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -4412,6 +6063,13 @@ type DBEngineVersion struct {
 	// without rebooting the DB instance.
 	SupportsCertificateRotationWithoutRestart *bool
 
+	// Indicates whether you can add DB clusters that run this DB engine version to a
+	// DB cluster group.
+	SupportsDBClusterGroup *bool
+
+	// Specifies whether the DB engine version supports data groups.
+	SupportsDataGroups *bool
+
 	// Indicates whether you can use Aurora global databases with a specific DB engine
 	// version.
 	SupportsGlobalDatabases *bool
@@ -4553,6 +6211,12 @@ func (v *DBEngineVersion) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SupportsCertificateRotationWithoutRestart != nil {
 		s.WriteBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, *v.SupportsCertificateRotationWithoutRestart)
 	}
+	if v.SupportsDBClusterGroup != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDBClusterGroup, *v.SupportsDBClusterGroup)
+	}
+	if v.SupportsDataGroups != nil {
+		s.WriteBool(schemas.DBEngineVersion_SupportsDataGroups, *v.SupportsDataGroups)
+	}
 	if v.SupportsGlobalDatabases != nil {
 		s.WriteBool(schemas.DBEngineVersion_SupportsGlobalDatabases, *v.SupportsGlobalDatabases)
 	}
@@ -4660,6 +6324,12 @@ func (v *DBEngineVersion) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart:
 			v.SupportsCertificateRotationWithoutRestart = new(bool)
 			return d.ReadBool(schemas.DBEngineVersion_SupportsCertificateRotationWithoutRestart, v.SupportsCertificateRotationWithoutRestart)
+		case schemas.DBEngineVersion_SupportsDBClusterGroup:
+			v.SupportsDBClusterGroup = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDBClusterGroup, v.SupportsDBClusterGroup)
+		case schemas.DBEngineVersion_SupportsDataGroups:
+			v.SupportsDataGroups = new(bool)
+			return d.ReadBool(schemas.DBEngineVersion_SupportsDataGroups, v.SupportsDataGroups)
 		case schemas.DBEngineVersion_SupportsGlobalDatabases:
 			v.SupportsGlobalDatabases = new(bool)
 			return d.ReadBool(schemas.DBEngineVersion_SupportsGlobalDatabases, v.SupportsGlobalDatabases)
@@ -7875,7 +9545,29 @@ type DBSnapshot struct {
 	// from.
 	SourceRegion *string
 
-	// Specifies the status of this DB snapshot.
+	// The status of this DB snapshot. Valid statuses are the following:
+	//
+	//   - available - The DB snapshot is complete. You can restore from it, copy it,
+	//   or share it.
+	//
+	//   - creating - Amazon RDS is creating the DB snapshot or copying data into it.
+	//
+	//   - pending - A cross-Region copy of the DB snapshot is scheduled but hasn't
+	//   started yet.
+	//
+	//   - upgrading - Amazon RDS is upgrading the engine version of the DB snapshot.
+	//
+	//   - sharing - Amazon RDS is modifying the accounts that the RDS Custom DB
+	//   snapshot is shared with.
+	//
+	//   - deleted - Amazon RDS is deleting the DB snapshot. The DeleteDBSnapshot
+	//   operation returns this status.
+	//
+	//   - failed - The DB snapshot couldn't be created, copied, or upgraded. You can
+	//   delete the DB snapshot.
+	//
+	//   - unavailable - The DB snapshot can't be used, for example because the
+	//   snapshot is corrupted. You can't recover the DB snapshot from this state.
 	Status *string
 
 	// The type of encryption used to protect data at rest in the DB snapshot.
@@ -9805,14 +11497,23 @@ type Integration struct {
 	// source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter *string
 
+	// Data rules for the integration, provided as a JSON string.
+	DataRules *string
+
 	// A description of the integration.
 	Description *string
+
+	// A message describing any error that occurred for the integration.
+	ErrorMessage *string
 
 	// Any errors associated with the integration.
 	Errors []IntegrationError
 
 	// The ARN of the integration.
 	IntegrationArn *string
+
+	// The time when the integration was created, in Universal Coordinated Time (UTC).
+	IntegrationCreateTime *time.Time
 
 	// The name of the integration.
 	IntegrationName *string
@@ -9824,6 +11525,11 @@ type Integration struct {
 	// The Amazon Resource Name (ARN) of the database used as the source for
 	// replication.
 	SourceArn *string
+
+	// Replication statistics for the integration. The service returns this field only
+	// for integrations with an Amazon S3 Tables target, and only when you describe a
+	// single integration.
+	Statistics *IntegrationStatistics
 
 	// The current status of the integration.
 	Status IntegrationStatus
@@ -9859,14 +11565,23 @@ func (v *Integration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataFilter != nil {
 		s.WriteString(schemas.Integration_DataFilter, *v.DataFilter)
 	}
+	if v.DataRules != nil {
+		s.WriteString(schemas.Integration_DataRules, *v.DataRules)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.Integration_Description, *v.Description)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.Integration_ErrorMessage, *v.ErrorMessage)
 	}
 	if v.Errors != nil {
 		serializeIntegrationErrorList(s, schemas.Integration_Errors, v.Errors)
 	}
 	if v.IntegrationArn != nil {
 		s.WriteString(schemas.Integration_IntegrationArn, *v.IntegrationArn)
+	}
+	if v.IntegrationCreateTime != nil {
+		s.WriteTime(schemas.Integration_IntegrationCreateTime, *v.IntegrationCreateTime)
 	}
 	if v.IntegrationName != nil {
 		s.WriteString(schemas.Integration_IntegrationName, *v.IntegrationName)
@@ -9876,6 +11591,11 @@ func (v *Integration) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SourceArn != nil {
 		s.WriteString(schemas.Integration_SourceArn, *v.SourceArn)
+	}
+	if v.Statistics != nil {
+		s.WriteStruct(schemas.Integration_Statistics)
+		v.Statistics.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.Integration_Status, string(v.Status))
@@ -9898,14 +11618,23 @@ func (v *Integration) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Integration_DataFilter:
 			v.DataFilter = new(string)
 			return d.ReadString(schemas.Integration_DataFilter, v.DataFilter)
+		case schemas.Integration_DataRules:
+			v.DataRules = new(string)
+			return d.ReadString(schemas.Integration_DataRules, v.DataRules)
 		case schemas.Integration_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.Integration_Description, v.Description)
+		case schemas.Integration_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.Integration_ErrorMessage, v.ErrorMessage)
 		case schemas.Integration_Errors:
 			return deserializeIntegrationErrorList(d, schemas.Integration_Errors, &v.Errors)
 		case schemas.Integration_IntegrationArn:
 			v.IntegrationArn = new(string)
 			return d.ReadString(schemas.Integration_IntegrationArn, v.IntegrationArn)
+		case schemas.Integration_IntegrationCreateTime:
+			v.IntegrationCreateTime = new(time.Time)
+			return d.ReadTime(schemas.Integration_IntegrationCreateTime, v.IntegrationCreateTime)
 		case schemas.Integration_IntegrationName:
 			v.IntegrationName = new(string)
 			return d.ReadString(schemas.Integration_IntegrationName, v.IntegrationName)
@@ -9915,6 +11644,9 @@ func (v *Integration) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Integration_SourceArn:
 			v.SourceArn = new(string)
 			return d.ReadString(schemas.Integration_SourceArn, v.SourceArn)
+		case schemas.Integration_Statistics:
+			v.Statistics = &IntegrationStatistics{}
+			return v.Statistics.Deserialize(d)
 		case schemas.Integration_Status:
 			var ev string
 			if err := d.ReadString(schemas.Integration_Status, &ev); err != nil {
@@ -9969,6 +11701,67 @@ func (v *IntegrationError) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.IntegrationError_ErrorMessage:
 			v.ErrorMessage = new(string)
 			return d.ReadString(schemas.IntegrationError_ErrorMessage, v.ErrorMessage)
+		}
+		return nil
+	})
+}
+
+// Statistics for an integration with an Amazon S3 Tables target, such as
+// replication lag and table counts. The service returns them only when you
+// describe a single integration.
+type IntegrationStatistics struct {
+
+	// The replication lag, in milliseconds, between the source and the Amazon S3
+	// Tables target.
+	ReplicationLagMilliseconds *int64
+
+	// The number of tables that the integration has dropped from replication.
+	TablesDropped *int64
+
+	// The number of tables that are in an error state.
+	TablesErrored *int64
+
+	// The number of tables that the integration is currently replicating.
+	TablesReplicating *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntegrationStatistics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntegrationStatistics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntegrationStatistics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplicationLagMilliseconds != nil {
+		s.WriteInt64(schemas.IntegrationStatistics_ReplicationLagMilliseconds, *v.ReplicationLagMilliseconds)
+	}
+	if v.TablesDropped != nil {
+		s.WriteInt64(schemas.IntegrationStatistics_TablesDropped, *v.TablesDropped)
+	}
+	if v.TablesErrored != nil {
+		s.WriteInt64(schemas.IntegrationStatistics_TablesErrored, *v.TablesErrored)
+	}
+	if v.TablesReplicating != nil {
+		s.WriteInt64(schemas.IntegrationStatistics_TablesReplicating, *v.TablesReplicating)
+	}
+}
+func (v *IntegrationStatistics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntegrationStatistics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntegrationStatistics_ReplicationLagMilliseconds:
+			v.ReplicationLagMilliseconds = new(int64)
+			return d.ReadInt64(schemas.IntegrationStatistics_ReplicationLagMilliseconds, v.ReplicationLagMilliseconds)
+		case schemas.IntegrationStatistics_TablesDropped:
+			v.TablesDropped = new(int64)
+			return d.ReadInt64(schemas.IntegrationStatistics_TablesDropped, v.TablesDropped)
+		case schemas.IntegrationStatistics_TablesErrored:
+			v.TablesErrored = new(int64)
+			return d.ReadInt64(schemas.IntegrationStatistics_TablesErrored, v.TablesErrored)
+		case schemas.IntegrationStatistics_TablesReplicating:
+			v.TablesReplicating = new(int64)
+			return d.ReadInt64(schemas.IntegrationStatistics_TablesReplicating, v.TablesReplicating)
 		}
 		return nil
 	})
@@ -10164,6 +11957,221 @@ func (v *MasterUserSecret) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MasterUserSecret_SecretStatus:
 			v.SecretStatus = new(string)
 			return d.ReadString(schemas.MasterUserSecret_SecretStatus, v.SecretStatus)
+		}
+		return nil
+	})
+}
+
+// Settings for a specific DB cluster that is created when you restore a DB
+// cluster group.
+type MemberClusterOverride struct {
+
+	// The resource ID of the source DB cluster that these settings apply to.
+	//
+	// This member is required.
+	SourceDBClusterResourceId *string
+
+	// The identifier of the DB cluster that is created from the source DB cluster.
+	//
+	// Default: The identifier of the source DB cluster, followed by a hyphen and the
+	// last five characters of the identifier of the restored DB cluster group, in
+	// lowercase. If that identifier is already in use, Amazon RDS appends -1 , -2 ,
+	// and so on.
+	DBClusterIdentifier *string
+
+	// The settings to use for this DB cluster instead of
+	// MemberClusterProvisioningConfiguration .
+	ProvisioningConfiguration *MemberClusterProvisioningConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *MemberClusterOverride) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemberClusterOverride)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemberClusterOverride) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DBClusterIdentifier != nil {
+		s.WriteString(schemas.MemberClusterOverride_DBClusterIdentifier, *v.DBClusterIdentifier)
+	}
+	if v.ProvisioningConfiguration != nil {
+		s.WriteStruct(schemas.MemberClusterOverride_ProvisioningConfiguration)
+		v.ProvisioningConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SourceDBClusterResourceId != nil {
+		s.WriteString(schemas.MemberClusterOverride_SourceDBClusterResourceId, *v.SourceDBClusterResourceId)
+	}
+}
+func (v *MemberClusterOverride) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemberClusterOverride, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemberClusterOverride_DBClusterIdentifier:
+			v.DBClusterIdentifier = new(string)
+			return d.ReadString(schemas.MemberClusterOverride_DBClusterIdentifier, v.DBClusterIdentifier)
+		case schemas.MemberClusterOverride_ProvisioningConfiguration:
+			v.ProvisioningConfiguration = &MemberClusterProvisioningConfiguration{}
+			return v.ProvisioningConfiguration.Deserialize(d)
+		case schemas.MemberClusterOverride_SourceDBClusterResourceId:
+			v.SourceDBClusterResourceId = new(string)
+			return d.ReadString(schemas.MemberClusterOverride_SourceDBClusterResourceId, v.SourceDBClusterResourceId)
+		}
+		return nil
+	})
+}
+
+// Settings for the DB clusters that are created when you restore a DB cluster
+// group.
+//
+// A setting in MemberClusterOverride takes precedence over the same setting in
+// MemberClusterProvisioningConfiguration . A setting that you specify in neither
+// has the default that Amazon RDS uses when it restores a single DB cluster from
+// the source.
+type MemberClusterProvisioningConfiguration struct {
+
+	// Specifies whether to copy all tags from the DB cluster to snapshots of the DB
+	// cluster.
+	//
+	// Default: false
+	CopyTagsToSnapshot *bool
+
+	// The name of the DB subnet group to use for the DB cluster.
+	//
+	// Constraints: If supplied, must match the name of an existing DB subnet group.
+	//
+	// Example: mydbsubnetgroup
+	DBSubnetGroupName *string
+
+	// Specifies whether the DB cluster has deletion protection enabled. The DB
+	// cluster can't be deleted when deletion protection is enabled.
+	//
+	// Default: false
+	DeletionProtection *bool
+
+	// The life cycle type for the DB cluster.
+	//
+	// Valid Values:
+	//
+	//   - open-source-rds-extended-support - The DB cluster is enrolled in Amazon RDS
+	//   Extended Support.
+	//
+	//   - open-source-rds-extended-support-disabled - The DB cluster isn't enrolled in
+	//   Amazon RDS Extended Support.
+	//
+	// Default: open-source-rds-extended-support
+	EngineLifecycleSupport *string
+
+	// The Amazon Web Services KMS key identifier to use to encrypt the DB cluster.
+	//
+	// Default: The KMS key that encrypts the source. For
+	// RestoreDBClusterGroupFromSnapshot , that's the key of the member DB cluster
+	// snapshot. For RestoreDBClusterGroupToPointInTime , it's the key of the source DB
+	// cluster.
+	KmsKeyId *string
+
+	// Tags to assign to resources associated with the DB cluster.
+	TagSpecifications []TagSpecification
+
+	// Tags to assign to the DB cluster.
+	Tags []Tag
+
+	noSmithyDocumentSerde
+}
+
+func (v *MemberClusterProvisioningConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MemberClusterProvisioningConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MemberClusterProvisioningConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CopyTagsToSnapshot != nil {
+		s.WriteBool(schemas.MemberClusterProvisioningConfiguration_CopyTagsToSnapshot, *v.CopyTagsToSnapshot)
+	}
+	if v.DBSubnetGroupName != nil {
+		s.WriteString(schemas.MemberClusterProvisioningConfiguration_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DeletionProtection != nil {
+		s.WriteBool(schemas.MemberClusterProvisioningConfiguration_DeletionProtection, *v.DeletionProtection)
+	}
+	if v.EngineLifecycleSupport != nil {
+		s.WriteString(schemas.MemberClusterProvisioningConfiguration_EngineLifecycleSupport, *v.EngineLifecycleSupport)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.MemberClusterProvisioningConfiguration_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.TagSpecifications != nil {
+		serializeTagSpecificationList(s, schemas.MemberClusterProvisioningConfiguration_TagSpecifications, v.TagSpecifications)
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.MemberClusterProvisioningConfiguration_Tags, v.Tags)
+	}
+}
+func (v *MemberClusterProvisioningConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MemberClusterProvisioningConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MemberClusterProvisioningConfiguration_CopyTagsToSnapshot:
+			v.CopyTagsToSnapshot = new(bool)
+			return d.ReadBool(schemas.MemberClusterProvisioningConfiguration_CopyTagsToSnapshot, v.CopyTagsToSnapshot)
+		case schemas.MemberClusterProvisioningConfiguration_DBSubnetGroupName:
+			v.DBSubnetGroupName = new(string)
+			return d.ReadString(schemas.MemberClusterProvisioningConfiguration_DBSubnetGroupName, v.DBSubnetGroupName)
+		case schemas.MemberClusterProvisioningConfiguration_DeletionProtection:
+			v.DeletionProtection = new(bool)
+			return d.ReadBool(schemas.MemberClusterProvisioningConfiguration_DeletionProtection, v.DeletionProtection)
+		case schemas.MemberClusterProvisioningConfiguration_EngineLifecycleSupport:
+			v.EngineLifecycleSupport = new(string)
+			return d.ReadString(schemas.MemberClusterProvisioningConfiguration_EngineLifecycleSupport, v.EngineLifecycleSupport)
+		case schemas.MemberClusterProvisioningConfiguration_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.MemberClusterProvisioningConfiguration_KmsKeyId, v.KmsKeyId)
+		case schemas.MemberClusterProvisioningConfiguration_TagSpecifications:
+			return deserializeTagSpecificationList(d, schemas.MemberClusterProvisioningConfiguration_TagSpecifications, &v.TagSpecifications)
+		case schemas.MemberClusterProvisioningConfiguration_Tags:
+			return deserializeTagList(d, schemas.MemberClusterProvisioningConfiguration_Tags, &v.Tags)
+		}
+		return nil
+	})
+}
+
+// The time interval during which a DB cluster was a member of a DB cluster group.
+type MembershipInterval struct {
+
+	// The time when the DB cluster left the DB cluster group. This element is absent
+	// if the DB cluster is still a member.
+	End *time.Time
+
+	// The time when the DB cluster joined the DB cluster group.
+	Start *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *MembershipInterval) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MembershipInterval)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MembershipInterval) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.End != nil {
+		s.WriteTime(schemas.MembershipInterval_End, *v.End)
+	}
+	if v.Start != nil {
+		s.WriteTime(schemas.MembershipInterval_Start, *v.Start)
+	}
+}
+func (v *MembershipInterval) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MembershipInterval, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MembershipInterval_End:
+			v.End = new(time.Time)
+			return d.ReadTime(schemas.MembershipInterval_End, v.End)
+		case schemas.MembershipInterval_Start:
+			v.Start = new(time.Time)
+			return d.ReadTime(schemas.MembershipInterval_Start, v.Start)
 		}
 		return nil
 	})
@@ -11341,6 +13349,10 @@ type OrderableDBInstanceOption struct {
 	// [Multi-AZ deployments with two readable standby DB instances]: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html
 	SupportsClusters *bool
 
+	// Indicates whether you can use this DB instance class with this DB engine
+	// version in a DB cluster that belongs to a DB cluster group.
+	SupportsDBClusterGroup *bool
+
 	// Indicates whether a DB instance supports using a dedicated log volume (DLV).
 	SupportsDedicatedLogVolume *bool
 
@@ -11471,6 +13483,9 @@ func (v *OrderableDBInstanceOption) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SupportsClusters != nil {
 		s.WriteBool(schemas.OrderableDBInstanceOption_SupportsClusters, *v.SupportsClusters)
 	}
+	if v.SupportsDBClusterGroup != nil {
+		s.WriteBool(schemas.OrderableDBInstanceOption_SupportsDBClusterGroup, *v.SupportsDBClusterGroup)
+	}
 	if v.SupportsDedicatedLogVolume != nil {
 		s.WriteBool(schemas.OrderableDBInstanceOption_SupportsDedicatedLogVolume, *v.SupportsDedicatedLogVolume)
 	}
@@ -11586,6 +13601,9 @@ func (v *OrderableDBInstanceOption) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.OrderableDBInstanceOption_SupportsClusters:
 			v.SupportsClusters = new(bool)
 			return d.ReadBool(schemas.OrderableDBInstanceOption_SupportsClusters, v.SupportsClusters)
+		case schemas.OrderableDBInstanceOption_SupportsDBClusterGroup:
+			v.SupportsDBClusterGroup = new(bool)
+			return d.ReadBool(schemas.OrderableDBInstanceOption_SupportsDBClusterGroup, v.SupportsDBClusterGroup)
 		case schemas.OrderableDBInstanceOption_SupportsDedicatedLogVolume:
 			v.SupportsDedicatedLogVolume = new(bool)
 			return d.ReadBool(schemas.OrderableDBInstanceOption_SupportsDedicatedLogVolume, v.SupportsDedicatedLogVolume)
@@ -13284,6 +15302,198 @@ func (v *RestoreWindow) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The settings of the routing endpoint of a DB cluster group.
+type RoutingEndpointConfiguration struct {
+
+	// The network type of the routing endpoint.
+	//
+	// Default: IPV4
+	NetworkType EndpointNetworkType
+
+	// The routing parameters to set, as name-value pairs. The valid names depend on
+	// the database engine of the DB cluster group. For any parameter that you don't
+	// specify, Amazon RDS uses the default value for the engine.
+	Parameters map[string]string
+
+	// The IDs of the VPC security groups to associate with the routing endpoint. The
+	// default is the default security group for the VPC.
+	VpcSecurityGroupIds []string
+
+	// The IDs of the subnets in which to create the routing endpoint. Specify subnets
+	// in at least two Availability Zones of the same VPC.
+	VpcSubnetIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingEndpointConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingEndpointConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingEndpointConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkType != "" {
+		s.WriteString(schemas.RoutingEndpointConfiguration_NetworkType, string(v.NetworkType))
+	}
+	if v.Parameters != nil {
+		serializeRoutingEndpointConfigurationParameterMap(s, schemas.RoutingEndpointConfiguration_Parameters, v.Parameters)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.RoutingEndpointConfiguration_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
+	if v.VpcSubnetIds != nil {
+		serializeSubnetIdentifierList(s, schemas.RoutingEndpointConfiguration_VpcSubnetIds, v.VpcSubnetIds)
+	}
+}
+func (v *RoutingEndpointConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingEndpointConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingEndpointConfiguration_NetworkType:
+			var ev string
+			if err := d.ReadString(schemas.RoutingEndpointConfiguration_NetworkType, &ev); err != nil {
+				return err
+			}
+			v.NetworkType = EndpointNetworkType(ev)
+			return nil
+		case schemas.RoutingEndpointConfiguration_Parameters:
+			return deserializeRoutingEndpointConfigurationParameterMap(d, schemas.RoutingEndpointConfiguration_Parameters, &v.Parameters)
+		case schemas.RoutingEndpointConfiguration_VpcSecurityGroupIds:
+			return deserializeVpcSecurityGroupIdList(d, schemas.RoutingEndpointConfiguration_VpcSecurityGroupIds, &v.VpcSecurityGroupIds)
+		case schemas.RoutingEndpointConfiguration_VpcSubnetIds:
+			return deserializeSubnetIdentifierList(d, schemas.RoutingEndpointConfiguration_VpcSubnetIds, &v.VpcSubnetIds)
+		}
+		return nil
+	})
+}
+
+// Contains the details of the routing endpoint of a DB cluster group.
+type RoutingEndpointConfigurationInfo struct {
+
+	// The DNS address of the router endpoint.
+	Endpoint *string
+
+	// The network type of the routing endpoint.
+	NetworkType EndpointNetworkType
+
+	// The routing parameters of the routing endpoint, as name-value pairs. Includes
+	// parameters set to their default values.
+	Parameters map[string]string
+
+	// The port on which the routing endpoint accepts connections.
+	Port *int32
+
+	// The DNS address of the reader router endpoint.
+	ReaderEndpoint *string
+
+	// The status of the routing endpoint.
+	//
+	// Valid Values:
+	//
+	//   - creating - Amazon RDS is creating the routing endpoint.
+	//
+	//   - available - The routing endpoint is ready to use.
+	//
+	//   - modifying - Amazon RDS is applying a change to the routing endpoint.
+	//
+	//   - deleting - Amazon RDS is deleting the routing endpoint.
+	//
+	//   - incompatible-network - Amazon RDS can't use the network settings of the
+	//   routing endpoint, for example because a subnet or security group no longer
+	//   exists.
+	//
+	//   - insufficient-resource-limits - Amazon RDS can't create or update the routing
+	//   endpoint because an Amazon Web Services account quota was reached.
+	Status RoutingEndpointStatus
+
+	// The ID of the VPC of the routing endpoint.
+	VpcId *string
+
+	// The IDs of the VPC security groups that are associated with the routing
+	// endpoint.
+	VpcSecurityGroupIds []string
+
+	// The IDs of the subnets in which the routing endpoint is created.
+	VpcSubnetIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RoutingEndpointConfigurationInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RoutingEndpointConfigurationInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RoutingEndpointConfigurationInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Endpoint != nil {
+		s.WriteString(schemas.RoutingEndpointConfigurationInfo_Endpoint, *v.Endpoint)
+	}
+	if v.NetworkType != "" {
+		s.WriteString(schemas.RoutingEndpointConfigurationInfo_NetworkType, string(v.NetworkType))
+	}
+	if v.Parameters != nil {
+		serializeRoutingEndpointConfigurationParameterMap(s, schemas.RoutingEndpointConfigurationInfo_Parameters, v.Parameters)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.RoutingEndpointConfigurationInfo_Port, *v.Port)
+	}
+	if v.ReaderEndpoint != nil {
+		s.WriteString(schemas.RoutingEndpointConfigurationInfo_ReaderEndpoint, *v.ReaderEndpoint)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RoutingEndpointConfigurationInfo_Status, string(v.Status))
+	}
+	if v.VpcId != nil {
+		s.WriteString(schemas.RoutingEndpointConfigurationInfo_VpcId, *v.VpcId)
+	}
+	if v.VpcSecurityGroupIds != nil {
+		serializeVpcSecurityGroupIdList(s, schemas.RoutingEndpointConfigurationInfo_VpcSecurityGroupIds, v.VpcSecurityGroupIds)
+	}
+	if v.VpcSubnetIds != nil {
+		serializeSubnetIdentifierList(s, schemas.RoutingEndpointConfigurationInfo_VpcSubnetIds, v.VpcSubnetIds)
+	}
+}
+func (v *RoutingEndpointConfigurationInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RoutingEndpointConfigurationInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RoutingEndpointConfigurationInfo_Endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.RoutingEndpointConfigurationInfo_Endpoint, v.Endpoint)
+		case schemas.RoutingEndpointConfigurationInfo_NetworkType:
+			var ev string
+			if err := d.ReadString(schemas.RoutingEndpointConfigurationInfo_NetworkType, &ev); err != nil {
+				return err
+			}
+			v.NetworkType = EndpointNetworkType(ev)
+			return nil
+		case schemas.RoutingEndpointConfigurationInfo_Parameters:
+			return deserializeRoutingEndpointConfigurationParameterMap(d, schemas.RoutingEndpointConfigurationInfo_Parameters, &v.Parameters)
+		case schemas.RoutingEndpointConfigurationInfo_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.RoutingEndpointConfigurationInfo_Port, v.Port)
+		case schemas.RoutingEndpointConfigurationInfo_ReaderEndpoint:
+			v.ReaderEndpoint = new(string)
+			return d.ReadString(schemas.RoutingEndpointConfigurationInfo_ReaderEndpoint, v.ReaderEndpoint)
+		case schemas.RoutingEndpointConfigurationInfo_Status:
+			var ev string
+			if err := d.ReadString(schemas.RoutingEndpointConfigurationInfo_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = RoutingEndpointStatus(ev)
+			return nil
+		case schemas.RoutingEndpointConfigurationInfo_VpcId:
+			v.VpcId = new(string)
+			return d.ReadString(schemas.RoutingEndpointConfigurationInfo_VpcId, v.VpcId)
+		case schemas.RoutingEndpointConfigurationInfo_VpcSecurityGroupIds:
+			return deserializeVpcSecurityGroupIdList(d, schemas.RoutingEndpointConfigurationInfo_VpcSecurityGroupIds, &v.VpcSecurityGroupIds)
+		case schemas.RoutingEndpointConfigurationInfo_VpcSubnetIds:
+			return deserializeSubnetIdentifierList(d, schemas.RoutingEndpointConfigurationInfo_VpcSubnetIds, &v.VpcSubnetIds)
+		}
+		return nil
+	})
+}
+
 // The metric reference details when the reference is a scalar.
 type ScalarReferenceDetails struct {
 
@@ -14598,6 +16808,9 @@ type UpgradeTarget struct {
 	// engine version.
 	SupportsBabelfish *bool
 
+	// Specifies whether the target engine version supports data groups.
+	SupportsDataGroups *bool
+
 	// Indicates whether you can use Aurora global databases with the target engine
 	// version.
 	SupportsGlobalDatabases *bool
@@ -14651,6 +16864,9 @@ func (v *UpgradeTarget) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SupportsBabelfish != nil {
 		s.WriteBool(schemas.UpgradeTarget_SupportsBabelfish, *v.SupportsBabelfish)
 	}
+	if v.SupportsDataGroups != nil {
+		s.WriteBool(schemas.UpgradeTarget_SupportsDataGroups, *v.SupportsDataGroups)
+	}
 	if v.SupportsGlobalDatabases != nil {
 		s.WriteBool(schemas.UpgradeTarget_SupportsGlobalDatabases, *v.SupportsGlobalDatabases)
 	}
@@ -14690,6 +16906,9 @@ func (v *UpgradeTarget) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpgradeTarget_SupportsBabelfish:
 			v.SupportsBabelfish = new(bool)
 			return d.ReadBool(schemas.UpgradeTarget_SupportsBabelfish, v.SupportsBabelfish)
+		case schemas.UpgradeTarget_SupportsDataGroups:
+			v.SupportsDataGroups = new(bool)
+			return d.ReadBool(schemas.UpgradeTarget_SupportsDataGroups, v.SupportsDataGroups)
 		case schemas.UpgradeTarget_SupportsGlobalDatabases:
 			v.SupportsGlobalDatabases = new(bool)
 			return d.ReadBool(schemas.UpgradeTarget_SupportsGlobalDatabases, v.SupportsGlobalDatabases)

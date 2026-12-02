@@ -122,6 +122,18 @@ func TestCheckSnapshot_AssociateLink(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AssociateNetworkScopePrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateNetworkScopePrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AssociateNetworkScopePrincipal")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AssociateTransitGatewayConnectPeer(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AssociateTransitGatewayConnectPeer(context.Background(), nil, func(o *Options) {
@@ -247,6 +259,18 @@ func TestCheckSnapshot_CreateLink(t *testing.T) {
 	_, err := svc.CreateLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateNetworkScope")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -470,6 +494,18 @@ func TestCheckSnapshot_DeleteLink(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteNetworkScope")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeletePeering(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeletePeering(context.Background(), nil, func(o *Options) {
@@ -595,6 +631,18 @@ func TestCheckSnapshot_DisassociateLink(t *testing.T) {
 	_, err := svc.DisassociateLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DisassociateLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisassociateNetworkScopePrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateNetworkScopePrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisassociateNetworkScopePrincipal")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -866,6 +914,18 @@ func TestCheckSnapshot_GetNetworkRoutes(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetNetworkScope")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetNetworkTelemetry(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetNetworkTelemetry(context.Background(), nil, func(o *Options) {
@@ -1130,6 +1190,18 @@ func TestCheckSnapshot_ListContextStores(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListCoreNetworkDryRunRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCoreNetworkDryRunRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCoreNetworkDryRunRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListCoreNetworkPolicyVersions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListCoreNetworkPolicyVersions(context.Background(), nil, func(o *Options) {
@@ -1171,6 +1243,30 @@ func TestCheckSnapshot_ListCoreNetworks(t *testing.T) {
 	_, err := svc.ListCoreNetworks(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListCoreNetworks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListNetworkScopePrincipals(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListNetworkScopePrincipals(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListNetworkScopePrincipals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListNetworkScopes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListNetworkScopes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListNetworkScopes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1334,6 +1430,18 @@ func TestCheckSnapshot_RestoreCoreNetworkPolicyVersion(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StartCoreNetworkPolicyDryRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartCoreNetworkPolicyDryRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartCoreNetworkPolicyDryRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StartOrganizationServiceAccessUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartOrganizationServiceAccessUpdate(context.Background(), nil, func(o *Options) {
@@ -1490,6 +1598,18 @@ func TestCheckSnapshot_UpdateNetworkResourceMetadata(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateNetworkScope")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateSite(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateSite(context.Background(), nil, func(o *Options) {
@@ -1578,6 +1698,18 @@ func TestUpdateSnapshot_AssociateLink(t *testing.T) {
 	_, err := svc.AssociateLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AssociateLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AssociateNetworkScopePrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AssociateNetworkScopePrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AssociateNetworkScopePrincipal")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1710,6 +1842,18 @@ func TestUpdateSnapshot_CreateLink(t *testing.T) {
 	_, err := svc.CreateLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateNetworkScope")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1933,6 +2077,18 @@ func TestUpdateSnapshot_DeleteLink(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteNetworkScope")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeletePeering(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeletePeering(context.Background(), nil, func(o *Options) {
@@ -2058,6 +2214,18 @@ func TestUpdateSnapshot_DisassociateLink(t *testing.T) {
 	_, err := svc.DisassociateLink(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DisassociateLink")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisassociateNetworkScopePrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisassociateNetworkScopePrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisassociateNetworkScopePrincipal")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2329,6 +2497,18 @@ func TestUpdateSnapshot_GetNetworkRoutes(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetNetworkScope")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetNetworkTelemetry(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetNetworkTelemetry(context.Background(), nil, func(o *Options) {
@@ -2593,6 +2773,18 @@ func TestUpdateSnapshot_ListContextStores(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListCoreNetworkDryRunRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCoreNetworkDryRunRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCoreNetworkDryRunRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListCoreNetworkPolicyVersions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListCoreNetworkPolicyVersions(context.Background(), nil, func(o *Options) {
@@ -2634,6 +2826,30 @@ func TestUpdateSnapshot_ListCoreNetworks(t *testing.T) {
 	_, err := svc.ListCoreNetworks(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListCoreNetworks")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListNetworkScopePrincipals(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListNetworkScopePrincipals(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListNetworkScopePrincipals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListNetworkScopes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListNetworkScopes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListNetworkScopes")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2797,6 +3013,18 @@ func TestUpdateSnapshot_RestoreCoreNetworkPolicyVersion(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StartCoreNetworkPolicyDryRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartCoreNetworkPolicyDryRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartCoreNetworkPolicyDryRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StartOrganizationServiceAccessUpdate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StartOrganizationServiceAccessUpdate(context.Background(), nil, func(o *Options) {
@@ -2946,6 +3174,18 @@ func TestUpdateSnapshot_UpdateNetworkResourceMetadata(t *testing.T) {
 	_, err := svc.UpdateNetworkResourceMetadata(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateNetworkResourceMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateNetworkScope(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateNetworkScope(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateNetworkScope")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

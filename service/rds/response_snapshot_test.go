@@ -107,6 +107,29 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	want := &AddDBClusterToDBClusterGroupOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AddDBClusterToDBClusterGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AddDBClusterToDBClusterGroup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AddRoleToDBCluster(t *testing.T) {
 	want := &AddRoleToDBClusterOutput{}
 	status, header, body, err := serdeRespReadSnapshot("AddRoleToDBCluster.response")
@@ -538,10 +561,11 @@ func TestCheckResponseSnapshot_CopyDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CopyDBClusterSnapshot.response")
@@ -1016,6 +1040,89 @@ func TestCheckResponseSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateBranch(t *testing.T) {
+	want := &CreateBranchOutput{
+		Branch: &types.Branch{
+			BranchArn:                        ptr.String("__BranchArn__"),
+			BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchName:                       ptr.String("__BranchName__"),
+			BranchResourceId:                 ptr.String("__BranchResourceId__"),
+			DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+			DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+			Endpoint:                         ptr.String("__Endpoint__"),
+			Engine:                           ptr.String("__Engine__"),
+			EngineVersion:                    ptr.String("__EngineVersion__"),
+			HttpEndpointEnabled:              ptr.Bool(true),
+			IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+			InternetAccessGatewayEnabled:     ptr.Bool(true),
+			Port:                             ptr.Int32(1),
+			RootArn:                          ptr.String("__RootArn__"),
+			ScalingConfiguration: &types.BranchScalingConfiguration{
+				MaxCapacity:           ptr.Float64(1.0),
+				SecondsUntilAutoPause: ptr.Int32(1),
+			},
+			SourceArn: ptr.String("__SourceArn__"),
+			Status:    types.BranchStatus("creating"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TtlSeconds: ptr.Int64(1),
+			VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateBranch.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateBranch.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 	want := &CreateCustomDBEngineVersionOutput{
 		Engine:                                ptr.String("__Engine__"),
@@ -1081,6 +1188,7 @@ func TestCheckResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -1098,6 +1206,7 @@ func TestCheckResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -1144,10 +1253,12 @@ func TestCheckResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateCustomDBEngineVersion.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1518,6 +1629,10 @@ func TestCheckResponseSnapshot_CreateDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateDBCluster.response")
@@ -1729,6 +1844,221 @@ func TestCheckResponseSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateDBClusterGroup(t *testing.T) {
+	want := &CreateDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDBClusterGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDBClusterGroup(context.Background(), &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDBClusterGroup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	want := &CreateDBClusterGroupSnapshotOutput{
+		DBClusterGroupSnapshot: &types.DBClusterGroupSnapshot{
+			DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+			SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+			SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			Status:                           types.DBClusterGroupSnapshotStatus("available"),
+			SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+			},
+			BackupRetentionPeriod: ptr.Int32(1),
+			PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+			AdminUsername:         ptr.String("__AdminUsername__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDBClusterGroupSnapshot.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDBClusterGroupSnapshot(context.Background(), &CreateDBClusterGroupSnapshotInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDBClusterGroupSnapshot.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateDBClusterParameterGroup(t *testing.T) {
 	want := &CreateDBClusterParameterGroupOutput{
 		DBClusterParameterGroup: &types.DBClusterParameterGroup{
@@ -1809,10 +2139,11 @@ func TestCheckResponseSnapshot_CreateDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateDBClusterSnapshot.response")
@@ -3367,6 +3698,72 @@ func TestCheckResponseSnapshot_CreateDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateDataGroup(t *testing.T) {
+	want := &CreateDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDataGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDataGroup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateEventSubscription(t *testing.T) {
 	want := &CreateEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -3540,9 +3937,12 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -3552,6 +3952,12 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateIntegration.response")
@@ -3582,6 +3988,7 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3881,6 +4288,73 @@ func TestCheckResponseSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteBranch(t *testing.T) {
+	want := &DeleteBranchOutput{
+		Branch: &types.Branch{
+			BranchArn:                        ptr.String("__BranchArn__"),
+			BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchName:                       ptr.String("__BranchName__"),
+			BranchResourceId:                 ptr.String("__BranchResourceId__"),
+			DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+			DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+			Endpoint:                         ptr.String("__Endpoint__"),
+			Engine:                           ptr.String("__Engine__"),
+			EngineVersion:                    ptr.String("__EngineVersion__"),
+			HttpEndpointEnabled:              ptr.Bool(true),
+			IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+			InternetAccessGatewayEnabled:     ptr.Bool(true),
+			Port:                             ptr.Int32(1),
+			RootArn:                          ptr.String("__RootArn__"),
+			ScalingConfiguration: &types.BranchScalingConfiguration{
+				MaxCapacity:           ptr.Float64(1.0),
+				SecondsUntilAutoPause: ptr.Int32(1),
+			},
+			SourceArn: ptr.String("__SourceArn__"),
+			Status:    types.BranchStatus("creating"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TtlSeconds: ptr.Int64(1),
+			VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteBranch.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteBranch(context.Background(), &DeleteBranchInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteBranch.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	want := &DeleteCustomDBEngineVersionOutput{
 		Engine:                                ptr.String("__Engine__"),
@@ -3946,6 +4420,7 @@ func TestCheckResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -3963,6 +4438,7 @@ func TestCheckResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -4009,10 +4485,12 @@ func TestCheckResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteCustomDBEngineVersion.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4281,6 +4759,10 @@ func TestCheckResponseSnapshot_DeleteDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteDBCluster.response")
@@ -4352,6 +4834,7 @@ func TestCheckResponseSnapshot_DeleteDBClusterAutomatedBackup(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteDBClusterAutomatedBackup.response")
@@ -4408,6 +4891,198 @@ func TestCheckResponseSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDBClusterEndpoint.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	want := &DeleteDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDBClusterGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDBClusterGroup(context.Background(), &DeleteDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DeleteAutomatedBackups:   ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDBClusterGroup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	want := &DeleteDBClusterGroupAutomatedBackupOutput{
+		DBClusterGroupAutomatedBackup: &types.DBClusterGroupAutomatedBackup{
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+			DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			RestoreWindow: &types.RestoreWindow{
+				EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			Region:                   ptr.String("__Region__"),
+			Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+			BackupRetentionPeriod:    ptr.Int32(1),
+			PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+			DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDBClusterGroupAutomatedBackup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), &DeleteDBClusterGroupAutomatedBackupInput{
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDBClusterGroupAutomatedBackup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	want := &DeleteDBClusterGroupSnapshotOutput{
+		DBClusterGroupSnapshot: &types.DBClusterGroupSnapshot{
+			DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+			SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+			SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			Status:                           types.DBClusterGroupSnapshotStatus("available"),
+			SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+			},
+			BackupRetentionPeriod: ptr.Int32(1),
+			PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+			AdminUsername:         ptr.String("__AdminUsername__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDBClusterGroupSnapshot.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDBClusterGroupSnapshot(context.Background(), &DeleteDBClusterGroupSnapshotInput{
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDBClusterGroupSnapshot.response", err)
 	}
 }
 
@@ -4472,10 +5147,11 @@ func TestCheckResponseSnapshot_DeleteDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteDBClusterSnapshot.response")
@@ -5281,6 +5957,55 @@ func TestCheckResponseSnapshot_DeleteDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteDataGroup(t *testing.T) {
+	want := &DeleteDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteDataGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteDataGroup(context.Background(), &DeleteDataGroupInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteDataGroup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteEventSubscription(t *testing.T) {
 	want := &DeleteEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -5416,9 +6141,12 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -5428,6 +6156,12 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteIntegration.response")
@@ -5716,6 +6450,138 @@ func TestCheckResponseSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeBranches(t *testing.T) {
+	want := &DescribeBranchesOutput{
+		Branches: []types.Branch{
+			{
+				BranchArn:                        ptr.String("__BranchArn__"),
+				BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchName:                       ptr.String("__BranchName__"),
+				BranchResourceId:                 ptr.String("__BranchResourceId__"),
+				DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+				DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+				Endpoint:                         ptr.String("__Endpoint__"),
+				Engine:                           ptr.String("__Engine__"),
+				EngineVersion:                    ptr.String("__EngineVersion__"),
+				HttpEndpointEnabled:              ptr.Bool(true),
+				IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+				InternetAccessGatewayEnabled:     ptr.Bool(true),
+				Port:                             ptr.Int32(1),
+				RootArn:                          ptr.String("__RootArn__"),
+				ScalingConfiguration: &types.BranchScalingConfiguration{
+					MaxCapacity:           ptr.Float64(1.0),
+					SecondsUntilAutoPause: ptr.Int32(1),
+				},
+				SourceArn: ptr.String("__SourceArn__"),
+				Status:    types.BranchStatus("creating"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				TtlSeconds: ptr.Int64(1),
+				VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+				},
+			},
+			{
+				BranchArn:                        ptr.String("__BranchArn__"),
+				BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchName:                       ptr.String("__BranchName__"),
+				BranchResourceId:                 ptr.String("__BranchResourceId__"),
+				DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+				DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+				Endpoint:                         ptr.String("__Endpoint__"),
+				Engine:                           ptr.String("__Engine__"),
+				EngineVersion:                    ptr.String("__EngineVersion__"),
+				HttpEndpointEnabled:              ptr.Bool(true),
+				IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+				InternetAccessGatewayEnabled:     ptr.Bool(true),
+				Port:                             ptr.Int32(1),
+				RootArn:                          ptr.String("__RootArn__"),
+				ScalingConfiguration: &types.BranchScalingConfiguration{
+					MaxCapacity:           ptr.Float64(1.0),
+					SecondsUntilAutoPause: ptr.Int32(1),
+				},
+				SourceArn: ptr.String("__SourceArn__"),
+				Status:    types.BranchStatus("creating"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				TtlSeconds: ptr.Int64(1),
+				VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeBranches.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeBranches(context.Background(), &DescribeBranchesInput{
+		BranchName:          ptr.String("__BranchName__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Marker:     ptr.String("__Marker__"),
+		MaxRecords: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeBranches.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeCertificates(t *testing.T) {
 	want := &DescribeCertificatesOutput{
 		DefaultCertificateForNewLaunches: ptr.String("__DefaultCertificateForNewLaunches__"),
@@ -5945,6 +6811,7 @@ func TestCheckResponseSnapshot_DescribeDBClusterAutomatedBackups(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 			{
 				Engine:                       ptr.String("__Engine__"),
@@ -5990,6 +6857,7 @@ func TestCheckResponseSnapshot_DescribeDBClusterAutomatedBackups(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 		},
 	}
@@ -6171,6 +7039,442 @@ func TestCheckResponseSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	want := &DescribeDBClusterGroupAutomatedBackupMembersOutput{
+		DBClusterGroupAutomatedBackupMembers: []types.DBClusterGroupAutomatedBackupMember{
+			{
+				DBClusterIdentifier:             ptr.String("__DBClusterIdentifier__"),
+				DBClusterResourceId:             ptr.String("__DBClusterResourceId__"),
+				KmsKeyId:                        ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:           types.StorageEncryptionType("none"),
+				EnableIAMDatabaseAuthentication: ptr.Bool(true),
+				EngineVersion:                   ptr.String("__EngineVersion__"),
+				MembershipInterval: &types.MembershipInterval{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				DBClusterIdentifier:             ptr.String("__DBClusterIdentifier__"),
+				DBClusterResourceId:             ptr.String("__DBClusterResourceId__"),
+				KmsKeyId:                        ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:           types.StorageEncryptionType("none"),
+				EnableIAMDatabaseAuthentication: ptr.Bool(true),
+				EngineVersion:                   ptr.String("__EngineVersion__"),
+				MembershipInterval: &types.MembershipInterval{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDBClusterGroupAutomatedBackupMembers.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDBClusterGroupAutomatedBackupMembers(context.Background(), &DescribeDBClusterGroupAutomatedBackupMembersInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		DBClusterResourceId:      ptr.String("__DBClusterResourceId__"),
+		RestoreToTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:               ptr.Int32(1),
+		Marker:                   ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDBClusterGroupAutomatedBackupMembers.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	want := &DescribeDBClusterGroupAutomatedBackupsOutput{
+		DBClusterGroupAutomatedBackups: []types.DBClusterGroupAutomatedBackup{
+			{
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+				DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Region:                   ptr.String("__Region__"),
+				Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+				BackupRetentionPeriod:    ptr.Int32(1),
+				PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+				DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+				DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Region:                   ptr.String("__Region__"),
+				Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+				BackupRetentionPeriod:    ptr.Int32(1),
+				PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+				DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDBClusterGroupAutomatedBackups.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDBClusterGroupAutomatedBackups(context.Background(), &DescribeDBClusterGroupAutomatedBackupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDBClusterGroupAutomatedBackups.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	want := &DescribeDBClusterGroupSnapshotsOutput{
+		DBClusterGroupSnapshots: []types.DBClusterGroupSnapshot{
+			{
+				DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+				SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+				SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				Status:                           types.DBClusterGroupSnapshotStatus("available"),
+				SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+				},
+				BackupRetentionPeriod: ptr.Int32(1),
+				PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+				AdminUsername:         ptr.String("__AdminUsername__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+				SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+				SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				Status:                           types.DBClusterGroupSnapshotStatus("available"),
+				SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+				},
+				BackupRetentionPeriod: ptr.Int32(1),
+				PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+				AdminUsername:         ptr.String("__AdminUsername__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDBClusterGroupSnapshots.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDBClusterGroupSnapshots(context.Background(), &DescribeDBClusterGroupSnapshotsInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+		MaxRecords:                       ptr.Int32(1),
+		Marker:                           ptr.String("__Marker__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDBClusterGroupSnapshots.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	want := &DescribeDBClusterGroupsOutput{
+		DBClusterGroups: []types.DBClusterGroup{
+			{
+				DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+				Status:                   types.DBClusterGroupStatus("creating"),
+				Engine:                   ptr.String("__Engine__"),
+				MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+				MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+				PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+					EngineVersion: ptr.String("__EngineVersion__"),
+				},
+				PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+				CopyTagsToSnapshot:         ptr.Bool(true),
+				PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+				BackupRetentionPeriod:      ptr.Int32(1),
+				EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeletionProtection:         ptr.Bool(true),
+				RoutingEnabled:             ptr.Bool(true),
+				RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+					VpcSubnetIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					VpcSecurityGroupIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					NetworkType:    types.EndpointNetworkType("IPV4"),
+					Status:         types.RoutingEndpointStatus("available"),
+					Endpoint:       ptr.String("__Endpoint__"),
+					ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+					Port:           ptr.Int32(1),
+					VpcId:          ptr.String("__VpcId__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DBClusterGroupMembers: []types.DBClusterGroupMember{
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+				},
+				AdminUsername: ptr.String("__AdminUsername__"),
+			},
+			{
+				DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+				Status:                   types.DBClusterGroupStatus("creating"),
+				Engine:                   ptr.String("__Engine__"),
+				MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+				MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+				PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+					EngineVersion: ptr.String("__EngineVersion__"),
+				},
+				PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+				CopyTagsToSnapshot:         ptr.Bool(true),
+				PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+				BackupRetentionPeriod:      ptr.Int32(1),
+				EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeletionProtection:         ptr.Bool(true),
+				RoutingEnabled:             ptr.Bool(true),
+				RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+					VpcSubnetIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					VpcSecurityGroupIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					NetworkType:    types.EndpointNetworkType("IPV4"),
+					Status:         types.RoutingEndpointStatus("available"),
+					Endpoint:       ptr.String("__Endpoint__"),
+					ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+					Port:           ptr.Int32(1),
+					VpcId:          ptr.String("__VpcId__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DBClusterGroupMembers: []types.DBClusterGroupMember{
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+				},
+				AdminUsername: ptr.String("__AdminUsername__"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDBClusterGroups.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDBClusterGroups(context.Background(), &DescribeDBClusterGroupsInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDBClusterGroups.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeDBClusterParameterGroups(t *testing.T) {
 	want := &DescribeDBClusterParameterGroupsOutput{
 		Marker: ptr.String("__Marker__"),
@@ -6343,6 +7647,58 @@ func TestCheckResponseSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T)
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	want := &DescribeDBClusterSnapshotDataGroupsOutput{
+		DBClusterSnapshotDataGroups: []types.DBClusterSnapshotDataGroup{
+			{
+				DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+				DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
+				DataGroupName:               ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+				DBClusterSnapshotCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:                    ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+			{
+				DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+				DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
+				DataGroupName:               ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+				DBClusterSnapshotCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:                    ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDBClusterSnapshotDataGroups.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), &DescribeDBClusterSnapshotDataGroupsInput{
+		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+		DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+		MaxRecords:                  ptr.Int32(1),
+		Marker:                      ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDBClusterSnapshotDataGroups.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 	want := &DescribeDBClusterSnapshotsOutput{
 		Marker: ptr.String("__Marker__"),
@@ -6385,10 +7741,11 @@ func TestCheckResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				StorageType:         ptr.String("__StorageType__"),
-				StorageThroughput:   ptr.Int32(1),
-				DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-				DBSystemId:          ptr.String("__DBSystemId__"),
+				StorageType:            ptr.String("__StorageType__"),
+				StorageThroughput:      ptr.Int32(1),
+				DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+				DBSystemId:             ptr.String("__DBSystemId__"),
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 			{
 				AvailabilityZones: []string{
@@ -6428,10 +7785,11 @@ func TestCheckResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				StorageType:         ptr.String("__StorageType__"),
-				StorageThroughput:   ptr.Int32(1),
-				DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-				DBSystemId:          ptr.String("__DBSystemId__"),
+				StorageType:            ptr.String("__StorageType__"),
+				StorageThroughput:      ptr.Int32(1),
+				DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+				DBSystemId:             ptr.String("__DBSystemId__"),
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 		},
 	}
@@ -6726,6 +8084,10 @@ func TestCheckResponseSnapshot_DescribeDBClusters(t *testing.T) {
 				EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 				VPCNetworkingEnabled:         ptr.Bool(true),
 				InternetAccessGatewayEnabled: ptr.Bool(true),
+				DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupUpgradeWave:    ptr.Int32(1),
+				CustomDataGroupPresent:       ptr.Bool(true),
+				DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 			},
 			{
 				AllocatedStorage: ptr.Int32(1),
@@ -6972,6 +8334,10 @@ func TestCheckResponseSnapshot_DescribeDBClusters(t *testing.T) {
 				EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 				VPCNetworkingEnabled:         ptr.Bool(true),
 				InternetAccessGatewayEnabled: ptr.Bool(true),
+				DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupUpgradeWave:    ptr.Int32(1),
+				CustomDataGroupPresent:       ptr.Bool(true),
+				DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 			},
 		},
 	}
@@ -7081,6 +8447,7 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 					{
 						Engine:                ptr.String("__Engine__"),
@@ -7098,6 +8465,7 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 				},
 				SupportedTimezones: []types.Timezone{
@@ -7144,10 +8512,12 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 				},
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 				ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 					MinCapacity: ptr.Float64(1.0),
 					MaxCapacity: ptr.Float64(1.0),
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 			{
 				Engine:                                ptr.String("__Engine__"),
@@ -7213,6 +8583,7 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 					{
 						Engine:                ptr.String("__Engine__"),
@@ -7230,6 +8601,7 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 				},
 				SupportedTimezones: []types.Timezone{
@@ -7276,10 +8648,12 @@ func TestCheckResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 				},
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 				ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 					MinCapacity: ptr.Float64(1.0),
 					MaxCapacity: ptr.Float64(1.0),
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 		},
 	}
@@ -10221,6 +11595,159 @@ func TestCheckResponseSnapshot_DescribeDBSubnetGroups(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	want := &DescribeDataGroupRestoreWindowsOutput{
+		DataGroupRestoreWindows: []types.DataGroupRestoreWindow{
+			{
+				DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+				DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+				KmsKeyId:                     ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:        types.StorageEncryptionType("none"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+				DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+				KmsKeyId:                     ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:        types.StorageEncryptionType("none"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDataGroupRestoreWindows.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDataGroupRestoreWindows(context.Background(), &DescribeDataGroupRestoreWindowsInput{
+		DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+		DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+		RestoreToTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:                   ptr.Int32(1),
+		Marker:                       ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDataGroupRestoreWindows.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeDataGroups(t *testing.T) {
+	want := &DescribeDataGroupsOutput{
+		DataGroups: []types.DataGroup{
+			{
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+				DataGroupName:             ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+				DataGroupArn:              ptr.String("__DataGroupArn__"),
+				KmsKeyId:                  ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				Status:         types.DataGroupStatus("creating"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				HostedZoneId:   ptr.String("__HostedZoneId__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+			{
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+				DataGroupName:             ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+				DataGroupArn:              ptr.String("__DataGroupArn__"),
+				KmsKeyId:                  ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				Status:         types.DataGroupStatus("creating"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				HostedZoneId:   ptr.String("__HostedZoneId__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeDataGroups.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeDataGroups(context.Background(), &DescribeDataGroupsInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxRecords: ptr.Int32(1),
+		Marker:     ptr.String("__Marker__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeDataGroups.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeEngineDefaultClusterParameters(t *testing.T) {
 	want := &DescribeEngineDefaultClusterParametersOutput{
 		EngineDefaults: &types.EngineDefaults{
@@ -10841,9 +12368,12 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				DataFilter:  ptr.String("__DataFilter__"),
-				Description: ptr.String("__Description__"),
-				CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorMessage:          ptr.String("__ErrorMessage__"),
+				IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DataFilter:            ptr.String("__DataFilter__"),
+				Description:           ptr.String("__Description__"),
+				DataRules:             ptr.String("__DataRules__"),
+				CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Errors: []types.IntegrationError{
 					{
 						ErrorCode:    ptr.String("__ErrorCode__"),
@@ -10853,6 +12383,12 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						ErrorCode:    ptr.String("__ErrorCode__"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+				},
+				Statistics: &types.IntegrationStatistics{
+					ReplicationLagMilliseconds: ptr.Int64(1),
+					TablesReplicating:          ptr.Int64(1),
+					TablesErrored:              ptr.Int64(1),
+					TablesDropped:              ptr.Int64(1),
 				},
 			},
 			{
@@ -10875,9 +12411,12 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				DataFilter:  ptr.String("__DataFilter__"),
-				Description: ptr.String("__Description__"),
-				CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorMessage:          ptr.String("__ErrorMessage__"),
+				IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DataFilter:            ptr.String("__DataFilter__"),
+				Description:           ptr.String("__Description__"),
+				DataRules:             ptr.String("__DataRules__"),
+				CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Errors: []types.IntegrationError{
 					{
 						ErrorCode:    ptr.String("__ErrorCode__"),
@@ -10887,6 +12426,12 @@ func TestCheckResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						ErrorCode:    ptr.String("__ErrorCode__"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+				},
+				Statistics: &types.IntegrationStatistics{
+					ReplicationLagMilliseconds: ptr.Int64(1),
+					TablesReplicating:          ptr.Int64(1),
+					TablesErrored:              ptr.Int64(1),
+					TablesDropped:              ptr.Int64(1),
 				},
 			},
 		},
@@ -11502,6 +13047,7 @@ func TestCheckResponseSnapshot_DescribeOrderableDBInstanceOptions(t *testing.T) 
 						MaxStorageThroughput:       ptr.Int32(1),
 					},
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -11599,6 +13145,7 @@ func TestCheckResponseSnapshot_DescribeOrderableDBInstanceOptions(t *testing.T) 
 						MaxStorageThroughput:       ptr.Int32(1),
 					},
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 		},
 		Marker: ptr.String("__Marker__"),
@@ -12892,6 +14439,10 @@ func TestCheckResponseSnapshot_FailoverDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("FailoverDBCluster.response")
@@ -13196,6 +14747,7 @@ func TestCheckResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -13213,6 +14765,7 @@ func TestCheckResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -13259,10 +14812,12 @@ func TestCheckResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyCustomDBEngineVersion.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -13595,6 +15150,10 @@ func TestCheckResponseSnapshot_ModifyDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyDBCluster.response")
@@ -13680,6 +15239,7 @@ func TestCheckResponseSnapshot_ModifyDBCluster(t *testing.T) {
 		EnableInternetAccessGateway:        ptr.Bool(true),
 		EnableVPCNetworking:                ptr.Bool(true),
 		DBSubnetGroupName:                  ptr.String("__DBSubnetGroupName__"),
+		DBClusterGroupUpgradeWave:          ptr.Int32(1),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -13733,6 +15293,111 @@ func TestCheckResponseSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyDBClusterEndpoint.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	want := &ModifyDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyDBClusterGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyDBClusterGroup(context.Background(), &ModifyDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		EngineVersion:     ptr.String("__EngineVersion__"),
+		ApplyImmediately:  ptr.Bool(true),
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyDBClusterGroup.response", err)
 	}
 }
 
@@ -15225,6 +16890,57 @@ func TestCheckResponseSnapshot_ModifyDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ModifyDataGroup(t *testing.T) {
+	want := &ModifyDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyDataGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyDataGroup(context.Background(), &ModifyDataGroupInput{
+		DataGroupIdentifier:   ptr.String("__DataGroupIdentifier__"),
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyDataGroup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ModifyEventSubscription(t *testing.T) {
 	want := &ModifyEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -15371,9 +17087,12 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -15383,6 +17102,12 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("ModifyIntegration.response")
@@ -15398,6 +17123,7 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 		IntegrationName:       ptr.String("__IntegrationName__"),
 		DataFilter:            ptr.String("__DataFilter__"),
 		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -15686,6 +17412,57 @@ func TestCheckResponseSnapshot_ModifyTenantDatabase(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ModifyTenantDatabase.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_MoveDataGroup(t *testing.T) {
+	want := &MoveDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("MoveDataGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.MoveDataGroup(context.Background(), &MoveDataGroupInput{
+		DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+		MoveOperation:             types.MoveDataGroupOperation("prepare-move"),
+		TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "MoveDataGroup.response", err)
 	}
 }
 
@@ -16338,6 +18115,10 @@ func TestCheckResponseSnapshot_PromoteReadReplicaDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PromoteReadReplicaDBCluster.response")
@@ -16667,6 +18448,10 @@ func TestCheckResponseSnapshot_RebootDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RebootDBCluster.response")
@@ -17161,6 +18946,28 @@ func TestCheckResponseSnapshot_RegisterDBProxyTargets(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RegisterDBProxyTargets.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	want := &RemoveDBClusterFromDBClusterGroupOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RemoveDBClusterFromDBClusterGroup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RemoveDBClusterFromDBClusterGroup(context.Background(), &RemoveDBClusterFromDBClusterGroupInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:      ptr.String("__DBClusterIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RemoveDBClusterFromDBClusterGroup.response", err)
 	}
 }
 
@@ -17714,6 +19521,10 @@ func TestCheckResponseSnapshot_RestoreDBClusterFromS3(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RestoreDBClusterFromS3.response")
@@ -18078,6 +19889,10 @@ func TestCheckResponseSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RestoreDBClusterFromSnapshot.response")
@@ -18199,12 +20014,605 @@ func TestCheckResponseSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RestoreDBClusterFromSnapshot.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	want := &RestoreDBClusterGroupFromSnapshotOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RestoreDBClusterGroupFromSnapshot.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RestoreDBClusterGroupFromSnapshot(context.Background(), &RestoreDBClusterGroupFromSnapshotInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                    ptr.String("__AdminUsername__"),
+		AdminUserPassword:                ptr.String("__AdminUserPassword__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RestoreDBClusterGroupFromSnapshot.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	want := &RestoreDBClusterGroupToPointInTimeOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RestoreDBClusterGroupToPointInTime.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RestoreDBClusterGroupToPointInTime(context.Background(), &RestoreDBClusterGroupToPointInTimeInput{
+		DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+		MemberClusterProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+			CopyTagsToSnapshot:     ptr.Bool(true),
+			DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+			DeletionProtection:     ptr.Bool(true),
+			EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+			KmsKeyId:               ptr.String("__KmsKeyId__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TagSpecifications: []types.TagSpecification{
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+				{
+					ResourceType: ptr.String("__ResourceType__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+				},
+			},
+		},
+		MemberClusterOverrides: []types.MemberClusterOverride{
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				SourceDBClusterResourceId: ptr.String("__SourceDBClusterResourceId__"),
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				ProvisioningConfiguration: &types.MemberClusterProvisioningConfiguration{
+					CopyTagsToSnapshot:     ptr.Bool(true),
+					DBSubnetGroupName:      ptr.String("__DBSubnetGroupName__"),
+					DeletionProtection:     ptr.Bool(true),
+					EngineLifecycleSupport: ptr.String("__EngineLifecycleSupport__"),
+					KmsKeyId:               ptr.String("__KmsKeyId__"),
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					TagSpecifications: []types.TagSpecification{
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+						{
+							ResourceType: ptr.String("__ResourceType__"),
+							Tags: []types.Tag{
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+								{
+									Key:   ptr.String("__Key__"),
+									Value: ptr.String("__Value__"),
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:                  ptr.String("__AdminUsername__"),
+		AdminUserPassword:              ptr.String("__AdminUserPassword__"),
+		SourceDBClusterGroupIdentifier: ptr.String("__SourceDBClusterGroupIdentifier__"),
+		SourceDBClusterGroupResourceId: ptr.String("__SourceDBClusterGroupResourceId__"),
+		RestoreToTime:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UseLatestRestorableTime:        ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RestoreDBClusterGroupToPointInTime.response", err)
 	}
 }
 
@@ -18455,6 +20863,10 @@ func TestCheckResponseSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RestoreDBClusterToPointInTime.response")
@@ -18571,6 +20983,22 @@ func TestCheckResponseSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 			{
 				RoleArn:     ptr.String("__RoleArn__"),
 				FeatureName: ptr.String("__FeatureName__"),
+			},
+		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
 			},
 		},
 	})
@@ -20065,6 +22493,74 @@ func TestCheckResponseSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ResyncIntegration(t *testing.T) {
+	want := &ResyncIntegrationOutput{
+		SourceArn:       ptr.String("__SourceArn__"),
+		TargetArn:       ptr.String("__TargetArn__"),
+		IntegrationName: ptr.String("__IntegrationName__"),
+		IntegrationArn:  ptr.String("__IntegrationArn__"),
+		KMSKeyId:        ptr.String("__KMSKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		Status: types.IntegrationStatus("creating"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Errors: []types.IntegrationError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResyncIntegration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResyncIntegration(context.Background(), &ResyncIntegrationInput{
+		IntegrationIdentifier: ptr.String("__IntegrationIdentifier__"),
+		Tables: []string{
+			"__Member__",
+			"__Member__",
+		},
+		FullResync: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResyncIntegration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RevokeDBSecurityGroupIngress(t *testing.T) {
 	want := &RevokeDBSecurityGroupIngressOutput{
 		DBSecurityGroup: &types.DBSecurityGroup{
@@ -20401,6 +22897,10 @@ func TestCheckResponseSnapshot_StartDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("StartDBCluster.response")
@@ -21226,6 +23726,10 @@ func TestCheckResponseSnapshot_StopDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("StopDBCluster.response")
@@ -22720,6 +25224,131 @@ func TestCheckResponseSnapshot_Error_BlueGreenDeploymentNotFoundFault(t *testing
 	}
 }
 
+func TestCheckResponseSnapshot_Error_BranchAlreadyExistsFault(t *testing.T) {
+	want := &types.BranchAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("BranchAlreadyExistsFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.BranchAlreadyExistsFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.BranchAlreadyExistsFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "BranchAlreadyExistsFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_BranchNotFoundFault(t *testing.T) {
+	want := &types.BranchNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("BranchNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddTagsToResource(context.Background(), &AddTagsToResourceInput{
+		ResourceName: ptr.String("__ResourceName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.BranchNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.BranchNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "BranchNotFoundFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_BranchQuotaExceededFault(t *testing.T) {
+	want := &types.BranchQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("BranchQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.BranchQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.BranchQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "BranchQuotaExceededFault.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_CertificateNotFoundFault(t *testing.T) {
 	want := &types.CertificateNotFoundFault{
 		Message: ptr.String("__Message__"),
@@ -23681,6 +26310,390 @@ func TestCheckResponseSnapshot_Error_DBClusterEndpointQuotaExceededFault(t *test
 	}
 }
 
+func TestCheckResponseSnapshot_Error_DBClusterGroupAlreadyExistsFault(t *testing.T) {
+	want := &types.DBClusterGroupAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupAlreadyExistsFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDBClusterGroup(context.Background(), &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupAlreadyExistsFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupAlreadyExistsFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupAlreadyExistsFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupAutomatedBackupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupAutomatedBackupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupAutomatedBackupNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddTagsToResource(context.Background(), &AddTagsToResourceInput{
+		ResourceName: ptr.String("__ResourceName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupAutomatedBackupNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupAutomatedBackupNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupAutomatedBackupNotFoundFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupMemberQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupMemberQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupMemberQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupMemberQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupMemberQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupMemberQuotaExceededFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupNotFoundFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDBClusterGroup(context.Background(), &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupQuotaExceededFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupSnapshotAlreadyExistsFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupSnapshotAlreadyExistsFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDBClusterGroupSnapshot(context.Background(), &CreateDBClusterGroupSnapshotInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupSnapshotAlreadyExistsFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupSnapshotAlreadyExistsFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupSnapshotAlreadyExistsFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupSnapshotNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupSnapshotNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddTagsToResource(context.Background(), &AddTagsToResourceInput{
+		ResourceName: ptr.String("__ResourceName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupSnapshotNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupSnapshotNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupSnapshotNotFoundFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterGroupSnapshotQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterGroupSnapshotQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDBClusterGroupSnapshot(context.Background(), &CreateDBClusterGroupSnapshotInput{
+		DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterGroupSnapshotQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterGroupSnapshotQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterGroupSnapshotQuotaExceededFault.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_DBClusterNotFoundFault(t *testing.T) {
 	want := &types.DBClusterNotFoundFault{
 		Message: ptr.String("__Message__"),
@@ -23693,10 +26706,10 @@ func TestCheckResponseSnapshot_Error_DBClusterNotFoundFault(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.AddRoleToDBCluster(context.Background(), &AddRoleToDBClusterInput{
-		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
-		RoleArn:             ptr.String("__RoleArn__"),
-		FeatureName:         ptr.String("__FeatureName__"),
+	_, opErr := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -23951,6 +26964,36 @@ func TestCheckResponseSnapshot_Error_DBClusterSnapshotAlreadyExistsFault(t *test
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterSnapshotAlreadyExistsFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DBClusterSnapshotDataGroupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterSnapshotDataGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DBClusterSnapshotDataGroupNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DescribeDBClusterSnapshotDataGroups(context.Background(), &DescribeDBClusterSnapshotDataGroupsInput{
+		DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+		DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+		MaxRecords:                  ptr.Int32(1),
+		Marker:                      ptr.String("__Marker__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DBClusterSnapshotDataGroupNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DBClusterSnapshotDataGroupNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DBClusterSnapshotDataGroupNotFoundFault.error", err)
 	}
 }
 
@@ -26087,6 +29130,294 @@ func TestCheckResponseSnapshot_Error_DBUpgradeDependencyFailureFault(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_Error_DataGroupEndpointAlreadyExistsFault(t *testing.T) {
+	want := &types.DataGroupEndpointAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupEndpointAlreadyExistsFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupEndpointAlreadyExistsFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupEndpointAlreadyExistsFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupEndpointAlreadyExistsFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupEndpointNameRequiredFault(t *testing.T) {
+	want := &types.DataGroupEndpointNameRequiredFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupEndpointNameRequiredFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupEndpointNameRequiredFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupEndpointNameRequiredFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupEndpointNameRequiredFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupEndpointQuotaExceededFault(t *testing.T) {
+	want := &types.DataGroupEndpointQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupEndpointQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupEndpointQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupEndpointQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupEndpointQuotaExceededFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupNameInUseFault(t *testing.T) {
+	want := &types.DataGroupNameInUseFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupNameInUseFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupNameInUseFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupNameInUseFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupNameInUseFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupNotFoundFault(t *testing.T) {
+	want := &types.DataGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddTagsToResource(context.Background(), &AddTagsToResourceInput{
+		ResourceName: ptr.String("__ResourceName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupNotFoundFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupQuotaExceededFault(t *testing.T) {
+	want := &types.DataGroupQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupQuotaExceededFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDataGroup(context.Background(), &CreateDataGroupInput{
+		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
+		DataGroupName:       ptr.String("__DataGroupName__"),
+		KmsKeyId:            ptr.String("__KmsKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		EnableEndpoint:        ptr.Bool(true),
+		DataGroupEndpointName: ptr.String("__DataGroupEndpointName__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupQuotaExceededFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupQuotaExceededFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupQuotaExceededFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DataGroupRestoreWindowNotFoundFault(t *testing.T) {
+	want := &types.DataGroupRestoreWindowNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DataGroupRestoreWindowNotFoundFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DescribeDataGroupRestoreWindows(context.Background(), &DescribeDataGroupRestoreWindowsInput{
+		DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+		DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+		RestoreToTime:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxRecords:                   ptr.Int32(1),
+		Marker:                       ptr.String("__Marker__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DataGroupRestoreWindowNotFoundFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DataGroupRestoreWindowNotFoundFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DataGroupRestoreWindowNotFoundFault.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_DomainNotFoundFault(t *testing.T) {
 	want := &types.DomainNotFoundFault{
 		Message: ptr.String("__Message__"),
@@ -26795,17 +30126,69 @@ func TestCheckResponseSnapshot_Error_InsufficientAvailableIPsInSubnetFault(t *te
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.RegisterDBProxyTargets(context.Background(), &RegisterDBProxyTargetsInput{
-		DBProxyName:     ptr.String("__DBProxyName__"),
-		TargetGroupName: ptr.String("__TargetGroupName__"),
-		DBInstanceIdentifiers: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateDBClusterGroup(context.Background(), &CreateDBClusterGroupInput{
+		DBClusterGroupIdentifier:   ptr.String("__DBClusterGroupIdentifier__"),
+		Engine:                     ptr.String("__Engine__"),
+		PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+		CopyTagsToSnapshot:         ptr.Bool(true),
+		PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+		BackupRetentionPeriod:      ptr.Int32(1),
+		DeletionProtection:         ptr.Bool(true),
+		EnableRouting:              ptr.Bool(true),
+		RoutingEndpointConfiguration: &types.RoutingEndpointConfiguration{
+			VpcSubnetIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			VpcSecurityGroupIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			NetworkType: types.EndpointNetworkType("IPV4"),
+			Parameters: map[string]string{
+				"key0": "__Value__",
+			},
 		},
-		DBClusterIdentifiers: []string{
-			"__Member__",
-			"__Member__",
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
 		},
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: ptr.String("__ResourceType__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AdminUsername:     ptr.String("__AdminUsername__"),
+		AdminUserPassword: ptr.String("__AdminUserPassword__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -26816,6 +30199,50 @@ func TestCheckResponseSnapshot_Error_InsufficientAvailableIPsInSubnetFault(t *te
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "InsufficientAvailableIPsInSubnetFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_InsufficientCapacityFault(t *testing.T) {
+	want := &types.InsufficientCapacityFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InsufficientCapacityFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InsufficientCapacityFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InsufficientCapacityFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InsufficientCapacityFault.error", err)
 	}
 }
 
@@ -26940,6 +30367,22 @@ func TestCheckResponseSnapshot_Error_InsufficientDBClusterCapacityFault(t *testi
 			{
 				RoleArn:     ptr.String("__RoleArn__"),
 				FeatureName: ptr.String("__FeatureName__"),
+			},
+		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
 			},
 		},
 	})
@@ -27194,6 +30637,7 @@ func TestCheckResponseSnapshot_Error_IntegrationAlreadyExistsFault(t *testing.T)
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -27239,6 +30683,7 @@ func TestCheckResponseSnapshot_Error_IntegrationConflictOperationFault(t *testin
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -27321,6 +30766,7 @@ func TestCheckResponseSnapshot_Error_IntegrationQuotaExceededFault(t *testing.T)
 		},
 		DataFilter:  ptr.String("__DataFilter__"),
 		Description: ptr.String("__Description__"),
+		DataRules:   ptr.String("__DataRules__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -27359,6 +30805,94 @@ func TestCheckResponseSnapshot_Error_InvalidBlueGreenDeploymentStateFault(t *tes
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidBlueGreenDeploymentStateFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_InvalidBranchSourceFault(t *testing.T) {
+	want := &types.InvalidBranchSourceFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidBranchSourceFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidBranchSourceFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidBranchSourceFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidBranchSourceFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_InvalidBranchStateFault(t *testing.T) {
+	want := &types.InvalidBranchStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidBranchStateFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
+		},
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		TtlSeconds: ptr.Int64(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidBranchStateFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidBranchStateFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidBranchStateFault.error", err)
 	}
 }
 
@@ -27533,6 +31067,89 @@ func TestCheckResponseSnapshot_Error_InvalidDBClusterEndpointStateFault(t *testi
 	}
 }
 
+func TestCheckResponseSnapshot_Error_InvalidDBClusterGroupAutomatedBackupStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupAutomatedBackupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidDBClusterGroupAutomatedBackupStateFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteDBClusterGroupAutomatedBackup(context.Background(), &DeleteDBClusterGroupAutomatedBackupInput{
+		DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidDBClusterGroupAutomatedBackupStateFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidDBClusterGroupAutomatedBackupStateFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidDBClusterGroupAutomatedBackupStateFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_InvalidDBClusterGroupSnapshotStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupSnapshotStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidDBClusterGroupSnapshotStateFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteDBClusterGroupSnapshot(context.Background(), &DeleteDBClusterGroupSnapshotInput{
+		DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidDBClusterGroupSnapshotStateFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidDBClusterGroupSnapshotStateFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidDBClusterGroupSnapshotStateFault.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_InvalidDBClusterGroupStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidDBClusterGroupStateFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidDBClusterGroupStateFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidDBClusterGroupStateFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidDBClusterGroupStateFault.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InvalidDBClusterSnapshotStateFault(t *testing.T) {
 	want := &types.InvalidDBClusterSnapshotStateFault{
 		Message: ptr.String("__Message__"),
@@ -27588,10 +31205,10 @@ func TestCheckResponseSnapshot_Error_InvalidDBClusterStateFault(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.AddRoleToDBCluster(context.Background(), &AddRoleToDBClusterInput{
-		DBClusterIdentifier: ptr.String("__DBClusterIdentifier__"),
-		RoleArn:             ptr.String("__RoleArn__"),
-		FeatureName:         ptr.String("__FeatureName__"),
+	_, opErr := svc.AddDBClusterToDBClusterGroup(context.Background(), &AddDBClusterToDBClusterGroupInput{
+		DBClusterGroupIdentifier:  ptr.String("__DBClusterGroupIdentifier__"),
+		DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+		DBClusterGroupUpgradeWave: ptr.Int32(1),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -28260,6 +31877,33 @@ func TestCheckResponseSnapshot_Error_InvalidDBSubnetStateFault(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_InvalidDataGroupStateFault(t *testing.T) {
+	want := &types.InvalidDataGroupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidDataGroupStateFault.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DeleteDataGroup(context.Background(), &DeleteDataGroupInput{
+		DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidDataGroupStateFault
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidDataGroupStateFault, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidDataGroupStateFault.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InvalidEventSubscriptionStateFault(t *testing.T) {
 	want := &types.InvalidEventSubscriptionStateFault{
 		Message: ptr.String("__Message__"),
@@ -28749,6 +32393,22 @@ func TestCheckResponseSnapshot_Error_InvalidRestoreFault(t *testing.T) {
 				FeatureName: ptr.String("__FeatureName__"),
 			},
 		},
+		DataGroupRestoreConfigurations: []types.DataGroupRestoreConfiguration{
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+			{
+				DataGroupIdentifier: ptr.String("__DataGroupIdentifier__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				KmsKeyId: ptr.String("__KmsKeyId__"),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -29056,30 +32716,14 @@ func TestCheckResponseSnapshot_Error_InvalidVPCNetworkStateFault(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateDBCluster(context.Background(), &CreateDBClusterInput{
-		AvailabilityZones: []string{
-			"__Member__",
-			"__Member__",
+	_, opErr := svc.CreateBranch(context.Background(), &CreateBranchInput{
+		BranchName: ptr.String("__BranchName__"),
+		ScalingConfiguration: &types.BranchScalingConfiguration{
+			MaxCapacity:           ptr.Float64(1.0),
+			SecondsUntilAutoPause: ptr.Int32(1),
 		},
-		BackupRetentionPeriod:       ptr.Int32(1),
-		CharacterSetName:            ptr.String("__CharacterSetName__"),
-		DatabaseName:                ptr.String("__DatabaseName__"),
-		DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
-		DBClusterParameterGroupName: ptr.String("__DBClusterParameterGroupName__"),
-		VpcSecurityGroupIds: []string{
-			"__Member__",
-			"__Member__",
-		},
-		DBSubnetGroupName:           ptr.String("__DBSubnetGroupName__"),
-		Engine:                      ptr.String("__Engine__"),
-		EngineVersion:               ptr.String("__EngineVersion__"),
-		Port:                        ptr.Int32(1),
-		MasterUsername:              ptr.String("__MasterUsername__"),
-		MasterUserPassword:          ptr.String("__MasterUserPassword__"),
-		OptionGroupName:             ptr.String("__OptionGroupName__"),
-		PreferredBackupWindow:       ptr.String("__PreferredBackupWindow__"),
-		PreferredMaintenanceWindow:  ptr.String("__PreferredMaintenanceWindow__"),
-		ReplicationSourceIdentifier: ptr.String("__ReplicationSourceIdentifier__"),
+		SourceBranchName:          ptr.String("__SourceBranchName__"),
+		SourceDBClusterIdentifier: ptr.String("__SourceDBClusterIdentifier__"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -29090,106 +32734,7 @@ func TestCheckResponseSnapshot_Error_InvalidVPCNetworkStateFault(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		StorageEncrypted:                ptr.Bool(true),
-		KmsKeyId:                        ptr.String("__KmsKeyId__"),
-		PreSignedUrl:                    ptr.String("__PreSignedUrl__"),
-		EnableIAMDatabaseAuthentication: ptr.Bool(true),
-		BacktrackWindow:                 ptr.Int64(1),
-		EnableCloudwatchLogsExports: []string{
-			"__Member__",
-			"__Member__",
-		},
-		EngineMode: ptr.String("__EngineMode__"),
-		ScalingConfiguration: &types.ScalingConfiguration{
-			MinCapacity:           ptr.Int32(1),
-			MaxCapacity:           ptr.Int32(1),
-			AutoPause:             ptr.Bool(true),
-			SecondsUntilAutoPause: ptr.Int32(1),
-			TimeoutAction:         ptr.String("__TimeoutAction__"),
-			SecondsBeforeTimeout:  ptr.Int32(1),
-		},
-		RdsCustomClusterConfiguration: &types.RdsCustomClusterConfiguration{
-			InterconnectSubnetId:            ptr.String("__InterconnectSubnetId__"),
-			TransitGatewayMulticastDomainId: ptr.String("__TransitGatewayMulticastDomainId__"),
-			ReplicaMode:                     types.ReplicaMode("open-read-only"),
-		},
-		DBClusterInstanceClass:      ptr.String("__DBClusterInstanceClass__"),
-		AllocatedStorage:            ptr.Int32(1),
-		StorageType:                 ptr.String("__StorageType__"),
-		Iops:                        ptr.Int32(1),
-		PubliclyAccessible:          ptr.Bool(true),
-		AutoMinorVersionUpgrade:     ptr.Bool(true),
-		DeletionProtection:          ptr.Bool(true),
-		GlobalClusterIdentifier:     ptr.String("__GlobalClusterIdentifier__"),
-		EnableHttpEndpoint:          ptr.Bool(true),
-		CopyTagsToSnapshot:          ptr.Bool(true),
-		Domain:                      ptr.String("__Domain__"),
-		DomainIAMRoleName:           ptr.String("__DomainIAMRoleName__"),
-		EnableGlobalWriteForwarding: ptr.Bool(true),
-		NetworkType:                 ptr.String("__NetworkType__"),
-		ServerlessV2ScalingConfiguration: &types.ServerlessV2ScalingConfiguration{
-			MinCapacity:           ptr.Float64(1.0),
-			MaxCapacity:           ptr.Float64(1.0),
-			SecondsUntilAutoPause: ptr.Int32(1),
-		},
-		MonitoringInterval:                 ptr.Int32(1),
-		MonitoringRoleArn:                  ptr.String("__MonitoringRoleArn__"),
-		DatabaseInsightsMode:               types.DatabaseInsightsMode("standard"),
-		EnablePerformanceInsights:          ptr.Bool(true),
-		PerformanceInsightsKMSKeyId:        ptr.String("__PerformanceInsightsKMSKeyId__"),
-		PerformanceInsightsRetentionPeriod: ptr.Int32(1),
-		EnableLimitlessDatabase:            ptr.Bool(true),
-		ClusterScalabilityType:             types.ClusterScalabilityType("standard"),
-		DBSystemId:                         ptr.String("__DBSystemId__"),
-		ManageMasterUserPassword:           ptr.Bool(true),
-		EnableLocalWriteForwarding:         ptr.Bool(true),
-		MasterUserSecretKmsKeyId:           ptr.String("__MasterUserSecretKmsKeyId__"),
-		CACertificateIdentifier:            ptr.String("__CACertificateIdentifier__"),
-		EngineLifecycleSupport:             ptr.String("__EngineLifecycleSupport__"),
-		TagSpecifications: []types.TagSpecification{
-			{
-				ResourceType: ptr.String("__ResourceType__"),
-				Tags: []types.Tag{
-					{
-						Key:   ptr.String("__Key__"),
-						Value: ptr.String("__Value__"),
-					},
-					{
-						Key:   ptr.String("__Key__"),
-						Value: ptr.String("__Value__"),
-					},
-				},
-			},
-			{
-				ResourceType: ptr.String("__ResourceType__"),
-				Tags: []types.Tag{
-					{
-						Key:   ptr.String("__Key__"),
-						Value: ptr.String("__Value__"),
-					},
-					{
-						Key:   ptr.String("__Key__"),
-						Value: ptr.String("__Value__"),
-					},
-				},
-			},
-		},
-		MasterUserAuthenticationType: types.MasterUserAuthenticationType("password"),
-		EnableVPCNetworking:          ptr.Bool(true),
-		WithExpressConfiguration:     ptr.Bool(true),
-		EnableInternetAccessGateway:  ptr.Bool(true),
-		AssociatedRoles: []types.DBClusterAssociatedRole{
-			{
-				RoleArn:     ptr.String("__RoleArn__"),
-				FeatureName: ptr.String("__FeatureName__"),
-			},
-			{
-				RoleArn:     ptr.String("__RoleArn__"),
-				FeatureName: ptr.String("__FeatureName__"),
-			},
-		},
-		SourceRegion:      ptr.String("__SourceRegion__"),
-		destinationRegion: ptr.String("__destinationRegion__"),
+		TtlSeconds: ptr.Int64(1),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -30600,6 +34145,7 @@ func TestCheckResponseSnapshot_Error_StorageTypeNotAvailableFault(t *testing.T) 
 		EnableInternetAccessGateway:        ptr.Bool(true),
 		EnableVPCNetworking:                ptr.Bool(true),
 		DBSubnetGroupName:                  ptr.String("__DBSubnetGroupName__"),
+		DBClusterGroupUpgradeWave:          ptr.Int32(1),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

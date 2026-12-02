@@ -161,6 +161,14 @@ type RestoreDBClusterToPointInTimeInput struct {
 	// Valid for: Aurora DB clusters and Multi-AZ DB clusters
 	DBSubnetGroupName *string
 
+	// A list of the data groups to restore, with optional encryption settings for
+	// each one.
+	//
+	// If you don't specify this parameter, Amazon RDS restores all of the data
+	// groups. If you specify it, Amazon RDS restores only the data groups in the list.
+	// Restored data groups get new identifiers.
+	DataGroupRestoreConfigurations []types.DataGroupRestoreConfiguration
+
 	// Specifies whether to enable deletion protection for the DB cluster. The
 	// database can't be deleted when deletion protection is enabled. By default,
 	// deletion protection isn't enabled.
@@ -613,6 +621,9 @@ func (v *RestoreDBClusterToPointInTimeInput) SerializeMembers(s smithy.ShapeSeri
 	}
 	if v.DBSubnetGroupName != nil {
 		s.WriteString(schemas.RestoreDBClusterToPointInTimeMessage_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DataGroupRestoreConfigurations != nil {
+		serializeDataGroupRestoreConfigurationList(s, schemas.RestoreDBClusterToPointInTimeMessage_DataGroupRestoreConfigurations, v.DataGroupRestoreConfigurations)
 	}
 	if v.DeletionProtection != nil {
 		s.WriteBool(schemas.RestoreDBClusterToPointInTimeMessage_DeletionProtection, *v.DeletionProtection)

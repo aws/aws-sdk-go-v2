@@ -8,6 +8,11 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
+var AddDBClusterToDBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "AddDBClusterToDBClusterGroup",
+}, smithy.ShapeTypeOperation, 0)
+
 var AddRoleToDBCluster = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "AddRoleToDBCluster",
@@ -83,9 +88,19 @@ var CreateBlueGreenDeployment = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateBlueGreenDeployment",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateBranch = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateBranch",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateCustomDBEngineVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "CreateCustomDBEngineVersion",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateDataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDataGroup",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateDBCapacityReservation = smithy.NewSchema(smithy.ShapeID{
@@ -101,6 +116,16 @@ var CreateDBCluster = smithy.NewSchema(smithy.ShapeID{
 var CreateDBClusterEndpoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "CreateDBClusterEndpoint",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateDBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroup",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateDBClusterGroupSnapshot = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroupSnapshot",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateDBClusterParameterGroup = smithy.NewSchema(smithy.ShapeID{
@@ -188,9 +213,19 @@ var DeleteBlueGreenDeployment = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteBlueGreenDeployment",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteBranch = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteBranch",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteCustomDBEngineVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DeleteCustomDBEngineVersion",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteDataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDataGroup",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteDBCluster = smithy.NewSchema(smithy.ShapeID{
@@ -206,6 +241,21 @@ var DeleteDBClusterAutomatedBackup = smithy.NewSchema(smithy.ShapeID{
 var DeleteDBClusterEndpoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DeleteDBClusterEndpoint",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteDBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroup",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteDBClusterGroupAutomatedBackup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupAutomatedBackup",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteDBClusterGroupSnapshot = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupSnapshot",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteDBClusterParameterGroup = smithy.NewSchema(smithy.ShapeID{
@@ -303,9 +353,24 @@ var DescribeBlueGreenDeployments = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescribeBlueGreenDeployments",
 }, smithy.ShapeTypeOperation, 0)
 
+var DescribeBranches = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeBranches",
+}, smithy.ShapeTypeOperation, 0)
+
 var DescribeCertificates = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DescribeCertificates",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDataGroupRestoreWindows = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroupRestoreWindows",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDataGroups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroups",
 }, smithy.ShapeTypeOperation, 0)
 
 var DescribeDBCapacityReservations = smithy.NewSchema(smithy.ShapeID{
@@ -328,6 +393,26 @@ var DescribeDBClusterEndpoints = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescribeDBClusterEndpoints",
 }, smithy.ShapeTypeOperation, 0)
 
+var DescribeDBClusterGroupAutomatedBackupMembers = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackupMembers",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDBClusterGroupAutomatedBackups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackups",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDBClusterGroups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroups",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDBClusterGroupSnapshots = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupSnapshots",
+}, smithy.ShapeTypeOperation, 0)
+
 var DescribeDBClusterParameterGroups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DescribeDBClusterParameterGroups",
@@ -346,6 +431,11 @@ var DescribeDBClusters = smithy.NewSchema(smithy.ShapeID{
 var DescribeDBClusterSnapshotAttributes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DescribeDBClusterSnapshotAttributes",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeDBClusterSnapshotDataGroups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterSnapshotDataGroups",
 }, smithy.ShapeTypeOperation, 0)
 
 var DescribeDBClusterSnapshots = smithy.NewSchema(smithy.ShapeID{
@@ -583,6 +673,11 @@ var ModifyCustomDBEngineVersion = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ModifyCustomDBEngineVersion",
 }, smithy.ShapeTypeOperation, 0)
 
+var ModifyDataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDataGroup",
+}, smithy.ShapeTypeOperation, 0)
+
 var ModifyDBCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ModifyDBCapacityReservation",
@@ -596,6 +691,11 @@ var ModifyDBCluster = smithy.NewSchema(smithy.ShapeID{
 var ModifyDBClusterEndpoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ModifyDBClusterEndpoint",
+}, smithy.ShapeTypeOperation, 0)
+
+var ModifyDBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDBClusterGroup",
 }, smithy.ShapeTypeOperation, 0)
 
 var ModifyDBClusterParameterGroup = smithy.NewSchema(smithy.ShapeID{
@@ -683,6 +783,11 @@ var ModifyTenantDatabase = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ModifyTenantDatabase",
 }, smithy.ShapeTypeOperation, 0)
 
+var MoveDataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MoveDataGroup",
+}, smithy.ShapeTypeOperation, 0)
+
 var PromoteReadReplica = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "PromoteReadReplica",
@@ -716,6 +821,11 @@ var RebootDBShardGroup = smithy.NewSchema(smithy.ShapeID{
 var RegisterDBProxyTargets = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RegisterDBProxyTargets",
+}, smithy.ShapeTypeOperation, 0)
+
+var RemoveDBClusterFromDBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RemoveDBClusterFromDBClusterGroup",
 }, smithy.ShapeTypeOperation, 0)
 
 var RemoveFromGlobalCluster = smithy.NewSchema(smithy.ShapeID{
@@ -763,6 +873,16 @@ var RestoreDBClusterFromSnapshot = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RestoreDBClusterFromSnapshot",
 }, smithy.ShapeTypeOperation, 0)
 
+var RestoreDBClusterGroupFromSnapshot = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupFromSnapshot",
+}, smithy.ShapeTypeOperation, 0)
+
+var RestoreDBClusterGroupToPointInTime = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupToPointInTime",
+}, smithy.ShapeTypeOperation, 0)
+
 var RestoreDBClusterToPointInTime = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RestoreDBClusterToPointInTime",
@@ -781,6 +901,11 @@ var RestoreDBInstanceFromS3 = smithy.NewSchema(smithy.ShapeID{
 var RestoreDBInstanceToPointInTime = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RestoreDBInstanceToPointInTime",
+}, smithy.ShapeTypeOperation, 0)
+
+var ResyncIntegration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ResyncIntegration",
 }, smithy.ShapeTypeOperation, 0)
 
 var RevokeDBSecurityGroupIngress = smithy.NewSchema(smithy.ShapeID{
@@ -1128,6 +1253,11 @@ var BackupPolicyNotFoundFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 404})
 var BackupPolicyNotFoundFault_message *smithy.Schema
 
+var _BackupWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BackupWindow",
+}, smithy.ShapeTypeString, 0)
+
 var BlueGreenDeployment = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "BlueGreenDeployment",
@@ -1231,6 +1361,119 @@ var _BooleanOptional = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "BooleanOptional",
 }, smithy.ShapeTypeBoolean, 0)
+
+var Branch = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "Branch",
+}, smithy.ShapeTypeStructure, 21)
+var Branch_BranchArn *smithy.Schema
+
+var Branch_BranchCreateTime *smithy.Schema
+
+var Branch_BranchExpiryTime *smithy.Schema
+
+var Branch_BranchName *smithy.Schema
+
+var Branch_BranchResourceId *smithy.Schema
+
+var Branch_DBClusterParameterGroup *smithy.Schema
+
+var Branch_DBSubnetGroup *smithy.Schema
+
+var Branch_Endpoint *smithy.Schema
+
+var Branch_Engine *smithy.Schema
+
+var Branch_EngineVersion *smithy.Schema
+
+var Branch_HttpEndpointEnabled *smithy.Schema
+
+var Branch_IAMDatabaseAuthenticationEnabled *smithy.Schema
+
+var Branch_InternetAccessGatewayEnabled *smithy.Schema
+
+var Branch_Port *smithy.Schema
+
+var Branch_RootArn *smithy.Schema
+
+var Branch_ScalingConfiguration *smithy.Schema
+
+var Branch_SourceArn *smithy.Schema
+
+var Branch_Status *smithy.Schema
+
+var Branch_TagList *smithy.Schema
+
+var Branch_TtlSeconds *smithy.Schema
+
+var Branch_VpcSecurityGroups *smithy.Schema
+
+var BranchAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchAlreadyExistsFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "BranchAlreadyExists",
+		StatusCode: 400})
+var BranchAlreadyExistsFault_message *smithy.Schema
+
+var _BranchList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchList",
+}, smithy.ShapeTypeList, 1)
+var _BranchList_member *smithy.Schema
+
+var _BranchName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchName",
+}, smithy.ShapeTypeString, 0)
+
+var BranchNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "BranchNotFound",
+		StatusCode: 404})
+var BranchNotFoundFault_message *smithy.Schema
+
+var BranchQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "BranchQuotaExceeded",
+		StatusCode: 400})
+var BranchQuotaExceededFault_message *smithy.Schema
+
+var BranchScalingConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchScalingConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var BranchScalingConfiguration_MaxCapacity *smithy.Schema
+
+var BranchScalingConfiguration_SecondsUntilAutoPause *smithy.Schema
+
+var _BranchSourceIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchSourceIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var BranchStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "BranchStatus",
+}, smithy.ShapeTypeEnum, 6)
+var BranchStatus_CREATING *smithy.Schema
+
+var BranchStatus_AVAILABLE *smithy.Schema
+
+var BranchStatus_DELETING *smithy.Schema
+
+var BranchStatus_FAILED *smithy.Schema
+
+var BranchStatus_INSUFFICIENT_CAPACITY *smithy.Schema
+
+var BranchStatus_INCOMPATIBLE_NETWORK *smithy.Schema
 
 var _BucketName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -1492,6 +1735,201 @@ var _DataFilter = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DataFilter",
 }, smithy.ShapeTypeString, 0)
 
+var DataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroup",
+}, smithy.ShapeTypeStructure, 14)
+var DataGroup_DBClusterIdentifier *smithy.Schema
+
+var DataGroup_TargetDBClusterIdentifier *smithy.Schema
+
+var DataGroup_DataGroupName *smithy.Schema
+
+var DataGroup_DataGroupIdentifier *smithy.Schema
+
+var DataGroup_DataGroupArn *smithy.Schema
+
+var DataGroup_KmsKeyId *smithy.Schema
+
+var DataGroup_AdditionalEncryptionContext *smithy.Schema
+
+var DataGroup_Status *smithy.Schema
+
+var DataGroup_Endpoint *smithy.Schema
+
+var DataGroup_ReaderEndpoint *smithy.Schema
+
+var DataGroup_HostedZoneId *smithy.Schema
+
+var DataGroup_TagList *smithy.Schema
+
+var DataGroup_DataGroupCreateTime *smithy.Schema
+
+var DataGroup_StorageEncryptionType *smithy.Schema
+
+var _DataGroupArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupArn",
+}, smithy.ShapeTypeString, 0)
+
+var _DataGroupDomainIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupDomainIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var DataGroupEndpointAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupEndpointAlreadyExistsFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupEndpointAlreadyExistsFault",
+		StatusCode: 400})
+var DataGroupEndpointAlreadyExistsFault_message *smithy.Schema
+
+var _DataGroupEndpointName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupEndpointName",
+}, smithy.ShapeTypeString, 0)
+
+var DataGroupEndpointNameRequiredFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupEndpointNameRequiredFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupEndpointNameRequiredFault",
+		StatusCode: 400})
+var DataGroupEndpointNameRequiredFault_message *smithy.Schema
+
+var DataGroupEndpointQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupEndpointQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupEndpointQuotaExceededFault",
+		StatusCode: 400})
+var DataGroupEndpointQuotaExceededFault_message *smithy.Schema
+
+var _DataGroupIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _DataGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupList",
+}, smithy.ShapeTypeList, 1)
+var _DataGroupList_member *smithy.Schema
+
+var _DataGroupName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupName",
+}, smithy.ShapeTypeString, 0)
+
+var DataGroupNameInUseFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupNameInUseFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupNameInUseFault",
+		StatusCode: 400})
+var DataGroupNameInUseFault_message *smithy.Schema
+
+var DataGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupNotFoundFault",
+		StatusCode: 404})
+var DataGroupNotFoundFault_message *smithy.Schema
+
+var DataGroupQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupQuotaExceededFault",
+		StatusCode: 400})
+var DataGroupQuotaExceededFault_message *smithy.Schema
+
+var DataGroupRestoreConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupRestoreConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var DataGroupRestoreConfiguration_DataGroupIdentifier *smithy.Schema
+
+var DataGroupRestoreConfiguration_AdditionalEncryptionContext *smithy.Schema
+
+var DataGroupRestoreConfiguration_KmsKeyId *smithy.Schema
+
+var _DataGroupRestoreConfigurationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupRestoreConfigurationList",
+}, smithy.ShapeTypeList, 1)
+var _DataGroupRestoreConfigurationList_member *smithy.Schema
+
+var DataGroupRestoreWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupRestoreWindow",
+}, smithy.ShapeTypeStructure, 6)
+var DataGroupRestoreWindow_DataGroupIdentifier *smithy.Schema
+
+var DataGroupRestoreWindow_DBClusterAutomatedBackupsArn *smithy.Schema
+
+var DataGroupRestoreWindow_KmsKeyId *smithy.Schema
+
+var DataGroupRestoreWindow_StorageEncryptionType *smithy.Schema
+
+var DataGroupRestoreWindow_AdditionalEncryptionContext *smithy.Schema
+
+var DataGroupRestoreWindow_RestoreWindow *smithy.Schema
+
+var _DataGroupRestoreWindowList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupRestoreWindowList",
+}, smithy.ShapeTypeList, 1)
+var _DataGroupRestoreWindowList_member *smithy.Schema
+
+var DataGroupRestoreWindowNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupRestoreWindowNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DataGroupRestoreWindowNotFoundFault",
+		StatusCode: 404})
+var DataGroupRestoreWindowNotFoundFault_message *smithy.Schema
+
+var DataGroupStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataGroupStatus",
+}, smithy.ShapeTypeEnum, 11)
+var DataGroupStatus_CREATING *smithy.Schema
+
+var DataGroupStatus_CREATE_FAILED *smithy.Schema
+
+var DataGroupStatus_ACTIVE *smithy.Schema
+
+var DataGroupStatus_INACCESSIBLE_ENCRYPTION_CREDENTIALS *smithy.Schema
+
+var DataGroupStatus_PREPARING_FOR_MOVE *smithy.Schema
+
+var DataGroupStatus_CANCELLING_MOVE *smithy.Schema
+
+var DataGroupStatus_READY_TO_MOVE *smithy.Schema
+
+var DataGroupStatus_MOVE_IN_PROGRESS *smithy.Schema
+
+var DataGroupStatus_DELETING *smithy.Schema
+
+var DataGroupStatus_RESTORING *smithy.Schema
+
+var DataGroupStatus_MODIFYING *smithy.Schema
+
+var _DataRules = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DataRules",
+}, smithy.ShapeTypeString, 0)
+
 var _DBAndClusterArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBAndClusterArn",
@@ -1605,7 +2043,7 @@ var DBCapacityReservationUnsupportedFault_message *smithy.Schema
 var DBCluster = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBCluster",
-}, smithy.ShapeTypeStructure, 88)
+}, smithy.ShapeTypeStructure, 92)
 var DBCluster_AllocatedStorage *smithy.Schema
 
 var DBCluster_AvailabilityZones *smithy.Schema
@@ -1782,6 +2220,14 @@ var DBCluster_VPCNetworkingEnabled *smithy.Schema
 
 var DBCluster_InternetAccessGatewayEnabled *smithy.Schema
 
+var DBCluster_DBClusterGroupIdentifier *smithy.Schema
+
+var DBCluster_DBClusterGroupUpgradeWave *smithy.Schema
+
+var DBCluster_CustomDataGroupPresent *smithy.Schema
+
+var DBCluster_DataGroupDomainIdentifier *smithy.Schema
+
 var DBClusterAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterAlreadyExistsFault",
@@ -1808,7 +2254,7 @@ var _DBClusterAssociatedRoles_member *smithy.Schema
 var DBClusterAutomatedBackup = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterAutomatedBackup",
-}, smithy.ShapeTypeStructure, 28)
+}, smithy.ShapeTypeStructure, 29)
 var DBClusterAutomatedBackup_Engine *smithy.Schema
 
 var DBClusterAutomatedBackup_VpcId *smithy.Schema
@@ -1865,6 +2311,8 @@ var DBClusterAutomatedBackup_AwsBackupRecoveryPointArn *smithy.Schema
 
 var DBClusterAutomatedBackup_TagList *smithy.Schema
 
+var DBClusterAutomatedBackup_CustomDataGroupPresent *smithy.Schema
+
 var _DBClusterAutomatedBackupList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterAutomatedBackupList",
@@ -1888,6 +2336,11 @@ var DBClusterAutomatedBackupQuotaExceededFault = smithy.NewSchema(smithy.ShapeID
 	&smithytraits.AWSQueryError{ErrorCode: "DBClusterAutomatedBackupQuotaExceededFault",
 		StatusCode: 400})
 var DBClusterAutomatedBackupQuotaExceededFault_message *smithy.Schema
+
+var _DBClusterAutomatedBackupsArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterAutomatedBackupsArn",
+}, smithy.ShapeTypeString, 0)
 
 var DBClusterBacktrack = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -1977,6 +2430,365 @@ var DBClusterEndpointQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 403})
 var DBClusterEndpointQuotaExceededFault_message *smithy.Schema
 
+var DBClusterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroup",
+}, smithy.ShapeTypeStructure, 21)
+var DBClusterGroup_DBClusterGroupIdentifier *smithy.Schema
+
+var DBClusterGroup_DBClusterGroupResourceId *smithy.Schema
+
+var DBClusterGroup_DBClusterGroupArn *smithy.Schema
+
+var DBClusterGroup_Status *smithy.Schema
+
+var DBClusterGroup_Engine *smithy.Schema
+
+var DBClusterGroup_MinEngineVersion *smithy.Schema
+
+var DBClusterGroup_MaxEngineVersion *smithy.Schema
+
+var DBClusterGroup_PendingModifiedValues *smithy.Schema
+
+var DBClusterGroup_PreferredMaintenanceWindow *smithy.Schema
+
+var DBClusterGroup_CopyTagsToSnapshot *smithy.Schema
+
+var DBClusterGroup_PreferredBackupWindow *smithy.Schema
+
+var DBClusterGroup_BackupRetentionPeriod *smithy.Schema
+
+var DBClusterGroup_EarliestRestorableTime *smithy.Schema
+
+var DBClusterGroup_LatestRestorableTime *smithy.Schema
+
+var DBClusterGroup_DBClusterGroupCreateTime *smithy.Schema
+
+var DBClusterGroup_DeletionProtection *smithy.Schema
+
+var DBClusterGroup_RoutingEnabled *smithy.Schema
+
+var DBClusterGroup_RoutingEndpointConfigurationInfo *smithy.Schema
+
+var DBClusterGroup_TagList *smithy.Schema
+
+var DBClusterGroup_DBClusterGroupMembers *smithy.Schema
+
+var DBClusterGroup_AdminUsername *smithy.Schema
+
+var DBClusterGroupAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAlreadyExistsFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupAlreadyExists",
+		StatusCode: 400})
+var DBClusterGroupAlreadyExistsFault_message *smithy.Schema
+
+var _DBClusterGroupArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupArn",
+}, smithy.ShapeTypeString, 0)
+
+var DBClusterGroupAutomatedBackup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackup",
+}, smithy.ShapeTypeStructure, 12)
+var DBClusterGroupAutomatedBackup_Engine *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_DBClusterGroupAutomatedBackupArn *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_DBClusterGroupArn *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_DBClusterGroupIdentifier *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_DBClusterGroupResourceId *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_RestoreWindow *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_Region *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_Status *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_BackupRetentionPeriod *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_PreferredBackupWindow *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_DBClusterGroupCreateTime *smithy.Schema
+
+var DBClusterGroupAutomatedBackup_TagList *smithy.Schema
+
+var _DBClusterGroupAutomatedBackupArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupArn",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupAutomatedBackupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupAutomatedBackupList_member *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupMember",
+}, smithy.ShapeTypeStructure, 7)
+var DBClusterGroupAutomatedBackupMember_DBClusterIdentifier *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_DBClusterResourceId *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_KmsKeyId *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_StorageEncryptionType *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_EnableIAMDatabaseAuthentication *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_EngineVersion *smithy.Schema
+
+var DBClusterGroupAutomatedBackupMember_MembershipInterval *smithy.Schema
+
+var _DBClusterGroupAutomatedBackupMemberList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupMemberList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupAutomatedBackupMemberList_member *smithy.Schema
+
+var DBClusterGroupAutomatedBackupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupAutomatedBackupNotFound",
+		StatusCode: 404})
+var DBClusterGroupAutomatedBackupNotFoundFault_message *smithy.Schema
+
+var DBClusterGroupAutomatedBackupStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupAutomatedBackupStatus",
+}, smithy.ShapeTypeEnum, 4)
+var DBClusterGroupAutomatedBackupStatus_ACTIVE *smithy.Schema
+
+var DBClusterGroupAutomatedBackupStatus_RETAINED *smithy.Schema
+
+var DBClusterGroupAutomatedBackupStatus_DELETING *smithy.Schema
+
+var DBClusterGroupAutomatedBackupStatus_CREATING *smithy.Schema
+
+var DBClusterGroupEngine = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupEngine",
+}, smithy.ShapeTypeEnum, 2)
+var DBClusterGroupEngine_AURORA_POSTGRESQL *smithy.Schema
+
+var DBClusterGroupEngine_AURORA_MYSQL *smithy.Schema
+
+var _DBClusterGroupIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupList_member *smithy.Schema
+
+var _DBClusterGroupMarker = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMarker",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupMaxRecords = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMaxRecords",
+}, smithy.ShapeTypeInteger, 0)
+
+var DBClusterGroupMember = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMember",
+}, smithy.ShapeTypeStructure, 1)
+var DBClusterGroupMember_DBClusterArn *smithy.Schema
+
+var _DBClusterGroupMemberList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMemberList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupMemberList_member *smithy.Schema
+
+var DBClusterGroupMemberQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMemberQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupMemberQuotaExceeded",
+		StatusCode: 400})
+var DBClusterGroupMemberQuotaExceededFault_message *smithy.Schema
+
+var DBClusterGroupMemberSnapshot = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMemberSnapshot",
+}, smithy.ShapeTypeStructure, 5)
+var DBClusterGroupMemberSnapshot_DBClusterIdentifier *smithy.Schema
+
+var DBClusterGroupMemberSnapshot_DBClusterResourceId *smithy.Schema
+
+var DBClusterGroupMemberSnapshot_KmsKeyId *smithy.Schema
+
+var DBClusterGroupMemberSnapshot_EngineVersion *smithy.Schema
+
+var DBClusterGroupMemberSnapshot_StorageEncryptionType *smithy.Schema
+
+var _DBClusterGroupMemberSnapshotList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupMemberSnapshotList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupMemberSnapshotList_member *smithy.Schema
+
+var DBClusterGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupNotFound",
+		StatusCode: 404})
+var DBClusterGroupNotFoundFault_message *smithy.Schema
+
+var DBClusterGroupPendingModifiedValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupPendingModifiedValues",
+}, smithy.ShapeTypeStructure, 1)
+var DBClusterGroupPendingModifiedValues_EngineVersion *smithy.Schema
+
+var DBClusterGroupQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupQuotaExceeded",
+		StatusCode: 400})
+var DBClusterGroupQuotaExceededFault_message *smithy.Schema
+
+var _DBClusterGroupRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupRegion",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupResourceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupResourceId",
+}, smithy.ShapeTypeString, 0)
+
+var DBClusterGroupSnapshot = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshot",
+}, smithy.ShapeTypeStructure, 14)
+var DBClusterGroupSnapshot_DBClusterGroupSnapshotIdentifier *smithy.Schema
+
+var DBClusterGroupSnapshot_DBClusterGroupIdentifier *smithy.Schema
+
+var DBClusterGroupSnapshot_DBClusterGroupResourceId *smithy.Schema
+
+var DBClusterGroupSnapshot_DBClusterGroupSnapshotArn *smithy.Schema
+
+var DBClusterGroupSnapshot_SnapshotType *smithy.Schema
+
+var DBClusterGroupSnapshot_SnapshotCreateTime *smithy.Schema
+
+var DBClusterGroupSnapshot_Engine *smithy.Schema
+
+var DBClusterGroupSnapshot_Status *smithy.Schema
+
+var DBClusterGroupSnapshot_SnapshotDatabaseTime *smithy.Schema
+
+var DBClusterGroupSnapshot_DBClusterGroupMemberSnapshots *smithy.Schema
+
+var DBClusterGroupSnapshot_BackupRetentionPeriod *smithy.Schema
+
+var DBClusterGroupSnapshot_PreferredBackupWindow *smithy.Schema
+
+var DBClusterGroupSnapshot_AdminUsername *smithy.Schema
+
+var DBClusterGroupSnapshot_TagList *smithy.Schema
+
+var DBClusterGroupSnapshotAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotAlreadyExistsFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupSnapshotAlreadyExists",
+		StatusCode: 400})
+var DBClusterGroupSnapshotAlreadyExistsFault_message *smithy.Schema
+
+var _DBClusterGroupSnapshotArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotArn",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupSnapshotIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _DBClusterGroupSnapshotList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterGroupSnapshotList_member *smithy.Schema
+
+var DBClusterGroupSnapshotNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupSnapshotNotFound",
+		StatusCode: 404})
+var DBClusterGroupSnapshotNotFoundFault_message *smithy.Schema
+
+var DBClusterGroupSnapshotQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotQuotaExceededFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterGroupSnapshotQuotaExceeded",
+		StatusCode: 400})
+var DBClusterGroupSnapshotQuotaExceededFault_message *smithy.Schema
+
+var DBClusterGroupSnapshotStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotStatus",
+}, smithy.ShapeTypeEnum, 4)
+var DBClusterGroupSnapshotStatus_AVAILABLE *smithy.Schema
+
+var DBClusterGroupSnapshotStatus_CREATING *smithy.Schema
+
+var DBClusterGroupSnapshotStatus_DELETING *smithy.Schema
+
+var DBClusterGroupSnapshotStatus_FAILED *smithy.Schema
+
+var DBClusterGroupSnapshotType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupSnapshotType",
+}, smithy.ShapeTypeEnum, 3)
+var DBClusterGroupSnapshotType_MANUAL *smithy.Schema
+
+var DBClusterGroupSnapshotType_AUTOMATED *smithy.Schema
+
+var DBClusterGroupSnapshotType_AWS_BACKUP *smithy.Schema
+
+var DBClusterGroupStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterGroupStatus",
+}, smithy.ShapeTypeEnum, 5)
+var DBClusterGroupStatus_CREATING *smithy.Schema
+
+var DBClusterGroupStatus_AVAILABLE *smithy.Schema
+
+var DBClusterGroupStatus_DELETING *smithy.Schema
+
+var DBClusterGroupStatus_MODIFYING *smithy.Schema
+
+var DBClusterGroupStatus_INCOMPATIBLE_RESTORE *smithy.Schema
+
 var _DBClusterIdentifier = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterIdentifier",
@@ -2065,6 +2877,11 @@ var DBClusterQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 403})
 var DBClusterQuotaExceededFault_message *smithy.Schema
 
+var _DBClusterResourceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterResourceId",
+}, smithy.ShapeTypeString, 0)
+
 var DBClusterRole = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterRole",
@@ -2111,7 +2928,7 @@ var _DBClusterRoles_member *smithy.Schema
 var DBClusterSnapshot = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterSnapshot",
-}, smithy.ShapeTypeStructure, 29)
+}, smithy.ShapeTypeStructure, 30)
 var DBClusterSnapshot_AvailabilityZones *smithy.Schema
 
 var DBClusterSnapshot_DBClusterSnapshotIdentifier *smithy.Schema
@@ -2170,6 +2987,8 @@ var DBClusterSnapshot_DbClusterResourceId *smithy.Schema
 
 var DBClusterSnapshot_DBSystemId *smithy.Schema
 
+var DBClusterSnapshot_CustomDataGroupPresent *smithy.Schema
+
 var DBClusterSnapshotAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBClusterSnapshotAlreadyExistsFault",
@@ -2200,6 +3019,41 @@ var DBClusterSnapshotAttributesResult = smithy.NewSchema(smithy.ShapeID{
 var DBClusterSnapshotAttributesResult_DBClusterSnapshotIdentifier *smithy.Schema
 
 var DBClusterSnapshotAttributesResult_DBClusterSnapshotAttributes *smithy.Schema
+
+var DBClusterSnapshotDataGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterSnapshotDataGroup",
+}, smithy.ShapeTypeStructure, 8)
+var DBClusterSnapshotDataGroup_DBClusterSnapshotIdentifier *smithy.Schema
+
+var DBClusterSnapshotDataGroup_DBClusterIdentifier *smithy.Schema
+
+var DBClusterSnapshotDataGroup_DataGroupName *smithy.Schema
+
+var DBClusterSnapshotDataGroup_DataGroupIdentifier *smithy.Schema
+
+var DBClusterSnapshotDataGroup_DBClusterSnapshotCreateTime *smithy.Schema
+
+var DBClusterSnapshotDataGroup_KmsKeyId *smithy.Schema
+
+var DBClusterSnapshotDataGroup_AdditionalEncryptionContext *smithy.Schema
+
+var DBClusterSnapshotDataGroup_StorageEncryptionType *smithy.Schema
+
+var DBClusterSnapshotDataGroupNotFoundFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterSnapshotDataGroupNotFoundFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404},
+	&smithytraits.AWSQueryError{ErrorCode: "DBClusterSnapshotDataGroupNotFoundFault",
+		StatusCode: 404})
+var DBClusterSnapshotDataGroupNotFoundFault_message *smithy.Schema
+
+var _DBClusterSnapshotDataGroupsList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DBClusterSnapshotDataGroupsList",
+}, smithy.ShapeTypeList, 1)
+var _DBClusterSnapshotDataGroupsList_member *smithy.Schema
 
 var _DBClusterSnapshotList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -2237,7 +3091,7 @@ var _DBClusterStatusInfoList_member *smithy.Schema
 var DBEngineVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DBEngineVersion",
-}, smithy.ShapeTypeStructure, 37)
+}, smithy.ShapeTypeStructure, 39)
 var DBEngineVersion_Engine *smithy.Schema
 
 var DBEngineVersion_MajorEngineVersion *smithy.Schema
@@ -2310,7 +3164,11 @@ var DBEngineVersion_SupportsLocalWriteForwarding *smithy.Schema
 
 var DBEngineVersion_SupportsIntegrations *smithy.Schema
 
+var DBEngineVersion_SupportsDataGroups *smithy.Schema
+
 var DBEngineVersion_ServerlessV2FeaturesSupport *smithy.Schema
+
+var DBEngineVersion_SupportsDBClusterGroup *smithy.Schema
 
 var _DBEngineVersionList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -3714,6 +4572,11 @@ var _EngineModeList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _EngineModeList_member *smithy.Schema
 
+var _EngineVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "EngineVersion",
+}, smithy.ShapeTypeString, 0)
+
 var Event = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "Event",
@@ -4067,6 +4930,15 @@ var InsufficientAvailableIPsInSubnetFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 400})
 var InsufficientAvailableIPsInSubnetFault_message *smithy.Schema
 
+var InsufficientCapacityFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InsufficientCapacityFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InsufficientCapacity",
+		StatusCode: 400})
+var InsufficientCapacityFault_message *smithy.Schema
+
 var InsufficientDBClusterCapacityFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "InsufficientDBClusterCapacityFault",
@@ -4107,7 +4979,7 @@ var _IntegerOptional = smithy.NewSchema(smithy.ShapeID{
 var Integration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "Integration",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 16)
 var Integration_SourceArn *smithy.Schema
 
 var Integration_TargetArn *smithy.Schema
@@ -4124,13 +4996,21 @@ var Integration_Status *smithy.Schema
 
 var Integration_Tags *smithy.Schema
 
+var Integration_ErrorMessage *smithy.Schema
+
+var Integration_IntegrationCreateTime *smithy.Schema
+
 var Integration_DataFilter *smithy.Schema
 
 var Integration_Description *smithy.Schema
 
+var Integration_DataRules *smithy.Schema
+
 var Integration_CreateTime *smithy.Schema
 
 var Integration_Errors *smithy.Schema
+
+var Integration_Statistics *smithy.Schema
 
 var IntegrationAlreadyExistsFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -4208,6 +5088,18 @@ var IntegrationQuotaExceededFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 400})
 var IntegrationQuotaExceededFault_message *smithy.Schema
 
+var IntegrationStatistics = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "IntegrationStatistics",
+}, smithy.ShapeTypeStructure, 4)
+var IntegrationStatistics_ReplicationLagMilliseconds *smithy.Schema
+
+var IntegrationStatistics_TablesReplicating *smithy.Schema
+
+var IntegrationStatistics_TablesErrored *smithy.Schema
+
+var IntegrationStatistics_TablesDropped *smithy.Schema
+
 var IntegrationStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "IntegrationStatus",
@@ -4235,6 +5127,24 @@ var InvalidBlueGreenDeploymentStateFault = smithy.NewSchema(smithy.ShapeID{
 		StatusCode: 400})
 var InvalidBlueGreenDeploymentStateFault_message *smithy.Schema
 
+var InvalidBranchSourceFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidBranchSourceFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidBranchSource",
+		StatusCode: 400})
+var InvalidBranchSourceFault_message *smithy.Schema
+
+var InvalidBranchStateFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidBranchStateFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidBranchState",
+		StatusCode: 400})
+var InvalidBranchStateFault_message *smithy.Schema
+
 var InvalidCustomDBEngineVersionStateFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "InvalidCustomDBEngineVersionStateFault",
@@ -4243,6 +5153,15 @@ var InvalidCustomDBEngineVersionStateFault = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.AWSQueryError{ErrorCode: "InvalidCustomDBEngineVersionStateFault",
 		StatusCode: 400})
 var InvalidCustomDBEngineVersionStateFault_message *smithy.Schema
+
+var InvalidDataGroupStateFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidDataGroupStateFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidDataGroupStateFault",
+		StatusCode: 400})
+var InvalidDataGroupStateFault_message *smithy.Schema
 
 var InvalidDBCapacityReservationStateFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -4279,6 +5198,33 @@ var InvalidDBClusterEndpointStateFault = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.AWSQueryError{ErrorCode: "InvalidDBClusterEndpointStateFault",
 		StatusCode: 400})
 var InvalidDBClusterEndpointStateFault_message *smithy.Schema
+
+var InvalidDBClusterGroupAutomatedBackupStateFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidDBClusterGroupAutomatedBackupStateFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidDBClusterGroupAutomatedBackupState",
+		StatusCode: 400})
+var InvalidDBClusterGroupAutomatedBackupStateFault_message *smithy.Schema
+
+var InvalidDBClusterGroupSnapshotStateFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidDBClusterGroupSnapshotStateFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidDBClusterGroupSnapshotState",
+		StatusCode: 400})
+var InvalidDBClusterGroupSnapshotStateFault_message *smithy.Schema
+
+var InvalidDBClusterGroupStateFault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "InvalidDBClusterGroupStateFault",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "InvalidDBClusterGroupState",
+		StatusCode: 400})
+var InvalidDBClusterGroupStateFault_message *smithy.Schema
 
 var InvalidDBClusterSnapshotStateFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -4531,6 +5477,11 @@ var _KeyList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _KeyList_member *smithy.Schema
 
+var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "KmsKeyArn",
+}, smithy.ShapeTypeString, 0)
+
 var _KmsKeyIdOrArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "KmsKeyIdOrArn",
@@ -4611,6 +5562,11 @@ var _LongOptional = smithy.NewSchema(smithy.ShapeID{
 	Name:      "LongOptional",
 }, smithy.ShapeTypeLong, 0)
 
+var _MaintenanceWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MaintenanceWindow",
+}, smithy.ShapeTypeString, 0)
+
 var _MajorEngineVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "MajorEngineVersion",
@@ -4652,6 +5608,48 @@ var _MaxRecords = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "MaxRecords",
 }, smithy.ShapeTypeInteger, 0)
+
+var MemberClusterOverride = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MemberClusterOverride",
+}, smithy.ShapeTypeStructure, 3)
+var MemberClusterOverride_SourceDBClusterResourceId *smithy.Schema
+
+var MemberClusterOverride_DBClusterIdentifier *smithy.Schema
+
+var MemberClusterOverride_ProvisioningConfiguration *smithy.Schema
+
+var _MemberClusterOverrideList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MemberClusterOverrideList",
+}, smithy.ShapeTypeList, 1)
+var _MemberClusterOverrideList_member *smithy.Schema
+
+var MemberClusterProvisioningConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MemberClusterProvisioningConfiguration",
+}, smithy.ShapeTypeStructure, 7)
+var MemberClusterProvisioningConfiguration_CopyTagsToSnapshot *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_DBSubnetGroupName *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_DeletionProtection *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_EngineLifecycleSupport *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_KmsKeyId *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_Tags *smithy.Schema
+
+var MemberClusterProvisioningConfiguration_TagSpecifications *smithy.Schema
+
+var MembershipInterval = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MembershipInterval",
+}, smithy.ShapeTypeStructure, 2)
+var MembershipInterval_Start *smithy.Schema
+
+var MembershipInterval_End *smithy.Schema
 
 var Metric = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -4728,6 +5726,16 @@ var _ModifyAdditionalStorageVolumesList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ModifyAdditionalStorageVolumesList",
 }, smithy.ShapeTypeList, 1)
 var _ModifyAdditionalStorageVolumesList_member *smithy.Schema
+
+var MoveDataGroupOperation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MoveDataGroupOperation",
+}, smithy.ShapeTypeEnum, 3)
+var MoveDataGroupOperation_PREPARE_MOVE *smithy.Schema
+
+var MoveDataGroupOperation_EXECUTE_MOVE *smithy.Schema
+
+var MoveDataGroupOperation_CANCEL_MOVE *smithy.Schema
 
 var NetworkTypeNotSupported = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -5009,7 +6017,7 @@ var OptionVersion_IsDefault *smithy.Schema
 var OrderableDBInstanceOption = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "OrderableDBInstanceOption",
-}, smithy.ShapeTypeStructure, 39)
+}, smithy.ShapeTypeStructure, 40)
 var OrderableDBInstanceOption_Engine *smithy.Schema
 
 var OrderableDBInstanceOption_EngineVersion *smithy.Schema
@@ -5087,6 +6095,8 @@ var OrderableDBInstanceOption_SupportsAdditionalStorageVolumes *smithy.Schema
 var OrderableDBInstanceOption_SupportsHttpEndpoint *smithy.Schema
 
 var OrderableDBInstanceOption_AvailableAdditionalStorageVolumesOptions *smithy.Schema
+
+var OrderableDBInstanceOption_SupportsDBClusterGroup *smithy.Schema
 
 var _OrderableDBInstanceOptionsList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -5567,6 +6577,64 @@ var RestoreWindow_EarliestTime *smithy.Schema
 
 var RestoreWindow_LatestTime *smithy.Schema
 
+var RoutingEndpointConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RoutingEndpointConfiguration",
+}, smithy.ShapeTypeStructure, 4)
+var RoutingEndpointConfiguration_VpcSubnetIds *smithy.Schema
+
+var RoutingEndpointConfiguration_VpcSecurityGroupIds *smithy.Schema
+
+var RoutingEndpointConfiguration_NetworkType *smithy.Schema
+
+var RoutingEndpointConfiguration_Parameters *smithy.Schema
+
+var RoutingEndpointConfigurationInfo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RoutingEndpointConfigurationInfo",
+}, smithy.ShapeTypeStructure, 9)
+var RoutingEndpointConfigurationInfo_VpcSubnetIds *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_VpcSecurityGroupIds *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_NetworkType *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_Status *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_Endpoint *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_ReaderEndpoint *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_Port *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_VpcId *smithy.Schema
+
+var RoutingEndpointConfigurationInfo_Parameters *smithy.Schema
+
+var _RoutingEndpointConfigurationParameterMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RoutingEndpointConfigurationParameterMap",
+}, smithy.ShapeTypeMap, 2)
+var _RoutingEndpointConfigurationParameterMap_key *smithy.Schema
+
+var _RoutingEndpointConfigurationParameterMap_value *smithy.Schema
+
+var RoutingEndpointStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RoutingEndpointStatus",
+}, smithy.ShapeTypeEnum, 6)
+var RoutingEndpointStatus_AVAILABLE *smithy.Schema
+
+var RoutingEndpointStatus_MODIFYING *smithy.Schema
+
+var RoutingEndpointStatus_INCOMPATIBLE_NETWORK *smithy.Schema
+
+var RoutingEndpointStatus_INSUFFICIENT_RESOURCE_LIMITS *smithy.Schema
+
+var RoutingEndpointStatus_CREATING *smithy.Schema
+
+var RoutingEndpointStatus_DELETING *smithy.Schema
+
 var ScalarReferenceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ScalarReferenceDetails",
@@ -5764,7 +6832,7 @@ var _SourceRegionList_member *smithy.Schema
 var SourceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "SourceType",
-}, smithy.ShapeTypeEnum, 11)
+}, smithy.ShapeTypeEnum, 15)
 var SourceType_db_instance *smithy.Schema
 
 var SourceType_db_parameter_group *smithy.Schema
@@ -5786,6 +6854,14 @@ var SourceType_blue_green_deployment *smithy.Schema
 var SourceType_db_shard_group *smithy.Schema
 
 var SourceType_zero_etl *smithy.Schema
+
+var SourceType_db_cluster_group *smithy.Schema
+
+var SourceType_integration_s3tables *smithy.Schema
+
+var SourceType_db_cluster_group_snapshot *smithy.Schema
+
+var SourceType_data_group *smithy.Schema
 
 var StorageEncryptionType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -5860,6 +6936,11 @@ var SubnetAlreadyInUse = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.AWSQueryError{ErrorCode: "SubnetAlreadyInUse",
 		StatusCode: 400})
 var SubnetAlreadyInUse_message *smithy.Schema
+
+var _SubnetGroupName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "SubnetGroupName",
+}, smithy.ShapeTypeString, 0)
 
 var _SubnetIdentifierList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -5953,6 +7034,17 @@ var _SwitchoverTimeout = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "SwitchoverTimeout",
 }, smithy.ShapeTypeInteger, 0)
+
+var _TableIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "TableIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _TableIdentifierList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "TableIdentifierList",
+}, smithy.ShapeTypeList, 1)
+var _TableIdentifierList_member *smithy.Schema
 
 var Tag = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -6205,7 +7297,7 @@ var UpgradeRolloutOrder_LAST *smithy.Schema
 var UpgradeTarget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "UpgradeTarget",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 13)
 var UpgradeTarget_Engine *smithy.Schema
 
 var UpgradeTarget_EngineVersion *smithy.Schema
@@ -6229,6 +7321,8 @@ var UpgradeTarget_SupportsLimitlessDatabase *smithy.Schema
 var UpgradeTarget_SupportsLocalWriteForwarding *smithy.Schema
 
 var UpgradeTarget_SupportsIntegrations *smithy.Schema
+
+var UpgradeTarget_SupportsDataGroups *smithy.Schema
 
 var UserAuthConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -6380,6 +7474,16 @@ var WriteForwardingStatus_ENABLING *smithy.Schema
 var WriteForwardingStatus_DISABLING *smithy.Schema
 
 var WriteForwardingStatus_UNKNOWN *smithy.Schema
+
+var AddDBClusterToDBClusterGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "AddDBClusterToDBClusterGroupMessage",
+}, smithy.ShapeTypeStructure, 3)
+var AddDBClusterToDBClusterGroupMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var AddDBClusterToDBClusterGroupMessage_DBClusterIdentifier *smithy.Schema
+
+var AddDBClusterToDBClusterGroupMessage_DBClusterGroupUpgradeWave *smithy.Schema
 
 var AddRoleToDBClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -6643,6 +7747,28 @@ var CreateBlueGreenDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateBlueGreenDeploymentResponse_BlueGreenDeployment *smithy.Schema
 
+var CreateBranchMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateBranchMessage",
+}, smithy.ShapeTypeStructure, 6)
+var CreateBranchMessage_BranchName *smithy.Schema
+
+var CreateBranchMessage_ScalingConfiguration *smithy.Schema
+
+var CreateBranchMessage_SourceBranchName *smithy.Schema
+
+var CreateBranchMessage_SourceDBClusterIdentifier *smithy.Schema
+
+var CreateBranchMessage_Tags *smithy.Schema
+
+var CreateBranchMessage_TtlSeconds *smithy.Schema
+
+var CreateBranchResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateBranchResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateBranchResult_Branch *smithy.Schema
+
 var CreateCustomDBEngineVersionMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "CreateCustomDBEngineVersionMessage",
@@ -6670,6 +7796,30 @@ var CreateCustomDBEngineVersionMessage_Description *smithy.Schema
 var CreateCustomDBEngineVersionMessage_Manifest *smithy.Schema
 
 var CreateCustomDBEngineVersionMessage_Tags *smithy.Schema
+
+var CreateDataGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDataGroupMessage",
+}, smithy.ShapeTypeStructure, 7)
+var CreateDataGroupMessage_DBClusterIdentifier *smithy.Schema
+
+var CreateDataGroupMessage_DataGroupName *smithy.Schema
+
+var CreateDataGroupMessage_KmsKeyId *smithy.Schema
+
+var CreateDataGroupMessage_AdditionalEncryptionContext *smithy.Schema
+
+var CreateDataGroupMessage_EnableEndpoint *smithy.Schema
+
+var CreateDataGroupMessage_DataGroupEndpointName *smithy.Schema
+
+var CreateDataGroupMessage_Tags *smithy.Schema
+
+var CreateDataGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDataGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateDataGroupResult_DataGroup *smithy.Schema
 
 var CreateDBCapacityReservationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -6716,6 +7866,58 @@ var CreateDBClusterEndpointMessage_StaticMembers *smithy.Schema
 var CreateDBClusterEndpointMessage_ExcludedMembers *smithy.Schema
 
 var CreateDBClusterEndpointMessage_Tags *smithy.Schema
+
+var CreateDBClusterGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroupMessage",
+}, smithy.ShapeTypeStructure, 13)
+var CreateDBClusterGroupMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var CreateDBClusterGroupMessage_Engine *smithy.Schema
+
+var CreateDBClusterGroupMessage_PreferredMaintenanceWindow *smithy.Schema
+
+var CreateDBClusterGroupMessage_CopyTagsToSnapshot *smithy.Schema
+
+var CreateDBClusterGroupMessage_PreferredBackupWindow *smithy.Schema
+
+var CreateDBClusterGroupMessage_BackupRetentionPeriod *smithy.Schema
+
+var CreateDBClusterGroupMessage_DeletionProtection *smithy.Schema
+
+var CreateDBClusterGroupMessage_EnableRouting *smithy.Schema
+
+var CreateDBClusterGroupMessage_RoutingEndpointConfiguration *smithy.Schema
+
+var CreateDBClusterGroupMessage_Tags *smithy.Schema
+
+var CreateDBClusterGroupMessage_TagSpecifications *smithy.Schema
+
+var CreateDBClusterGroupMessage_AdminUsername *smithy.Schema
+
+var CreateDBClusterGroupMessage_AdminUserPassword *smithy.Schema
+
+var CreateDBClusterGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateDBClusterGroupResult_DBClusterGroup *smithy.Schema
+
+var CreateDBClusterGroupSnapshotMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroupSnapshotMessage",
+}, smithy.ShapeTypeStructure, 3)
+var CreateDBClusterGroupSnapshotMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var CreateDBClusterGroupSnapshotMessage_DBClusterGroupSnapshotIdentifier *smithy.Schema
+
+var CreateDBClusterGroupSnapshotMessage_Tags *smithy.Schema
+
+var CreateDBClusterGroupSnapshotResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "CreateDBClusterGroupSnapshotResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateDBClusterGroupSnapshotResult_DBClusterGroupSnapshot *smithy.Schema
 
 var CreateDBClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -7350,7 +8552,7 @@ var CreateGlobalClusterResult_GlobalCluster *smithy.Schema
 var CreateIntegrationMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "CreateIntegrationMessage",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var CreateIntegrationMessage_SourceArn *smithy.Schema
 
 var CreateIntegrationMessage_TargetArn *smithy.Schema
@@ -7366,6 +8568,8 @@ var CreateIntegrationMessage_Tags *smithy.Schema
 var CreateIntegrationMessage_DataFilter *smithy.Schema
 
 var CreateIntegrationMessage_Description *smithy.Schema
+
+var CreateIntegrationMessage_DataRules *smithy.Schema
 
 var CreateOptionGroupMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -7429,6 +8633,20 @@ var DeleteBlueGreenDeploymentResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DeleteBlueGreenDeploymentResponse_BlueGreenDeployment *smithy.Schema
 
+var DeleteBranchMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteBranchMessage",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteBranchMessage_BranchName *smithy.Schema
+
+var DeleteBranchMessage_DBClusterIdentifier *smithy.Schema
+
+var DeleteBranchResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteBranchResult",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteBranchResult_Branch *smithy.Schema
+
 var DeleteCustomDBEngineVersionMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DeleteCustomDBEngineVersionMessage",
@@ -7436,6 +8654,18 @@ var DeleteCustomDBEngineVersionMessage = smithy.NewSchema(smithy.ShapeID{
 var DeleteCustomDBEngineVersionMessage_Engine *smithy.Schema
 
 var DeleteCustomDBEngineVersionMessage_EngineVersion *smithy.Schema
+
+var DeleteDataGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDataGroupMessage",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDataGroupMessage_DataGroupIdentifier *smithy.Schema
+
+var DeleteDataGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDataGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDataGroupResult_DataGroup *smithy.Schema
 
 var DeleteDBClusterAutomatedBackupMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -7454,6 +8684,44 @@ var DeleteDBClusterEndpointMessage = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteDBClusterEndpointMessage",
 }, smithy.ShapeTypeStructure, 1)
 var DeleteDBClusterEndpointMessage_DBClusterEndpointIdentifier *smithy.Schema
+
+var DeleteDBClusterGroupAutomatedBackupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupAutomatedBackupMessage",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDBClusterGroupAutomatedBackupMessage_DBClusterGroupResourceId *smithy.Schema
+
+var DeleteDBClusterGroupAutomatedBackupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupAutomatedBackupResult",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDBClusterGroupAutomatedBackupResult_DBClusterGroupAutomatedBackup *smithy.Schema
+
+var DeleteDBClusterGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupMessage",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteDBClusterGroupMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var DeleteDBClusterGroupMessage_DeleteAutomatedBackups *smithy.Schema
+
+var DeleteDBClusterGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDBClusterGroupResult_DBClusterGroup *smithy.Schema
+
+var DeleteDBClusterGroupSnapshotMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupSnapshotMessage",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDBClusterGroupSnapshotMessage_DBClusterGroupSnapshotIdentifier *smithy.Schema
+
+var DeleteDBClusterGroupSnapshotResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DeleteDBClusterGroupSnapshotResult",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDBClusterGroupSnapshotResult_DBClusterGroupSnapshot *smithy.Schema
 
 var DeleteDBClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -7687,6 +8955,28 @@ var DescribeBlueGreenDeploymentsResponse_BlueGreenDeployments *smithy.Schema
 
 var DescribeBlueGreenDeploymentsResponse_Marker *smithy.Schema
 
+var DescribeBranchesMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeBranchesMessage",
+}, smithy.ShapeTypeStructure, 5)
+var DescribeBranchesMessage_BranchName *smithy.Schema
+
+var DescribeBranchesMessage_DBClusterIdentifier *smithy.Schema
+
+var DescribeBranchesMessage_Filters *smithy.Schema
+
+var DescribeBranchesMessage_Marker *smithy.Schema
+
+var DescribeBranchesMessage_MaxRecords *smithy.Schema
+
+var DescribeBranchesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeBranchesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeBranchesResponse_Branches *smithy.Schema
+
+var DescribeBranchesResponse_Marker *smithy.Schema
+
 var DescribeCertificatesMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DescribeCertificatesMessage",
@@ -7708,6 +8998,50 @@ var CertificateMessage_DefaultCertificateForNewLaunches *smithy.Schema
 var CertificateMessage_Certificates *smithy.Schema
 
 var CertificateMessage_Marker *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroupRestoreWindowsMessage",
+}, smithy.ShapeTypeStructure, 5)
+var DescribeDataGroupRestoreWindowsMessage_DataGroupIdentifier *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsMessage_DBClusterAutomatedBackupsArn *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsMessage_RestoreToTime *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsMessage_MaxRecords *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsMessage_Marker *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroupRestoreWindowsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDataGroupRestoreWindowsResponse_DataGroupRestoreWindows *smithy.Schema
+
+var DescribeDataGroupRestoreWindowsResponse_Marker *smithy.Schema
+
+var DescribeDataGroupsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroupsMessage",
+}, smithy.ShapeTypeStructure, 5)
+var DescribeDataGroupsMessage_DataGroupIdentifier *smithy.Schema
+
+var DescribeDataGroupsMessage_DBClusterIdentifier *smithy.Schema
+
+var DescribeDataGroupsMessage_Filters *smithy.Schema
+
+var DescribeDataGroupsMessage_MaxRecords *smithy.Schema
+
+var DescribeDataGroupsMessage_Marker *smithy.Schema
+
+var DescribeDataGroupsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDataGroupsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDataGroupsResponse_DataGroups *smithy.Schema
+
+var DescribeDataGroupsResponse_Marker *smithy.Schema
 
 var DescribeDBCapacityReservationsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -7795,6 +9129,96 @@ var DBClusterEndpointMessage_Marker *smithy.Schema
 
 var DBClusterEndpointMessage_DBClusterEndpoints *smithy.Schema
 
+var DescribeDBClusterGroupAutomatedBackupMembersMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackupMembersMessage",
+}, smithy.ShapeTypeStructure, 6)
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterGroupResourceId *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterResourceId *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_RestoreToTime *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_MaxRecords *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersMessage_Marker *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackupMembersResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDBClusterGroupAutomatedBackupMembersResponse_DBClusterGroupAutomatedBackupMembers *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupMembersResponse_Marker *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackupsMessage",
+}, smithy.ShapeTypeStructure, 5)
+var DescribeDBClusterGroupAutomatedBackupsMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsMessage_DBClusterGroupResourceId *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsMessage_Filters *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsMessage_MaxRecords *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsMessage_Marker *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupAutomatedBackupsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDBClusterGroupAutomatedBackupsResponse_DBClusterGroupAutomatedBackups *smithy.Schema
+
+var DescribeDBClusterGroupAutomatedBackupsResponse_Marker *smithy.Schema
+
+var DescribeDBClusterGroupsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupsMessage",
+}, smithy.ShapeTypeStructure, 4)
+var DescribeDBClusterGroupsMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var DescribeDBClusterGroupsMessage_Filters *smithy.Schema
+
+var DescribeDBClusterGroupsMessage_MaxRecords *smithy.Schema
+
+var DescribeDBClusterGroupsMessage_Marker *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupSnapshotsMessage",
+}, smithy.ShapeTypeStructure, 6)
+var DescribeDBClusterGroupSnapshotsMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage_DBClusterGroupSnapshotIdentifier *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage_SnapshotType *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage_MaxRecords *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage_Marker *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsMessage_Filters *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupSnapshotsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDBClusterGroupSnapshotsResponse_DBClusterGroupSnapshots *smithy.Schema
+
+var DescribeDBClusterGroupSnapshotsResponse_Marker *smithy.Schema
+
+var DescribeDBClusterGroupsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterGroupsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDBClusterGroupsResponse_DBClusterGroups *smithy.Schema
+
+var DescribeDBClusterGroupsResponse_Marker *smithy.Schema
+
 var DescribeDBClusterParameterGroupsMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "DescribeDBClusterParameterGroupsMessage",
@@ -7862,6 +9286,26 @@ var DescribeDBClusterSnapshotAttributesResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescribeDBClusterSnapshotAttributesResult",
 }, smithy.ShapeTypeStructure, 1)
 var DescribeDBClusterSnapshotAttributesResult_DBClusterSnapshotAttributesResult *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterSnapshotDataGroupsMessage",
+}, smithy.ShapeTypeStructure, 4)
+var DescribeDBClusterSnapshotDataGroupsMessage_DBClusterSnapshotIdentifier *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsMessage_DataGroupIdentifier *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsMessage_MaxRecords *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsMessage_Marker *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "DescribeDBClusterSnapshotDataGroupsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeDBClusterSnapshotDataGroupsResponse_DBClusterSnapshotDataGroups *smithy.Schema
+
+var DescribeDBClusterSnapshotDataGroupsResponse_Marker *smithy.Schema
 
 var DescribeDBClusterSnapshotsMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -8879,6 +10323,22 @@ var ModifyCustomDBEngineVersionMessage_Description *smithy.Schema
 
 var ModifyCustomDBEngineVersionMessage_Status *smithy.Schema
 
+var ModifyDataGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDataGroupMessage",
+}, smithy.ShapeTypeStructure, 3)
+var ModifyDataGroupMessage_DataGroupIdentifier *smithy.Schema
+
+var ModifyDataGroupMessage_EnableEndpoint *smithy.Schema
+
+var ModifyDataGroupMessage_DataGroupEndpointName *smithy.Schema
+
+var ModifyDataGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDataGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var ModifyDataGroupResult_DataGroup *smithy.Schema
+
 var ModifyDBCapacityReservationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ModifyDBCapacityReservationRequest",
@@ -8909,10 +10369,44 @@ var ModifyDBClusterEndpointMessage_StaticMembers *smithy.Schema
 
 var ModifyDBClusterEndpointMessage_ExcludedMembers *smithy.Schema
 
+var ModifyDBClusterGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDBClusterGroupMessage",
+}, smithy.ShapeTypeStructure, 12)
+var ModifyDBClusterGroupMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var ModifyDBClusterGroupMessage_PreferredMaintenanceWindow *smithy.Schema
+
+var ModifyDBClusterGroupMessage_PreferredBackupWindow *smithy.Schema
+
+var ModifyDBClusterGroupMessage_BackupRetentionPeriod *smithy.Schema
+
+var ModifyDBClusterGroupMessage_CopyTagsToSnapshot *smithy.Schema
+
+var ModifyDBClusterGroupMessage_DeletionProtection *smithy.Schema
+
+var ModifyDBClusterGroupMessage_EnableRouting *smithy.Schema
+
+var ModifyDBClusterGroupMessage_RoutingEndpointConfiguration *smithy.Schema
+
+var ModifyDBClusterGroupMessage_EngineVersion *smithy.Schema
+
+var ModifyDBClusterGroupMessage_ApplyImmediately *smithy.Schema
+
+var ModifyDBClusterGroupMessage_AdminUsername *smithy.Schema
+
+var ModifyDBClusterGroupMessage_AdminUserPassword *smithy.Schema
+
+var ModifyDBClusterGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ModifyDBClusterGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var ModifyDBClusterGroupResult_DBClusterGroup *smithy.Schema
+
 var ModifyDBClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ModifyDBClusterMessage",
-}, smithy.ShapeTypeStructure, 51)
+}, smithy.ShapeTypeStructure, 52)
 var ModifyDBClusterMessage_DBClusterIdentifier *smithy.Schema
 
 var ModifyDBClusterMessage_NewDBClusterIdentifier *smithy.Schema
@@ -9014,6 +10508,8 @@ var ModifyDBClusterMessage_EnableInternetAccessGateway *smithy.Schema
 var ModifyDBClusterMessage_EnableVPCNetworking *smithy.Schema
 
 var ModifyDBClusterMessage_DBSubnetGroupName *smithy.Schema
+
+var ModifyDBClusterMessage_DBClusterGroupUpgradeWave *smithy.Schema
 
 var ModifyDBClusterResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -9394,7 +10890,7 @@ var ModifyGlobalClusterResult_GlobalCluster *smithy.Schema
 var ModifyIntegrationMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "ModifyIntegrationMessage",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var ModifyIntegrationMessage_IntegrationIdentifier *smithy.Schema
 
 var ModifyIntegrationMessage_IntegrationName *smithy.Schema
@@ -9402,6 +10898,8 @@ var ModifyIntegrationMessage_IntegrationName *smithy.Schema
 var ModifyIntegrationMessage_DataFilter *smithy.Schema
 
 var ModifyIntegrationMessage_Description *smithy.Schema
+
+var ModifyIntegrationMessage_DataRules *smithy.Schema
 
 var ModifyOptionGroupMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -9444,6 +10942,22 @@ var ModifyTenantDatabaseResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ModifyTenantDatabaseResult",
 }, smithy.ShapeTypeStructure, 1)
 var ModifyTenantDatabaseResult_TenantDatabase *smithy.Schema
+
+var MoveDataGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MoveDataGroupMessage",
+}, smithy.ShapeTypeStructure, 3)
+var MoveDataGroupMessage_DataGroupIdentifier *smithy.Schema
+
+var MoveDataGroupMessage_MoveOperation *smithy.Schema
+
+var MoveDataGroupMessage_TargetDBClusterIdentifier *smithy.Schema
+
+var MoveDataGroupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "MoveDataGroupResult",
+}, smithy.ShapeTypeStructure, 1)
+var MoveDataGroupResult_DataGroup *smithy.Schema
 
 var PromoteReadReplicaDBClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -9542,6 +11056,14 @@ var RegisterDBProxyTargetsResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RegisterDBProxyTargetsResponse",
 }, smithy.ShapeTypeStructure, 1)
 var RegisterDBProxyTargetsResponse_DBProxyTargets *smithy.Schema
+
+var RemoveDBClusterFromDBClusterGroupMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RemoveDBClusterFromDBClusterGroupMessage",
+}, smithy.ShapeTypeStructure, 2)
+var RemoveDBClusterFromDBClusterGroupMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var RemoveDBClusterFromDBClusterGroupMessage_DBClusterIdentifier *smithy.Schema
 
 var RemoveFromGlobalClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -9710,7 +11232,7 @@ var RestoreDBClusterFromS3Result_DBCluster *smithy.Schema
 var RestoreDBClusterFromSnapshotMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RestoreDBClusterFromSnapshotMessage",
-}, smithy.ShapeTypeStructure, 41)
+}, smithy.ShapeTypeStructure, 42)
 var RestoreDBClusterFromSnapshotMessage_AvailabilityZones *smithy.Schema
 
 var RestoreDBClusterFromSnapshotMessage_DBClusterIdentifier *smithy.Schema
@@ -9793,16 +11315,104 @@ var RestoreDBClusterFromSnapshotMessage_EnableInternetAccessGateway *smithy.Sche
 
 var RestoreDBClusterFromSnapshotMessage_AssociatedRoles *smithy.Schema
 
+var RestoreDBClusterFromSnapshotMessage_DataGroupRestoreConfigurations *smithy.Schema
+
 var RestoreDBClusterFromSnapshotResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RestoreDBClusterFromSnapshotResult",
 }, smithy.ShapeTypeStructure, 1)
 var RestoreDBClusterFromSnapshotResult_DBCluster *smithy.Schema
 
+var RestoreDBClusterGroupFromSnapshotMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupFromSnapshotMessage",
+}, smithy.ShapeTypeStructure, 15)
+var RestoreDBClusterGroupFromSnapshotMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_MemberClusterProvisioningConfiguration *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_MemberClusterOverrides *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_PreferredMaintenanceWindow *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_CopyTagsToSnapshot *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_PreferredBackupWindow *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_BackupRetentionPeriod *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_DeletionProtection *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_EnableRouting *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_RoutingEndpointConfiguration *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_Tags *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_TagSpecifications *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_AdminUsername *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_AdminUserPassword *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotMessage_DBClusterGroupSnapshotIdentifier *smithy.Schema
+
+var RestoreDBClusterGroupFromSnapshotResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupFromSnapshotResult",
+}, smithy.ShapeTypeStructure, 1)
+var RestoreDBClusterGroupFromSnapshotResult_DBClusterGroup *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupToPointInTimeMessage",
+}, smithy.ShapeTypeStructure, 18)
+var RestoreDBClusterGroupToPointInTimeMessage_DBClusterGroupIdentifier *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_MemberClusterProvisioningConfiguration *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_MemberClusterOverrides *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_PreferredMaintenanceWindow *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_CopyTagsToSnapshot *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_PreferredBackupWindow *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_BackupRetentionPeriod *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_DeletionProtection *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_EnableRouting *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_RoutingEndpointConfiguration *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_Tags *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_TagSpecifications *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_AdminUsername *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_AdminUserPassword *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_SourceDBClusterGroupIdentifier *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_SourceDBClusterGroupResourceId *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_RestoreToTime *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeMessage_UseLatestRestorableTime *smithy.Schema
+
+var RestoreDBClusterGroupToPointInTimeResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "RestoreDBClusterGroupToPointInTimeResult",
+}, smithy.ShapeTypeStructure, 1)
+var RestoreDBClusterGroupToPointInTimeResult_DBClusterGroup *smithy.Schema
+
 var RestoreDBClusterToPointInTimeMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
 	Name:      "RestoreDBClusterToPointInTimeMessage",
-}, smithy.ShapeTypeStructure, 41)
+}, smithy.ShapeTypeStructure, 42)
 var RestoreDBClusterToPointInTimeMessage_DBClusterIdentifier *smithy.Schema
 
 var RestoreDBClusterToPointInTimeMessage_RestoreType *smithy.Schema
@@ -9884,6 +11494,8 @@ var RestoreDBClusterToPointInTimeMessage_EnableVPCNetworking *smithy.Schema
 var RestoreDBClusterToPointInTimeMessage_EnableInternetAccessGateway *smithy.Schema
 
 var RestoreDBClusterToPointInTimeMessage_AssociatedRoles *smithy.Schema
+
+var RestoreDBClusterToPointInTimeMessage_DataGroupRestoreConfigurations *smithy.Schema
 
 var RestoreDBClusterToPointInTimeResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -10234,6 +11846,16 @@ var RestoreDBInstanceToPointInTimeResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RestoreDBInstanceToPointInTimeResult",
 }, smithy.ShapeTypeStructure, 1)
 var RestoreDBInstanceToPointInTimeResult_DBInstance *smithy.Schema
+
+var ResyncIntegrationMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.rds",
+	Name:      "ResyncIntegrationMessage",
+}, smithy.ShapeTypeStructure, 3)
+var ResyncIntegrationMessage_IntegrationIdentifier *smithy.Schema
+
+var ResyncIntegrationMessage_Tables *smithy.Schema
+
+var ResyncIntegrationMessage_FullResync *smithy.Schema
 
 var RevokeDBSecurityGroupIngressMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.rds",
@@ -10632,6 +12254,78 @@ func init() {
 
 	BlueGreenDeploymentNotFoundFault_message = BlueGreenDeploymentNotFoundFault.AddMember("message", _ExceptionMessage)
 
+	BranchScalingConfiguration_MaxCapacity = BranchScalingConfiguration.AddMember("MaxCapacity", _DoubleOptional)
+
+	BranchScalingConfiguration_SecondsUntilAutoPause = BranchScalingConfiguration.AddMember("SecondsUntilAutoPause", _IntegerOptional)
+
+	BranchStatus_CREATING = BranchStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	BranchStatus_AVAILABLE = BranchStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	BranchStatus_DELETING = BranchStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	BranchStatus_FAILED = BranchStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	BranchStatus_INSUFFICIENT_CAPACITY = BranchStatus.AddMember("INSUFFICIENT_CAPACITY", smithyprelude.Unit)
+
+	BranchStatus_INCOMPATIBLE_NETWORK = BranchStatus.AddMember("INCOMPATIBLE_NETWORK", smithyprelude.Unit)
+
+	VpcSecurityGroupMembership_VpcSecurityGroupId = VpcSecurityGroupMembership.AddMember("VpcSecurityGroupId", _String)
+
+	VpcSecurityGroupMembership_Status = VpcSecurityGroupMembership.AddMember("Status", _String)
+
+	_VpcSecurityGroupMembershipList_member = _VpcSecurityGroupMembershipList.AddMember("member", VpcSecurityGroupMembership, &smithytraits.XMLName{Name: "VpcSecurityGroupMembership"})
+
+	Branch_BranchArn = Branch.AddMember("BranchArn", _String)
+
+	Branch_BranchCreateTime = Branch.AddMember("BranchCreateTime", _TStamp)
+
+	Branch_BranchExpiryTime = Branch.AddMember("BranchExpiryTime", _TStamp)
+
+	Branch_BranchName = Branch.AddMember("BranchName", _BranchName)
+
+	Branch_BranchResourceId = Branch.AddMember("BranchResourceId", _String)
+
+	Branch_DBClusterParameterGroup = Branch.AddMember("DBClusterParameterGroup", _String)
+
+	Branch_DBSubnetGroup = Branch.AddMember("DBSubnetGroup", _String)
+
+	Branch_Endpoint = Branch.AddMember("Endpoint", _String)
+
+	Branch_Engine = Branch.AddMember("Engine", _String)
+
+	Branch_EngineVersion = Branch.AddMember("EngineVersion", _String)
+
+	Branch_HttpEndpointEnabled = Branch.AddMember("HttpEndpointEnabled", _BooleanOptional)
+
+	Branch_IAMDatabaseAuthenticationEnabled = Branch.AddMember("IAMDatabaseAuthenticationEnabled", _BooleanOptional)
+
+	Branch_InternetAccessGatewayEnabled = Branch.AddMember("InternetAccessGatewayEnabled", _BooleanOptional)
+
+	Branch_Port = Branch.AddMember("Port", _IntegerOptional)
+
+	Branch_RootArn = Branch.AddMember("RootArn", _String)
+
+	Branch_ScalingConfiguration = Branch.AddMember("ScalingConfiguration", BranchScalingConfiguration)
+
+	Branch_SourceArn = Branch.AddMember("SourceArn", _String)
+
+	Branch_Status = Branch.AddMember("Status", BranchStatus)
+
+	Branch_TagList = Branch.AddMember("TagList", _TagList)
+
+	Branch_TtlSeconds = Branch.AddMember("TtlSeconds", _LongOptional)
+
+	Branch_VpcSecurityGroups = Branch.AddMember("VpcSecurityGroups", _VpcSecurityGroupMembershipList)
+
+	BranchAlreadyExistsFault_message = BranchAlreadyExistsFault.AddMember("message", _ExceptionMessage)
+
+	_BranchList_member = _BranchList.AddMember("member", Branch, &smithytraits.XMLName{Name: "Branch"})
+
+	BranchNotFoundFault_message = BranchNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	BranchQuotaExceededFault_message = BranchQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
 	_CACertificateIdentifiersList_member = _CACertificateIdentifiersList.AddMember("member", _String)
 
 	Certificate_CertificateIdentifier = Certificate.AddMember("CertificateIdentifier", _String)
@@ -10774,6 +12468,108 @@ func init() {
 
 	DatabaseInsightsMode_ADVANCED = DatabaseInsightsMode.AddMember("ADVANCED", smithyprelude.Unit)
 
+	_EncryptionContextMap_key = _EncryptionContextMap.AddMember("key", _String)
+
+	_EncryptionContextMap_value = _EncryptionContextMap.AddMember("value", _String)
+
+	DataGroupStatus_CREATING = DataGroupStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	DataGroupStatus_CREATE_FAILED = DataGroupStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
+
+	DataGroupStatus_ACTIVE = DataGroupStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	DataGroupStatus_INACCESSIBLE_ENCRYPTION_CREDENTIALS = DataGroupStatus.AddMember("INACCESSIBLE_ENCRYPTION_CREDENTIALS", smithyprelude.Unit)
+
+	DataGroupStatus_PREPARING_FOR_MOVE = DataGroupStatus.AddMember("PREPARING_FOR_MOVE", smithyprelude.Unit)
+
+	DataGroupStatus_CANCELLING_MOVE = DataGroupStatus.AddMember("CANCELLING_MOVE", smithyprelude.Unit)
+
+	DataGroupStatus_READY_TO_MOVE = DataGroupStatus.AddMember("READY_TO_MOVE", smithyprelude.Unit)
+
+	DataGroupStatus_MOVE_IN_PROGRESS = DataGroupStatus.AddMember("MOVE_IN_PROGRESS", smithyprelude.Unit)
+
+	DataGroupStatus_DELETING = DataGroupStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	DataGroupStatus_RESTORING = DataGroupStatus.AddMember("RESTORING", smithyprelude.Unit)
+
+	DataGroupStatus_MODIFYING = DataGroupStatus.AddMember("MODIFYING", smithyprelude.Unit)
+
+	StorageEncryptionType_UNENCRYPTED = StorageEncryptionType.AddMember("UNENCRYPTED", smithyprelude.Unit)
+
+	StorageEncryptionType_CMK = StorageEncryptionType.AddMember("CMK", smithyprelude.Unit)
+
+	StorageEncryptionType_SSE = StorageEncryptionType.AddMember("SSE", smithyprelude.Unit)
+
+	DataGroup_DBClusterIdentifier = DataGroup.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	DataGroup_TargetDBClusterIdentifier = DataGroup.AddMember("TargetDBClusterIdentifier", _DBClusterIdentifier)
+
+	DataGroup_DataGroupName = DataGroup.AddMember("DataGroupName", _DataGroupName)
+
+	DataGroup_DataGroupIdentifier = DataGroup.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DataGroup_DataGroupArn = DataGroup.AddMember("DataGroupArn", _DataGroupArn)
+
+	DataGroup_KmsKeyId = DataGroup.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	DataGroup_AdditionalEncryptionContext = DataGroup.AddMember("AdditionalEncryptionContext", _EncryptionContextMap)
+
+	DataGroup_Status = DataGroup.AddMember("Status", DataGroupStatus)
+
+	DataGroup_Endpoint = DataGroup.AddMember("Endpoint", _String)
+
+	DataGroup_ReaderEndpoint = DataGroup.AddMember("ReaderEndpoint", _String)
+
+	DataGroup_HostedZoneId = DataGroup.AddMember("HostedZoneId", _String)
+
+	DataGroup_TagList = DataGroup.AddMember("TagList", _TagList)
+
+	DataGroup_DataGroupCreateTime = DataGroup.AddMember("DataGroupCreateTime", _TStamp)
+
+	DataGroup_StorageEncryptionType = DataGroup.AddMember("StorageEncryptionType", StorageEncryptionType)
+
+	DataGroupEndpointAlreadyExistsFault_message = DataGroupEndpointAlreadyExistsFault.AddMember("message", _ExceptionMessage)
+
+	DataGroupEndpointNameRequiredFault_message = DataGroupEndpointNameRequiredFault.AddMember("message", _ExceptionMessage)
+
+	DataGroupEndpointQuotaExceededFault_message = DataGroupEndpointQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
+	_DataGroupList_member = _DataGroupList.AddMember("member", DataGroup, &smithytraits.XMLName{Name: "DataGroup"})
+
+	DataGroupNameInUseFault_message = DataGroupNameInUseFault.AddMember("message", _ExceptionMessage)
+
+	DataGroupNotFoundFault_message = DataGroupNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	DataGroupQuotaExceededFault_message = DataGroupQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
+	DataGroupRestoreConfiguration_DataGroupIdentifier = DataGroupRestoreConfiguration.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DataGroupRestoreConfiguration_AdditionalEncryptionContext = DataGroupRestoreConfiguration.AddMember("AdditionalEncryptionContext", _EncryptionContextMap)
+
+	DataGroupRestoreConfiguration_KmsKeyId = DataGroupRestoreConfiguration.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	_DataGroupRestoreConfigurationList_member = _DataGroupRestoreConfigurationList.AddMember("member", DataGroupRestoreConfiguration, &smithytraits.XMLName{Name: "DataGroupRestoreConfiguration"})
+
+	RestoreWindow_EarliestTime = RestoreWindow.AddMember("EarliestTime", _TStamp)
+
+	RestoreWindow_LatestTime = RestoreWindow.AddMember("LatestTime", _TStamp)
+
+	DataGroupRestoreWindow_DataGroupIdentifier = DataGroupRestoreWindow.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DataGroupRestoreWindow_DBClusterAutomatedBackupsArn = DataGroupRestoreWindow.AddMember("DBClusterAutomatedBackupsArn", _DBClusterAutomatedBackupsArn)
+
+	DataGroupRestoreWindow_KmsKeyId = DataGroupRestoreWindow.AddMember("KmsKeyId", _KmsKeyArn)
+
+	DataGroupRestoreWindow_StorageEncryptionType = DataGroupRestoreWindow.AddMember("StorageEncryptionType", StorageEncryptionType)
+
+	DataGroupRestoreWindow_AdditionalEncryptionContext = DataGroupRestoreWindow.AddMember("AdditionalEncryptionContext", _EncryptionContextMap)
+
+	DataGroupRestoreWindow_RestoreWindow = DataGroupRestoreWindow.AddMember("RestoreWindow", RestoreWindow)
+
+	_DataGroupRestoreWindowList_member = _DataGroupRestoreWindowList.AddMember("member", DataGroupRestoreWindow, &smithytraits.XMLName{Name: "DataGroupRestoreWindow"})
+
+	DataGroupRestoreWindowNotFoundFault_message = DataGroupRestoreWindowNotFoundFault.AddMember("message", _ExceptionMessage)
+
 	DBCapacityReservationCommitmentInfo_CommittedCapacityPerAvailabilityZone = DBCapacityReservationCommitmentInfo.AddMember("CommittedCapacityPerAvailabilityZone", _IntegerOptional)
 
 	DBCapacityReservationCommitmentInfo_CommitmentEndDate = DBCapacityReservationCommitmentInfo.AddMember("CommitmentEndDate", _TStamp)
@@ -10865,18 +12661,6 @@ func init() {
 	DBClusterMember_PromotionTier = DBClusterMember.AddMember("PromotionTier", _IntegerOptional)
 
 	_DBClusterMemberList_member = _DBClusterMemberList.AddMember("member", DBClusterMember, &smithytraits.XMLName{Name: "DBClusterMember"})
-
-	VpcSecurityGroupMembership_VpcSecurityGroupId = VpcSecurityGroupMembership.AddMember("VpcSecurityGroupId", _String)
-
-	VpcSecurityGroupMembership_Status = VpcSecurityGroupMembership.AddMember("Status", _String)
-
-	_VpcSecurityGroupMembershipList_member = _VpcSecurityGroupMembershipList.AddMember("member", VpcSecurityGroupMembership, &smithytraits.XMLName{Name: "VpcSecurityGroupMembership"})
-
-	StorageEncryptionType_UNENCRYPTED = StorageEncryptionType.AddMember("UNENCRYPTED", smithyprelude.Unit)
-
-	StorageEncryptionType_CMK = StorageEncryptionType.AddMember("CMK", smithyprelude.Unit)
-
-	StorageEncryptionType_SSE = StorageEncryptionType.AddMember("SSE", smithyprelude.Unit)
 
 	DBClusterRole_RoleArn = DBClusterRole.AddMember("RoleArn", _String)
 
@@ -11142,6 +12926,14 @@ func init() {
 
 	DBCluster_InternetAccessGatewayEnabled = DBCluster.AddMember("InternetAccessGatewayEnabled", _BooleanOptional)
 
+	DBCluster_DBClusterGroupIdentifier = DBCluster.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DBCluster_DBClusterGroupUpgradeWave = DBCluster.AddMember("DBClusterGroupUpgradeWave", _IntegerOptional)
+
+	DBCluster_CustomDataGroupPresent = DBCluster.AddMember("CustomDataGroupPresent", _BooleanOptional)
+
+	DBCluster_DataGroupDomainIdentifier = DBCluster.AddMember("DataGroupDomainIdentifier", _DataGroupDomainIdentifier)
+
 	DBClusterAlreadyExistsFault_message = DBClusterAlreadyExistsFault.AddMember("message", _ExceptionMessage)
 
 	DBClusterAssociatedRole_RoleArn = DBClusterAssociatedRole.AddMember("RoleArn", _IAMRoleArn)
@@ -11149,10 +12941,6 @@ func init() {
 	DBClusterAssociatedRole_FeatureName = DBClusterAssociatedRole.AddMember("FeatureName", _String)
 
 	_DBClusterAssociatedRoles_member = _DBClusterAssociatedRoles.AddMember("member", DBClusterAssociatedRole, &smithytraits.XMLName{Name: "DBClusterAssociatedRole"})
-
-	RestoreWindow_EarliestTime = RestoreWindow.AddMember("EarliestTime", _TStamp)
-
-	RestoreWindow_LatestTime = RestoreWindow.AddMember("LatestTime", _TStamp)
 
 	DBClusterAutomatedBackup_Engine = DBClusterAutomatedBackup.AddMember("Engine", _String)
 
@@ -11210,6 +12998,8 @@ func init() {
 
 	DBClusterAutomatedBackup_TagList = DBClusterAutomatedBackup.AddMember("TagList", _TagList)
 
+	DBClusterAutomatedBackup_CustomDataGroupPresent = DBClusterAutomatedBackup.AddMember("CustomDataGroupPresent", _BooleanOptional)
+
 	_DBClusterAutomatedBackupList_member = _DBClusterAutomatedBackupList.AddMember("member", DBClusterAutomatedBackup, &smithytraits.XMLName{Name: "DBClusterAutomatedBackup"})
 
 	DBClusterAutomatedBackupNotFoundFault_message = DBClusterAutomatedBackupNotFoundFault.AddMember("message", _ExceptionMessage)
@@ -11259,6 +13049,240 @@ func init() {
 	DBClusterEndpointNotFoundFault_message = DBClusterEndpointNotFoundFault.AddMember("message", _ExceptionMessage)
 
 	DBClusterEndpointQuotaExceededFault_message = DBClusterEndpointQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupStatus_CREATING = DBClusterGroupStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	DBClusterGroupStatus_AVAILABLE = DBClusterGroupStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	DBClusterGroupStatus_DELETING = DBClusterGroupStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	DBClusterGroupStatus_MODIFYING = DBClusterGroupStatus.AddMember("MODIFYING", smithyprelude.Unit)
+
+	DBClusterGroupStatus_INCOMPATIBLE_RESTORE = DBClusterGroupStatus.AddMember("INCOMPATIBLE_RESTORE", smithyprelude.Unit)
+
+	DBClusterGroupPendingModifiedValues_EngineVersion = DBClusterGroupPendingModifiedValues.AddMember("EngineVersion", _String)
+
+	_SubnetIdentifierList_member = _SubnetIdentifierList.AddMember("member", _String, &smithytraits.XMLName{Name: "SubnetIdentifier"})
+
+	_VpcSecurityGroupIdList_member = _VpcSecurityGroupIdList.AddMember("member", _String, &smithytraits.XMLName{Name: "VpcSecurityGroupId"})
+
+	EndpointNetworkType_IPV4 = EndpointNetworkType.AddMember("IPV4", smithyprelude.Unit)
+
+	EndpointNetworkType_IPV6 = EndpointNetworkType.AddMember("IPV6", smithyprelude.Unit)
+
+	EndpointNetworkType_DUAL = EndpointNetworkType.AddMember("DUAL", smithyprelude.Unit)
+
+	RoutingEndpointStatus_AVAILABLE = RoutingEndpointStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	RoutingEndpointStatus_MODIFYING = RoutingEndpointStatus.AddMember("MODIFYING", smithyprelude.Unit)
+
+	RoutingEndpointStatus_INCOMPATIBLE_NETWORK = RoutingEndpointStatus.AddMember("INCOMPATIBLE_NETWORK", smithyprelude.Unit)
+
+	RoutingEndpointStatus_INSUFFICIENT_RESOURCE_LIMITS = RoutingEndpointStatus.AddMember("INSUFFICIENT_RESOURCE_LIMITS", smithyprelude.Unit)
+
+	RoutingEndpointStatus_CREATING = RoutingEndpointStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	RoutingEndpointStatus_DELETING = RoutingEndpointStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	_RoutingEndpointConfigurationParameterMap_key = _RoutingEndpointConfigurationParameterMap.AddMember("key", _String)
+
+	_RoutingEndpointConfigurationParameterMap_value = _RoutingEndpointConfigurationParameterMap.AddMember("value", _String)
+
+	RoutingEndpointConfigurationInfo_VpcSubnetIds = RoutingEndpointConfigurationInfo.AddMember("VpcSubnetIds", _SubnetIdentifierList)
+
+	RoutingEndpointConfigurationInfo_VpcSecurityGroupIds = RoutingEndpointConfigurationInfo.AddMember("VpcSecurityGroupIds", _VpcSecurityGroupIdList)
+
+	RoutingEndpointConfigurationInfo_NetworkType = RoutingEndpointConfigurationInfo.AddMember("NetworkType", EndpointNetworkType)
+
+	RoutingEndpointConfigurationInfo_Status = RoutingEndpointConfigurationInfo.AddMember("Status", RoutingEndpointStatus)
+
+	RoutingEndpointConfigurationInfo_Endpoint = RoutingEndpointConfigurationInfo.AddMember("Endpoint", _String)
+
+	RoutingEndpointConfigurationInfo_ReaderEndpoint = RoutingEndpointConfigurationInfo.AddMember("ReaderEndpoint", _String)
+
+	RoutingEndpointConfigurationInfo_Port = RoutingEndpointConfigurationInfo.AddMember("Port", _IntegerOptional)
+
+	RoutingEndpointConfigurationInfo_VpcId = RoutingEndpointConfigurationInfo.AddMember("VpcId", _String)
+
+	RoutingEndpointConfigurationInfo_Parameters = RoutingEndpointConfigurationInfo.AddMember("Parameters", _RoutingEndpointConfigurationParameterMap)
+
+	DBClusterGroupMember_DBClusterArn = DBClusterGroupMember.AddMember("DBClusterArn", _String)
+
+	_DBClusterGroupMemberList_member = _DBClusterGroupMemberList.AddMember("member", DBClusterGroupMember, &smithytraits.XMLName{Name: "DBClusterGroupMember"})
+
+	DBClusterGroup_DBClusterGroupIdentifier = DBClusterGroup.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DBClusterGroup_DBClusterGroupResourceId = DBClusterGroup.AddMember("DBClusterGroupResourceId", _String)
+
+	DBClusterGroup_DBClusterGroupArn = DBClusterGroup.AddMember("DBClusterGroupArn", _String)
+
+	DBClusterGroup_Status = DBClusterGroup.AddMember("Status", DBClusterGroupStatus)
+
+	DBClusterGroup_Engine = DBClusterGroup.AddMember("Engine", _String)
+
+	DBClusterGroup_MinEngineVersion = DBClusterGroup.AddMember("MinEngineVersion", _String)
+
+	DBClusterGroup_MaxEngineVersion = DBClusterGroup.AddMember("MaxEngineVersion", _String)
+
+	DBClusterGroup_PendingModifiedValues = DBClusterGroup.AddMember("PendingModifiedValues", DBClusterGroupPendingModifiedValues)
+
+	DBClusterGroup_PreferredMaintenanceWindow = DBClusterGroup.AddMember("PreferredMaintenanceWindow", _String)
+
+	DBClusterGroup_CopyTagsToSnapshot = DBClusterGroup.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	DBClusterGroup_PreferredBackupWindow = DBClusterGroup.AddMember("PreferredBackupWindow", _String)
+
+	DBClusterGroup_BackupRetentionPeriod = DBClusterGroup.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	DBClusterGroup_EarliestRestorableTime = DBClusterGroup.AddMember("EarliestRestorableTime", _TStamp)
+
+	DBClusterGroup_LatestRestorableTime = DBClusterGroup.AddMember("LatestRestorableTime", _TStamp)
+
+	DBClusterGroup_DBClusterGroupCreateTime = DBClusterGroup.AddMember("DBClusterGroupCreateTime", _TStamp)
+
+	DBClusterGroup_DeletionProtection = DBClusterGroup.AddMember("DeletionProtection", _BooleanOptional)
+
+	DBClusterGroup_RoutingEnabled = DBClusterGroup.AddMember("RoutingEnabled", _BooleanOptional)
+
+	DBClusterGroup_RoutingEndpointConfigurationInfo = DBClusterGroup.AddMember("RoutingEndpointConfigurationInfo", RoutingEndpointConfigurationInfo)
+
+	DBClusterGroup_TagList = DBClusterGroup.AddMember("TagList", _TagList)
+
+	DBClusterGroup_DBClusterGroupMembers = DBClusterGroup.AddMember("DBClusterGroupMembers", _DBClusterGroupMemberList)
+
+	DBClusterGroup_AdminUsername = DBClusterGroup.AddMember("AdminUsername", _String)
+
+	DBClusterGroupAlreadyExistsFault_message = DBClusterGroupAlreadyExistsFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupEngine_AURORA_POSTGRESQL = DBClusterGroupEngine.AddMember("AURORA_POSTGRESQL", smithyprelude.Unit)
+
+	DBClusterGroupEngine_AURORA_MYSQL = DBClusterGroupEngine.AddMember("AURORA_MYSQL", smithyprelude.Unit)
+
+	DBClusterGroupAutomatedBackupStatus_ACTIVE = DBClusterGroupAutomatedBackupStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	DBClusterGroupAutomatedBackupStatus_RETAINED = DBClusterGroupAutomatedBackupStatus.AddMember("RETAINED", smithyprelude.Unit)
+
+	DBClusterGroupAutomatedBackupStatus_DELETING = DBClusterGroupAutomatedBackupStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	DBClusterGroupAutomatedBackupStatus_CREATING = DBClusterGroupAutomatedBackupStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	DBClusterGroupAutomatedBackup_Engine = DBClusterGroupAutomatedBackup.AddMember("Engine", DBClusterGroupEngine)
+
+	DBClusterGroupAutomatedBackup_DBClusterGroupAutomatedBackupArn = DBClusterGroupAutomatedBackup.AddMember("DBClusterGroupAutomatedBackupArn", _DBClusterGroupAutomatedBackupArn)
+
+	DBClusterGroupAutomatedBackup_DBClusterGroupArn = DBClusterGroupAutomatedBackup.AddMember("DBClusterGroupArn", _DBClusterGroupArn)
+
+	DBClusterGroupAutomatedBackup_DBClusterGroupIdentifier = DBClusterGroupAutomatedBackup.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DBClusterGroupAutomatedBackup_DBClusterGroupResourceId = DBClusterGroupAutomatedBackup.AddMember("DBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	DBClusterGroupAutomatedBackup_RestoreWindow = DBClusterGroupAutomatedBackup.AddMember("RestoreWindow", RestoreWindow)
+
+	DBClusterGroupAutomatedBackup_Region = DBClusterGroupAutomatedBackup.AddMember("Region", _DBClusterGroupRegion)
+
+	DBClusterGroupAutomatedBackup_Status = DBClusterGroupAutomatedBackup.AddMember("Status", DBClusterGroupAutomatedBackupStatus)
+
+	DBClusterGroupAutomatedBackup_BackupRetentionPeriod = DBClusterGroupAutomatedBackup.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	DBClusterGroupAutomatedBackup_PreferredBackupWindow = DBClusterGroupAutomatedBackup.AddMember("PreferredBackupWindow", _BackupWindow)
+
+	DBClusterGroupAutomatedBackup_DBClusterGroupCreateTime = DBClusterGroupAutomatedBackup.AddMember("DBClusterGroupCreateTime", _TStamp)
+
+	DBClusterGroupAutomatedBackup_TagList = DBClusterGroupAutomatedBackup.AddMember("TagList", _TagList)
+
+	_DBClusterGroupAutomatedBackupList_member = _DBClusterGroupAutomatedBackupList.AddMember("member", DBClusterGroupAutomatedBackup, &smithytraits.XMLName{Name: "DBClusterGroupAutomatedBackup"})
+
+	MembershipInterval_Start = MembershipInterval.AddMember("Start", _TStamp)
+
+	MembershipInterval_End = MembershipInterval.AddMember("End", _TStamp)
+
+	DBClusterGroupAutomatedBackupMember_DBClusterIdentifier = DBClusterGroupAutomatedBackupMember.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	DBClusterGroupAutomatedBackupMember_DBClusterResourceId = DBClusterGroupAutomatedBackupMember.AddMember("DBClusterResourceId", _DBClusterResourceId)
+
+	DBClusterGroupAutomatedBackupMember_KmsKeyId = DBClusterGroupAutomatedBackupMember.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	DBClusterGroupAutomatedBackupMember_StorageEncryptionType = DBClusterGroupAutomatedBackupMember.AddMember("StorageEncryptionType", StorageEncryptionType)
+
+	DBClusterGroupAutomatedBackupMember_EnableIAMDatabaseAuthentication = DBClusterGroupAutomatedBackupMember.AddMember("EnableIAMDatabaseAuthentication", _BooleanOptional)
+
+	DBClusterGroupAutomatedBackupMember_EngineVersion = DBClusterGroupAutomatedBackupMember.AddMember("EngineVersion", _EngineVersion)
+
+	DBClusterGroupAutomatedBackupMember_MembershipInterval = DBClusterGroupAutomatedBackupMember.AddMember("MembershipInterval", MembershipInterval)
+
+	_DBClusterGroupAutomatedBackupMemberList_member = _DBClusterGroupAutomatedBackupMemberList.AddMember("member", DBClusterGroupAutomatedBackupMember, &smithytraits.XMLName{Name: "DBClusterGroupAutomatedBackupMember"})
+
+	DBClusterGroupAutomatedBackupNotFoundFault_message = DBClusterGroupAutomatedBackupNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	_DBClusterGroupList_member = _DBClusterGroupList.AddMember("member", DBClusterGroup, &smithytraits.XMLName{Name: "DBClusterGroup"})
+
+	DBClusterGroupMemberQuotaExceededFault_message = DBClusterGroupMemberQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupMemberSnapshot_DBClusterIdentifier = DBClusterGroupMemberSnapshot.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	DBClusterGroupMemberSnapshot_DBClusterResourceId = DBClusterGroupMemberSnapshot.AddMember("DBClusterResourceId", _DBClusterResourceId)
+
+	DBClusterGroupMemberSnapshot_KmsKeyId = DBClusterGroupMemberSnapshot.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	DBClusterGroupMemberSnapshot_EngineVersion = DBClusterGroupMemberSnapshot.AddMember("EngineVersion", _EngineVersion)
+
+	DBClusterGroupMemberSnapshot_StorageEncryptionType = DBClusterGroupMemberSnapshot.AddMember("StorageEncryptionType", StorageEncryptionType)
+
+	_DBClusterGroupMemberSnapshotList_member = _DBClusterGroupMemberSnapshotList.AddMember("member", DBClusterGroupMemberSnapshot, &smithytraits.XMLName{Name: "DBClusterGroupMemberSnapshot"})
+
+	DBClusterGroupNotFoundFault_message = DBClusterGroupNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupQuotaExceededFault_message = DBClusterGroupQuotaExceededFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupSnapshotType_MANUAL = DBClusterGroupSnapshotType.AddMember("MANUAL", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotType_AUTOMATED = DBClusterGroupSnapshotType.AddMember("AUTOMATED", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotType_AWS_BACKUP = DBClusterGroupSnapshotType.AddMember("AWS_BACKUP", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotStatus_AVAILABLE = DBClusterGroupSnapshotStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotStatus_CREATING = DBClusterGroupSnapshotStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotStatus_DELETING = DBClusterGroupSnapshotStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	DBClusterGroupSnapshotStatus_FAILED = DBClusterGroupSnapshotStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	DBClusterGroupSnapshot_DBClusterGroupSnapshotIdentifier = DBClusterGroupSnapshot.AddMember("DBClusterGroupSnapshotIdentifier", _DBClusterGroupSnapshotIdentifier)
+
+	DBClusterGroupSnapshot_DBClusterGroupIdentifier = DBClusterGroupSnapshot.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DBClusterGroupSnapshot_DBClusterGroupResourceId = DBClusterGroupSnapshot.AddMember("DBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	DBClusterGroupSnapshot_DBClusterGroupSnapshotArn = DBClusterGroupSnapshot.AddMember("DBClusterGroupSnapshotArn", _DBClusterGroupSnapshotArn)
+
+	DBClusterGroupSnapshot_SnapshotType = DBClusterGroupSnapshot.AddMember("SnapshotType", DBClusterGroupSnapshotType)
+
+	DBClusterGroupSnapshot_SnapshotCreateTime = DBClusterGroupSnapshot.AddMember("SnapshotCreateTime", _TStamp)
+
+	DBClusterGroupSnapshot_Engine = DBClusterGroupSnapshot.AddMember("Engine", DBClusterGroupEngine)
+
+	DBClusterGroupSnapshot_Status = DBClusterGroupSnapshot.AddMember("Status", DBClusterGroupSnapshotStatus)
+
+	DBClusterGroupSnapshot_SnapshotDatabaseTime = DBClusterGroupSnapshot.AddMember("SnapshotDatabaseTime", _TStamp)
+
+	DBClusterGroupSnapshot_DBClusterGroupMemberSnapshots = DBClusterGroupSnapshot.AddMember("DBClusterGroupMemberSnapshots", _DBClusterGroupMemberSnapshotList)
+
+	DBClusterGroupSnapshot_BackupRetentionPeriod = DBClusterGroupSnapshot.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	DBClusterGroupSnapshot_PreferredBackupWindow = DBClusterGroupSnapshot.AddMember("PreferredBackupWindow", _BackupWindow)
+
+	DBClusterGroupSnapshot_AdminUsername = DBClusterGroupSnapshot.AddMember("AdminUsername", _String)
+
+	DBClusterGroupSnapshot_TagList = DBClusterGroupSnapshot.AddMember("TagList", _TagList)
+
+	DBClusterGroupSnapshotAlreadyExistsFault_message = DBClusterGroupSnapshotAlreadyExistsFault.AddMember("message", _ExceptionMessage)
+
+	_DBClusterGroupSnapshotList_member = _DBClusterGroupSnapshotList.AddMember("member", DBClusterGroupSnapshot, &smithytraits.XMLName{Name: "DBClusterGroupSnapshot"})
+
+	DBClusterGroupSnapshotNotFoundFault_message = DBClusterGroupSnapshotNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	DBClusterGroupSnapshotQuotaExceededFault_message = DBClusterGroupSnapshotQuotaExceededFault.AddMember("message", _ExceptionMessage)
 
 	_DBClusterList_member = _DBClusterList.AddMember("member", DBCluster, &smithytraits.XMLName{Name: "DBCluster"})
 
@@ -11342,6 +13366,8 @@ func init() {
 
 	DBClusterSnapshot_DBSystemId = DBClusterSnapshot.AddMember("DBSystemId", _String)
 
+	DBClusterSnapshot_CustomDataGroupPresent = DBClusterSnapshot.AddMember("CustomDataGroupPresent", _BooleanOptional)
+
 	DBClusterSnapshotAlreadyExistsFault_message = DBClusterSnapshotAlreadyExistsFault.AddMember("message", _ExceptionMessage)
 
 	DBClusterSnapshotAttribute_AttributeName = DBClusterSnapshotAttribute.AddMember("AttributeName", _String)
@@ -11353,6 +13379,26 @@ func init() {
 	DBClusterSnapshotAttributesResult_DBClusterSnapshotIdentifier = DBClusterSnapshotAttributesResult.AddMember("DBClusterSnapshotIdentifier", _String)
 
 	DBClusterSnapshotAttributesResult_DBClusterSnapshotAttributes = DBClusterSnapshotAttributesResult.AddMember("DBClusterSnapshotAttributes", _DBClusterSnapshotAttributeList)
+
+	DBClusterSnapshotDataGroup_DBClusterSnapshotIdentifier = DBClusterSnapshotDataGroup.AddMember("DBClusterSnapshotIdentifier", _String)
+
+	DBClusterSnapshotDataGroup_DBClusterIdentifier = DBClusterSnapshotDataGroup.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	DBClusterSnapshotDataGroup_DataGroupName = DBClusterSnapshotDataGroup.AddMember("DataGroupName", _DataGroupName)
+
+	DBClusterSnapshotDataGroup_DataGroupIdentifier = DBClusterSnapshotDataGroup.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DBClusterSnapshotDataGroup_DBClusterSnapshotCreateTime = DBClusterSnapshotDataGroup.AddMember("DBClusterSnapshotCreateTime", _TStamp)
+
+	DBClusterSnapshotDataGroup_KmsKeyId = DBClusterSnapshotDataGroup.AddMember("KmsKeyId", _KmsKeyArn)
+
+	DBClusterSnapshotDataGroup_AdditionalEncryptionContext = DBClusterSnapshotDataGroup.AddMember("AdditionalEncryptionContext", _EncryptionContextMap)
+
+	DBClusterSnapshotDataGroup_StorageEncryptionType = DBClusterSnapshotDataGroup.AddMember("StorageEncryptionType", StorageEncryptionType)
+
+	DBClusterSnapshotDataGroupNotFoundFault_message = DBClusterSnapshotDataGroupNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	_DBClusterSnapshotDataGroupsList_member = _DBClusterSnapshotDataGroupsList.AddMember("member", DBClusterSnapshotDataGroup, &smithytraits.XMLName{Name: "DBClusterSnapshotDataGroup"})
 
 	_DBClusterSnapshotList_member = _DBClusterSnapshotList.AddMember("member", DBClusterSnapshot, &smithytraits.XMLName{Name: "DBClusterSnapshot"})
 
@@ -11385,6 +13431,8 @@ func init() {
 	UpgradeTarget_SupportsLocalWriteForwarding = UpgradeTarget.AddMember("SupportsLocalWriteForwarding", _BooleanOptional)
 
 	UpgradeTarget_SupportsIntegrations = UpgradeTarget.AddMember("SupportsIntegrations", _BooleanOptional)
+
+	UpgradeTarget_SupportsDataGroups = UpgradeTarget.AddMember("SupportsDataGroups", _BooleanOptional)
 
 	_ValidUpgradeTargetList_member = _ValidUpgradeTargetList.AddMember("member", UpgradeTarget, &smithytraits.XMLName{Name: "UpgradeTarget"})
 
@@ -11470,7 +13518,11 @@ func init() {
 
 	DBEngineVersion_SupportsIntegrations = DBEngineVersion.AddMember("SupportsIntegrations", _Boolean)
 
+	DBEngineVersion_SupportsDataGroups = DBEngineVersion.AddMember("SupportsDataGroups", _BooleanOptional)
+
 	DBEngineVersion_ServerlessV2FeaturesSupport = DBEngineVersion.AddMember("ServerlessV2FeaturesSupport", ServerlessV2FeaturesSupport)
+
+	DBEngineVersion_SupportsDBClusterGroup = DBEngineVersion.AddMember("SupportsDBClusterGroup", _BooleanOptional)
 
 	_DBEngineVersionList_member = _DBEngineVersionList.AddMember("member", DBEngineVersion, &smithytraits.XMLName{Name: "DBEngineVersion"})
 
@@ -11965,12 +14017,6 @@ func init() {
 	UserAuthConfigInfo_ClientPasswordAuthType = UserAuthConfigInfo.AddMember("ClientPasswordAuthType", ClientPasswordAuthType)
 
 	_UserAuthConfigInfoList_member = _UserAuthConfigInfoList.AddMember("member", UserAuthConfigInfo)
-
-	EndpointNetworkType_IPV4 = EndpointNetworkType.AddMember("IPV4", smithyprelude.Unit)
-
-	EndpointNetworkType_IPV6 = EndpointNetworkType.AddMember("IPV6", smithyprelude.Unit)
-
-	EndpointNetworkType_DUAL = EndpointNetworkType.AddMember("DUAL", smithyprelude.Unit)
 
 	TargetConnectionNetworkType_IPV4 = TargetConnectionNetworkType.AddMember("IPV4", smithyprelude.Unit)
 
@@ -12498,10 +14544,6 @@ func init() {
 
 	Ec2ImagePropertiesNotSupportedFault_message = Ec2ImagePropertiesNotSupportedFault.AddMember("message", _ExceptionMessage)
 
-	_EncryptionContextMap_key = _EncryptionContextMap.AddMember("key", _String)
-
-	_EncryptionContextMap_value = _EncryptionContextMap.AddMember("value", _String)
-
 	EndDateType_unlimited = EndDateType.AddMember("unlimited", smithyprelude.Unit)
 
 	EndDateType_limited = EndDateType.AddMember("limited", smithyprelude.Unit)
@@ -12563,6 +14605,14 @@ func init() {
 	SourceType_db_shard_group = SourceType.AddMember("db_shard_group", smithyprelude.Unit)
 
 	SourceType_zero_etl = SourceType.AddMember("zero_etl", smithyprelude.Unit)
+
+	SourceType_db_cluster_group = SourceType.AddMember("db_cluster_group", smithyprelude.Unit)
+
+	SourceType_integration_s3tables = SourceType.AddMember("integration_s3tables", smithyprelude.Unit)
+
+	SourceType_db_cluster_group_snapshot = SourceType.AddMember("db_cluster_group_snapshot", smithyprelude.Unit)
+
+	SourceType_data_group = SourceType.AddMember("data_group", smithyprelude.Unit)
 
 	_EventCategoriesList_member = _EventCategoriesList.AddMember("member", _String, &smithytraits.XMLName{Name: "EventCategory"})
 
@@ -12740,6 +14790,8 @@ func init() {
 
 	InsufficientAvailableIPsInSubnetFault_message = InsufficientAvailableIPsInSubnetFault.AddMember("message", _ExceptionMessage)
 
+	InsufficientCapacityFault_message = InsufficientCapacityFault.AddMember("message", _ExceptionMessage)
+
 	InsufficientDBClusterCapacityFault_message = InsufficientDBClusterCapacityFault.AddMember("message", _ExceptionMessage)
 
 	InsufficientDBInstanceCapacityFault_message = InsufficientDBInstanceCapacityFault.AddMember("message", _ExceptionMessage)
@@ -12766,6 +14818,14 @@ func init() {
 
 	_IntegrationErrorList_member = _IntegrationErrorList.AddMember("member", IntegrationError, &smithytraits.XMLName{Name: "IntegrationError"})
 
+	IntegrationStatistics_ReplicationLagMilliseconds = IntegrationStatistics.AddMember("ReplicationLagMilliseconds", _LongOptional)
+
+	IntegrationStatistics_TablesReplicating = IntegrationStatistics.AddMember("TablesReplicating", _LongOptional)
+
+	IntegrationStatistics_TablesErrored = IntegrationStatistics.AddMember("TablesErrored", _LongOptional)
+
+	IntegrationStatistics_TablesDropped = IntegrationStatistics.AddMember("TablesDropped", _LongOptional)
+
 	Integration_SourceArn = Integration.AddMember("SourceArn", _SourceArn)
 
 	Integration_TargetArn = Integration.AddMember("TargetArn", _Arn)
@@ -12782,13 +14842,21 @@ func init() {
 
 	Integration_Tags = Integration.AddMember("Tags", _TagList)
 
+	Integration_ErrorMessage = Integration.AddMember("ErrorMessage", _String)
+
+	Integration_IntegrationCreateTime = Integration.AddMember("IntegrationCreateTime", _TStamp)
+
 	Integration_DataFilter = Integration.AddMember("DataFilter", _DataFilter)
 
 	Integration_Description = Integration.AddMember("Description", _IntegrationDescription)
 
+	Integration_DataRules = Integration.AddMember("DataRules", _DataRules)
+
 	Integration_CreateTime = Integration.AddMember("CreateTime", _TStamp)
 
 	Integration_Errors = Integration.AddMember("Errors", _IntegrationErrorList)
+
+	Integration_Statistics = Integration.AddMember("Statistics", IntegrationStatistics)
 
 	IntegrationAlreadyExistsFault_message = IntegrationAlreadyExistsFault.AddMember("message", _ExceptionMessage)
 
@@ -12802,7 +14870,13 @@ func init() {
 
 	InvalidBlueGreenDeploymentStateFault_message = InvalidBlueGreenDeploymentStateFault.AddMember("message", _ExceptionMessage)
 
+	InvalidBranchSourceFault_message = InvalidBranchSourceFault.AddMember("message", _ExceptionMessage)
+
+	InvalidBranchStateFault_message = InvalidBranchStateFault.AddMember("message", _ExceptionMessage)
+
 	InvalidCustomDBEngineVersionStateFault_message = InvalidCustomDBEngineVersionStateFault.AddMember("message", _ExceptionMessage)
+
+	InvalidDataGroupStateFault_message = InvalidDataGroupStateFault.AddMember("message", _ExceptionMessage)
 
 	InvalidDBCapacityReservationStateFault_message = InvalidDBCapacityReservationStateFault.AddMember("message", _ExceptionMessage)
 
@@ -12811,6 +14885,12 @@ func init() {
 	InvalidDBClusterCapacityFault_message = InvalidDBClusterCapacityFault.AddMember("message", _ExceptionMessage)
 
 	InvalidDBClusterEndpointStateFault_message = InvalidDBClusterEndpointStateFault.AddMember("message", _ExceptionMessage)
+
+	InvalidDBClusterGroupAutomatedBackupStateFault_message = InvalidDBClusterGroupAutomatedBackupStateFault.AddMember("message", _ExceptionMessage)
+
+	InvalidDBClusterGroupSnapshotStateFault_message = InvalidDBClusterGroupSnapshotStateFault.AddMember("message", _ExceptionMessage)
+
+	InvalidDBClusterGroupStateFault_message = InvalidDBClusterGroupStateFault.AddMember("message", _ExceptionMessage)
 
 	InvalidDBClusterSnapshotStateFault_message = InvalidDBClusterSnapshotStateFault.AddMember("message", _ExceptionMessage)
 
@@ -12872,6 +14952,34 @@ func init() {
 
 	MaxDBShardGroupLimitReached_message = MaxDBShardGroupLimitReached.AddMember("message", _ExceptionMessage)
 
+	TagSpecification_ResourceType = TagSpecification.AddMember("ResourceType", _String)
+
+	TagSpecification_Tags = TagSpecification.AddMember("Tags", _TagList)
+
+	_TagSpecificationList_member = _TagSpecificationList.AddMember("member", TagSpecification, &smithytraits.XMLName{Name: "item"})
+
+	MemberClusterProvisioningConfiguration_CopyTagsToSnapshot = MemberClusterProvisioningConfiguration.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	MemberClusterProvisioningConfiguration_DBSubnetGroupName = MemberClusterProvisioningConfiguration.AddMember("DBSubnetGroupName", _SubnetGroupName)
+
+	MemberClusterProvisioningConfiguration_DeletionProtection = MemberClusterProvisioningConfiguration.AddMember("DeletionProtection", _BooleanOptional)
+
+	MemberClusterProvisioningConfiguration_EngineLifecycleSupport = MemberClusterProvisioningConfiguration.AddMember("EngineLifecycleSupport", _String)
+
+	MemberClusterProvisioningConfiguration_KmsKeyId = MemberClusterProvisioningConfiguration.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	MemberClusterProvisioningConfiguration_Tags = MemberClusterProvisioningConfiguration.AddMember("Tags", _TagList)
+
+	MemberClusterProvisioningConfiguration_TagSpecifications = MemberClusterProvisioningConfiguration.AddMember("TagSpecifications", _TagSpecificationList)
+
+	MemberClusterOverride_SourceDBClusterResourceId = MemberClusterOverride.AddMember("SourceDBClusterResourceId", _DBClusterResourceId)
+
+	MemberClusterOverride_DBClusterIdentifier = MemberClusterOverride.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	MemberClusterOverride_ProvisioningConfiguration = MemberClusterOverride.AddMember("ProvisioningConfiguration", MemberClusterProvisioningConfiguration)
+
+	_MemberClusterOverrideList_member = _MemberClusterOverrideList.AddMember("member", MemberClusterOverride, &smithytraits.XMLName{Name: "MemberClusterOverride"})
+
 	MinimumEngineVersionPerAllowedValue_AllowedValue = MinimumEngineVersionPerAllowedValue.AddMember("AllowedValue", _String)
 
 	MinimumEngineVersionPerAllowedValue_MinimumEngineVersion = MinimumEngineVersionPerAllowedValue.AddMember("MinimumEngineVersion", _String)
@@ -12893,6 +15001,12 @@ func init() {
 	ModifyAdditionalStorageVolume_SetForDelete = ModifyAdditionalStorageVolume.AddMember("SetForDelete", _BooleanOptional)
 
 	_ModifyAdditionalStorageVolumesList_member = _ModifyAdditionalStorageVolumesList.AddMember("member", ModifyAdditionalStorageVolume)
+
+	MoveDataGroupOperation_PREPARE_MOVE = MoveDataGroupOperation.AddMember("PREPARE_MOVE", smithyprelude.Unit)
+
+	MoveDataGroupOperation_EXECUTE_MOVE = MoveDataGroupOperation.AddMember("EXECUTE_MOVE", smithyprelude.Unit)
+
+	MoveDataGroupOperation_CANCEL_MOVE = MoveDataGroupOperation.AddMember("CANCEL_MOVE", smithyprelude.Unit)
 
 	NetworkTypeNotSupported_message = NetworkTypeNotSupported.AddMember("message", _ExceptionMessage)
 
@@ -12933,8 +15047,6 @@ func init() {
 	Option_DBSecurityGroupMemberships = Option.AddMember("DBSecurityGroupMemberships", _DBSecurityGroupMembershipList)
 
 	Option_VpcSecurityGroupMemberships = Option.AddMember("VpcSecurityGroupMemberships", _VpcSecurityGroupMembershipList)
-
-	_VpcSecurityGroupIdList_member = _VpcSecurityGroupIdList.AddMember("member", _String, &smithytraits.XMLName{Name: "VpcSecurityGroupId"})
 
 	_OptionSettingsList_member = _OptionSettingsList.AddMember("member", OptionSetting, &smithytraits.XMLName{Name: "OptionSetting"})
 
@@ -13132,6 +15244,8 @@ func init() {
 
 	OrderableDBInstanceOption_AvailableAdditionalStorageVolumesOptions = OrderableDBInstanceOption.AddMember("AvailableAdditionalStorageVolumesOptions", _AvailableAdditionalStorageVolumesOptionList)
 
+	OrderableDBInstanceOption_SupportsDBClusterGroup = OrderableDBInstanceOption.AddMember("SupportsDBClusterGroup", _BooleanOptional)
+
 	_OrderableDBInstanceOptionsList_member = _OrderableDBInstanceOptionsList.AddMember("member", OrderableDBInstanceOption, &smithytraits.XMLName{Name: "OrderableDBInstanceOption"})
 
 	PendingMaintenanceAction_Action = PendingMaintenanceAction.AddMember("Action", _String)
@@ -13244,6 +15358,14 @@ func init() {
 
 	ResourceNotFoundFault_message = ResourceNotFoundFault.AddMember("message", _ExceptionMessage)
 
+	RoutingEndpointConfiguration_VpcSubnetIds = RoutingEndpointConfiguration.AddMember("VpcSubnetIds", _SubnetIdentifierList)
+
+	RoutingEndpointConfiguration_VpcSecurityGroupIds = RoutingEndpointConfiguration.AddMember("VpcSecurityGroupIds", _VpcSecurityGroupIdList)
+
+	RoutingEndpointConfiguration_NetworkType = RoutingEndpointConfiguration.AddMember("NetworkType", EndpointNetworkType)
+
+	RoutingEndpointConfiguration_Parameters = RoutingEndpointConfiguration.AddMember("Parameters", _RoutingEndpointConfigurationParameterMap)
+
 	ScalingConfiguration_MinCapacity = ScalingConfiguration.AddMember("MinCapacity", _IntegerOptional)
 
 	ScalingConfiguration_MaxCapacity = ScalingConfiguration.AddMember("MaxCapacity", _IntegerOptional)
@@ -13310,19 +15432,13 @@ func init() {
 
 	SubnetAlreadyInUse_message = SubnetAlreadyInUse.AddMember("message", _ExceptionMessage)
 
-	_SubnetIdentifierList_member = _SubnetIdentifierList.AddMember("member", _String, &smithytraits.XMLName{Name: "SubnetIdentifier"})
-
 	SubscriptionAlreadyExistFault_message = SubscriptionAlreadyExistFault.AddMember("message", _ExceptionMessage)
 
 	SubscriptionCategoryNotFoundFault_message = SubscriptionCategoryNotFoundFault.AddMember("message", _ExceptionMessage)
 
 	SubscriptionNotFoundFault_message = SubscriptionNotFoundFault.AddMember("message", _ExceptionMessage)
 
-	TagSpecification_ResourceType = TagSpecification.AddMember("ResourceType", _String)
-
-	TagSpecification_Tags = TagSpecification.AddMember("Tags", _TagList)
-
-	_TagSpecificationList_member = _TagSpecificationList.AddMember("member", TagSpecification, &smithytraits.XMLName{Name: "item"})
+	_TableIdentifierList_member = _TableIdentifierList.AddMember("member", _TableIdentifier)
 
 	_TargetGroupList_member = _TargetGroupList.AddMember("member", DBProxyTargetGroup)
 
@@ -13425,6 +15541,12 @@ func init() {
 	ValidDBInstanceModificationsMessage_AdditionalStorage = ValidDBInstanceModificationsMessage.AddMember("AdditionalStorage", ValidAdditionalStorageOptions)
 
 	VpcEncryptionControlViolationException_message = VpcEncryptionControlViolationException.AddMember("message", _ExceptionMessage)
+
+	AddDBClusterToDBClusterGroupMessage_DBClusterGroupIdentifier = AddDBClusterToDBClusterGroupMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	AddDBClusterToDBClusterGroupMessage_DBClusterIdentifier = AddDBClusterToDBClusterGroupMessage.AddMember("DBClusterIdentifier", _String)
+
+	AddDBClusterToDBClusterGroupMessage_DBClusterGroupUpgradeWave = AddDBClusterToDBClusterGroupMessage.AddMember("DBClusterGroupUpgradeWave", _IntegerOptional)
 
 	AddRoleToDBClusterMessage_DBClusterIdentifier = AddRoleToDBClusterMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -13588,6 +15710,20 @@ func init() {
 
 	CreateBlueGreenDeploymentResponse_BlueGreenDeployment = CreateBlueGreenDeploymentResponse.AddMember("BlueGreenDeployment", BlueGreenDeployment)
 
+	CreateBranchMessage_BranchName = CreateBranchMessage.AddMember("BranchName", _BranchName)
+
+	CreateBranchMessage_ScalingConfiguration = CreateBranchMessage.AddMember("ScalingConfiguration", BranchScalingConfiguration)
+
+	CreateBranchMessage_SourceBranchName = CreateBranchMessage.AddMember("SourceBranchName", _BranchSourceIdentifier)
+
+	CreateBranchMessage_SourceDBClusterIdentifier = CreateBranchMessage.AddMember("SourceDBClusterIdentifier", _BranchSourceIdentifier)
+
+	CreateBranchMessage_Tags = CreateBranchMessage.AddMember("Tags", _TagList)
+
+	CreateBranchMessage_TtlSeconds = CreateBranchMessage.AddMember("TtlSeconds", _LongOptional)
+
+	CreateBranchResult_Branch = CreateBranchResult.AddMember("Branch", Branch)
+
 	CreateCustomDBEngineVersionMessage_Engine = CreateCustomDBEngineVersionMessage.AddMember("Engine", _CustomEngineName)
 
 	CreateCustomDBEngineVersionMessage_EngineVersion = CreateCustomDBEngineVersionMessage.AddMember("EngineVersion", _CustomEngineVersion)
@@ -13611,6 +15747,22 @@ func init() {
 	CreateCustomDBEngineVersionMessage_Manifest = CreateCustomDBEngineVersionMessage.AddMember("Manifest", _CustomDBEngineVersionManifest)
 
 	CreateCustomDBEngineVersionMessage_Tags = CreateCustomDBEngineVersionMessage.AddMember("Tags", _TagList)
+
+	CreateDataGroupMessage_DBClusterIdentifier = CreateDataGroupMessage.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	CreateDataGroupMessage_DataGroupName = CreateDataGroupMessage.AddMember("DataGroupName", _DataGroupName)
+
+	CreateDataGroupMessage_KmsKeyId = CreateDataGroupMessage.AddMember("KmsKeyId", _KmsKeyIdOrArn)
+
+	CreateDataGroupMessage_AdditionalEncryptionContext = CreateDataGroupMessage.AddMember("AdditionalEncryptionContext", _EncryptionContextMap)
+
+	CreateDataGroupMessage_EnableEndpoint = CreateDataGroupMessage.AddMember("EnableEndpoint", _BooleanOptional)
+
+	CreateDataGroupMessage_DataGroupEndpointName = CreateDataGroupMessage.AddMember("DataGroupEndpointName", _DataGroupEndpointName)
+
+	CreateDataGroupMessage_Tags = CreateDataGroupMessage.AddMember("Tags", _TagList)
+
+	CreateDataGroupResult_DataGroup = CreateDataGroupResult.AddMember("DataGroup", DataGroup)
 
 	CreateDBCapacityReservationRequest_DBCapacityReservationName = CreateDBCapacityReservationRequest.AddMember("DBCapacityReservationName", _DBCapacityReservationName)
 
@@ -13645,6 +15797,42 @@ func init() {
 	CreateDBClusterEndpointMessage_ExcludedMembers = CreateDBClusterEndpointMessage.AddMember("ExcludedMembers", _StringList)
 
 	CreateDBClusterEndpointMessage_Tags = CreateDBClusterEndpointMessage.AddMember("Tags", _TagList)
+
+	CreateDBClusterGroupMessage_DBClusterGroupIdentifier = CreateDBClusterGroupMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	CreateDBClusterGroupMessage_Engine = CreateDBClusterGroupMessage.AddMember("Engine", _String)
+
+	CreateDBClusterGroupMessage_PreferredMaintenanceWindow = CreateDBClusterGroupMessage.AddMember("PreferredMaintenanceWindow", _String)
+
+	CreateDBClusterGroupMessage_CopyTagsToSnapshot = CreateDBClusterGroupMessage.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	CreateDBClusterGroupMessage_PreferredBackupWindow = CreateDBClusterGroupMessage.AddMember("PreferredBackupWindow", _String)
+
+	CreateDBClusterGroupMessage_BackupRetentionPeriod = CreateDBClusterGroupMessage.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	CreateDBClusterGroupMessage_DeletionProtection = CreateDBClusterGroupMessage.AddMember("DeletionProtection", _BooleanOptional)
+
+	CreateDBClusterGroupMessage_EnableRouting = CreateDBClusterGroupMessage.AddMember("EnableRouting", _BooleanOptional)
+
+	CreateDBClusterGroupMessage_RoutingEndpointConfiguration = CreateDBClusterGroupMessage.AddMember("RoutingEndpointConfiguration", RoutingEndpointConfiguration)
+
+	CreateDBClusterGroupMessage_Tags = CreateDBClusterGroupMessage.AddMember("Tags", _TagList)
+
+	CreateDBClusterGroupMessage_TagSpecifications = CreateDBClusterGroupMessage.AddMember("TagSpecifications", _TagSpecificationList)
+
+	CreateDBClusterGroupMessage_AdminUsername = CreateDBClusterGroupMessage.AddMember("AdminUsername", _String)
+
+	CreateDBClusterGroupMessage_AdminUserPassword = CreateDBClusterGroupMessage.AddMember("AdminUserPassword", _SensitiveString)
+
+	CreateDBClusterGroupResult_DBClusterGroup = CreateDBClusterGroupResult.AddMember("DBClusterGroup", DBClusterGroup)
+
+	CreateDBClusterGroupSnapshotMessage_DBClusterGroupIdentifier = CreateDBClusterGroupSnapshotMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	CreateDBClusterGroupSnapshotMessage_DBClusterGroupSnapshotIdentifier = CreateDBClusterGroupSnapshotMessage.AddMember("DBClusterGroupSnapshotIdentifier", _DBClusterGroupSnapshotIdentifier)
+
+	CreateDBClusterGroupSnapshotMessage_Tags = CreateDBClusterGroupSnapshotMessage.AddMember("Tags", _TagList)
+
+	CreateDBClusterGroupSnapshotResult_DBClusterGroupSnapshot = CreateDBClusterGroupSnapshotResult.AddMember("DBClusterGroupSnapshot", DBClusterGroupSnapshot)
 
 	CreateDBClusterMessage_AvailabilityZones = CreateDBClusterMessage.AddMember("AvailabilityZones", _AvailabilityZones)
 
@@ -14184,6 +16372,8 @@ func init() {
 
 	CreateIntegrationMessage_Description = CreateIntegrationMessage.AddMember("Description", _IntegrationDescription)
 
+	CreateIntegrationMessage_DataRules = CreateIntegrationMessage.AddMember("DataRules", _DataRules)
+
 	CreateOptionGroupMessage_OptionGroupName = CreateOptionGroupMessage.AddMember("OptionGroupName", _String)
 
 	CreateOptionGroupMessage_EngineName = CreateOptionGroupMessage.AddMember("EngineName", _String)
@@ -14222,15 +16412,39 @@ func init() {
 
 	DeleteBlueGreenDeploymentResponse_BlueGreenDeployment = DeleteBlueGreenDeploymentResponse.AddMember("BlueGreenDeployment", BlueGreenDeployment)
 
+	DeleteBranchMessage_BranchName = DeleteBranchMessage.AddMember("BranchName", _BranchSourceIdentifier)
+
+	DeleteBranchMessage_DBClusterIdentifier = DeleteBranchMessage.AddMember("DBClusterIdentifier", _BranchSourceIdentifier)
+
+	DeleteBranchResult_Branch = DeleteBranchResult.AddMember("Branch", Branch)
+
 	DeleteCustomDBEngineVersionMessage_Engine = DeleteCustomDBEngineVersionMessage.AddMember("Engine", _CustomEngineName)
 
 	DeleteCustomDBEngineVersionMessage_EngineVersion = DeleteCustomDBEngineVersionMessage.AddMember("EngineVersion", _CustomEngineVersion)
+
+	DeleteDataGroupMessage_DataGroupIdentifier = DeleteDataGroupMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DeleteDataGroupResult_DataGroup = DeleteDataGroupResult.AddMember("DataGroup", DataGroup)
 
 	DeleteDBClusterAutomatedBackupMessage_DbClusterResourceId = DeleteDBClusterAutomatedBackupMessage.AddMember("DbClusterResourceId", _String)
 
 	DeleteDBClusterAutomatedBackupResult_DBClusterAutomatedBackup = DeleteDBClusterAutomatedBackupResult.AddMember("DBClusterAutomatedBackup", DBClusterAutomatedBackup)
 
 	DeleteDBClusterEndpointMessage_DBClusterEndpointIdentifier = DeleteDBClusterEndpointMessage.AddMember("DBClusterEndpointIdentifier", _String)
+
+	DeleteDBClusterGroupAutomatedBackupMessage_DBClusterGroupResourceId = DeleteDBClusterGroupAutomatedBackupMessage.AddMember("DBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	DeleteDBClusterGroupAutomatedBackupResult_DBClusterGroupAutomatedBackup = DeleteDBClusterGroupAutomatedBackupResult.AddMember("DBClusterGroupAutomatedBackup", DBClusterGroupAutomatedBackup)
+
+	DeleteDBClusterGroupMessage_DBClusterGroupIdentifier = DeleteDBClusterGroupMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DeleteDBClusterGroupMessage_DeleteAutomatedBackups = DeleteDBClusterGroupMessage.AddMember("DeleteAutomatedBackups", _BooleanOptional)
+
+	DeleteDBClusterGroupResult_DBClusterGroup = DeleteDBClusterGroupResult.AddMember("DBClusterGroup", DBClusterGroup)
+
+	DeleteDBClusterGroupSnapshotMessage_DBClusterGroupSnapshotIdentifier = DeleteDBClusterGroupSnapshotMessage.AddMember("DBClusterGroupSnapshotIdentifier", _DBClusterGroupSnapshotIdentifier)
+
+	DeleteDBClusterGroupSnapshotResult_DBClusterGroupSnapshot = DeleteDBClusterGroupSnapshotResult.AddMember("DBClusterGroupSnapshot", DBClusterGroupSnapshot)
 
 	DeleteDBClusterMessage_DBClusterIdentifier = DeleteDBClusterMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -14330,6 +16544,20 @@ func init() {
 
 	DescribeBlueGreenDeploymentsResponse_Marker = DescribeBlueGreenDeploymentsResponse.AddMember("Marker", _String)
 
+	DescribeBranchesMessage_BranchName = DescribeBranchesMessage.AddMember("BranchName", _BranchSourceIdentifier)
+
+	DescribeBranchesMessage_DBClusterIdentifier = DescribeBranchesMessage.AddMember("DBClusterIdentifier", _BranchSourceIdentifier)
+
+	DescribeBranchesMessage_Filters = DescribeBranchesMessage.AddMember("Filters", _FilterList)
+
+	DescribeBranchesMessage_Marker = DescribeBranchesMessage.AddMember("Marker", _Marker)
+
+	DescribeBranchesMessage_MaxRecords = DescribeBranchesMessage.AddMember("MaxRecords", _MaxRecords)
+
+	DescribeBranchesResponse_Branches = DescribeBranchesResponse.AddMember("Branches", _BranchList)
+
+	DescribeBranchesResponse_Marker = DescribeBranchesResponse.AddMember("Marker", _Marker)
+
 	DescribeCertificatesMessage_CertificateIdentifier = DescribeCertificatesMessage.AddMember("CertificateIdentifier", _String)
 
 	DescribeCertificatesMessage_Filters = DescribeCertificatesMessage.AddMember("Filters", _FilterList)
@@ -14343,6 +16571,34 @@ func init() {
 	CertificateMessage_Certificates = CertificateMessage.AddMember("Certificates", _CertificateList)
 
 	CertificateMessage_Marker = CertificateMessage.AddMember("Marker", _String)
+
+	DescribeDataGroupRestoreWindowsMessage_DataGroupIdentifier = DescribeDataGroupRestoreWindowsMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DescribeDataGroupRestoreWindowsMessage_DBClusterAutomatedBackupsArn = DescribeDataGroupRestoreWindowsMessage.AddMember("DBClusterAutomatedBackupsArn", _DBClusterAutomatedBackupsArn)
+
+	DescribeDataGroupRestoreWindowsMessage_RestoreToTime = DescribeDataGroupRestoreWindowsMessage.AddMember("RestoreToTime", _TStamp)
+
+	DescribeDataGroupRestoreWindowsMessage_MaxRecords = DescribeDataGroupRestoreWindowsMessage.AddMember("MaxRecords", _IntegerOptional)
+
+	DescribeDataGroupRestoreWindowsMessage_Marker = DescribeDataGroupRestoreWindowsMessage.AddMember("Marker", _Marker)
+
+	DescribeDataGroupRestoreWindowsResponse_DataGroupRestoreWindows = DescribeDataGroupRestoreWindowsResponse.AddMember("DataGroupRestoreWindows", _DataGroupRestoreWindowList)
+
+	DescribeDataGroupRestoreWindowsResponse_Marker = DescribeDataGroupRestoreWindowsResponse.AddMember("Marker", _Marker)
+
+	DescribeDataGroupsMessage_DataGroupIdentifier = DescribeDataGroupsMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DescribeDataGroupsMessage_DBClusterIdentifier = DescribeDataGroupsMessage.AddMember("DBClusterIdentifier", _DBClusterIdentifier)
+
+	DescribeDataGroupsMessage_Filters = DescribeDataGroupsMessage.AddMember("Filters", _FilterList)
+
+	DescribeDataGroupsMessage_MaxRecords = DescribeDataGroupsMessage.AddMember("MaxRecords", _IntegerOptional)
+
+	DescribeDataGroupsMessage_Marker = DescribeDataGroupsMessage.AddMember("Marker", _Marker)
+
+	DescribeDataGroupsResponse_DataGroups = DescribeDataGroupsResponse.AddMember("DataGroups", _DataGroupList)
+
+	DescribeDataGroupsResponse_Marker = DescribeDataGroupsResponse.AddMember("Marker", _Marker)
 
 	DescribeDBCapacityReservationsRequest_DBCapacityReservationIdentifier = DescribeDBCapacityReservationsRequest.AddMember("DBCapacityReservationIdentifier", _DBCapacityReservationIdentifier)
 
@@ -14398,6 +16654,64 @@ func init() {
 
 	DBClusterEndpointMessage_DBClusterEndpoints = DBClusterEndpointMessage.AddMember("DBClusterEndpoints", _DBClusterEndpointList)
 
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterGroupIdentifier = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterGroupResourceId = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("DBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_DBClusterResourceId = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("DBClusterResourceId", _DBClusterResourceId)
+
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_RestoreToTime = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("RestoreToTime", _TStamp)
+
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_MaxRecords = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("MaxRecords", _DBClusterGroupMaxRecords)
+
+	DescribeDBClusterGroupAutomatedBackupMembersMessage_Marker = DescribeDBClusterGroupAutomatedBackupMembersMessage.AddMember("Marker", _DBClusterGroupMarker)
+
+	DescribeDBClusterGroupAutomatedBackupMembersResponse_DBClusterGroupAutomatedBackupMembers = DescribeDBClusterGroupAutomatedBackupMembersResponse.AddMember("DBClusterGroupAutomatedBackupMembers", _DBClusterGroupAutomatedBackupMemberList)
+
+	DescribeDBClusterGroupAutomatedBackupMembersResponse_Marker = DescribeDBClusterGroupAutomatedBackupMembersResponse.AddMember("Marker", _DBClusterGroupMarker)
+
+	DescribeDBClusterGroupAutomatedBackupsMessage_DBClusterGroupIdentifier = DescribeDBClusterGroupAutomatedBackupsMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DescribeDBClusterGroupAutomatedBackupsMessage_DBClusterGroupResourceId = DescribeDBClusterGroupAutomatedBackupsMessage.AddMember("DBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	DescribeDBClusterGroupAutomatedBackupsMessage_Filters = DescribeDBClusterGroupAutomatedBackupsMessage.AddMember("Filters", _FilterList)
+
+	DescribeDBClusterGroupAutomatedBackupsMessage_MaxRecords = DescribeDBClusterGroupAutomatedBackupsMessage.AddMember("MaxRecords", _DBClusterGroupMaxRecords)
+
+	DescribeDBClusterGroupAutomatedBackupsMessage_Marker = DescribeDBClusterGroupAutomatedBackupsMessage.AddMember("Marker", _DBClusterGroupMarker)
+
+	DescribeDBClusterGroupAutomatedBackupsResponse_DBClusterGroupAutomatedBackups = DescribeDBClusterGroupAutomatedBackupsResponse.AddMember("DBClusterGroupAutomatedBackups", _DBClusterGroupAutomatedBackupList)
+
+	DescribeDBClusterGroupAutomatedBackupsResponse_Marker = DescribeDBClusterGroupAutomatedBackupsResponse.AddMember("Marker", _DBClusterGroupMarker)
+
+	DescribeDBClusterGroupsMessage_DBClusterGroupIdentifier = DescribeDBClusterGroupsMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DescribeDBClusterGroupsMessage_Filters = DescribeDBClusterGroupsMessage.AddMember("Filters", _FilterList)
+
+	DescribeDBClusterGroupsMessage_MaxRecords = DescribeDBClusterGroupsMessage.AddMember("MaxRecords", _IntegerOptional)
+
+	DescribeDBClusterGroupsMessage_Marker = DescribeDBClusterGroupsMessage.AddMember("Marker", _String)
+
+	DescribeDBClusterGroupSnapshotsMessage_DBClusterGroupIdentifier = DescribeDBClusterGroupSnapshotsMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	DescribeDBClusterGroupSnapshotsMessage_DBClusterGroupSnapshotIdentifier = DescribeDBClusterGroupSnapshotsMessage.AddMember("DBClusterGroupSnapshotIdentifier", _DBClusterGroupSnapshotIdentifier)
+
+	DescribeDBClusterGroupSnapshotsMessage_SnapshotType = DescribeDBClusterGroupSnapshotsMessage.AddMember("SnapshotType", DBClusterGroupSnapshotType)
+
+	DescribeDBClusterGroupSnapshotsMessage_MaxRecords = DescribeDBClusterGroupSnapshotsMessage.AddMember("MaxRecords", _IntegerOptional)
+
+	DescribeDBClusterGroupSnapshotsMessage_Marker = DescribeDBClusterGroupSnapshotsMessage.AddMember("Marker", _String)
+
+	DescribeDBClusterGroupSnapshotsMessage_Filters = DescribeDBClusterGroupSnapshotsMessage.AddMember("Filters", _FilterList)
+
+	DescribeDBClusterGroupSnapshotsResponse_DBClusterGroupSnapshots = DescribeDBClusterGroupSnapshotsResponse.AddMember("DBClusterGroupSnapshots", _DBClusterGroupSnapshotList)
+
+	DescribeDBClusterGroupSnapshotsResponse_Marker = DescribeDBClusterGroupSnapshotsResponse.AddMember("Marker", _String)
+
+	DescribeDBClusterGroupsResponse_DBClusterGroups = DescribeDBClusterGroupsResponse.AddMember("DBClusterGroups", _DBClusterGroupList)
+
+	DescribeDBClusterGroupsResponse_Marker = DescribeDBClusterGroupsResponse.AddMember("Marker", _String)
+
 	DescribeDBClusterParameterGroupsMessage_DBClusterParameterGroupName = DescribeDBClusterParameterGroupsMessage.AddMember("DBClusterParameterGroupName", _String)
 
 	DescribeDBClusterParameterGroupsMessage_Filters = DescribeDBClusterParameterGroupsMessage.AddMember("Filters", _FilterList)
@@ -14437,6 +16751,18 @@ func init() {
 	DescribeDBClusterSnapshotAttributesMessage_DBClusterSnapshotIdentifier = DescribeDBClusterSnapshotAttributesMessage.AddMember("DBClusterSnapshotIdentifier", _String)
 
 	DescribeDBClusterSnapshotAttributesResult_DBClusterSnapshotAttributesResult = DescribeDBClusterSnapshotAttributesResult.AddMember("DBClusterSnapshotAttributesResult", DBClusterSnapshotAttributesResult)
+
+	DescribeDBClusterSnapshotDataGroupsMessage_DBClusterSnapshotIdentifier = DescribeDBClusterSnapshotDataGroupsMessage.AddMember("DBClusterSnapshotIdentifier", _String)
+
+	DescribeDBClusterSnapshotDataGroupsMessage_DataGroupIdentifier = DescribeDBClusterSnapshotDataGroupsMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	DescribeDBClusterSnapshotDataGroupsMessage_MaxRecords = DescribeDBClusterSnapshotDataGroupsMessage.AddMember("MaxRecords", _IntegerOptional)
+
+	DescribeDBClusterSnapshotDataGroupsMessage_Marker = DescribeDBClusterSnapshotDataGroupsMessage.AddMember("Marker", _Marker)
+
+	DescribeDBClusterSnapshotDataGroupsResponse_DBClusterSnapshotDataGroups = DescribeDBClusterSnapshotDataGroupsResponse.AddMember("DBClusterSnapshotDataGroups", _DBClusterSnapshotDataGroupsList)
+
+	DescribeDBClusterSnapshotDataGroupsResponse_Marker = DescribeDBClusterSnapshotDataGroupsResponse.AddMember("Marker", _Marker)
 
 	DescribeDBClusterSnapshotsMessage_DBClusterIdentifier = DescribeDBClusterSnapshotsMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -15078,6 +17404,14 @@ func init() {
 
 	ModifyCustomDBEngineVersionMessage_Status = ModifyCustomDBEngineVersionMessage.AddMember("Status", CustomEngineVersionStatus)
 
+	ModifyDataGroupMessage_DataGroupIdentifier = ModifyDataGroupMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	ModifyDataGroupMessage_EnableEndpoint = ModifyDataGroupMessage.AddMember("EnableEndpoint", _BooleanOptional)
+
+	ModifyDataGroupMessage_DataGroupEndpointName = ModifyDataGroupMessage.AddMember("DataGroupEndpointName", _DataGroupEndpointName)
+
+	ModifyDataGroupResult_DataGroup = ModifyDataGroupResult.AddMember("DataGroup", DataGroup)
+
 	ModifyDBCapacityReservationRequest_DBCapacityReservationIdentifier = ModifyDBCapacityReservationRequest.AddMember("DBCapacityReservationIdentifier", _DBCapacityReservationIdentifier)
 
 	ModifyDBCapacityReservationRequest_CapacityPerAvailabilityZone = ModifyDBCapacityReservationRequest.AddMember("CapacityPerAvailabilityZone", _IntegerOptional)
@@ -15095,6 +17429,32 @@ func init() {
 	ModifyDBClusterEndpointMessage_StaticMembers = ModifyDBClusterEndpointMessage.AddMember("StaticMembers", _StringList)
 
 	ModifyDBClusterEndpointMessage_ExcludedMembers = ModifyDBClusterEndpointMessage.AddMember("ExcludedMembers", _StringList)
+
+	ModifyDBClusterGroupMessage_DBClusterGroupIdentifier = ModifyDBClusterGroupMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	ModifyDBClusterGroupMessage_PreferredMaintenanceWindow = ModifyDBClusterGroupMessage.AddMember("PreferredMaintenanceWindow", _String)
+
+	ModifyDBClusterGroupMessage_PreferredBackupWindow = ModifyDBClusterGroupMessage.AddMember("PreferredBackupWindow", _String)
+
+	ModifyDBClusterGroupMessage_BackupRetentionPeriod = ModifyDBClusterGroupMessage.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	ModifyDBClusterGroupMessage_CopyTagsToSnapshot = ModifyDBClusterGroupMessage.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	ModifyDBClusterGroupMessage_DeletionProtection = ModifyDBClusterGroupMessage.AddMember("DeletionProtection", _BooleanOptional)
+
+	ModifyDBClusterGroupMessage_EnableRouting = ModifyDBClusterGroupMessage.AddMember("EnableRouting", _BooleanOptional)
+
+	ModifyDBClusterGroupMessage_RoutingEndpointConfiguration = ModifyDBClusterGroupMessage.AddMember("RoutingEndpointConfiguration", RoutingEndpointConfiguration)
+
+	ModifyDBClusterGroupMessage_EngineVersion = ModifyDBClusterGroupMessage.AddMember("EngineVersion", _String)
+
+	ModifyDBClusterGroupMessage_ApplyImmediately = ModifyDBClusterGroupMessage.AddMember("ApplyImmediately", _Boolean)
+
+	ModifyDBClusterGroupMessage_AdminUsername = ModifyDBClusterGroupMessage.AddMember("AdminUsername", _String)
+
+	ModifyDBClusterGroupMessage_AdminUserPassword = ModifyDBClusterGroupMessage.AddMember("AdminUserPassword", _SensitiveString)
+
+	ModifyDBClusterGroupResult_DBClusterGroup = ModifyDBClusterGroupResult.AddMember("DBClusterGroup", DBClusterGroup)
 
 	ModifyDBClusterMessage_DBClusterIdentifier = ModifyDBClusterMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -15197,6 +17557,8 @@ func init() {
 	ModifyDBClusterMessage_EnableVPCNetworking = ModifyDBClusterMessage.AddMember("EnableVPCNetworking", _BooleanOptional)
 
 	ModifyDBClusterMessage_DBSubnetGroupName = ModifyDBClusterMessage.AddMember("DBSubnetGroupName", _String)
+
+	ModifyDBClusterMessage_DBClusterGroupUpgradeWave = ModifyDBClusterMessage.AddMember("DBClusterGroupUpgradeWave", _IntegerOptional)
 
 	ModifyDBClusterResult_DBCluster = ModifyDBClusterResult.AddMember("DBCluster", DBCluster)
 
@@ -15470,6 +17832,8 @@ func init() {
 
 	ModifyIntegrationMessage_Description = ModifyIntegrationMessage.AddMember("Description", _IntegrationDescription)
 
+	ModifyIntegrationMessage_DataRules = ModifyIntegrationMessage.AddMember("DataRules", _DataRules)
+
 	ModifyOptionGroupMessage_OptionGroupName = ModifyOptionGroupMessage.AddMember("OptionGroupName", _String)
 
 	ModifyOptionGroupMessage_OptionsToInclude = ModifyOptionGroupMessage.AddMember("OptionsToInclude", _OptionConfigurationList)
@@ -15495,6 +17859,14 @@ func init() {
 	ModifyTenantDatabaseMessage_MasterUserSecretKmsKeyId = ModifyTenantDatabaseMessage.AddMember("MasterUserSecretKmsKeyId", _String)
 
 	ModifyTenantDatabaseResult_TenantDatabase = ModifyTenantDatabaseResult.AddMember("TenantDatabase", TenantDatabase)
+
+	MoveDataGroupMessage_DataGroupIdentifier = MoveDataGroupMessage.AddMember("DataGroupIdentifier", _DataGroupIdentifier)
+
+	MoveDataGroupMessage_MoveOperation = MoveDataGroupMessage.AddMember("MoveOperation", MoveDataGroupOperation)
+
+	MoveDataGroupMessage_TargetDBClusterIdentifier = MoveDataGroupMessage.AddMember("TargetDBClusterIdentifier", _DBClusterIdentifier)
+
+	MoveDataGroupResult_DataGroup = MoveDataGroupResult.AddMember("DataGroup", DataGroup)
 
 	PromoteReadReplicaDBClusterMessage_DBClusterIdentifier = PromoteReadReplicaDBClusterMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -15541,6 +17913,10 @@ func init() {
 	RegisterDBProxyTargetsRequest_DBClusterIdentifiers = RegisterDBProxyTargetsRequest.AddMember("DBClusterIdentifiers", _StringList)
 
 	RegisterDBProxyTargetsResponse_DBProxyTargets = RegisterDBProxyTargetsResponse.AddMember("DBProxyTargets", _TargetList)
+
+	RemoveDBClusterFromDBClusterGroupMessage_DBClusterGroupIdentifier = RemoveDBClusterFromDBClusterGroupMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	RemoveDBClusterFromDBClusterGroupMessage_DBClusterIdentifier = RemoveDBClusterFromDBClusterGroupMessage.AddMember("DBClusterIdentifier", _String)
 
 	RemoveFromGlobalClusterMessage_GlobalClusterIdentifier = RemoveFromGlobalClusterMessage.AddMember("GlobalClusterIdentifier", _GlobalClusterIdentifier)
 
@@ -15744,7 +18120,79 @@ func init() {
 
 	RestoreDBClusterFromSnapshotMessage_AssociatedRoles = RestoreDBClusterFromSnapshotMessage.AddMember("AssociatedRoles", _DBClusterAssociatedRoles)
 
+	RestoreDBClusterFromSnapshotMessage_DataGroupRestoreConfigurations = RestoreDBClusterFromSnapshotMessage.AddMember("DataGroupRestoreConfigurations", _DataGroupRestoreConfigurationList)
+
 	RestoreDBClusterFromSnapshotResult_DBCluster = RestoreDBClusterFromSnapshotResult.AddMember("DBCluster", DBCluster)
+
+	RestoreDBClusterGroupFromSnapshotMessage_DBClusterGroupIdentifier = RestoreDBClusterGroupFromSnapshotMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	RestoreDBClusterGroupFromSnapshotMessage_MemberClusterProvisioningConfiguration = RestoreDBClusterGroupFromSnapshotMessage.AddMember("MemberClusterProvisioningConfiguration", MemberClusterProvisioningConfiguration)
+
+	RestoreDBClusterGroupFromSnapshotMessage_MemberClusterOverrides = RestoreDBClusterGroupFromSnapshotMessage.AddMember("MemberClusterOverrides", _MemberClusterOverrideList)
+
+	RestoreDBClusterGroupFromSnapshotMessage_PreferredMaintenanceWindow = RestoreDBClusterGroupFromSnapshotMessage.AddMember("PreferredMaintenanceWindow", _MaintenanceWindow)
+
+	RestoreDBClusterGroupFromSnapshotMessage_CopyTagsToSnapshot = RestoreDBClusterGroupFromSnapshotMessage.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	RestoreDBClusterGroupFromSnapshotMessage_PreferredBackupWindow = RestoreDBClusterGroupFromSnapshotMessage.AddMember("PreferredBackupWindow", _BackupWindow)
+
+	RestoreDBClusterGroupFromSnapshotMessage_BackupRetentionPeriod = RestoreDBClusterGroupFromSnapshotMessage.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	RestoreDBClusterGroupFromSnapshotMessage_DeletionProtection = RestoreDBClusterGroupFromSnapshotMessage.AddMember("DeletionProtection", _BooleanOptional)
+
+	RestoreDBClusterGroupFromSnapshotMessage_EnableRouting = RestoreDBClusterGroupFromSnapshotMessage.AddMember("EnableRouting", _BooleanOptional)
+
+	RestoreDBClusterGroupFromSnapshotMessage_RoutingEndpointConfiguration = RestoreDBClusterGroupFromSnapshotMessage.AddMember("RoutingEndpointConfiguration", RoutingEndpointConfiguration)
+
+	RestoreDBClusterGroupFromSnapshotMessage_Tags = RestoreDBClusterGroupFromSnapshotMessage.AddMember("Tags", _TagList)
+
+	RestoreDBClusterGroupFromSnapshotMessage_TagSpecifications = RestoreDBClusterGroupFromSnapshotMessage.AddMember("TagSpecifications", _TagSpecificationList)
+
+	RestoreDBClusterGroupFromSnapshotMessage_AdminUsername = RestoreDBClusterGroupFromSnapshotMessage.AddMember("AdminUsername", _String)
+
+	RestoreDBClusterGroupFromSnapshotMessage_AdminUserPassword = RestoreDBClusterGroupFromSnapshotMessage.AddMember("AdminUserPassword", _SensitiveString)
+
+	RestoreDBClusterGroupFromSnapshotMessage_DBClusterGroupSnapshotIdentifier = RestoreDBClusterGroupFromSnapshotMessage.AddMember("DBClusterGroupSnapshotIdentifier", _DBClusterGroupSnapshotIdentifier)
+
+	RestoreDBClusterGroupFromSnapshotResult_DBClusterGroup = RestoreDBClusterGroupFromSnapshotResult.AddMember("DBClusterGroup", DBClusterGroup)
+
+	RestoreDBClusterGroupToPointInTimeMessage_DBClusterGroupIdentifier = RestoreDBClusterGroupToPointInTimeMessage.AddMember("DBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	RestoreDBClusterGroupToPointInTimeMessage_MemberClusterProvisioningConfiguration = RestoreDBClusterGroupToPointInTimeMessage.AddMember("MemberClusterProvisioningConfiguration", MemberClusterProvisioningConfiguration)
+
+	RestoreDBClusterGroupToPointInTimeMessage_MemberClusterOverrides = RestoreDBClusterGroupToPointInTimeMessage.AddMember("MemberClusterOverrides", _MemberClusterOverrideList)
+
+	RestoreDBClusterGroupToPointInTimeMessage_PreferredMaintenanceWindow = RestoreDBClusterGroupToPointInTimeMessage.AddMember("PreferredMaintenanceWindow", _MaintenanceWindow)
+
+	RestoreDBClusterGroupToPointInTimeMessage_CopyTagsToSnapshot = RestoreDBClusterGroupToPointInTimeMessage.AddMember("CopyTagsToSnapshot", _BooleanOptional)
+
+	RestoreDBClusterGroupToPointInTimeMessage_PreferredBackupWindow = RestoreDBClusterGroupToPointInTimeMessage.AddMember("PreferredBackupWindow", _BackupWindow)
+
+	RestoreDBClusterGroupToPointInTimeMessage_BackupRetentionPeriod = RestoreDBClusterGroupToPointInTimeMessage.AddMember("BackupRetentionPeriod", _IntegerOptional)
+
+	RestoreDBClusterGroupToPointInTimeMessage_DeletionProtection = RestoreDBClusterGroupToPointInTimeMessage.AddMember("DeletionProtection", _BooleanOptional)
+
+	RestoreDBClusterGroupToPointInTimeMessage_EnableRouting = RestoreDBClusterGroupToPointInTimeMessage.AddMember("EnableRouting", _BooleanOptional)
+
+	RestoreDBClusterGroupToPointInTimeMessage_RoutingEndpointConfiguration = RestoreDBClusterGroupToPointInTimeMessage.AddMember("RoutingEndpointConfiguration", RoutingEndpointConfiguration)
+
+	RestoreDBClusterGroupToPointInTimeMessage_Tags = RestoreDBClusterGroupToPointInTimeMessage.AddMember("Tags", _TagList)
+
+	RestoreDBClusterGroupToPointInTimeMessage_TagSpecifications = RestoreDBClusterGroupToPointInTimeMessage.AddMember("TagSpecifications", _TagSpecificationList)
+
+	RestoreDBClusterGroupToPointInTimeMessage_AdminUsername = RestoreDBClusterGroupToPointInTimeMessage.AddMember("AdminUsername", _String)
+
+	RestoreDBClusterGroupToPointInTimeMessage_AdminUserPassword = RestoreDBClusterGroupToPointInTimeMessage.AddMember("AdminUserPassword", _SensitiveString)
+
+	RestoreDBClusterGroupToPointInTimeMessage_SourceDBClusterGroupIdentifier = RestoreDBClusterGroupToPointInTimeMessage.AddMember("SourceDBClusterGroupIdentifier", _DBClusterGroupIdentifier)
+
+	RestoreDBClusterGroupToPointInTimeMessage_SourceDBClusterGroupResourceId = RestoreDBClusterGroupToPointInTimeMessage.AddMember("SourceDBClusterGroupResourceId", _DBClusterGroupResourceId)
+
+	RestoreDBClusterGroupToPointInTimeMessage_RestoreToTime = RestoreDBClusterGroupToPointInTimeMessage.AddMember("RestoreToTime", _TStamp)
+
+	RestoreDBClusterGroupToPointInTimeMessage_UseLatestRestorableTime = RestoreDBClusterGroupToPointInTimeMessage.AddMember("UseLatestRestorableTime", _BooleanOptional)
+
+	RestoreDBClusterGroupToPointInTimeResult_DBClusterGroup = RestoreDBClusterGroupToPointInTimeResult.AddMember("DBClusterGroup", DBClusterGroup)
 
 	RestoreDBClusterToPointInTimeMessage_DBClusterIdentifier = RestoreDBClusterToPointInTimeMessage.AddMember("DBClusterIdentifier", _String)
 
@@ -15827,6 +18275,8 @@ func init() {
 	RestoreDBClusterToPointInTimeMessage_EnableInternetAccessGateway = RestoreDBClusterToPointInTimeMessage.AddMember("EnableInternetAccessGateway", _BooleanOptional)
 
 	RestoreDBClusterToPointInTimeMessage_AssociatedRoles = RestoreDBClusterToPointInTimeMessage.AddMember("AssociatedRoles", _DBClusterAssociatedRoles)
+
+	RestoreDBClusterToPointInTimeMessage_DataGroupRestoreConfigurations = RestoreDBClusterToPointInTimeMessage.AddMember("DataGroupRestoreConfigurations", _DataGroupRestoreConfigurationList)
 
 	RestoreDBClusterToPointInTimeResult_DBCluster = RestoreDBClusterToPointInTimeResult.AddMember("DBCluster", DBCluster)
 
@@ -16149,6 +18599,12 @@ func init() {
 	RestoreDBInstanceToPointInTimeMessage_MasterUserSecretKmsKeyId = RestoreDBInstanceToPointInTimeMessage.AddMember("MasterUserSecretKmsKeyId", _String)
 
 	RestoreDBInstanceToPointInTimeResult_DBInstance = RestoreDBInstanceToPointInTimeResult.AddMember("DBInstance", DBInstance)
+
+	ResyncIntegrationMessage_IntegrationIdentifier = ResyncIntegrationMessage.AddMember("IntegrationIdentifier", _IntegrationIdentifier)
+
+	ResyncIntegrationMessage_Tables = ResyncIntegrationMessage.AddMember("Tables", _TableIdentifierList)
+
+	ResyncIntegrationMessage_FullResync = ResyncIntegrationMessage.AddMember("FullResync", _BooleanOptional)
 
 	RevokeDBSecurityGroupIngressMessage_DBSecurityGroupName = RevokeDBSecurityGroupIngressMessage.AddMember("DBSecurityGroupName", _String)
 

@@ -192,6 +192,14 @@ type RestoreDBClusterFromSnapshotInput struct {
 	// Valid for: Aurora DB clusters and Multi-AZ DB clusters
 	DBSubnetGroupName *string
 
+	// A list of the data groups to restore, with optional encryption settings for
+	// each one.
+	//
+	// If you don't specify this parameter, Amazon RDS restores all of the data
+	// groups. If you specify it, Amazon RDS restores only the data groups in the list.
+	// Restored data groups get new identifiers.
+	DataGroupRestoreConfigurations []types.DataGroupRestoreConfiguration
+
 	// The database name for the restored DB cluster.
 	//
 	// Valid for: Aurora DB clusters and Multi-AZ DB clusters
@@ -636,6 +644,9 @@ func (v *RestoreDBClusterFromSnapshotInput) SerializeMembers(s smithy.ShapeSeria
 	}
 	if v.DBSubnetGroupName != nil {
 		s.WriteString(schemas.RestoreDBClusterFromSnapshotMessage_DBSubnetGroupName, *v.DBSubnetGroupName)
+	}
+	if v.DataGroupRestoreConfigurations != nil {
+		serializeDataGroupRestoreConfigurationList(s, schemas.RestoreDBClusterFromSnapshotMessage_DataGroupRestoreConfigurations, v.DataGroupRestoreConfigurations)
 	}
 	if v.DatabaseName != nil {
 		s.WriteString(schemas.RestoreDBClusterFromSnapshotMessage_DatabaseName, *v.DatabaseName)

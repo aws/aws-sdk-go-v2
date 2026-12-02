@@ -160,6 +160,29 @@ func serdeRespQueryResultEnvelope(body []byte, op string) []byte {
 	}
 	return []byte("<" + op + "Response><" + op + "Result>" + inner + "</" + op + "Result></" + op + "Response>")
 }
+func TestUpdateResponseSnapshot_AddDBClusterToDBClusterGroup(t *testing.T) {
+	want := &AddDBClusterToDBClusterGroupOutput{}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "AddDBClusterToDBClusterGroup")
+	if err := serdeRespWriteSnapshot("AddDBClusterToDBClusterGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_AddRoleToDBCluster(t *testing.T) {
 	want := &AddRoleToDBClusterOutput{}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -575,10 +598,11 @@ func TestUpdateResponseSnapshot_CopyDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -944,6 +968,74 @@ func TestUpdateResponseSnapshot_CreateBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateBranch(t *testing.T) {
+	want := &CreateBranchOutput{
+		Branch: &types.Branch{
+			BranchArn:                        ptr.String("__BranchArn__"),
+			BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchName:                       ptr.String("__BranchName__"),
+			BranchResourceId:                 ptr.String("__BranchResourceId__"),
+			DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+			DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+			Endpoint:                         ptr.String("__Endpoint__"),
+			Engine:                           ptr.String("__Engine__"),
+			EngineVersion:                    ptr.String("__EngineVersion__"),
+			HttpEndpointEnabled:              ptr.Bool(true),
+			IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+			InternetAccessGatewayEnabled:     ptr.Bool(true),
+			Port:                             ptr.Int32(1),
+			RootArn:                          ptr.String("__RootArn__"),
+			ScalingConfiguration: &types.BranchScalingConfiguration{
+				MaxCapacity:           ptr.Float64(1.0),
+				SecondsUntilAutoPause: ptr.Int32(1),
+			},
+			SourceArn: ptr.String("__SourceArn__"),
+			Status:    types.BranchStatus("creating"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TtlSeconds: ptr.Int64(1),
+			VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.CreateBranchResult, schemas.CreateBranchResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateBranch")
+	if err := serdeRespWriteSnapshot("CreateBranch.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 	want := &CreateCustomDBEngineVersionOutput{
 		Engine:                                ptr.String("__Engine__"),
@@ -1009,6 +1101,7 @@ func TestUpdateResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -1026,6 +1119,7 @@ func TestUpdateResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -1072,10 +1166,12 @@ func TestUpdateResponseSnapshot_CreateCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
 	opSchema := serdeRespQueryOpSchema(schemas.CreateCustomDBEngineVersion, schemas.DBEngineVersion, schemas.DBEngineVersion)
@@ -1406,6 +1502,10 @@ func TestUpdateResponseSnapshot_CreateDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -1465,6 +1565,153 @@ func TestUpdateResponseSnapshot_CreateDBClusterEndpoint(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "CreateDBClusterEndpoint")
 	if err := serdeRespWriteSnapshot("CreateDBClusterEndpoint.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateDBClusterGroup(t *testing.T) {
+	want := &CreateDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroup, schemas.CreateDBClusterGroupResult, schemas.CreateDBClusterGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateDBClusterGroup")
+	if err := serdeRespWriteSnapshot("CreateDBClusterGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateDBClusterGroupSnapshot(t *testing.T) {
+	want := &CreateDBClusterGroupSnapshotOutput{
+		DBClusterGroupSnapshot: &types.DBClusterGroupSnapshot{
+			DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+			SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+			SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			Status:                           types.DBClusterGroupSnapshotStatus("available"),
+			SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+			},
+			BackupRetentionPeriod: ptr.Int32(1),
+			PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+			AdminUsername:         ptr.String("__AdminUsername__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroupSnapshot, schemas.CreateDBClusterGroupSnapshotResult, schemas.CreateDBClusterGroupSnapshotResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateDBClusterGroupSnapshot")
+	if err := serdeRespWriteSnapshot("CreateDBClusterGroupSnapshot.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1539,10 +1786,11 @@ func TestUpdateResponseSnapshot_CreateDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -2714,6 +2962,57 @@ func TestUpdateResponseSnapshot_CreateDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateDataGroup(t *testing.T) {
+	want := &CreateDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.CreateDataGroupResult, schemas.CreateDataGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateDataGroup")
+	if err := serdeRespWriteSnapshot("CreateDataGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateEventSubscription(t *testing.T) {
 	want := &CreateEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -2853,9 +3152,12 @@ func TestUpdateResponseSnapshot_CreateIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -2865,6 +3167,12 @@ func TestUpdateResponseSnapshot_CreateIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -3153,6 +3461,74 @@ func TestUpdateResponseSnapshot_DeleteBlueGreenDeployment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteBranch(t *testing.T) {
+	want := &DeleteBranchOutput{
+		Branch: &types.Branch{
+			BranchArn:                        ptr.String("__BranchArn__"),
+			BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			BranchName:                       ptr.String("__BranchName__"),
+			BranchResourceId:                 ptr.String("__BranchResourceId__"),
+			DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+			DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+			Endpoint:                         ptr.String("__Endpoint__"),
+			Engine:                           ptr.String("__Engine__"),
+			EngineVersion:                    ptr.String("__EngineVersion__"),
+			HttpEndpointEnabled:              ptr.Bool(true),
+			IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+			InternetAccessGatewayEnabled:     ptr.Bool(true),
+			Port:                             ptr.Int32(1),
+			RootArn:                          ptr.String("__RootArn__"),
+			ScalingConfiguration: &types.BranchScalingConfiguration{
+				MaxCapacity:           ptr.Float64(1.0),
+				SecondsUntilAutoPause: ptr.Int32(1),
+			},
+			SourceArn: ptr.String("__SourceArn__"),
+			Status:    types.BranchStatus("creating"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			TtlSeconds: ptr.Int64(1),
+			VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+				{
+					VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+					Status:             ptr.String("__Status__"),
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteBranch, schemas.DeleteBranchResult, schemas.DeleteBranchResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteBranch")
+	if err := serdeRespWriteSnapshot("DeleteBranch.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 	want := &DeleteCustomDBEngineVersionOutput{
 		Engine:                                ptr.String("__Engine__"),
@@ -3218,6 +3594,7 @@ func TestUpdateResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -3235,6 +3612,7 @@ func TestUpdateResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -3281,10 +3659,12 @@ func TestUpdateResponseSnapshot_DeleteCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
 	opSchema := serdeRespQueryOpSchema(schemas.DeleteCustomDBEngineVersion, schemas.DBEngineVersion, schemas.DBEngineVersion)
@@ -3554,6 +3934,10 @@ func TestUpdateResponseSnapshot_DeleteDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -3623,6 +4007,7 @@ func TestUpdateResponseSnapshot_DeleteDBClusterAutomatedBackup(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -3682,6 +4067,203 @@ func TestUpdateResponseSnapshot_DeleteDBClusterEndpoint(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "DeleteDBClusterEndpoint")
 	if err := serdeRespWriteSnapshot("DeleteDBClusterEndpoint.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteDBClusterGroup(t *testing.T) {
+	want := &DeleteDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDBClusterGroup, schemas.DeleteDBClusterGroupResult, schemas.DeleteDBClusterGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteDBClusterGroup")
+	if err := serdeRespWriteSnapshot("DeleteDBClusterGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteDBClusterGroupAutomatedBackup(t *testing.T) {
+	want := &DeleteDBClusterGroupAutomatedBackupOutput{
+		DBClusterGroupAutomatedBackup: &types.DBClusterGroupAutomatedBackup{
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+			DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			RestoreWindow: &types.RestoreWindow{
+				EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			Region:                   ptr.String("__Region__"),
+			Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+			BackupRetentionPeriod:    ptr.Int32(1),
+			PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+			DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDBClusterGroupAutomatedBackup, schemas.DeleteDBClusterGroupAutomatedBackupResult, schemas.DeleteDBClusterGroupAutomatedBackupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteDBClusterGroupAutomatedBackup")
+	if err := serdeRespWriteSnapshot("DeleteDBClusterGroupAutomatedBackup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteDBClusterGroupSnapshot(t *testing.T) {
+	want := &DeleteDBClusterGroupSnapshotOutput{
+		DBClusterGroupSnapshot: &types.DBClusterGroupSnapshot{
+			DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+			DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+			SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+			SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+			Status:                           types.DBClusterGroupSnapshotStatus("available"),
+			SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+				{
+					DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+					DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+					KmsKeyId:              ptr.String("__KmsKeyId__"),
+					EngineVersion:         ptr.String("__EngineVersion__"),
+					StorageEncryptionType: types.StorageEncryptionType("none"),
+				},
+			},
+			BackupRetentionPeriod: ptr.Int32(1),
+			PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+			AdminUsername:         ptr.String("__AdminUsername__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDBClusterGroupSnapshot, schemas.DeleteDBClusterGroupSnapshotResult, schemas.DeleteDBClusterGroupSnapshotResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteDBClusterGroupSnapshot")
+	if err := serdeRespWriteSnapshot("DeleteDBClusterGroupSnapshot.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3749,10 +4331,11 @@ func TestUpdateResponseSnapshot_DeleteDBClusterSnapshot(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
-			StorageType:         ptr.String("__StorageType__"),
-			StorageThroughput:   ptr.Int32(1),
-			DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-			DBSystemId:          ptr.String("__DBSystemId__"),
+			StorageType:            ptr.String("__StorageType__"),
+			StorageThroughput:      ptr.Int32(1),
+			DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+			DBSystemId:             ptr.String("__DBSystemId__"),
+			CustomDataGroupPresent: ptr.Bool(true),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -4574,6 +5157,57 @@ func TestUpdateResponseSnapshot_DeleteDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteDataGroup(t *testing.T) {
+	want := &DeleteDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDataGroup, schemas.DeleteDataGroupResult, schemas.DeleteDataGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteDataGroup")
+	if err := serdeRespWriteSnapshot("DeleteDataGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteEventSubscription(t *testing.T) {
 	want := &DeleteEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -4713,9 +5347,12 @@ func TestUpdateResponseSnapshot_DeleteIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -4725,6 +5362,12 @@ func TestUpdateResponseSnapshot_DeleteIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -4997,6 +5640,121 @@ func TestUpdateResponseSnapshot_DescribeBlueGreenDeployments(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeBranches(t *testing.T) {
+	want := &DescribeBranchesOutput{
+		Branches: []types.Branch{
+			{
+				BranchArn:                        ptr.String("__BranchArn__"),
+				BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchName:                       ptr.String("__BranchName__"),
+				BranchResourceId:                 ptr.String("__BranchResourceId__"),
+				DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+				DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+				Endpoint:                         ptr.String("__Endpoint__"),
+				Engine:                           ptr.String("__Engine__"),
+				EngineVersion:                    ptr.String("__EngineVersion__"),
+				HttpEndpointEnabled:              ptr.Bool(true),
+				IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+				InternetAccessGatewayEnabled:     ptr.Bool(true),
+				Port:                             ptr.Int32(1),
+				RootArn:                          ptr.String("__RootArn__"),
+				ScalingConfiguration: &types.BranchScalingConfiguration{
+					MaxCapacity:           ptr.Float64(1.0),
+					SecondsUntilAutoPause: ptr.Int32(1),
+				},
+				SourceArn: ptr.String("__SourceArn__"),
+				Status:    types.BranchStatus("creating"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				TtlSeconds: ptr.Int64(1),
+				VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+				},
+			},
+			{
+				BranchArn:                        ptr.String("__BranchArn__"),
+				BranchCreateTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchExpiryTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				BranchName:                       ptr.String("__BranchName__"),
+				BranchResourceId:                 ptr.String("__BranchResourceId__"),
+				DBClusterParameterGroup:          ptr.String("__DBClusterParameterGroup__"),
+				DBSubnetGroup:                    ptr.String("__DBSubnetGroup__"),
+				Endpoint:                         ptr.String("__Endpoint__"),
+				Engine:                           ptr.String("__Engine__"),
+				EngineVersion:                    ptr.String("__EngineVersion__"),
+				HttpEndpointEnabled:              ptr.Bool(true),
+				IAMDatabaseAuthenticationEnabled: ptr.Bool(true),
+				InternetAccessGatewayEnabled:     ptr.Bool(true),
+				Port:                             ptr.Int32(1),
+				RootArn:                          ptr.String("__RootArn__"),
+				ScalingConfiguration: &types.BranchScalingConfiguration{
+					MaxCapacity:           ptr.Float64(1.0),
+					SecondsUntilAutoPause: ptr.Int32(1),
+				},
+				SourceArn: ptr.String("__SourceArn__"),
+				Status:    types.BranchStatus("creating"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				TtlSeconds: ptr.Int64(1),
+				VpcSecurityGroups: []types.VpcSecurityGroupMembership{
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+					{
+						VpcSecurityGroupId: ptr.String("__VpcSecurityGroupId__"),
+						Status:             ptr.String("__Status__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeBranches, schemas.DescribeBranchesResponse, schemas.DescribeBranchesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeBranches")
+	if err := serdeRespWriteSnapshot("DescribeBranches.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeCertificates(t *testing.T) {
 	want := &DescribeCertificatesOutput{
 		DefaultCertificateForNewLaunches: ptr.String("__DefaultCertificateForNewLaunches__"),
@@ -5194,6 +5952,7 @@ func TestUpdateResponseSnapshot_DescribeDBClusterAutomatedBackups(t *testing.T) 
 						Value: ptr.String("__Value__"),
 					},
 				},
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 			{
 				Engine:                       ptr.String("__Engine__"),
@@ -5239,6 +5998,7 @@ func TestUpdateResponseSnapshot_DescribeDBClusterAutomatedBackups(t *testing.T) 
 						Value: ptr.String("__Value__"),
 					},
 				},
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 		},
 	}
@@ -5365,6 +6125,388 @@ func TestUpdateResponseSnapshot_DescribeDBClusterEndpoints(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterEndpoints")
 	if err := serdeRespWriteSnapshot("DescribeDBClusterEndpoints.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeDBClusterGroupAutomatedBackupMembers(t *testing.T) {
+	want := &DescribeDBClusterGroupAutomatedBackupMembersOutput{
+		DBClusterGroupAutomatedBackupMembers: []types.DBClusterGroupAutomatedBackupMember{
+			{
+				DBClusterIdentifier:             ptr.String("__DBClusterIdentifier__"),
+				DBClusterResourceId:             ptr.String("__DBClusterResourceId__"),
+				KmsKeyId:                        ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:           types.StorageEncryptionType("none"),
+				EnableIAMDatabaseAuthentication: ptr.Bool(true),
+				EngineVersion:                   ptr.String("__EngineVersion__"),
+				MembershipInterval: &types.MembershipInterval{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				DBClusterIdentifier:             ptr.String("__DBClusterIdentifier__"),
+				DBClusterResourceId:             ptr.String("__DBClusterResourceId__"),
+				KmsKeyId:                        ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:           types.StorageEncryptionType("none"),
+				EnableIAMDatabaseAuthentication: ptr.Bool(true),
+				EngineVersion:                   ptr.String("__EngineVersion__"),
+				MembershipInterval: &types.MembershipInterval{
+					Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterGroupAutomatedBackupMembers, schemas.DescribeDBClusterGroupAutomatedBackupMembersResponse, schemas.DescribeDBClusterGroupAutomatedBackupMembersResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterGroupAutomatedBackupMembers")
+	if err := serdeRespWriteSnapshot("DescribeDBClusterGroupAutomatedBackupMembers.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeDBClusterGroupAutomatedBackups(t *testing.T) {
+	want := &DescribeDBClusterGroupAutomatedBackupsOutput{
+		DBClusterGroupAutomatedBackups: []types.DBClusterGroupAutomatedBackup{
+			{
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+				DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Region:                   ptr.String("__Region__"),
+				Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+				BackupRetentionPeriod:    ptr.Int32(1),
+				PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+				DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				DBClusterGroupAutomatedBackupArn: ptr.String("__DBClusterGroupAutomatedBackupArn__"),
+				DBClusterGroupArn:                ptr.String("__DBClusterGroupArn__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Region:                   ptr.String("__Region__"),
+				Status:                   types.DBClusterGroupAutomatedBackupStatus("active"),
+				BackupRetentionPeriod:    ptr.Int32(1),
+				PreferredBackupWindow:    ptr.String("__PreferredBackupWindow__"),
+				DBClusterGroupCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterGroupAutomatedBackups, schemas.DescribeDBClusterGroupAutomatedBackupsResponse, schemas.DescribeDBClusterGroupAutomatedBackupsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterGroupAutomatedBackups")
+	if err := serdeRespWriteSnapshot("DescribeDBClusterGroupAutomatedBackups.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeDBClusterGroupSnapshots(t *testing.T) {
+	want := &DescribeDBClusterGroupSnapshotsOutput{
+		DBClusterGroupSnapshots: []types.DBClusterGroupSnapshot{
+			{
+				DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+				SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+				SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				Status:                           types.DBClusterGroupSnapshotStatus("available"),
+				SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+				},
+				BackupRetentionPeriod: ptr.Int32(1),
+				PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+				AdminUsername:         ptr.String("__AdminUsername__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				DBClusterGroupSnapshotIdentifier: ptr.String("__DBClusterGroupSnapshotIdentifier__"),
+				DBClusterGroupIdentifier:         ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId:         ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupSnapshotArn:        ptr.String("__DBClusterGroupSnapshotArn__"),
+				SnapshotType:                     types.DBClusterGroupSnapshotType("manual"),
+				SnapshotCreateTime:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Engine:                           types.DBClusterGroupEngine("aurora-postgresql"),
+				Status:                           types.DBClusterGroupSnapshotStatus("available"),
+				SnapshotDatabaseTime:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupMemberSnapshots: []types.DBClusterGroupMemberSnapshot{
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+					{
+						DBClusterIdentifier:   ptr.String("__DBClusterIdentifier__"),
+						DBClusterResourceId:   ptr.String("__DBClusterResourceId__"),
+						KmsKeyId:              ptr.String("__KmsKeyId__"),
+						EngineVersion:         ptr.String("__EngineVersion__"),
+						StorageEncryptionType: types.StorageEncryptionType("none"),
+					},
+				},
+				BackupRetentionPeriod: ptr.Int32(1),
+				PreferredBackupWindow: ptr.String("__PreferredBackupWindow__"),
+				AdminUsername:         ptr.String("__AdminUsername__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterGroupSnapshots, schemas.DescribeDBClusterGroupSnapshotsResponse, schemas.DescribeDBClusterGroupSnapshotsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterGroupSnapshots")
+	if err := serdeRespWriteSnapshot("DescribeDBClusterGroupSnapshots.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeDBClusterGroups(t *testing.T) {
+	want := &DescribeDBClusterGroupsOutput{
+		DBClusterGroups: []types.DBClusterGroup{
+			{
+				DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+				Status:                   types.DBClusterGroupStatus("creating"),
+				Engine:                   ptr.String("__Engine__"),
+				MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+				MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+				PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+					EngineVersion: ptr.String("__EngineVersion__"),
+				},
+				PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+				CopyTagsToSnapshot:         ptr.Bool(true),
+				PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+				BackupRetentionPeriod:      ptr.Int32(1),
+				EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeletionProtection:         ptr.Bool(true),
+				RoutingEnabled:             ptr.Bool(true),
+				RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+					VpcSubnetIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					VpcSecurityGroupIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					NetworkType:    types.EndpointNetworkType("IPV4"),
+					Status:         types.RoutingEndpointStatus("available"),
+					Endpoint:       ptr.String("__Endpoint__"),
+					ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+					Port:           ptr.Int32(1),
+					VpcId:          ptr.String("__VpcId__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DBClusterGroupMembers: []types.DBClusterGroupMember{
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+				},
+				AdminUsername: ptr.String("__AdminUsername__"),
+			},
+			{
+				DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+				DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+				Status:                   types.DBClusterGroupStatus("creating"),
+				Engine:                   ptr.String("__Engine__"),
+				MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+				MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+				PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+					EngineVersion: ptr.String("__EngineVersion__"),
+				},
+				PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+				CopyTagsToSnapshot:         ptr.Bool(true),
+				PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+				BackupRetentionPeriod:      ptr.Int32(1),
+				EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DeletionProtection:         ptr.Bool(true),
+				RoutingEnabled:             ptr.Bool(true),
+				RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+					VpcSubnetIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					VpcSecurityGroupIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+					NetworkType:    types.EndpointNetworkType("IPV4"),
+					Status:         types.RoutingEndpointStatus("available"),
+					Endpoint:       ptr.String("__Endpoint__"),
+					ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+					Port:           ptr.Int32(1),
+					VpcId:          ptr.String("__VpcId__"),
+					Parameters: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DBClusterGroupMembers: []types.DBClusterGroupMember{
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+					{
+						DBClusterArn: ptr.String("__DBClusterArn__"),
+					},
+				},
+				AdminUsername: ptr.String("__AdminUsername__"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterGroups, schemas.DescribeDBClusterGroupsResponse, schemas.DescribeDBClusterGroupsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterGroups")
+	if err := serdeRespWriteSnapshot("DescribeDBClusterGroups.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5510,6 +6652,57 @@ func TestUpdateResponseSnapshot_DescribeDBClusterSnapshotAttributes(t *testing.T
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeDBClusterSnapshotDataGroups(t *testing.T) {
+	want := &DescribeDBClusterSnapshotDataGroupsOutput{
+		DBClusterSnapshotDataGroups: []types.DBClusterSnapshotDataGroup{
+			{
+				DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+				DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
+				DataGroupName:               ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+				DBClusterSnapshotCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:                    ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+			{
+				DBClusterSnapshotIdentifier: ptr.String("__DBClusterSnapshotIdentifier__"),
+				DBClusterIdentifier:         ptr.String("__DBClusterIdentifier__"),
+				DataGroupName:               ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:         ptr.String("__DataGroupIdentifier__"),
+				DBClusterSnapshotCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:                    ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterSnapshotDataGroups, schemas.DescribeDBClusterSnapshotDataGroupsResponse, schemas.DescribeDBClusterSnapshotDataGroupsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDBClusterSnapshotDataGroups")
+	if err := serdeRespWriteSnapshot("DescribeDBClusterSnapshotDataGroups.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 	want := &DescribeDBClusterSnapshotsOutput{
 		Marker: ptr.String("__Marker__"),
@@ -5552,10 +6745,11 @@ func TestUpdateResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				StorageType:         ptr.String("__StorageType__"),
-				StorageThroughput:   ptr.Int32(1),
-				DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-				DBSystemId:          ptr.String("__DBSystemId__"),
+				StorageType:            ptr.String("__StorageType__"),
+				StorageThroughput:      ptr.Int32(1),
+				DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+				DBSystemId:             ptr.String("__DBSystemId__"),
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 			{
 				AvailabilityZones: []string{
@@ -5595,10 +6789,11 @@ func TestUpdateResponseSnapshot_DescribeDBClusterSnapshots(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				StorageType:         ptr.String("__StorageType__"),
-				StorageThroughput:   ptr.Int32(1),
-				DbClusterResourceId: ptr.String("__DbClusterResourceId__"),
-				DBSystemId:          ptr.String("__DBSystemId__"),
+				StorageType:            ptr.String("__StorageType__"),
+				StorageThroughput:      ptr.Int32(1),
+				DbClusterResourceId:    ptr.String("__DbClusterResourceId__"),
+				DBSystemId:             ptr.String("__DBSystemId__"),
+				CustomDataGroupPresent: ptr.Bool(true),
 			},
 		},
 	}
@@ -5872,6 +7067,10 @@ func TestUpdateResponseSnapshot_DescribeDBClusters(t *testing.T) {
 				EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 				VPCNetworkingEnabled:         ptr.Bool(true),
 				InternetAccessGatewayEnabled: ptr.Bool(true),
+				DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupUpgradeWave:    ptr.Int32(1),
+				CustomDataGroupPresent:       ptr.Bool(true),
+				DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 			},
 			{
 				AllocatedStorage: ptr.Int32(1),
@@ -6118,6 +7317,10 @@ func TestUpdateResponseSnapshot_DescribeDBClusters(t *testing.T) {
 				EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 				VPCNetworkingEnabled:         ptr.Bool(true),
 				InternetAccessGatewayEnabled: ptr.Bool(true),
+				DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+				DBClusterGroupUpgradeWave:    ptr.Int32(1),
+				CustomDataGroupPresent:       ptr.Bool(true),
+				DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 			},
 		},
 	}
@@ -6210,6 +7413,7 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 					{
 						Engine:                ptr.String("__Engine__"),
@@ -6227,6 +7431,7 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 				},
 				SupportedTimezones: []types.Timezone{
@@ -6273,10 +7478,12 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 				},
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 				ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 					MinCapacity: ptr.Float64(1.0),
 					MaxCapacity: ptr.Float64(1.0),
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 			{
 				Engine:                                ptr.String("__Engine__"),
@@ -6342,6 +7549,7 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 					{
 						Engine:                ptr.String("__Engine__"),
@@ -6359,6 +7567,7 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 						SupportsLimitlessDatabase:    ptr.Bool(true),
 						SupportsLocalWriteForwarding: ptr.Bool(true),
 						SupportsIntegrations:         ptr.Bool(true),
+						SupportsDataGroups:           ptr.Bool(true),
 					},
 				},
 				SupportedTimezones: []types.Timezone{
@@ -6405,10 +7614,12 @@ func TestUpdateResponseSnapshot_DescribeDBEngineVersions(t *testing.T) {
 				},
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 				ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 					MinCapacity: ptr.Float64(1.0),
 					MaxCapacity: ptr.Float64(1.0),
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 		},
 	}
@@ -9070,6 +10281,140 @@ func TestUpdateResponseSnapshot_DescribeDBSubnetGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DescribeDataGroupRestoreWindows(t *testing.T) {
+	want := &DescribeDataGroupRestoreWindowsOutput{
+		DataGroupRestoreWindows: []types.DataGroupRestoreWindow{
+			{
+				DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+				DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+				KmsKeyId:                     ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:        types.StorageEncryptionType("none"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				DataGroupIdentifier:          ptr.String("__DataGroupIdentifier__"),
+				DBClusterAutomatedBackupsArn: ptr.String("__DBClusterAutomatedBackupsArn__"),
+				KmsKeyId:                     ptr.String("__KmsKeyId__"),
+				StorageEncryptionType:        types.StorageEncryptionType("none"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				RestoreWindow: &types.RestoreWindow{
+					EarliestTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LatestTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDataGroupRestoreWindows, schemas.DescribeDataGroupRestoreWindowsResponse, schemas.DescribeDataGroupRestoreWindowsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDataGroupRestoreWindows")
+	if err := serdeRespWriteSnapshot("DescribeDataGroupRestoreWindows.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DescribeDataGroups(t *testing.T) {
+	want := &DescribeDataGroupsOutput{
+		DataGroups: []types.DataGroup{
+			{
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+				DataGroupName:             ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+				DataGroupArn:              ptr.String("__DataGroupArn__"),
+				KmsKeyId:                  ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				Status:         types.DataGroupStatus("creating"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				HostedZoneId:   ptr.String("__HostedZoneId__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+			{
+				DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+				TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+				DataGroupName:             ptr.String("__DataGroupName__"),
+				DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+				DataGroupArn:              ptr.String("__DataGroupArn__"),
+				KmsKeyId:                  ptr.String("__KmsKeyId__"),
+				AdditionalEncryptionContext: map[string]string{
+					"key0": "__Value__",
+				},
+				Status:         types.DataGroupStatus("creating"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				HostedZoneId:   ptr.String("__HostedZoneId__"),
+				TagList: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StorageEncryptionType: types.StorageEncryptionType("none"),
+			},
+		},
+		Marker: ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDataGroups, schemas.DescribeDataGroupsResponse, schemas.DescribeDataGroupsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DescribeDataGroups")
+	if err := serdeRespWriteSnapshot("DescribeDataGroups.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeEngineDefaultClusterParameters(t *testing.T) {
 	want := &DescribeEngineDefaultClusterParametersOutput{
 		EngineDefaults: &types.EngineDefaults{
@@ -9570,9 +10915,12 @@ func TestUpdateResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				DataFilter:  ptr.String("__DataFilter__"),
-				Description: ptr.String("__Description__"),
-				CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorMessage:          ptr.String("__ErrorMessage__"),
+				IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DataFilter:            ptr.String("__DataFilter__"),
+				Description:           ptr.String("__Description__"),
+				DataRules:             ptr.String("__DataRules__"),
+				CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Errors: []types.IntegrationError{
 					{
 						ErrorCode:    ptr.String("__ErrorCode__"),
@@ -9582,6 +10930,12 @@ func TestUpdateResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						ErrorCode:    ptr.String("__ErrorCode__"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+				},
+				Statistics: &types.IntegrationStatistics{
+					ReplicationLagMilliseconds: ptr.Int64(1),
+					TablesReplicating:          ptr.Int64(1),
+					TablesErrored:              ptr.Int64(1),
+					TablesDropped:              ptr.Int64(1),
 				},
 			},
 			{
@@ -9604,9 +10958,12 @@ func TestUpdateResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				DataFilter:  ptr.String("__DataFilter__"),
-				Description: ptr.String("__Description__"),
-				CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorMessage:          ptr.String("__ErrorMessage__"),
+				IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DataFilter:            ptr.String("__DataFilter__"),
+				Description:           ptr.String("__Description__"),
+				DataRules:             ptr.String("__DataRules__"),
+				CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				Errors: []types.IntegrationError{
 					{
 						ErrorCode:    ptr.String("__ErrorCode__"),
@@ -9616,6 +10973,12 @@ func TestUpdateResponseSnapshot_DescribeIntegrations(t *testing.T) {
 						ErrorCode:    ptr.String("__ErrorCode__"),
 						ErrorMessage: ptr.String("__ErrorMessage__"),
 					},
+				},
+				Statistics: &types.IntegrationStatistics{
+					ReplicationLagMilliseconds: ptr.Int64(1),
+					TablesReplicating:          ptr.Int64(1),
+					TablesErrored:              ptr.Int64(1),
+					TablesDropped:              ptr.Int64(1),
 				},
 			},
 		},
@@ -10180,6 +11543,7 @@ func TestUpdateResponseSnapshot_DescribeOrderableDBInstanceOptions(t *testing.T)
 						MaxStorageThroughput:       ptr.Int32(1),
 					},
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -10277,6 +11641,7 @@ func TestUpdateResponseSnapshot_DescribeOrderableDBInstanceOptions(t *testing.T)
 						MaxStorageThroughput:       ptr.Int32(1),
 					},
 				},
+				SupportsDBClusterGroup: ptr.Bool(true),
 			},
 		},
 		Marker: ptr.String("__Marker__"),
@@ -11442,6 +12807,10 @@ func TestUpdateResponseSnapshot_FailoverDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -11733,6 +13102,7 @@ func TestUpdateResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 			{
 				Engine:                ptr.String("__Engine__"),
@@ -11750,6 +13120,7 @@ func TestUpdateResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 				SupportsLimitlessDatabase:    ptr.Bool(true),
 				SupportsLocalWriteForwarding: ptr.Bool(true),
 				SupportsIntegrations:         ptr.Bool(true),
+				SupportsDataGroups:           ptr.Bool(true),
 			},
 		},
 		SupportedTimezones: []types.Timezone{
@@ -11796,10 +13167,12 @@ func TestUpdateResponseSnapshot_ModifyCustomDBEngineVersion(t *testing.T) {
 		},
 		SupportsLocalWriteForwarding: ptr.Bool(true),
 		SupportsIntegrations:         ptr.Bool(true),
+		SupportsDataGroups:           ptr.Bool(true),
 		ServerlessV2FeaturesSupport: &types.ServerlessV2FeaturesSupport{
 			MinCapacity: ptr.Float64(1.0),
 			MaxCapacity: ptr.Float64(1.0),
 		},
+		SupportsDBClusterGroup: ptr.Bool(true),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
 	opSchema := serdeRespQueryOpSchema(schemas.ModifyCustomDBEngineVersion, schemas.DBEngineVersion, schemas.DBEngineVersion)
@@ -12130,6 +13503,10 @@ func TestUpdateResponseSnapshot_ModifyDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -12189,6 +13566,89 @@ func TestUpdateResponseSnapshot_ModifyDBClusterEndpoint(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "ModifyDBClusterEndpoint")
 	if err := serdeRespWriteSnapshot("ModifyDBClusterEndpoint.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ModifyDBClusterGroup(t *testing.T) {
+	want := &ModifyDBClusterGroupOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.ModifyDBClusterGroup, schemas.ModifyDBClusterGroupResult, schemas.ModifyDBClusterGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ModifyDBClusterGroup")
+	if err := serdeRespWriteSnapshot("ModifyDBClusterGroup.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13415,6 +14875,57 @@ func TestUpdateResponseSnapshot_ModifyDBSubnetGroup(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ModifyDataGroup(t *testing.T) {
+	want := &ModifyDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.ModifyDataGroup, schemas.ModifyDataGroupResult, schemas.ModifyDataGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ModifyDataGroup")
+	if err := serdeRespWriteSnapshot("ModifyDataGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ModifyEventSubscription(t *testing.T) {
 	want := &ModifyEventSubscriptionOutput{
 		EventSubscription: &types.EventSubscription{
@@ -13554,9 +15065,12 @@ func TestUpdateResponseSnapshot_ModifyIntegration(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
-		DataFilter:  ptr.String("__DataFilter__"),
-		Description: ptr.String("__Description__"),
-		CreateTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		Errors: []types.IntegrationError{
 			{
 				ErrorCode:    ptr.String("__ErrorCode__"),
@@ -13566,6 +15080,12 @@ func TestUpdateResponseSnapshot_ModifyIntegration(t *testing.T) {
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -13784,6 +15304,57 @@ func TestUpdateResponseSnapshot_ModifyTenantDatabase(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "ModifyTenantDatabase")
 	if err := serdeRespWriteSnapshot("ModifyTenantDatabase.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_MoveDataGroup(t *testing.T) {
+	want := &MoveDataGroupOutput{
+		DataGroup: &types.DataGroup{
+			DBClusterIdentifier:       ptr.String("__DBClusterIdentifier__"),
+			TargetDBClusterIdentifier: ptr.String("__TargetDBClusterIdentifier__"),
+			DataGroupName:             ptr.String("__DataGroupName__"),
+			DataGroupIdentifier:       ptr.String("__DataGroupIdentifier__"),
+			DataGroupArn:              ptr.String("__DataGroupArn__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+			AdditionalEncryptionContext: map[string]string{
+				"key0": "__Value__",
+			},
+			Status:         types.DataGroupStatus("creating"),
+			Endpoint:       ptr.String("__Endpoint__"),
+			ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+			HostedZoneId:   ptr.String("__HostedZoneId__"),
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DataGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StorageEncryptionType: types.StorageEncryptionType("none"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.MoveDataGroup, schemas.MoveDataGroupResult, schemas.MoveDataGroupResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "MoveDataGroup")
+	if err := serdeRespWriteSnapshot("MoveDataGroup.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14409,6 +15980,10 @@ func TestUpdateResponseSnapshot_PromoteReadReplicaDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -14730,6 +16305,10 @@ func TestUpdateResponseSnapshot_RebootDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -15225,6 +16804,29 @@ func TestUpdateResponseSnapshot_RegisterDBProxyTargets(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_RemoveDBClusterFromDBClusterGroup(t *testing.T) {
+	want := &RemoveDBClusterFromDBClusterGroupOutput{}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.RemoveDBClusterFromDBClusterGroup, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "RemoveDBClusterFromDBClusterGroup")
+	if err := serdeRespWriteSnapshot("RemoveDBClusterFromDBClusterGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RemoveFromGlobalCluster(t *testing.T) {
 	want := &RemoveFromGlobalClusterOutput{
 		GlobalCluster: &types.GlobalCluster{
@@ -15709,6 +17311,10 @@ func TestUpdateResponseSnapshot_RestoreDBClusterFromS3(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -15979,6 +17585,10 @@ func TestUpdateResponseSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -15998,6 +17608,172 @@ func TestUpdateResponseSnapshot_RestoreDBClusterFromSnapshot(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "RestoreDBClusterFromSnapshot")
 	if err := serdeRespWriteSnapshot("RestoreDBClusterFromSnapshot.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RestoreDBClusterGroupFromSnapshot(t *testing.T) {
+	want := &RestoreDBClusterGroupFromSnapshotOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.RestoreDBClusterGroupFromSnapshot, schemas.RestoreDBClusterGroupFromSnapshotResult, schemas.RestoreDBClusterGroupFromSnapshotResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "RestoreDBClusterGroupFromSnapshot")
+	if err := serdeRespWriteSnapshot("RestoreDBClusterGroupFromSnapshot.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RestoreDBClusterGroupToPointInTime(t *testing.T) {
+	want := &RestoreDBClusterGroupToPointInTimeOutput{
+		DBClusterGroup: &types.DBClusterGroup{
+			DBClusterGroupIdentifier: ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupResourceId: ptr.String("__DBClusterGroupResourceId__"),
+			DBClusterGroupArn:        ptr.String("__DBClusterGroupArn__"),
+			Status:                   types.DBClusterGroupStatus("creating"),
+			Engine:                   ptr.String("__Engine__"),
+			MinEngineVersion:         ptr.String("__MinEngineVersion__"),
+			MaxEngineVersion:         ptr.String("__MaxEngineVersion__"),
+			PendingModifiedValues: &types.DBClusterGroupPendingModifiedValues{
+				EngineVersion: ptr.String("__EngineVersion__"),
+			},
+			PreferredMaintenanceWindow: ptr.String("__PreferredMaintenanceWindow__"),
+			CopyTagsToSnapshot:         ptr.Bool(true),
+			PreferredBackupWindow:      ptr.String("__PreferredBackupWindow__"),
+			BackupRetentionPeriod:      ptr.Int32(1),
+			EarliestRestorableTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LatestRestorableTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DBClusterGroupCreateTime:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			DeletionProtection:         ptr.Bool(true),
+			RoutingEnabled:             ptr.Bool(true),
+			RoutingEndpointConfigurationInfo: &types.RoutingEndpointConfigurationInfo{
+				VpcSubnetIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				VpcSecurityGroupIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				NetworkType:    types.EndpointNetworkType("IPV4"),
+				Status:         types.RoutingEndpointStatus("available"),
+				Endpoint:       ptr.String("__Endpoint__"),
+				ReaderEndpoint: ptr.String("__ReaderEndpoint__"),
+				Port:           ptr.Int32(1),
+				VpcId:          ptr.String("__VpcId__"),
+				Parameters: map[string]string{
+					"key0": "__Value__",
+				},
+			},
+			TagList: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			DBClusterGroupMembers: []types.DBClusterGroupMember{
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+				{
+					DBClusterArn: ptr.String("__DBClusterArn__"),
+				},
+			},
+			AdminUsername: ptr.String("__AdminUsername__"),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.RestoreDBClusterGroupToPointInTime, schemas.RestoreDBClusterGroupToPointInTimeResult, schemas.RestoreDBClusterGroupToPointInTimeResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "RestoreDBClusterGroupToPointInTime")
+	if err := serdeRespWriteSnapshot("RestoreDBClusterGroupToPointInTime.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -16249,6 +18025,10 @@ func TestUpdateResponseSnapshot_RestoreDBClusterToPointInTime(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -17394,6 +19174,71 @@ func TestUpdateResponseSnapshot_RestoreDBInstanceToPointInTime(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ResyncIntegration(t *testing.T) {
+	want := &ResyncIntegrationOutput{
+		SourceArn:       ptr.String("__SourceArn__"),
+		TargetArn:       ptr.String("__TargetArn__"),
+		IntegrationName: ptr.String("__IntegrationName__"),
+		IntegrationArn:  ptr.String("__IntegrationArn__"),
+		KMSKeyId:        ptr.String("__KMSKeyId__"),
+		AdditionalEncryptionContext: map[string]string{
+			"key0": "__Value__",
+		},
+		Status: types.IntegrationStatus("creating"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ErrorMessage:          ptr.String("__ErrorMessage__"),
+		IntegrationCreateTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DataFilter:            ptr.String("__DataFilter__"),
+		Description:           ptr.String("__Description__"),
+		DataRules:             ptr.String("__DataRules__"),
+		CreateTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Errors: []types.IntegrationError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+		Statistics: &types.IntegrationStatistics{
+			ReplicationLagMilliseconds: ptr.Int64(1),
+			TablesReplicating:          ptr.Int64(1),
+			TablesErrored:              ptr.Int64(1),
+			TablesDropped:              ptr.Int64(1),
+		},
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.ResyncIntegration, schemas.Integration, schemas.Integration)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ResyncIntegration")
+	if err := serdeRespWriteSnapshot("ResyncIntegration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RevokeDBSecurityGroupIngress(t *testing.T) {
 	want := &RevokeDBSecurityGroupIngressOutput{
 		DBSecurityGroup: &types.DBSecurityGroup{
@@ -17726,6 +19571,10 @@ func TestUpdateResponseSnapshot_StartDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -18537,6 +20386,10 @@ func TestUpdateResponseSnapshot_StopDBCluster(t *testing.T) {
 			EngineLifecycleSupport:       ptr.String("__EngineLifecycleSupport__"),
 			VPCNetworkingEnabled:         ptr.Bool(true),
 			InternetAccessGatewayEnabled: ptr.Bool(true),
+			DBClusterGroupIdentifier:     ptr.String("__DBClusterGroupIdentifier__"),
+			DBClusterGroupUpgradeWave:    ptr.Int32(1),
+			CustomDataGroupPresent:       ptr.Bool(true),
+			DataGroupDomainIdentifier:    ptr.String("__DataGroupDomainIdentifier__"),
 		},
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
@@ -19697,6 +21550,81 @@ func TestUpdateResponseSnapshot_Error_BlueGreenDeploymentNotFoundFault(t *testin
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_BranchAlreadyExistsFault(t *testing.T) {
+	want := &types.BranchAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.BranchAlreadyExistsFault, schemas.BranchAlreadyExistsFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("BranchAlreadyExistsFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_BranchNotFoundFault(t *testing.T) {
+	want := &types.BranchNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddTagsToResource, schemas.BranchNotFoundFault, schemas.BranchNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("BranchNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_BranchQuotaExceededFault(t *testing.T) {
+	want := &types.BranchQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.BranchQuotaExceededFault, schemas.BranchQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("BranchQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_CertificateNotFoundFault(t *testing.T) {
 	want := &types.CertificateNotFoundFault{
 		Message: ptr.String("__Message__"),
@@ -20097,12 +22025,212 @@ func TestUpdateResponseSnapshot_Error_DBClusterEndpointQuotaExceededFault(t *tes
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_DBClusterGroupAlreadyExistsFault(t *testing.T) {
+	want := &types.DBClusterGroupAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroup, schemas.DBClusterGroupAlreadyExistsFault, schemas.DBClusterGroupAlreadyExistsFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupAlreadyExistsFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupAutomatedBackupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupAutomatedBackupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddTagsToResource, schemas.DBClusterGroupAutomatedBackupNotFoundFault, schemas.DBClusterGroupAutomatedBackupNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupAutomatedBackupNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupMemberQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupMemberQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, schemas.DBClusterGroupMemberQuotaExceededFault, schemas.DBClusterGroupMemberQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupMemberQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, schemas.DBClusterGroupNotFoundFault, schemas.DBClusterGroupNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroup, schemas.DBClusterGroupQuotaExceededFault, schemas.DBClusterGroupQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupSnapshotAlreadyExistsFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroupSnapshot, schemas.DBClusterGroupSnapshotAlreadyExistsFault, schemas.DBClusterGroupSnapshotAlreadyExistsFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupSnapshotAlreadyExistsFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupSnapshotNotFoundFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddTagsToResource, schemas.DBClusterGroupSnapshotNotFoundFault, schemas.DBClusterGroupSnapshotNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupSnapshotNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterGroupSnapshotQuotaExceededFault(t *testing.T) {
+	want := &types.DBClusterGroupSnapshotQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroupSnapshot, schemas.DBClusterGroupSnapshotQuotaExceededFault, schemas.DBClusterGroupSnapshotQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterGroupSnapshotQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_DBClusterNotFoundFault(t *testing.T) {
 	want := &types.DBClusterNotFoundFault{
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
-	opSchema := serdeRespQueryOpSchema(schemas.AddRoleToDBCluster, schemas.DBClusterNotFoundFault, schemas.DBClusterNotFoundFault)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, schemas.DBClusterNotFoundFault, schemas.DBClusterNotFoundFault)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -20268,6 +22396,31 @@ func TestUpdateResponseSnapshot_Error_DBClusterSnapshotAlreadyExistsFault(t *tes
 	}
 	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("DBClusterSnapshotAlreadyExistsFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DBClusterSnapshotDataGroupNotFoundFault(t *testing.T) {
+	want := &types.DBClusterSnapshotDataGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDBClusterSnapshotDataGroups, schemas.DBClusterSnapshotDataGroupNotFoundFault, schemas.DBClusterSnapshotDataGroupNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DBClusterSnapshotDataGroupNotFoundFault.error", 404, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -21222,6 +23375,181 @@ func TestUpdateResponseSnapshot_Error_DBUpgradeDependencyFailureFault(t *testing
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_DataGroupEndpointAlreadyExistsFault(t *testing.T) {
+	want := &types.DataGroupEndpointAlreadyExistsFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.DataGroupEndpointAlreadyExistsFault, schemas.DataGroupEndpointAlreadyExistsFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupEndpointAlreadyExistsFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupEndpointNameRequiredFault(t *testing.T) {
+	want := &types.DataGroupEndpointNameRequiredFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.DataGroupEndpointNameRequiredFault, schemas.DataGroupEndpointNameRequiredFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupEndpointNameRequiredFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupEndpointQuotaExceededFault(t *testing.T) {
+	want := &types.DataGroupEndpointQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.DataGroupEndpointQuotaExceededFault, schemas.DataGroupEndpointQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupEndpointQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupNameInUseFault(t *testing.T) {
+	want := &types.DataGroupNameInUseFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.DataGroupNameInUseFault, schemas.DataGroupNameInUseFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupNameInUseFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupNotFoundFault(t *testing.T) {
+	want := &types.DataGroupNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddTagsToResource, schemas.DataGroupNotFoundFault, schemas.DataGroupNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupQuotaExceededFault(t *testing.T) {
+	want := &types.DataGroupQuotaExceededFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDataGroup, schemas.DataGroupQuotaExceededFault, schemas.DataGroupQuotaExceededFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupQuotaExceededFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DataGroupRestoreWindowNotFoundFault(t *testing.T) {
+	want := &types.DataGroupRestoreWindowNotFoundFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DescribeDataGroupRestoreWindows, schemas.DataGroupRestoreWindowNotFoundFault, schemas.DataGroupRestoreWindowNotFoundFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DataGroupRestoreWindowNotFoundFault.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_DomainNotFoundFault(t *testing.T) {
 	want := &types.DomainNotFoundFault{
 		Message: ptr.String("__Message__"),
@@ -21502,7 +23830,7 @@ func TestUpdateResponseSnapshot_Error_InsufficientAvailableIPsInSubnetFault(t *t
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
-	opSchema := serdeRespQueryOpSchema(schemas.RegisterDBProxyTargets, schemas.InsufficientAvailableIPsInSubnetFault, schemas.InsufficientAvailableIPsInSubnetFault)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateDBClusterGroup, schemas.InsufficientAvailableIPsInSubnetFault, schemas.InsufficientAvailableIPsInSubnetFault)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -21518,6 +23846,31 @@ func TestUpdateResponseSnapshot_Error_InsufficientAvailableIPsInSubnetFault(t *t
 	}
 	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InsufficientAvailableIPsInSubnetFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_InsufficientCapacityFault(t *testing.T) {
+	want := &types.InsufficientCapacityFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.InsufficientCapacityFault, schemas.InsufficientCapacityFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InsufficientCapacityFault.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -21722,6 +24075,56 @@ func TestUpdateResponseSnapshot_Error_InvalidBlueGreenDeploymentStateFault(t *te
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_InvalidBranchSourceFault(t *testing.T) {
+	want := &types.InvalidBranchSourceFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.InvalidBranchSourceFault, schemas.InvalidBranchSourceFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidBranchSourceFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_InvalidBranchStateFault(t *testing.T) {
+	want := &types.InvalidBranchStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.InvalidBranchStateFault, schemas.InvalidBranchStateFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidBranchStateFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InvalidCustomDBEngineVersionStateFault(t *testing.T) {
 	want := &types.InvalidCustomDBEngineVersionStateFault{
 		Message: ptr.String("__Message__"),
@@ -21847,6 +24250,81 @@ func TestUpdateResponseSnapshot_Error_InvalidDBClusterEndpointStateFault(t *test
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_InvalidDBClusterGroupAutomatedBackupStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupAutomatedBackupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDBClusterGroupAutomatedBackup, schemas.InvalidDBClusterGroupAutomatedBackupStateFault, schemas.InvalidDBClusterGroupAutomatedBackupStateFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidDBClusterGroupAutomatedBackupStateFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_InvalidDBClusterGroupSnapshotStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupSnapshotStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDBClusterGroupSnapshot, schemas.InvalidDBClusterGroupSnapshotStateFault, schemas.InvalidDBClusterGroupSnapshotStateFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidDBClusterGroupSnapshotStateFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_InvalidDBClusterGroupStateFault(t *testing.T) {
+	want := &types.InvalidDBClusterGroupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, schemas.InvalidDBClusterGroupStateFault, schemas.InvalidDBClusterGroupStateFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidDBClusterGroupStateFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InvalidDBClusterSnapshotStateFault(t *testing.T) {
 	want := &types.InvalidDBClusterSnapshotStateFault{
 		Message: ptr.String("__Message__"),
@@ -21877,7 +24355,7 @@ func TestUpdateResponseSnapshot_Error_InvalidDBClusterStateFault(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
-	opSchema := serdeRespQueryOpSchema(schemas.AddRoleToDBCluster, schemas.InvalidDBClusterStateFault, schemas.InvalidDBClusterStateFault)
+	opSchema := serdeRespQueryOpSchema(schemas.AddDBClusterToDBClusterGroup, schemas.InvalidDBClusterStateFault, schemas.InvalidDBClusterStateFault)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -22172,6 +24650,31 @@ func TestUpdateResponseSnapshot_Error_InvalidDBSubnetStateFault(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_InvalidDataGroupStateFault(t *testing.T) {
+	want := &types.InvalidDataGroupStateFault{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AmazonRDSv19)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteDataGroup, schemas.InvalidDataGroupStateFault, schemas.InvalidDataGroupStateFault)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidDataGroupStateFault.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InvalidEventSubscriptionStateFault(t *testing.T) {
 	want := &types.InvalidEventSubscriptionStateFault{
 		Message: ptr.String("__Message__"),
@@ -22452,7 +24955,7 @@ func TestUpdateResponseSnapshot_Error_InvalidVPCNetworkStateFault(t *testing.T) 
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AmazonRDSv19)
-	opSchema := serdeRespQueryOpSchema(schemas.CreateDBCluster, schemas.InvalidVPCNetworkStateFault, schemas.InvalidVPCNetworkStateFault)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateBranch, schemas.InvalidVPCNetworkStateFault, schemas.InvalidVPCNetworkStateFault)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

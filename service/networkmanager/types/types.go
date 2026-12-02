@@ -2361,6 +2361,27 @@ type CoreNetworkPolicy struct {
 	// The description of a core network policy.
 	Description *string
 
+	// The reason that the dry run failed. The service returns this value only when
+	// DryRunState is FAILED .
+	DryRunFailureReason *string
+
+	// The state of the dry run for the policy version.
+	//
+	// Possible values:
+	//
+	// PENDING - The dry run is in progress.
+	//
+	// AVAILABLE - The dry run results are ready.
+	//
+	// STALE - The dry run no longer reflects the current state of the core network.
+	// To get current results, start a new dry run.
+	//
+	// FAILED - The dry run failed. For the reason, see DryRunFailureReason .
+	DryRunState DryRunState
+
+	// The timestamp when the dry run state of the policy version was last updated.
+	DryRunUpdatedAt *time.Time
+
 	// Describes a core network policy.
 	//
 	// This value conforms to the media type: application/json
@@ -2396,6 +2417,15 @@ func (v *CoreNetworkPolicy) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.CoreNetworkPolicy_Description, *v.Description)
+	}
+	if v.DryRunFailureReason != nil {
+		s.WriteString(schemas.CoreNetworkPolicy_DryRunFailureReason, *v.DryRunFailureReason)
+	}
+	if v.DryRunState != "" {
+		s.WriteString(schemas.CoreNetworkPolicy_DryRunState, string(v.DryRunState))
+	}
+	if v.DryRunUpdatedAt != nil {
+		s.WriteTime(schemas.CoreNetworkPolicy_DryRunUpdatedAt, *v.DryRunUpdatedAt)
 	}
 	if v.PolicyDocument != nil {
 		s.WriteString(schemas.CoreNetworkPolicy_PolicyDocument, *v.PolicyDocument)
@@ -2433,6 +2463,19 @@ func (v *CoreNetworkPolicy) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CoreNetworkPolicy_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.CoreNetworkPolicy_Description, v.Description)
+		case schemas.CoreNetworkPolicy_DryRunFailureReason:
+			v.DryRunFailureReason = new(string)
+			return d.ReadString(schemas.CoreNetworkPolicy_DryRunFailureReason, v.DryRunFailureReason)
+		case schemas.CoreNetworkPolicy_DryRunState:
+			var ev string
+			if err := d.ReadString(schemas.CoreNetworkPolicy_DryRunState, &ev); err != nil {
+				return err
+			}
+			v.DryRunState = DryRunState(ev)
+			return nil
+		case schemas.CoreNetworkPolicy_DryRunUpdatedAt:
+			v.DryRunUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.CoreNetworkPolicy_DryRunUpdatedAt, v.DryRunUpdatedAt)
 		case schemas.CoreNetworkPolicy_PolicyDocument:
 			v.PolicyDocument = new(string)
 			return d.ReadString(schemas.CoreNetworkPolicy_PolicyDocument, v.PolicyDocument)
@@ -3977,10 +4020,36 @@ type NetworkRoute struct {
 	// The destinations.
 	Destinations []NetworkRouteDestination
 
+	// How the route changes when the policy version is applied, compared to the
+	// current routes of the core network. Only ListCoreNetworkDryRunRoutes returns
+	// this value.
+	//
+	// Possible values:
+	//
+	// ADDED - The policy version adds the route.
+	//
+	// REMOVED - The policy version removes the route.
+	//
+	// UPDATED - The policy version changes the route.
+	//
+	// NO_CHANGES - The policy version doesn't change the route.
+	DryRunChangeState DryRunChangeState
+
+	// Indicates whether the route overlaps with another route, so that the route used
+	// to forward traffic can't be determined. Only ListCoreNetworkDryRunRoutes
+	// returns this value.
+	IsOverlappingRoute bool
+
 	// The ID of the prefix list.
 	PrefixListId *string
 
-	// The route state. The possible values are active and blackhole .
+	// The route state. The possible values are ACTIVE , BLACKHOLE , and
+	// PENDING_DEPLOYMENT .
+	//
+	// PENDING_DEPLOYMENT - The route might not be installed, because routing policies
+	// or service insertion act on an overlapping CIDR block. The route is resolved
+	// only after the policy version is deployed. Only ListCoreNetworkDryRunRoutes
+	// returns this value.
 	State RouteState
 
 	// The route type. The possible values are PROPAGATED , STATIC , and SYSTEM . A
@@ -4004,6 +4073,12 @@ func (v *NetworkRoute) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Destinations != nil {
 		serializeNetworkRouteDestinationList(s, schemas.NetworkRoute_Destinations, v.Destinations)
 	}
+	if v.DryRunChangeState != "" {
+		s.WriteString(schemas.NetworkRoute_DryRunChangeState, string(v.DryRunChangeState))
+	}
+	if v.IsOverlappingRoute != false {
+		s.WriteBool(schemas.NetworkRoute_IsOverlappingRoute, v.IsOverlappingRoute)
+	}
 	if v.PrefixListId != nil {
 		s.WriteString(schemas.NetworkRoute_PrefixListId, *v.PrefixListId)
 	}
@@ -4022,6 +4097,15 @@ func (v *NetworkRoute) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.NetworkRoute_DestinationCidrBlock, v.DestinationCidrBlock)
 		case schemas.NetworkRoute_Destinations:
 			return deserializeNetworkRouteDestinationList(d, schemas.NetworkRoute_Destinations, &v.Destinations)
+		case schemas.NetworkRoute_DryRunChangeState:
+			var ev string
+			if err := d.ReadString(schemas.NetworkRoute_DryRunChangeState, &ev); err != nil {
+				return err
+			}
+			v.DryRunChangeState = DryRunChangeState(ev)
+			return nil
+		case schemas.NetworkRoute_IsOverlappingRoute:
+			return d.ReadBool(schemas.NetworkRoute_IsOverlappingRoute, &v.IsOverlappingRoute)
 		case schemas.NetworkRoute_PrefixListId:
 			v.PrefixListId = new(string)
 			return d.ReadString(schemas.NetworkRoute_PrefixListId, v.PrefixListId)
@@ -4124,6 +4208,473 @@ func (v *NetworkRouteDestination) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.NetworkRouteDestination_TransitGatewayAttachmentId:
 			v.TransitGatewayAttachmentId = new(string)
 			return d.ReadString(schemas.NetworkRouteDestination_TransitGatewayAttachmentId, v.TransitGatewayAttachmentId)
+		}
+		return nil
+	})
+}
+
+// Describes a network scope.
+type NetworkScope struct {
+
+	// How the network scope admits principals. Each principal must be the ID of an
+	// AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS
+	// , the account can be any AWS account. With ORGANIZATIONS , the account that owns
+	// the network scope must be the management account or a delegated administrator
+	// for AWS Network Manager in its organization, and each principal must be an
+	// active member account of that organization. A delegated administrator can't add
+	// the management account. You choose the access mode when you create the network
+	// scope, and you can't change it.
+	//
+	// This member is required.
+	AccessMode NetworkScopeAccessMode
+
+	// The date and time that the network scope was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The name of the network scope.
+	//
+	// This member is required.
+	Name *string
+
+	// The Amazon Resource Name (ARN) of the network scope.
+	//
+	// This member is required.
+	NetworkScopeArn *string
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The AWS Regions that the network scope covers.
+	//
+	// This member is required.
+	NetworkScopeRegions []string
+
+	// The state of the network scope. The possible values are the following:
+	//
+	//   - PENDING : The network scope is being created.
+	//
+	//   - AVAILABLE : The network scope is ready to use.
+	//
+	//   - UPDATING : A change to the Regions of the network scope is being applied.
+	//
+	//   - DELETING : The network scope is being deleted.
+	//
+	//   - DELETED : The network scope is deleted. GetNetworkScope and
+	//   ListNetworkScopes return it for 2 hours.
+	//
+	//   - FAILED : A prerequisite that you must complete blocked the creation or the
+	//   deletion of the network scope. The network scope isn't in use, StateReason
+	//   describes what to complete, and deleting the network scope is the only way to
+	//   leave this state. A change that's blocked by a prerequisite that you must
+	//   complete leaves the network scope AVAILABLE with a StateReason . If a change
+	//   fails for another reason, the network scope stays UPDATING while the change is
+	//   retried.
+	//
+	// This member is required.
+	State NetworkScopeState
+
+	// The reason for the current state of the network scope. A FAILED network scope
+	// always has a reason. An AVAILABLE network scope has a reason when there's a
+	// prerequisite that you must complete. For an AVAILABLE network scope, the reason
+	// clears after you resolve the cause and the network scope is next checked. A
+	// FAILED network scope keeps its reason until you delete it.
+	StateReason *NetworkScopeStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessMode != "" {
+		s.WriteString(schemas.NetworkScope_AccessMode, string(v.AccessMode))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.NetworkScope_CreatedAt, *v.CreatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkScope_Name, *v.Name)
+	}
+	if v.NetworkScopeArn != nil {
+		s.WriteString(schemas.NetworkScope_NetworkScopeArn, *v.NetworkScopeArn)
+	}
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScope_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.NetworkScopeRegions != nil {
+		serializeNetworkScopeRegionList(s, schemas.NetworkScope_NetworkScopeRegions, v.NetworkScopeRegions)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScope_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScope_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScope_AccessMode:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScope_AccessMode, &ev); err != nil {
+				return err
+			}
+			v.AccessMode = NetworkScopeAccessMode(ev)
+			return nil
+		case schemas.NetworkScope_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.NetworkScope_CreatedAt, v.CreatedAt)
+		case schemas.NetworkScope_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkScope_Name, v.Name)
+		case schemas.NetworkScope_NetworkScopeArn:
+			v.NetworkScopeArn = new(string)
+			return d.ReadString(schemas.NetworkScope_NetworkScopeArn, v.NetworkScopeArn)
+		case schemas.NetworkScope_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScope_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScope_NetworkScopeRegions:
+			return deserializeNetworkScopeRegionList(d, schemas.NetworkScope_NetworkScopeRegions, &v.NetworkScopeRegions)
+		case schemas.NetworkScope_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScope_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopeState(ev)
+			return nil
+		case schemas.NetworkScope_StateReason:
+			v.StateReason = &NetworkScopeStateReason{}
+			return v.StateReason.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a principal associated with a network scope.
+type NetworkScopePrincipal struct {
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The principal.
+	//
+	// This member is required.
+	Principal *string
+
+	// The AWS Regions of the network scope. A principal always has all of the Regions
+	// of the network scope. If the account isn't covered in a Region for a reason that
+	// you must fix, StateReason says so.
+	//
+	// This member is required.
+	PrincipalRegions []string
+
+	// The state of the principal. The possible values are the following:
+	//
+	//   - ASSOCIATING : The principal is being associated with the network scope.
+	//
+	//   - ASSOCIATED : The principal is associated with the network scope.
+	//
+	//   - FAILED : The principal isn't covered in any Region of the network scope. If
+	//   you must fix the cause, StateReason describes it. The association is retried,
+	//   and the principal becomes ASSOCIATED when it's covered in at least one Region.
+	//
+	//   - DISASSOCIATING : The principal is being disassociated from the network scope.
+	//
+	//   - DISASSOCIATED : The principal is disassociated from the network scope. The
+	//   network scope then removes the principal, so ListNetworkScopePrincipals no
+	//   longer returns it.
+	//
+	//   - INACTIVE : The principal no longer qualifies for the network scope, because
+	//   the account left the organization or the network scope's owner lost its standing
+	//   in the organization. The network scope keeps the principal but doesn't cover it,
+	//   and StateReason describes the cause. The principal returns to ASSOCIATING when
+	//   the cause is resolved. This state applies only to network scopes with the
+	//   ORGANIZATIONS access mode.
+	//
+	// This member is required.
+	State NetworkScopePrincipalState
+
+	// The reason for the current state of the principal. A reason is always returned
+	// for a principal in the INACTIVE state. For a principal in the FAILED state, or
+	// in the ASSOCIATED state when it covers only some of the Regions of the network
+	// scope, a reason is returned when the cause is one that you must fix. A reason is
+	// also returned for a principal in the DISASSOCIATING state when you must
+	// complete a prerequisite to finish removing it.
+	StateReason *NetworkScopePrincipalStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopePrincipal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopePrincipal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopePrincipal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScopePrincipal_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.Principal != nil {
+		s.WriteString(schemas.NetworkScopePrincipal_Principal, *v.Principal)
+	}
+	if v.PrincipalRegions != nil {
+		serializeNetworkScopeRegionList(s, schemas.NetworkScopePrincipal_PrincipalRegions, v.PrincipalRegions)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScopePrincipal_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScopePrincipal_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScopePrincipal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopePrincipal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopePrincipal_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipal_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScopePrincipal_Principal:
+			v.Principal = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipal_Principal, v.Principal)
+		case schemas.NetworkScopePrincipal_PrincipalRegions:
+			return deserializeNetworkScopeRegionList(d, schemas.NetworkScopePrincipal_PrincipalRegions, &v.PrincipalRegions)
+		case schemas.NetworkScopePrincipal_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopePrincipal_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopePrincipalState(ev)
+			return nil
+		case schemas.NetworkScopePrincipal_StateReason:
+			v.StateReason = &NetworkScopePrincipalStateReason{}
+			return v.StateReason.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains a code and a message that describe why a network scope principal is in
+// its current state, for example why the account isn't covered in a Region of the
+// network scope.
+type NetworkScopePrincipalStateReason struct {
+
+	// A stable code that identifies why the resource is in its current state. Branch
+	// on this value rather than on Message .
+	Code NetworkScopePrincipalStateReasonCode
+
+	// A human-readable description of the reason, including details such as the
+	// action that was denied, the account, or the Region. Don't parse this value to
+	// determine state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopePrincipalStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopePrincipalStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopePrincipalStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.NetworkScopePrincipalStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.NetworkScopePrincipalStateReason_Message, *v.Message)
+	}
+}
+func (v *NetworkScopePrincipalStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopePrincipalStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopePrincipalStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopePrincipalStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = NetworkScopePrincipalStateReasonCode(ev)
+			return nil
+		case schemas.NetworkScopePrincipalStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NetworkScopePrincipalStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Contains a code and a message that describe why a network scope is in its
+// current state.
+type NetworkScopeStateReason struct {
+
+	// A stable code that identifies why the resource is in its current state. Branch
+	// on this value rather than on Message .
+	Code NetworkScopeStateReasonCode
+
+	// A human-readable description of the reason, including details such as the
+	// action that was denied, the account, or the Region. Don't parse this value to
+	// determine state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopeStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopeStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopeStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.NetworkScopeStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.NetworkScopeStateReason_Message, *v.Message)
+	}
+}
+func (v *NetworkScopeStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopeStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopeStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = NetworkScopeStateReasonCode(ev)
+			return nil
+		case schemas.NetworkScopeStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.NetworkScopeStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes a network scope returned by ListNetworkScopes .
+type NetworkScopeSummary struct {
+
+	// How the network scope admits principals. Each principal must be the ID of an
+	// AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS
+	// , the account can be any AWS account. With ORGANIZATIONS , the account that owns
+	// the network scope must be the management account or a delegated administrator
+	// for AWS Network Manager in its organization, and each principal must be an
+	// active member account of that organization. A delegated administrator can't add
+	// the management account. You choose the access mode when you create the network
+	// scope, and you can't change it.
+	//
+	// This member is required.
+	AccessMode NetworkScopeAccessMode
+
+	// The date and time that the network scope was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The name of the network scope.
+	//
+	// This member is required.
+	Name *string
+
+	// The Amazon Resource Name (ARN) of the network scope.
+	//
+	// This member is required.
+	NetworkScopeArn *string
+
+	// The ID of the network scope.
+	//
+	// This member is required.
+	NetworkScopeId *string
+
+	// The state of the network scope. To see the Regions of the network scope, call
+	// GetNetworkScope .
+	//
+	// This member is required.
+	State NetworkScopeState
+
+	// The reason for the current state of the network scope, if a reason applies.
+	StateReason *NetworkScopeStateReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *NetworkScopeSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NetworkScopeSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NetworkScopeSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessMode != "" {
+		s.WriteString(schemas.NetworkScopeSummary_AccessMode, string(v.AccessMode))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.NetworkScopeSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.NetworkScopeSummary_Name, *v.Name)
+	}
+	if v.NetworkScopeArn != nil {
+		s.WriteString(schemas.NetworkScopeSummary_NetworkScopeArn, *v.NetworkScopeArn)
+	}
+	if v.NetworkScopeId != nil {
+		s.WriteString(schemas.NetworkScopeSummary_NetworkScopeId, *v.NetworkScopeId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.NetworkScopeSummary_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.NetworkScopeSummary_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *NetworkScopeSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NetworkScopeSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NetworkScopeSummary_AccessMode:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeSummary_AccessMode, &ev); err != nil {
+				return err
+			}
+			v.AccessMode = NetworkScopeAccessMode(ev)
+			return nil
+		case schemas.NetworkScopeSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.NetworkScopeSummary_CreatedAt, v.CreatedAt)
+		case schemas.NetworkScopeSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_Name, v.Name)
+		case schemas.NetworkScopeSummary_NetworkScopeArn:
+			v.NetworkScopeArn = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_NetworkScopeArn, v.NetworkScopeArn)
+		case schemas.NetworkScopeSummary_NetworkScopeId:
+			v.NetworkScopeId = new(string)
+			return d.ReadString(schemas.NetworkScopeSummary_NetworkScopeId, v.NetworkScopeId)
+		case schemas.NetworkScopeSummary_State:
+			var ev string
+			if err := d.ReadString(schemas.NetworkScopeSummary_State, &ev); err != nil {
+				return err
+			}
+			v.State = NetworkScopeState(ev)
+			return nil
+		case schemas.NetworkScopeSummary_StateReason:
+			v.StateReason = &NetworkScopeStateReason{}
+			return v.StateReason.Deserialize(d)
 		}
 		return nil
 	})
