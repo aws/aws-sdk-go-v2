@@ -171,6 +171,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Remote A2A agent-specific service details (SigV4 auth).</p>"
                     }
+                },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#RegisteredAgentSpaceServiceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>"
+                    }
                 }
             },
             "traits": {
@@ -260,6 +266,50 @@
                 "smithy.api#documentation": "<p>Represents a complete AgentSpace with all its properties, timestamps, encryption settings, and unique identifier.</p>"
             }
         },
+        "com.amazonaws.devopsagent#AgentSpaceArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                },
+                "smithy.api#pattern": "^arn:(aws|aws-cn|aws-us-gov):aidevops:[a-z0-9-]+:\\d{12}:agentspace/[a-z0-9-]+$"
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceConfiguration": {
+            "type": "structure",
+            "members": {
+                "targetAgentSpaceArn": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the target AgentSpace resource to associate.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "relationshipType": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceRelationshipType",
+                    "traits": {
+                        "smithy.api#documentation": "The type of relationship to establish with the target AgentSpace.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "targetAgentSpaceName": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceName",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the target AgentSpace resource."
+                    }
+                },
+                "targetAgentSpaceDescription": {
+                    "target": "com.amazonaws.devopsagent#Description",
+                    "traits": {
+                        "smithy.api#documentation": "The description of the target AgentSpace resource."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.</p>"
+            }
+        },
         "com.amazonaws.devopsagent#AgentSpaceId": {
             "type": "string",
             "traits": {
@@ -322,6 +372,35 @@
                 "smithy.api#documentation": "<p>The preferences configured on an agent space, keyed by preference key. Each key must be a recognized preference key; unrecognized keys are rejected.</p>",
                 "smithy.api#length": {
                     "max": 25
+                }
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceRelationshipType": {
+            "type": "enum",
+            "members": {
+                "LEAD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "lead"
+                    }
+                },
+                "MEMBER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "member"
+                    }
+                },
+                "DEPENDENCY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "dependency"
+                    }
+                },
+                "CONSUMER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "consumer"
+                    }
                 }
             }
         },
@@ -393,6 +472,21 @@
                     "name": "agentspace"
                 },
                 "smithy.api#documentation": "<p>AgentSpace resource represents an isolated workspace for AI agents to operate within, managing configurations, associations, and access controls.</p>"
+            }
+        },
+        "com.amazonaws.devopsagent#AgentSpaceServiceDetails": {
+            "type": "structure",
+            "members": {
+                "assumableRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>"
             }
         },
         "com.amazonaws.devopsagent#ApiKeyValue": {
@@ -9908,6 +10002,12 @@
                         "smithy.api#documentation": "<p>Remote A2A agent with SigV4 authentication.</p>",
                         "smithy.api#enumValue": "remoteagentsigv4"
                     }
+                },
+                "AGENTSPACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "agentspace"
+                    }
                 }
             },
             "traits": {
@@ -10666,6 +10766,21 @@
             "traits": {
                 "smithy.api#documentation": "<p>Output containing the service ID and any additional steps required for registration.</p>",
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.devopsagent#RegisteredAgentSpaceServiceDetails": {
+            "type": "structure",
+            "members": {
+                "assumableRoleArn": {
+                    "target": "com.amazonaws.devopsagent#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the configuration details for a service of type AgentSpace that has been registered.</p>"
             }
         },
         "com.amazonaws.devopsagent#RegisteredAzureDevOpsServiceDetails": {
@@ -12344,6 +12459,12 @@
                         "smithy.api#documentation": "<p>Remote A2A agent with SigV4 authentication.</p>",
                         "smithy.api#enumValue": "remoteagentsigv4"
                     }
+                },
+                "AGENTSPACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "agentspace"
+                    }
                 }
             },
             "traits": {
@@ -12479,6 +12600,12 @@
                         "smithy.api#documentation": "<p>The configuration for connecting a Microsoft Teams team to the DevOps Agent service.</p>"
                     }
                 },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>"
+                    }
+                },
                 "releaseManagement": {
                     "target": "com.amazonaws.devopsagent#ReleaseManagementConfiguration",
                     "traits": {
@@ -12575,6 +12702,12 @@
                     "target": "com.amazonaws.devopsagent#RemoteAgentSigV4ServiceDetails",
                     "traits": {
                         "smithy.api#documentation": "<p>Remote A2A agent service details (SigV4 auth).</p>"
+                    }
+                },
+                "agentspace": {
+                    "target": "com.amazonaws.devopsagent#AgentSpaceServiceDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>"
                     }
                 }
             },
