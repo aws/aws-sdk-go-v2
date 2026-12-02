@@ -1,8 +1,0 @@
-{
-    "id": "bbb31147-c100-4511-8e64-6072b8106085",
-    "type": "feature",
-    "description": "AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.",
-    "modules": [
-        "service/devopsagent"
-    ]
-}

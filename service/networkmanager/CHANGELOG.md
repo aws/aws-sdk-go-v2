@@ -1,3 +1,7 @@
+# v1.55.0 (2026-12-02)
+
+* **Feature**: Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+
 # v1.54.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

@@ -1,3 +1,7 @@
+# v1.136.0 (2026-12-02)
+
+* **Feature**: Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+
 # v1.135.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

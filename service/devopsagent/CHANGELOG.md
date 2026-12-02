@@ -1,3 +1,7 @@
+# v1.26.0 (2026-12-02)
+
+* **Feature**: AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+
 # v1.25.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

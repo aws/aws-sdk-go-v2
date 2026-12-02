@@ -1,8 +1,0 @@
-{
-    "id": "a1a81108-ba6b-45cd-a4b3-2e534f5160d3",
-    "type": "feature",
-    "description": "Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.",
-    "modules": [
-        "service/rds"
-    ]
-}

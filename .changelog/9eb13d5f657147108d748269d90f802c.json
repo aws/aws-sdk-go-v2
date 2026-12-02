@@ -1,8 +1,0 @@
-{
-    "id": "9eb13d5f-6571-4710-8d74-8269d90f802c",
-    "type": "bugfix",
-    "description": "Fix a panic when a shared config or credentials file value is a single quote character.",
-    "modules": [
-        "config"
-    ]
-}

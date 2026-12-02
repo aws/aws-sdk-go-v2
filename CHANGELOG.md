@@ -1,3 +1,18 @@
+# Release (2026-12-02)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/config`: [v1.33.26](config/CHANGELOG.md#v13326-2026-12-02)
+  * **Bug Fix**: Fix a panic when a shared config or credentials file value is a single quote character.
+* `github.com/aws/aws-sdk-go-v2/service/devopsagent`: [v1.26.0](service/devopsagent/CHANGELOG.md#v1260-2026-12-02)
+  * **Feature**: AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams.
+* `github.com/aws/aws-sdk-go-v2/service/networkmanager`: [v1.55.0](service/networkmanager/CHANGELOG.md#v1550-2026-12-02)
+  * **Feature**: Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more.
+* `github.com/aws/aws-sdk-go-v2/service/rds`: [v1.136.0](service/rds/CHANGELOG.md#v11360-2026-12-02)
+  * **Feature**: Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups.
+
 # Release (2026-12-01.2)
 
 ## General Highlights
