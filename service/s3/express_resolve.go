@@ -20,8 +20,10 @@ func resolveExpressCredentials(o *Options) {
 // options were copied into this one.
 func finalizeExpressCredentials(o *Options, c *Client) {
 	if p, ok := o.ExpressCredentials.(*defaultS3ExpressCredentialsProvider); ok {
+		// Expose only CreateSession so reflective callers elsewhere in the
+		// program do not keep the full S3 client method set reachable.
 		bound := &defaultS3ExpressCredentialsProvider{
-			client:        c,
+			client:        createSessionFunc(c.CreateSession),
 			cache:         p.cache,
 			refreshWindow: p.refreshWindow,
 			v4creds:       o.Credentials,
