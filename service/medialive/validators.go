@@ -2784,6 +2784,27 @@ func validateAbWatermarkingCustomProfile(v *types.AbWatermarkingCustomProfile) e
 	}
 }
 
+func validateAbWatermarkingVmaskProfile(v *types.AbWatermarkingVmaskProfile) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AbWatermarkingVmaskProfile"}
+	if v.EmbeddingFrequency == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EmbeddingFrequency"))
+	}
+	if len(v.Preset) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Preset"))
+	}
+	if v.SceneCut == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SceneCut"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAdditionalDestinations(v *types.AdditionalDestinations) error {
 	if v == nil {
 		return nil
@@ -3489,6 +3510,11 @@ func validateCmafIngestAbWatermarkerIrdetoSettings(v *types.CmafIngestAbWatermar
 	}
 	if len(v.Profile) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Profile"))
+	}
+	if v.VmaskProfile != nil {
+		if err := validateAbWatermarkingVmaskProfile(v.VmaskProfile); err != nil {
+			invalidParams.AddNested("VmaskProfile", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4318,6 +4344,11 @@ func validateMediaPackageV2AbWatermarkerIrdetoSettings(v *types.MediaPackageV2Ab
 	}
 	if len(v.Profile) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("Profile"))
+	}
+	if v.VmaskProfile != nil {
+		if err := validateAbWatermarkingVmaskProfile(v.VmaskProfile); err != nil {
+			invalidParams.AddNested("VmaskProfile", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

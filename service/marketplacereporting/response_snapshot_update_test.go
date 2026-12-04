@@ -24,6 +24,7 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 )
 
 func serdeRespCreatePath(path string) (*os.File, error) {
@@ -140,6 +141,52 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_CreateDataSubscription(t *testing.T) {
+	want := &CreateDataSubscriptionOutput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.CreateDataSubscriptionOutput, schemas.CreateDataSubscriptionOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateDataSubscription.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteDataSubscription(t *testing.T) {
+	want := &DeleteDataSubscriptionOutput{}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteDataSubscription, schemas.DeleteDataSubscriptionOutput, schemas.DeleteDataSubscriptionOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteDataSubscription.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetBuyerDashboard(t *testing.T) {
 	want := &GetBuyerDashboardOutput{
 		EmbedUrl:            ptr.String("__EmbedUrl__"),
@@ -169,12 +216,149 @@ func TestUpdateResponseSnapshot_GetBuyerDashboard(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetDataSubscription(t *testing.T) {
+	want := &GetDataSubscriptionOutput{
+		DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+		DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+		DeliveryMethod:             types.DeliveryMethod("S3"),
+		S3Arn:                      ptr.String("__S3Arn__"),
+		KmsKeyArn:                  ptr.String("__KmsKeyArn__"),
+		CreateTimestamp:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DeliveryCompleteness:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		DeliveryStatus:             types.DeliveryStatus("Initiated"),
+		DeliveryStatusMessage:      ptr.String("__DeliveryStatusMessage__"),
+		DeleteTimestamp:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.GetDataSubscription, schemas.GetDataSubscriptionOutput, schemas.GetDataSubscriptionOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDataSubscription.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListDataSubscriptions(t *testing.T) {
+	want := &ListDataSubscriptionsOutput{
+		DataSubscriptions: []types.DataSubscriptionSummary{
+			{
+				DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+				DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+			},
+			{
+				DataSubscriptionIdentifier: ptr.String("__DataSubscriptionIdentifier__"),
+				DatasetIdentifier:          ptr.String("__DatasetIdentifier__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.ListDataSubscriptions, schemas.ListDataSubscriptionsOutput, schemas.ListDataSubscriptionsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListDataSubscriptions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceOutput, schemas.ListTagsForResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTagsForResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.TagResource, schemas.TagResourceOutput, schemas.TagResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("TagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.UntagResource, schemas.UntagResourceOutput, schemas.UntagResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UntagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceReporting)
-	opSchema := smithy.NewOperationSchema(schemas.GetBuyerDashboard, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -199,7 +383,7 @@ func TestUpdateResponseSnapshot_Error_BadRequestException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceReporting)
-	opSchema := smithy.NewOperationSchema(schemas.GetBuyerDashboard, schemas.BadRequestException, schemas.BadRequestException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.BadRequestException, schemas.BadRequestException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -219,12 +403,62 @@ func TestUpdateResponseSnapshot_Error_BadRequestException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_IdempotentParameterMismatchException(t *testing.T) {
+	want := &types.IdempotentParameterMismatchException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.IdempotentParameterMismatchException, schemas.IdempotentParameterMismatchException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("IdempotentParameterMismatchException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	want := &types.InternalServerException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceReporting)
-	opSchema := smithy.NewOperationSchema(schemas.GetBuyerDashboard, schemas.InternalServerException, schemas.InternalServerException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -244,12 +478,137 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_KmsKeyAccessException(t *testing.T) {
+	want := &types.KmsKeyAccessException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.KmsKeyAccessException, schemas.KmsKeyAccessException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("KmsKeyAccessException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
+	want := &types.ResourceNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteDataSubscription, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ResourceNotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_S3AccessException(t *testing.T) {
+	want := &types.S3AccessException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.S3AccessException, schemas.S3AccessException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("S3AccessException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T) {
+	want := &types.ServiceQuotaExceededException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ServiceQuotaExceededException.error", 402, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AWSMarketplaceReporting)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.ThrottlingException, schemas.ThrottlingException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ThrottlingException.error", 429, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_UnauthorizedException(t *testing.T) {
 	want := &types.UnauthorizedException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AWSMarketplaceReporting)
-	opSchema := smithy.NewOperationSchema(schemas.GetBuyerDashboard, schemas.UnauthorizedException, schemas.UnauthorizedException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDataSubscription, schemas.UnauthorizedException, schemas.UnauthorizedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

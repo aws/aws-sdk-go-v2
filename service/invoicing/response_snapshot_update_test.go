@@ -387,6 +387,7 @@ func TestUpdateResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 			ProcurementPortalName:          types.ProcurementPortalName("SAP_BUSINESS_NETWORK"),
 			BuyerDomain:                    types.BuyerDomain("NetworkID"),
 			BuyerIdentifier:                ptr.String("__BuyerIdentifier__"),
+			EinvoiceDeliveryEmail:          ptr.String("__EinvoiceDeliveryEmail__"),
 			SupplierDomain:                 types.SupplierDomain("NetworkID"),
 			SupplierIdentifier:             ptr.String("__SupplierIdentifier__"),
 			Selector: &types.ProcurementPortalPreferenceSelector{
@@ -410,6 +411,7 @@ func TestUpdateResponseSnapshot_GetProcurementPortalPreference(t *testing.T) {
 				ProcurementPortalSharedSecret:     ptr.String("__ProcurementPortalSharedSecret__"),
 				ProcurementPortalInstanceEndpoint: ptr.String("__ProcurementPortalInstanceEndpoint__"),
 				PurchaseOrderRetrievalEndpoint:    ptr.String("__PurchaseOrderRetrievalEndpoint__"),
+				EinvoiceDeliveryEmail:             ptr.String("__EinvoiceDeliveryEmail__"),
 			},
 			EinvoiceDeliveryEnabled: ptr.Bool(true),
 			EinvoiceDeliveryPreference: &types.EinvoiceDeliveryPreference{

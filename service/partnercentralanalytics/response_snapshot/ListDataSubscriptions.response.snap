@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"dataSubscriptions":[{"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetName":"__DatasetName__","deliveredThrough":946684800,"deliveryState":"ACTIVE","deliveryStateMessage":"__DeliveryStateMessage__","initialDeliveryProgress":{"daysDelivered":1,"daysTotal":1},"lastDeliveryTime":946684800},{"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetName":"__DatasetName__","deliveredThrough":946684800,"deliveryState":"ACTIVE","deliveryStateMessage":"__DeliveryStateMessage__","initialDeliveryProgress":{"daysDelivered":1,"daysTotal":1},"lastDeliveryTime":946684800}],"nextToken":"__NextToken__"}

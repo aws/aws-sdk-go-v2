@@ -166,6 +166,29 @@ func (AbWatermarkerIdLength) Values() []AbWatermarkerIdLength {
 	}
 }
 
+type AbWatermarkingFrequencyMode string
+
+// Enum values for AbWatermarkingFrequencyMode
+const (
+	AbWatermarkingFrequencyModeFrames       AbWatermarkingFrequencyMode = "FRAMES"
+	AbWatermarkingFrequencyModeMilliseconds AbWatermarkingFrequencyMode = "MILLISECONDS"
+	AbWatermarkingFrequencyModeNone         AbWatermarkingFrequencyMode = "NONE"
+	AbWatermarkingFrequencyModePeriodical   AbWatermarkingFrequencyMode = "PERIODICAL"
+)
+
+// Values returns all known values for AbWatermarkingFrequencyMode. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingFrequencyMode) Values() []AbWatermarkingFrequencyMode {
+	return []AbWatermarkingFrequencyMode{
+		"FRAMES",
+		"MILLISECONDS",
+		"NONE",
+		"PERIODICAL",
+	}
+}
+
 type AbWatermarkingProfile string
 
 // Enum values for AbWatermarkingProfile
@@ -176,6 +199,7 @@ const (
 	AbWatermarkingProfileHq         AbWatermarkingProfile = "HQ"
 	AbWatermarkingProfileMezzanine  AbWatermarkingProfile = "MEZZANINE"
 	AbWatermarkingProfileRobust     AbWatermarkingProfile = "ROBUST"
+	AbWatermarkingProfileVmask      AbWatermarkingProfile = "VMASK"
 )
 
 // Values returns all known values for AbWatermarkingProfile. Note that this can
@@ -190,6 +214,30 @@ func (AbWatermarkingProfile) Values() []AbWatermarkingProfile {
 		"HQ",
 		"MEZZANINE",
 		"ROBUST",
+		"VMASK",
+	}
+}
+
+type AbWatermarkingVmaskPreset string
+
+// Enum values for AbWatermarkingVmaskPreset
+const (
+	AbWatermarkingVmaskPresetCustom AbWatermarkingVmaskPreset = "CUSTOM"
+	AbWatermarkingVmaskPresetLight  AbWatermarkingVmaskPreset = "LIGHT"
+	AbWatermarkingVmaskPresetMedium AbWatermarkingVmaskPreset = "MEDIUM"
+	AbWatermarkingVmaskPresetStrong AbWatermarkingVmaskPreset = "STRONG"
+)
+
+// Values returns all known values for AbWatermarkingVmaskPreset. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AbWatermarkingVmaskPreset) Values() []AbWatermarkingVmaskPreset {
+	return []AbWatermarkingVmaskPreset{
+		"CUSTOM",
+		"LIGHT",
+		"MEDIUM",
+		"STRONG",
 	}
 }
 

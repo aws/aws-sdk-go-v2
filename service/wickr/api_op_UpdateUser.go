@@ -88,15 +88,22 @@ type UpdateUserOutput struct {
 	UserId *string
 
 	// Indicates whether the user can be verified through a custom invite code.
+	//
+	// Deprecated: Invite code fields are no longer returned in UpdateUser responses.
 	CodeValidation *bool
 
 	// The updated first name of the user.
 	FirstName *string
 
 	// The updated invite code for the user, if applicable.
+	//
+	// Deprecated: Invite code fields are no longer returned in UpdateUser responses.
+	// Use BatchCreateUser for invite code functionality.
 	InviteCode *string
 
 	// The expiration time of the user's invite code, specified in epoch seconds.
+	//
+	// Deprecated: Invite code fields are no longer returned in UpdateUser responses.
 	InviteExpiration *int32
 
 	// The updated last name of the user.

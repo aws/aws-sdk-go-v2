@@ -71,6 +71,13 @@ var CreateDomainLayout = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/domains/{DomainName}/layouts/{LayoutDefinitionName}",
 	Code: 200})
 
+var CreateDomainReplicaDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "CreateDomainReplicaDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{DomainName}/replica-definitions",
+	Code: 200})
+
 var CreateEventStream = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "CreateEventStream",
@@ -330,6 +337,13 @@ var GetDomainObjectType = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/domains/{DomainName}/domain-object-types/{ObjectTypeName}",
 	Code: 200})
 
+var GetDomainReplicaDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetDomainReplicaDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/domains/{DomainName}/replica-definitions/{Region}",
+	Code: 200})
+
 var GetEventStream = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "GetEventStream",
@@ -538,6 +552,13 @@ var ListDomainObjectTypes = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListDomainObjectTypes",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/domains/{DomainName}/domain-object-types",
+	Code: 200})
+
+var ListDomainReplicaDefinitions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListDomainReplicaDefinitions",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/domains/{DomainName}/replica-definitions",
 	Code: 200})
 
 var ListDomains = smithy.NewSchema(smithy.ShapeID{
@@ -825,6 +846,13 @@ var UpdateDomainLayout = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateDomainLayout",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/domains/{DomainName}/layouts/{LayoutDefinitionName}",
+	Code: 200})
+
+var UpdateDomainReplicaDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "UpdateDomainReplicaDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{DomainName}/replica-definitions/{Region}",
 	Code: 200})
 
 var UpdateEventTrigger = smithy.NewSchema(smithy.ShapeID{
@@ -1152,6 +1180,11 @@ var AutoMerging_ConflictResolution *smithy.Schema
 
 var AutoMerging_MinAllowedConfidenceScoreForMerging *smithy.Schema
 
+var _awsRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "awsRegion",
+}, smithy.ShapeTypeString, 0)
+
 var BadRequestException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "BadRequestException",
@@ -1424,6 +1457,17 @@ var Conditions_Range *smithy.Schema
 var Conditions_ObjectCount *smithy.Schema
 
 var Conditions_Threshold *smithy.Schema
+
+var ConflictException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ConflictException",
+}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 409})
+var ConflictException_Message *smithy.Schema
+
+var ConflictException_ResourceId *smithy.Schema
+
+var ConflictException_ResourceType *smithy.Schema
 
 var ConflictResolution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -1750,6 +1794,26 @@ var DomainObjectTypesListItem_CreatedAt *smithy.Schema
 var DomainObjectTypesListItem_LastUpdatedAt *smithy.Schema
 
 var DomainObjectTypesListItem_Tags *smithy.Schema
+
+var DomainReplicaDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "DomainReplicaDefinition",
+}, smithy.ShapeTypeStructure, 5)
+var DomainReplicaDefinition_Region *smithy.Schema
+
+var DomainReplicaDefinition_KmsKey *smithy.Schema
+
+var DomainReplicaDefinition_DeadLetterQueueUrl *smithy.Schema
+
+var DomainReplicaDefinition_CreatedAt *smithy.Schema
+
+var DomainReplicaDefinition_LastUpdatedAt *smithy.Schema
+
+var _DomainReplicaDefinitionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "DomainReplicaDefinitionList",
+}, smithy.ShapeTypeList, 1)
+var _DomainReplicaDefinitionList_member *smithy.Schema
 
 var DomainStats = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -5340,6 +5404,24 @@ var CreateDomainResponse_LastUpdatedAt *smithy.Schema
 
 var CreateDomainResponse_Tags *smithy.Schema
 
+var CreateDomainReplicaDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "CreateDomainReplicaDefinitionRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CreateDomainReplicaDefinitionRequest_DomainName *smithy.Schema
+
+var CreateDomainReplicaDefinitionRequest_Region *smithy.Schema
+
+var CreateDomainReplicaDefinitionRequest_KmsKey *smithy.Schema
+
+var CreateDomainReplicaDefinitionRequest_DeadLetterQueueUrl *smithy.Schema
+
+var CreateDomainReplicaDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "CreateDomainReplicaDefinitionResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateDomainReplicaDefinitionResponse_DomainReplicaDefinition *smithy.Schema
+
 var CreateEventStreamRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "CreateEventStreamRequest",
@@ -6120,6 +6202,20 @@ var GetDomainResponse_CreatedAt *smithy.Schema
 var GetDomainResponse_LastUpdatedAt *smithy.Schema
 
 var GetDomainResponse_Tags *smithy.Schema
+
+var GetDomainReplicaDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetDomainReplicaDefinitionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetDomainReplicaDefinitionRequest_DomainName *smithy.Schema
+
+var GetDomainReplicaDefinitionRequest_Region *smithy.Schema
+
+var GetDomainReplicaDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetDomainReplicaDefinitionResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetDomainReplicaDefinitionResponse_DomainReplicaDefinition *smithy.Schema
 
 var GetEventStreamRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -6914,6 +7010,24 @@ var ListDomainObjectTypesResponse = smithy.NewSchema(smithy.ShapeID{
 var ListDomainObjectTypesResponse_Items *smithy.Schema
 
 var ListDomainObjectTypesResponse_NextToken *smithy.Schema
+
+var ListDomainReplicaDefinitionsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListDomainReplicaDefinitionsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListDomainReplicaDefinitionsRequest_DomainName *smithy.Schema
+
+var ListDomainReplicaDefinitionsRequest_MaxResults *smithy.Schema
+
+var ListDomainReplicaDefinitionsRequest_NextToken *smithy.Schema
+
+var ListDomainReplicaDefinitionsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListDomainReplicaDefinitionsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListDomainReplicaDefinitionsResponse_DomainReplicaDefinitions *smithy.Schema
+
+var ListDomainReplicaDefinitionsResponse_NextToken *smithy.Schema
 
 var ListDomainsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -7844,6 +7958,22 @@ var UpdateDomainResponse_CreatedAt *smithy.Schema
 var UpdateDomainResponse_LastUpdatedAt *smithy.Schema
 
 var UpdateDomainResponse_Tags *smithy.Schema
+
+var UpdateDomainReplicaDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "UpdateDomainReplicaDefinitionRequest",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateDomainReplicaDefinitionRequest_DomainName *smithy.Schema
+
+var UpdateDomainReplicaDefinitionRequest_Region *smithy.Schema
+
+var UpdateDomainReplicaDefinitionRequest_DeadLetterQueueUrl *smithy.Schema
+
+var UpdateDomainReplicaDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "UpdateDomainReplicaDefinitionResponse",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateDomainReplicaDefinitionResponse_DomainReplicaDefinition *smithy.Schema
 
 var UpdateEventTriggerRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -8812,6 +8942,12 @@ func init() {
 
 	Conditions_Threshold = Conditions.AddMember("Threshold", Threshold)
 
+	ConflictException_Message = ConflictException.AddMember("Message", _message)
+
+	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _string1To255)
+
+	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", _string1To255)
+
 	ContactType_PHONE_NUMBER = ContactType.AddMember("PHONE_NUMBER", smithyprelude.Unit)
 
 	ContactType_MOBILE_PHONE_NUMBER = ContactType.AddMember("MOBILE_PHONE_NUMBER", smithyprelude.Unit)
@@ -9091,6 +9227,18 @@ func init() {
 	DomainObjectTypesListItem_Tags = DomainObjectTypesListItem.AddMember("Tags", _TagMap)
 
 	_DomainObjectTypesList_member = _DomainObjectTypesList.AddMember("member", DomainObjectTypesListItem)
+
+	DomainReplicaDefinition_Region = DomainReplicaDefinition.AddMember("Region", _awsRegion)
+
+	DomainReplicaDefinition_KmsKey = DomainReplicaDefinition.AddMember("KmsKey", _encryptionKey)
+
+	DomainReplicaDefinition_DeadLetterQueueUrl = DomainReplicaDefinition.AddMember("DeadLetterQueueUrl", _sqsQueueUrl)
+
+	DomainReplicaDefinition_CreatedAt = DomainReplicaDefinition.AddMember("CreatedAt", _timestamp)
+
+	DomainReplicaDefinition_LastUpdatedAt = DomainReplicaDefinition.AddMember("LastUpdatedAt", _timestamp)
+
+	_DomainReplicaDefinitionList_member = _DomainReplicaDefinitionList.AddMember("member", DomainReplicaDefinition)
 
 	DomainStats_ProfileCount = DomainStats.AddMember("ProfileCount", _long)
 
@@ -10430,6 +10578,16 @@ func init() {
 
 	CreateDomainResponse_Tags = CreateDomainResponse.AddMember("Tags", _TagMap)
 
+	CreateDomainReplicaDefinitionRequest_DomainName = CreateDomainReplicaDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	CreateDomainReplicaDefinitionRequest_Region = CreateDomainReplicaDefinitionRequest.AddMember("Region", _awsRegion)
+
+	CreateDomainReplicaDefinitionRequest_KmsKey = CreateDomainReplicaDefinitionRequest.AddMember("KmsKey", _encryptionKey)
+
+	CreateDomainReplicaDefinitionRequest_DeadLetterQueueUrl = CreateDomainReplicaDefinitionRequest.AddMember("DeadLetterQueueUrl", _sqsQueueUrl)
+
+	CreateDomainReplicaDefinitionResponse_DomainReplicaDefinition = CreateDomainReplicaDefinitionResponse.AddMember("DomainReplicaDefinition", DomainReplicaDefinition)
+
 	CreateEventStreamRequest_DomainName = CreateEventStreamRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
 
 	CreateEventStreamRequest_Uri = CreateEventStreamRequest.AddMember("Uri", _string1To255)
@@ -10907,6 +11065,12 @@ func init() {
 	GetDomainResponse_LastUpdatedAt = GetDomainResponse.AddMember("LastUpdatedAt", _timestamp)
 
 	GetDomainResponse_Tags = GetDomainResponse.AddMember("Tags", _TagMap)
+
+	GetDomainReplicaDefinitionRequest_DomainName = GetDomainReplicaDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	GetDomainReplicaDefinitionRequest_Region = GetDomainReplicaDefinitionRequest.AddMember("Region", _awsRegion, &smithytraits.HTTPLabel{})
+
+	GetDomainReplicaDefinitionResponse_DomainReplicaDefinition = GetDomainReplicaDefinitionResponse.AddMember("DomainReplicaDefinition", DomainReplicaDefinition)
 
 	GetEventStreamRequest_DomainName = GetEventStreamRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
 
@@ -11461,6 +11625,16 @@ func init() {
 	ListDomainObjectTypesResponse_Items = ListDomainObjectTypesResponse.AddMember("Items", _DomainObjectTypesList)
 
 	ListDomainObjectTypesResponse_NextToken = ListDomainObjectTypesResponse.AddMember("NextToken", _token)
+
+	ListDomainReplicaDefinitionsRequest_DomainName = ListDomainReplicaDefinitionsRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	ListDomainReplicaDefinitionsRequest_MaxResults = ListDomainReplicaDefinitionsRequest.AddMember("MaxResults", _maxSize100, &smithytraits.HTTPQuery{Name: "max-results"})
+
+	ListDomainReplicaDefinitionsRequest_NextToken = ListDomainReplicaDefinitionsRequest.AddMember("NextToken", _token, &smithytraits.HTTPQuery{Name: "next-token"})
+
+	ListDomainReplicaDefinitionsResponse_DomainReplicaDefinitions = ListDomainReplicaDefinitionsResponse.AddMember("DomainReplicaDefinitions", _DomainReplicaDefinitionList)
+
+	ListDomainReplicaDefinitionsResponse_NextToken = ListDomainReplicaDefinitionsResponse.AddMember("NextToken", _token)
 
 	ListDomainsRequest_NextToken = ListDomainsRequest.AddMember("NextToken", _token, &smithytraits.HTTPQuery{Name: "next-token"})
 
@@ -12057,6 +12231,14 @@ func init() {
 	UpdateDomainResponse_LastUpdatedAt = UpdateDomainResponse.AddMember("LastUpdatedAt", _timestamp)
 
 	UpdateDomainResponse_Tags = UpdateDomainResponse.AddMember("Tags", _TagMap)
+
+	UpdateDomainReplicaDefinitionRequest_DomainName = UpdateDomainReplicaDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	UpdateDomainReplicaDefinitionRequest_Region = UpdateDomainReplicaDefinitionRequest.AddMember("Region", _awsRegion, &smithytraits.HTTPLabel{})
+
+	UpdateDomainReplicaDefinitionRequest_DeadLetterQueueUrl = UpdateDomainReplicaDefinitionRequest.AddMember("DeadLetterQueueUrl", _sqsQueueUrl)
+
+	UpdateDomainReplicaDefinitionResponse_DomainReplicaDefinition = UpdateDomainReplicaDefinitionResponse.AddMember("DomainReplicaDefinition", DomainReplicaDefinition)
 
 	UpdateEventTriggerRequest_DomainName = UpdateEventTriggerRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
 

@@ -19,6 +19,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.BadRequestException,
 			New:    func() any { return &types.BadRequestException{} },
 		},
+		"com.amazonaws.customerprofiles#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
 		"com.amazonaws.customerprofiles#InternalServerException": {
 			Schema: schemas.InternalServerException,
 			New:    func() any { return &types.InternalServerException{} },

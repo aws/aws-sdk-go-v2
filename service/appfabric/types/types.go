@@ -576,7 +576,7 @@ type Destination interface {
 	isDestination()
 }
 
-// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+// Contains information about an Amazon Data Firehose delivery stream.
 type DestinationMemberFirehoseStream struct {
 	Value FirehoseStream
 
@@ -636,10 +636,10 @@ func (v *DestinationConfigurationMemberAuditLog) Deserialize(d smithy.ShapeDeser
 	return v.Value.Deserialize(d)
 }
 
-// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+// Contains information about an Amazon Data Firehose delivery stream.
 type FirehoseStream struct {
 
-	// The name of the Amazon Kinesis Data Firehose delivery stream.
+	// The name of the Amazon Data Firehose delivery stream.
 	//
 	// This member is required.
 	StreamName *string

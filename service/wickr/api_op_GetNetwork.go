@@ -91,6 +91,9 @@ type GetNetworkOutput struct {
 	// The current standing or status of the network.
 	Standing *int32
 
+	// The tag key-value pairs associated with the network.
+	Tags map[string]string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -131,6 +134,9 @@ func (v *GetNetworkOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Standing != nil {
 		s.WriteInt32(schemas.GetNetworkResponse_standing, *v.Standing)
 	}
+	if v.Tags != nil {
+		serializeNetworkTags(s, schemas.GetNetworkResponse_tags, v.Tags)
+	}
 }
 func (v *GetNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetNetworkResponse, func(s *smithy.Schema) error {
@@ -166,6 +172,8 @@ func (v *GetNetworkOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetNetworkResponse_standing:
 			v.Standing = new(int32)
 			return d.ReadInt32(schemas.GetNetworkResponse_standing, v.Standing)
+		case schemas.GetNetworkResponse_tags:
+			return deserializeNetworkTags(d, schemas.GetNetworkResponse_tags, &v.Tags)
 		}
 		return nil
 	})

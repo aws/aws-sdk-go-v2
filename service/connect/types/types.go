@@ -38924,7 +38924,9 @@ type WorkspaceSearchSummary struct {
 	// The title displayed for the workspace.
 	Title *string
 
-	// The visibility setting of the workspace.
+	// The visibility setting of the workspace. Valid values are: ALL (all users),
+	// ASSIGNED (only assigned users and routing profiles), PUBLIC (end customers who
+	// sign in with a customer profile), and NONE (not visible).
 	Visibility Visibility
 
 	noSmithyDocumentSerde

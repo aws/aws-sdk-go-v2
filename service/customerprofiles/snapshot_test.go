@@ -170,6 +170,18 @@ func TestCheckSnapshot_CreateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateEventStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateEventStream(context.Background(), nil, func(o *Options) {
@@ -614,6 +626,18 @@ func TestCheckSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetEventStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetEventStream(context.Background(), nil, func(o *Options) {
@@ -967,6 +991,18 @@ func TestCheckSnapshot_ListDomainObjectTypes(t *testing.T) {
 	_, err := svc.ListDomainObjectTypes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListDomainObjectTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDomainReplicaDefinitions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1466,6 +1502,18 @@ func TestCheckSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateEventTrigger(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateEventTrigger(context.Background(), nil, func(o *Options) {
@@ -1602,6 +1650,18 @@ func TestUpdateSnapshot_CreateDomainLayout(t *testing.T) {
 	_, err := svc.CreateDomainLayout(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateDomainLayout")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateDomainReplicaDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2053,6 +2113,18 @@ func TestUpdateSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetDomainReplicaDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetEventStream(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetEventStream(context.Background(), nil, func(o *Options) {
@@ -2406,6 +2478,18 @@ func TestUpdateSnapshot_ListDomainObjectTypes(t *testing.T) {
 	_, err := svc.ListDomainObjectTypes(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListDomainObjectTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDomainReplicaDefinitions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2898,6 +2982,18 @@ func TestUpdateSnapshot_UpdateDomainLayout(t *testing.T) {
 	_, err := svc.UpdateDomainLayout(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateDomainLayout")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateDomainReplicaDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -3,8 +3,19 @@
 package marketplacereporting
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/marketplacereporting/types"
 	smithy "github.com/aws/smithy-go"
 )
+
+func serializeDataSubscriptionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.DataSubscriptionSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
 
 func serializeEmbeddingDomains(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
@@ -12,6 +23,36 @@ func serializeEmbeddingDomains(s smithy.ShapeSerializer, schema *smithy.Schema, 
 		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
+}
+
+func serializeTagKeyList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func deserializeDataSubscriptionSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.DataSubscriptionSummary) error {
+	*v = make([]types.DataSubscriptionSummary, 0)
+	var vv types.DataSubscriptionSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.DataSubscriptionSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.DataSubscriptionSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
 }
 
 func deserializeEmbeddingDomains(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
@@ -31,6 +72,57 @@ func deserializeEmbeddingDomains(d smithy.ShapeDeserializer, s *smithy.Schema, v
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTagKeyList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func serializeTagMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
+func deserializeTagMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
+	*v = make(map[string]string)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
 		return nil
 	})
 }

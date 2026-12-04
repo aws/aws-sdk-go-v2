@@ -123,12 +123,12 @@ type CreateFileSystemInput struct {
 	// [Automatic backups]: https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html#automatic-backups
 	Backup *bool
 
-	// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon
-	// EFS encrypts all new file systems. The file system is encrypted even if you set
-	// this value to false . When creating a file system, you can specify an existing
-	// Key Management Service key (KMS key). If you don't specify a KMS key, then the
-	// default KMS key for Amazon EFS, /aws/elasticfilesystem , protects the file
-	// system.
+	// Specifies whether the file system is encrypted. Starting in December 2026,
+	// Amazon EFS encrypts all new file systems. The file system is encrypted even if
+	// you set this value to false . When creating a file system, you can specify an
+	// existing Key Management Service key (KMS key). If you don't specify a KMS key,
+	// then the default KMS key for Amazon EFS, /aws/elasticfilesystem , protects the
+	// file system.
 	Encrypted *bool
 
 	// The ID of the KMS key that you want to use to protect the encrypted file
@@ -304,8 +304,8 @@ type CreateFileSystemOutput struct {
 	// [Using EFS storage classes]: https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html
 	AvailabilityZoneName *string
 
-	// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon
-	// EFS encrypts all new file systems.
+	// Specifies whether the file system is encrypted. Starting in December 2026,
+	// Amazon EFS encrypts all new file systems.
 	Encrypted *bool
 
 	// The Amazon Resource Name (ARN) for the EFS file system, in the format

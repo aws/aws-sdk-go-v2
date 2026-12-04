@@ -67,12 +67,12 @@ type PutProcurementPortalPreferenceInput struct {
 	// types, and customization settings for the portal.
 	EinvoiceDeliveryPreference *types.EinvoiceDeliveryPreference
 
-	// Whether Marketplace PunchOut is enabled for this connection. Defaults to false
-	// if not provided.
+	// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// connection. The default value is false.
 	MarketplacePunchOutEnabled *bool
 
-	// Configuration for Marketplace PunchOut. Required when
-	// MarketplacePunchOutEnabled is true.
+	// The configuration for Amazon Web Services Marketplace PunchOut. This member is
+	// required for Coupa when MarketplacePunchOutEnabled is true .
 	MarketplacePunchOutPreference *types.MarketplacePunchOutPreference
 
 	// The updated endpoint URL where e-invoices will be delivered to the procurement

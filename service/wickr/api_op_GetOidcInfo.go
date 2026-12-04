@@ -11,8 +11,7 @@ import (
 )
 
 // Retrieves the OpenID Connect (OIDC) configuration for a Wickr network,
-// including SSO settings and optional token information if access token parameters
-// are provided.
+// including SSO settings.
 func (c *Client) GetOidcInfo(ctx context.Context, params *GetOidcInfoInput, optFns ...func(*Options)) (*GetOidcInfoOutput, error) {
 	if params == nil {
 		params = &GetOidcInfoInput{}
@@ -35,28 +34,68 @@ type GetOidcInfoInput struct {
 	// This member is required.
 	NetworkId *string
 
-	// The CA certificate for secure communication with the OIDC provider (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The CA
+	// certificate for secure communication with the OIDC provider (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Certificate *string
 
-	// The OAuth client ID for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// client ID for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	ClientId *string
 
-	// The OAuth client secret for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// client secret for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	ClientSecret *string
 
-	// The authorization code for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The
+	// authorization code for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Code *string
 
-	// The PKCE code verifier for enhanced security in the OAuth flow (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The PKCE
+	// code verifier for enhanced security in the OAuth flow (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	CodeVerifier *string
 
-	// The OAuth grant type for retrieving access tokens (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The OAuth
+	// grant type for retrieving access tokens (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	GrantType *string
 
-	// The redirect URI for the OAuth flow (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The
+	// redirect URI for the OAuth flow (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	RedirectUri *string
 
-	// The URL for the OIDC provider (optional).
+	// Deprecated. This member is retained only for backward compatibility. Do not
+	// send OIDC token exchange data through GetOidcInfo query parameters. The URL for
+	// the OIDC provider (optional).
+	//
+	// Deprecated: Do not send OIDC token exchange data through GetOidcInfo query
+	// parameters. This member is retained only for backward compatibility.
 	Url *string
 
 	noSmithyDocumentSerde
@@ -104,8 +143,13 @@ type GetOidcInfoOutput struct {
 	// client ID, scopes, and other SSO settings.
 	OpenidConnectInfo *types.OidcConfigInfo
 
-	// OAuth token information including access token, refresh token, and expiration
-	// details (only present if token parameters were provided in the request).
+	// Deprecated. This member is retained only for backward compatibility. Do not use
+	// GetOidcInfo for OIDC token exchange. OAuth token information including access
+	// token, refresh token, and expiration details (only present if token parameters
+	// were provided in the request).
+	//
+	// Deprecated: Do not use GetOidcInfo for OIDC token exchange. This member is
+	// retained only for backward compatibility.
 	TokenInfo *types.OidcTokenInfo
 
 	// Metadata pertaining to the operation's result.

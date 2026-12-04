@@ -911,6 +911,11 @@ var ___doubleMin1 = smithy.NewSchema(smithy.ShapeID{
 	Name:      "__doubleMin1",
 }, smithy.ShapeTypeDouble, 0)
 
+var ___doubleMin1Max10 = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "__doubleMin1Max10",
+}, smithy.ShapeTypeDouble, 0)
+
 var ___doubleMin1Max65535 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "__doubleMin1Max65535",
@@ -919,6 +924,16 @@ var ___doubleMin1Max65535 = smithy.NewSchema(smithy.ShapeID{
 var ___doubleMin32Max46 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "__doubleMin32Max46",
+}, smithy.ShapeTypeDouble, 0)
+
+var ___doubleMin34Max40 = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "__doubleMin34Max40",
+}, smithy.ShapeTypeDouble, 0)
+
+var ___doubleMin40Max48 = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "__doubleMin40Max48",
 }, smithy.ShapeTypeDouble, 0)
 
 var ___doubleMinNegative1Max5 = smithy.NewSchema(smithy.ShapeID{
@@ -1284,6 +1299,11 @@ var ___integerMin80Max800 = smithy.NewSchema(smithy.ShapeID{
 var ___integerMin96Max600 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "__integerMin96Max600",
+}, smithy.ShapeTypeInteger, 0)
+
+var ___integerMinNegative1 = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "__integerMinNegative1",
 }, smithy.ShapeTypeInteger, 0)
 
 var ___integerMinNegative1000Max1000 = smithy.NewSchema(smithy.ShapeID{
@@ -2239,17 +2259,33 @@ var AbWatermarkerIdLength_ID_512 *smithy.Schema
 var AbWatermarkingCustomProfile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "AbWatermarkingCustomProfile",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var AbWatermarkingCustomProfile_EmbeddingFrequency *smithy.Schema
 
 var AbWatermarkingCustomProfile_SceneCut *smithy.Schema
 
 var AbWatermarkingCustomProfile_TargetPsnr *smithy.Schema
 
+var AbWatermarkingCustomProfile_FrequencyMode *smithy.Schema
+
+var AbWatermarkingCustomProfile_InitialOffset *smithy.Schema
+
+var AbWatermarkingFrequencyMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "AbWatermarkingFrequencyMode",
+}, smithy.ShapeTypeEnum, 4)
+var AbWatermarkingFrequencyMode_FRAMES *smithy.Schema
+
+var AbWatermarkingFrequencyMode_MILLISECONDS *smithy.Schema
+
+var AbWatermarkingFrequencyMode_NONE *smithy.Schema
+
+var AbWatermarkingFrequencyMode_PERIODICAL *smithy.Schema
+
 var AbWatermarkingProfile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "AbWatermarkingProfile",
-}, smithy.ShapeTypeEnum, 6)
+}, smithy.ShapeTypeEnum, 7)
 var AbWatermarkingProfile_CAMCORDING *smithy.Schema
 
 var AbWatermarkingProfile_CUSTOM *smithy.Schema
@@ -2261,6 +2297,40 @@ var AbWatermarkingProfile_HQ *smithy.Schema
 var AbWatermarkingProfile_MEZZANINE *smithy.Schema
 
 var AbWatermarkingProfile_ROBUST *smithy.Schema
+
+var AbWatermarkingProfile_VMASK *smithy.Schema
+
+var AbWatermarkingVmaskPreset = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "AbWatermarkingVmaskPreset",
+}, smithy.ShapeTypeEnum, 4)
+var AbWatermarkingVmaskPreset_CUSTOM *smithy.Schema
+
+var AbWatermarkingVmaskPreset_LIGHT *smithy.Schema
+
+var AbWatermarkingVmaskPreset_MEDIUM *smithy.Schema
+
+var AbWatermarkingVmaskPreset_STRONG *smithy.Schema
+
+var AbWatermarkingVmaskProfile = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "AbWatermarkingVmaskProfile",
+}, smithy.ShapeTypeStructure, 8)
+var AbWatermarkingVmaskProfile_EmbeddingFrequency *smithy.Schema
+
+var AbWatermarkingVmaskProfile_FrequencyMode *smithy.Schema
+
+var AbWatermarkingVmaskProfile_InitialOffset *smithy.Schema
+
+var AbWatermarkingVmaskProfile_Preset *smithy.Schema
+
+var AbWatermarkingVmaskProfile_PsnrHf *smithy.Schema
+
+var AbWatermarkingVmaskProfile_PsnrLf *smithy.Schema
+
+var AbWatermarkingVmaskProfile_SceneCut *smithy.Schema
+
+var AbWatermarkingVmaskProfile_Strength *smithy.Schema
 
 var Ac3AttenuationControl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
@@ -3754,7 +3824,7 @@ var CmafId3Behavior_ENABLED *smithy.Schema
 var CmafIngestAbWatermarkerIrdetoSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "CmafIngestAbWatermarkerIrdetoSettings",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var CmafIngestAbWatermarkerIrdetoSettings_AdditionalDestinationsAlternateDestinations *smithy.Schema
 
 var CmafIngestAbWatermarkerIrdetoSettings_AlternateDestination *smithy.Schema
@@ -3770,6 +3840,8 @@ var CmafIngestAbWatermarkerIrdetoSettings_PolyPeriod *smithy.Schema
 var CmafIngestAbWatermarkerIrdetoSettings_Profile *smithy.Schema
 
 var CmafIngestAbWatermarkerIrdetoSettings_WatermarkIdLength *smithy.Schema
+
+var CmafIngestAbWatermarkerIrdetoSettings_VmaskProfile *smithy.Schema
 
 var CmafIngestCaptionLanguageMapping = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
@@ -4154,6 +4226,11 @@ var DolbyEProgramSelection_PROGRAM_8 *smithy.Schema
 var DolbyVision81Settings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "DolbyVision81Settings",
+}, smithy.ShapeTypeStructure, 0)
+
+var DolbyVision84Settings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.medialive",
+	Name:      "DolbyVision84Settings",
 }, smithy.ShapeTypeStructure, 0)
 
 var DvbDashAccessibility = smithy.NewSchema(smithy.ShapeID{
@@ -5497,7 +5574,7 @@ var H265ColorMetadata_INSERT *smithy.Schema
 var H265ColorSpaceSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "H265ColorSpaceSettings",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var H265ColorSpaceSettings_ColorSpacePassthroughSettings *smithy.Schema
 
 var H265ColorSpaceSettings_DolbyVision81Settings *smithy.Schema
@@ -5509,6 +5586,8 @@ var H265ColorSpaceSettings_Rec601Settings *smithy.Schema
 var H265ColorSpaceSettings_Rec709Settings *smithy.Schema
 
 var H265ColorSpaceSettings_Hlg2020Settings *smithy.Schema
+
+var H265ColorSpaceSettings_DolbyVision84Settings *smithy.Schema
 
 var H265Deblocking = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
@@ -7719,7 +7798,7 @@ var MediaPackageOutputSettings_MediaPackageV2DestinationSettings *smithy.Schema
 var MediaPackageV2AbWatermarkerIrdetoSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
 	Name:      "MediaPackageV2AbWatermarkerIrdetoSettings",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var MediaPackageV2AbWatermarkerIrdetoSettings_AdditionalDestinationsAlternateDestinations *smithy.Schema
 
 var MediaPackageV2AbWatermarkerIrdetoSettings_AlternateDestination *smithy.Schema
@@ -7735,6 +7814,8 @@ var MediaPackageV2AbWatermarkerIrdetoSettings_PolyPeriod *smithy.Schema
 var MediaPackageV2AbWatermarkerIrdetoSettings_Profile *smithy.Schema
 
 var MediaPackageV2AbWatermarkerIrdetoSettings_WatermarkIdLength *smithy.Schema
+
+var MediaPackageV2AbWatermarkerIrdetoSettings_VmaskProfile *smithy.Schema
 
 var MediaPackageV2CaptionLanguageSetting = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.medialive",
@@ -17270,11 +17351,23 @@ func init() {
 
 	___listOfOutputLocationRef_member = ___listOfOutputLocationRef.AddMember("member", OutputLocationRef)
 
+	AbWatermarkingFrequencyMode_FRAMES = AbWatermarkingFrequencyMode.AddMember("FRAMES", smithyprelude.Unit)
+
+	AbWatermarkingFrequencyMode_MILLISECONDS = AbWatermarkingFrequencyMode.AddMember("MILLISECONDS", smithyprelude.Unit)
+
+	AbWatermarkingFrequencyMode_NONE = AbWatermarkingFrequencyMode.AddMember("NONE", smithyprelude.Unit)
+
+	AbWatermarkingFrequencyMode_PERIODICAL = AbWatermarkingFrequencyMode.AddMember("PERIODICAL", smithyprelude.Unit)
+
 	AbWatermarkingCustomProfile_EmbeddingFrequency = AbWatermarkingCustomProfile.AddMember("EmbeddingFrequency", ___double, &smithytraits.JSONName{Name: "embeddingFrequency"})
 
 	AbWatermarkingCustomProfile_SceneCut = AbWatermarkingCustomProfile.AddMember("SceneCut", ___doubleMinNegative1Max5, &smithytraits.JSONName{Name: "sceneCut"})
 
 	AbWatermarkingCustomProfile_TargetPsnr = AbWatermarkingCustomProfile.AddMember("TargetPsnr", ___doubleMin32Max46, &smithytraits.JSONName{Name: "targetPsnr"})
+
+	AbWatermarkingCustomProfile_FrequencyMode = AbWatermarkingCustomProfile.AddMember("FrequencyMode", AbWatermarkingFrequencyMode, &smithytraits.JSONName{Name: "frequencyMode"})
+
+	AbWatermarkingCustomProfile_InitialOffset = AbWatermarkingCustomProfile.AddMember("InitialOffset", ___integerMinNegative1, &smithytraits.JSONName{Name: "initialOffset"})
 
 	AbWatermarkingProfile_CAMCORDING = AbWatermarkingProfile.AddMember("CAMCORDING", smithyprelude.Unit)
 
@@ -17288,9 +17381,35 @@ func init() {
 
 	AbWatermarkingProfile_ROBUST = AbWatermarkingProfile.AddMember("ROBUST", smithyprelude.Unit)
 
+	AbWatermarkingProfile_VMASK = AbWatermarkingProfile.AddMember("VMASK", smithyprelude.Unit)
+
 	AbWatermarkerIdLength_ID_2048 = AbWatermarkerIdLength.AddMember("ID_2048", smithyprelude.Unit)
 
 	AbWatermarkerIdLength_ID_512 = AbWatermarkerIdLength.AddMember("ID_512", smithyprelude.Unit)
+
+	AbWatermarkingVmaskPreset_CUSTOM = AbWatermarkingVmaskPreset.AddMember("CUSTOM", smithyprelude.Unit)
+
+	AbWatermarkingVmaskPreset_LIGHT = AbWatermarkingVmaskPreset.AddMember("LIGHT", smithyprelude.Unit)
+
+	AbWatermarkingVmaskPreset_MEDIUM = AbWatermarkingVmaskPreset.AddMember("MEDIUM", smithyprelude.Unit)
+
+	AbWatermarkingVmaskPreset_STRONG = AbWatermarkingVmaskPreset.AddMember("STRONG", smithyprelude.Unit)
+
+	AbWatermarkingVmaskProfile_EmbeddingFrequency = AbWatermarkingVmaskProfile.AddMember("EmbeddingFrequency", ___double, &smithytraits.JSONName{Name: "embeddingFrequency"})
+
+	AbWatermarkingVmaskProfile_FrequencyMode = AbWatermarkingVmaskProfile.AddMember("FrequencyMode", AbWatermarkingFrequencyMode, &smithytraits.JSONName{Name: "frequencyMode"})
+
+	AbWatermarkingVmaskProfile_InitialOffset = AbWatermarkingVmaskProfile.AddMember("InitialOffset", ___integerMinNegative1, &smithytraits.JSONName{Name: "initialOffset"})
+
+	AbWatermarkingVmaskProfile_Preset = AbWatermarkingVmaskProfile.AddMember("Preset", AbWatermarkingVmaskPreset, &smithytraits.JSONName{Name: "preset"})
+
+	AbWatermarkingVmaskProfile_PsnrHf = AbWatermarkingVmaskProfile.AddMember("PsnrHf", ___doubleMin34Max40, &smithytraits.JSONName{Name: "psnrHf"})
+
+	AbWatermarkingVmaskProfile_PsnrLf = AbWatermarkingVmaskProfile.AddMember("PsnrLf", ___doubleMin40Max48, &smithytraits.JSONName{Name: "psnrLf"})
+
+	AbWatermarkingVmaskProfile_SceneCut = AbWatermarkingVmaskProfile.AddMember("SceneCut", ___doubleMinNegative1Max5, &smithytraits.JSONName{Name: "sceneCut"})
+
+	AbWatermarkingVmaskProfile_Strength = AbWatermarkingVmaskProfile.AddMember("Strength", ___doubleMin1Max10, &smithytraits.JSONName{Name: "strength"})
 
 	MediaPackageV2AbWatermarkerIrdetoSettings_AdditionalDestinationsAlternateDestinations = MediaPackageV2AbWatermarkerIrdetoSettings.AddMember("AdditionalDestinationsAlternateDestinations", ___listOfOutputLocationRef, &smithytraits.JSONName{Name: "additionalDestinationsAlternateDestinations"})
 
@@ -17307,6 +17426,8 @@ func init() {
 	MediaPackageV2AbWatermarkerIrdetoSettings_Profile = MediaPackageV2AbWatermarkerIrdetoSettings.AddMember("Profile", AbWatermarkingProfile, &smithytraits.JSONName{Name: "profile"})
 
 	MediaPackageV2AbWatermarkerIrdetoSettings_WatermarkIdLength = MediaPackageV2AbWatermarkerIrdetoSettings.AddMember("WatermarkIdLength", AbWatermarkerIdLength, &smithytraits.JSONName{Name: "watermarkIdLength"})
+
+	MediaPackageV2AbWatermarkerIrdetoSettings_VmaskProfile = MediaPackageV2AbWatermarkerIrdetoSettings.AddMember("VmaskProfile", AbWatermarkingVmaskProfile, &smithytraits.JSONName{Name: "vmaskProfile"})
 
 	MediaPackageV2WatermarkingSettings_MediaPackageV2AbWatermarkerIrdetoSettings = MediaPackageV2WatermarkingSettings.AddMember("MediaPackageV2AbWatermarkerIrdetoSettings", MediaPackageV2AbWatermarkerIrdetoSettings, &smithytraits.JSONName{Name: "mediaPackageV2AbWatermarkerIrdetoSettings"})
 
@@ -17499,6 +17620,8 @@ func init() {
 	CmafIngestAbWatermarkerIrdetoSettings_Profile = CmafIngestAbWatermarkerIrdetoSettings.AddMember("Profile", AbWatermarkingProfile, &smithytraits.JSONName{Name: "profile"})
 
 	CmafIngestAbWatermarkerIrdetoSettings_WatermarkIdLength = CmafIngestAbWatermarkerIrdetoSettings.AddMember("WatermarkIdLength", AbWatermarkerIdLength, &smithytraits.JSONName{Name: "watermarkIdLength"})
+
+	CmafIngestAbWatermarkerIrdetoSettings_VmaskProfile = CmafIngestAbWatermarkerIrdetoSettings.AddMember("VmaskProfile", AbWatermarkingVmaskProfile, &smithytraits.JSONName{Name: "vmaskProfile"})
 
 	CmafIngestWatermarkingSettings_CmafIngestAbWatermarkerIrdetoSettings = CmafIngestWatermarkingSettings.AddMember("CmafIngestAbWatermarkerIrdetoSettings", CmafIngestAbWatermarkerIrdetoSettings, &smithytraits.JSONName{Name: "cmafIngestAbWatermarkerIrdetoSettings"})
 
@@ -18483,6 +18606,8 @@ func init() {
 	H265ColorSpaceSettings_Rec709Settings = H265ColorSpaceSettings.AddMember("Rec709Settings", Rec709Settings, &smithytraits.JSONName{Name: "rec709Settings"})
 
 	H265ColorSpaceSettings_Hlg2020Settings = H265ColorSpaceSettings.AddMember("Hlg2020Settings", Hlg2020Settings, &smithytraits.JSONName{Name: "hlg2020Settings"})
+
+	H265ColorSpaceSettings_DolbyVision84Settings = H265ColorSpaceSettings.AddMember("DolbyVision84Settings", DolbyVision84Settings, &smithytraits.JSONName{Name: "dolbyVision84Settings"})
 
 	H265FilterSettings_TemporalFilterSettings = H265FilterSettings.AddMember("TemporalFilterSettings", TemporalFilterSettings, &smithytraits.JSONName{Name: "temporalFilterSettings"})
 

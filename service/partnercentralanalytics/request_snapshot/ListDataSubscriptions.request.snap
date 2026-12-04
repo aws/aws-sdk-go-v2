@@ -1,0 +1,5 @@
+POST /ListDataSubscriptions
+
+Content-Type: application/json
+
+{"catalog":"__Catalog__","maxResults":1,"nextToken":"__NextToken__"}

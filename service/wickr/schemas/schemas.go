@@ -176,6 +176,13 @@ var GetSecurityGroup = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/networks/{networkId}/security-groups/{groupId}",
 	Code: 200})
 
+var GetServerlessDataRetentionResources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "GetServerlessDataRetentionResources",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/networks/{networkId}/data-retention-bots/serverless/resources",
+	Code: 200})
+
 var GetUser = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "GetUser",
@@ -239,11 +246,25 @@ var ListSecurityGroupUsers = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/networks/{networkId}/security-groups/{groupId}/users",
 	Code: 200})
 
+var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "ListTagsForResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{arn}",
+	Code: 200})
+
 var ListUsers = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "ListUsers",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/networks/{networkId}/users",
+	Code: 200})
+
+var PutServerlessDataRetentionResources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "PutServerlessDataRetentionResources",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/networks/{networkId}/data-retention-bots/serverless/resources",
 	Code: 200})
 
 var RegisterOidcConfig = smithy.NewSchema(smithy.ShapeID{
@@ -265,6 +286,41 @@ var RegisterOpentdfConfig = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RegisterOpentdfConfig",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/networks/{networkId}/tdf",
+	Code: 200})
+
+var RegisterServerlessDataRetentionPortfolio = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "RegisterServerlessDataRetentionPortfolio",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{networkId}/data-retention-bots/serverless/portfolio",
+	Code: 200})
+
+var StartServerlessDataRetentionBotDevice = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StartServerlessDataRetentionBotDevice",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{networkId}/data-retention-bots/device/start",
+	Code: 200})
+
+var StopDataRetentionBotDevice = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StopDataRetentionBotDevice",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/networks/{networkId}/data-retention-bots/device/stop",
+	Code: 200})
+
+var TagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "TagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{arn}",
+	Code: 200})
+
+var UntagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "UntagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{arn}",
 	Code: 200})
 
 var UpdateBot = smithy.NewSchema(smithy.ShapeID{
@@ -544,7 +600,7 @@ var CallingSettings_forceTcpCall *smithy.Schema
 var _ClientToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var ConsentPopupConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -640,7 +696,7 @@ var InternalServerError_message *smithy.Schema
 var Network = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "Network",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var Network_networkId *smithy.Schema
 
 var Network_networkName *smithy.Schema
@@ -659,6 +715,8 @@ var Network_migrationState *smithy.Schema
 
 var Network_encryptionKeyArn *smithy.Schema
 
+var Network_tags *smithy.Schema
+
 var _NetworkId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "NetworkId",
@@ -669,6 +727,11 @@ var _NetworkList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "NetworkList",
 }, smithy.ShapeTypeList, 1)
 var _NetworkList_member *smithy.Schema
+
+var _NetworkResourceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "NetworkResourceArn",
+}, smithy.ShapeTypeString, 0)
 
 var NetworkSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -683,6 +746,14 @@ var NetworkSettings_dataRetention *smithy.Schema
 var NetworkSettings_enableTrustedDataFormat *smithy.Schema
 
 var NetworkSettings_consentPopup *smithy.Schema
+
+var _NetworkTags = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "NetworkTags",
+}, smithy.ShapeTypeMap, 2)
+var _NetworkTags_key *smithy.Schema
+
+var _NetworkTags_value *smithy.Schema
 
 var OidcConfigInfo = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -979,6 +1050,22 @@ var _StringList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "StringList",
 }, smithy.ShapeTypeList, 1)
 var _StringList_member *smithy.Schema
+
+var _TagKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "TagKey",
+}, smithy.ShapeTypeString, 0)
+
+var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "TagKeyList",
+}, smithy.ShapeTypeList, 1)
+var _TagKeyList_member *smithy.Schema
+
+var _TagValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "TagValue",
+}, smithy.ShapeTypeString, 0)
 
 var _Uname = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -1287,14 +1374,18 @@ var CreateDataRetentionBotResponse_message *smithy.Schema
 var CreateNetworkRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "CreateNetworkRequest",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 6)
 var CreateNetworkRequest_networkName *smithy.Schema
 
 var CreateNetworkRequest_accessLevel *smithy.Schema
 
 var CreateNetworkRequest_enablePremiumFreeTrial *smithy.Schema
 
+var CreateNetworkRequest_clientToken *smithy.Schema
+
 var CreateNetworkRequest_encryptionKeyArn *smithy.Schema
+
+var CreateNetworkRequest_tags *smithy.Schema
 
 var CreateNetworkResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -1473,7 +1564,7 @@ var GetNetworkRequest_networkId *smithy.Schema
 var GetNetworkResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "GetNetworkResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var GetNetworkResponse_networkId *smithy.Schema
 
 var GetNetworkResponse_networkName *smithy.Schema
@@ -1491,6 +1582,8 @@ var GetNetworkResponse_freeTrialExpiration *smithy.Schema
 var GetNetworkResponse_migrationState *smithy.Schema
 
 var GetNetworkResponse_encryptionKeyArn *smithy.Schema
+
+var GetNetworkResponse_tags *smithy.Schema
 
 var GetNetworkSettingsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -1565,6 +1658,22 @@ var GetSecurityGroupResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetSecurityGroupResponse",
 }, smithy.ShapeTypeStructure, 1)
 var GetSecurityGroupResponse_securityGroup *smithy.Schema
+
+var GetServerlessDataRetentionResourcesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "GetServerlessDataRetentionResourcesRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetServerlessDataRetentionResourcesRequest_networkId *smithy.Schema
+
+var GetServerlessDataRetentionResourcesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "GetServerlessDataRetentionResourcesResponse",
+}, smithy.ShapeTypeStructure, 3)
+var GetServerlessDataRetentionResourcesResponse_s3BucketName *smithy.Schema
+
+var GetServerlessDataRetentionResourcesResponse_kmsKeyArn *smithy.Schema
+
+var GetServerlessDataRetentionResourcesResponse_passwordRecoveryKmsKeyArn *smithy.Schema
 
 var GetUserRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -1794,6 +1903,18 @@ var ListSecurityGroupUsersResponse_users *smithy.Schema
 
 var ListSecurityGroupUsersResponse_nextToken *smithy.Schema
 
+var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "ListTagsForResourceRequest",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceRequest_arn *smithy.Schema
+
+var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "ListTagsForResourceResponse",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceResponse_tags *smithy.Schema
+
 var ListUsersRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
 	Name:      "ListUsersRequest",
@@ -1825,6 +1946,24 @@ var ListUsersResponse = smithy.NewSchema(smithy.ShapeID{
 var ListUsersResponse_nextToken *smithy.Schema
 
 var ListUsersResponse_users *smithy.Schema
+
+var PutServerlessDataRetentionResourcesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "PutServerlessDataRetentionResourcesRequest",
+}, smithy.ShapeTypeStructure, 4)
+var PutServerlessDataRetentionResourcesRequest_networkId *smithy.Schema
+
+var PutServerlessDataRetentionResourcesRequest_s3BucketName *smithy.Schema
+
+var PutServerlessDataRetentionResourcesRequest_kmsKeyArn *smithy.Schema
+
+var PutServerlessDataRetentionResourcesRequest_passwordRecoveryKmsKeyArn *smithy.Schema
+
+var PutServerlessDataRetentionResourcesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "PutServerlessDataRetentionResourcesResponse",
+}, smithy.ShapeTypeStructure, 1)
+var PutServerlessDataRetentionResourcesResponse_message *smithy.Schema
 
 var RegisterOidcConfigRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -1949,6 +2088,60 @@ var RegisterOpentdfConfigResponse_domain *smithy.Schema
 var RegisterOpentdfConfigResponse_clientSecret *smithy.Schema
 
 var RegisterOpentdfConfigResponse_provider *smithy.Schema
+
+var RegisterServerlessDataRetentionPortfolioRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "RegisterServerlessDataRetentionPortfolioRequest",
+}, smithy.ShapeTypeStructure, 1)
+var RegisterServerlessDataRetentionPortfolioRequest_networkId *smithy.Schema
+
+var RegisterServerlessDataRetentionPortfolioResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "RegisterServerlessDataRetentionPortfolioResponse",
+}, smithy.ShapeTypeStructure, 1)
+var RegisterServerlessDataRetentionPortfolioResponse_portfolioId *smithy.Schema
+
+var StartServerlessDataRetentionBotDeviceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StartServerlessDataRetentionBotDeviceRequest",
+}, smithy.ShapeTypeStructure, 1)
+var StartServerlessDataRetentionBotDeviceRequest_networkId *smithy.Schema
+
+var StartServerlessDataRetentionBotDeviceResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StartServerlessDataRetentionBotDeviceResponse",
+}, smithy.ShapeTypeStructure, 1)
+var StartServerlessDataRetentionBotDeviceResponse_message *smithy.Schema
+
+var StopDataRetentionBotDeviceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StopDataRetentionBotDeviceRequest",
+}, smithy.ShapeTypeStructure, 2)
+var StopDataRetentionBotDeviceRequest_networkId *smithy.Schema
+
+var StopDataRetentionBotDeviceRequest_dataRetentionType *smithy.Schema
+
+var StopDataRetentionBotDeviceResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "StopDataRetentionBotDeviceResponse",
+}, smithy.ShapeTypeStructure, 1)
+var StopDataRetentionBotDeviceResponse_message *smithy.Schema
+
+var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "TagResourceRequest",
+}, smithy.ShapeTypeStructure, 2)
+var TagResourceRequest_arn *smithy.Schema
+
+var TagResourceRequest_tags *smithy.Schema
+
+var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.wickr",
+	Name:      "UntagResourceRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UntagResourceRequest_arn *smithy.Schema
+
+var UntagResourceRequest_tagKeys *smithy.Schema
 
 var UpdateBotRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.wickr",
@@ -2251,6 +2444,10 @@ func init() {
 
 	InternalServerError_message = InternalServerError.AddMember("message", _GenericString)
 
+	_NetworkTags_key = _NetworkTags.AddMember("key", _TagKey)
+
+	_NetworkTags_value = _NetworkTags.AddMember("value", _TagValue)
+
 	Network_networkId = Network.AddMember("networkId", _NetworkId)
 
 	Network_networkName = Network.AddMember("networkName", _GenericString)
@@ -2268,6 +2465,8 @@ func init() {
 	Network_migrationState = Network.AddMember("migrationState", smithyprelude.Integer)
 
 	Network_encryptionKeyArn = Network.AddMember("encryptionKeyArn", _GenericString)
+
+	Network_tags = Network.AddMember("tags", _NetworkTags)
 
 	_NetworkList_member = _NetworkList.AddMember("member", Network)
 
@@ -2485,6 +2684,8 @@ func init() {
 
 	_StringList_member = _StringList.AddMember("member", _GenericString)
 
+	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
+
 	_Unames_member = _Unames.AddMember("member", _GenericString)
 
 	UnauthorizedError_message = UnauthorizedError.AddMember("message", _GenericString)
@@ -2665,7 +2866,11 @@ func init() {
 
 	CreateNetworkRequest_enablePremiumFreeTrial = CreateNetworkRequest.AddMember("enablePremiumFreeTrial", smithyprelude.Boolean)
 
+	CreateNetworkRequest_clientToken = CreateNetworkRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPHeader{Name: "X-Client-Token"})
+
 	CreateNetworkRequest_encryptionKeyArn = CreateNetworkRequest.AddMember("encryptionKeyArn", _GenericString)
+
+	CreateNetworkRequest_tags = CreateNetworkRequest.AddMember("tags", _NetworkTags)
 
 	CreateNetworkResponse_networkId = CreateNetworkResponse.AddMember("networkId", _NetworkId)
 
@@ -2779,6 +2984,8 @@ func init() {
 
 	GetNetworkResponse_encryptionKeyArn = GetNetworkResponse.AddMember("encryptionKeyArn", _GenericString)
 
+	GetNetworkResponse_tags = GetNetworkResponse.AddMember("tags", _NetworkTags)
+
 	GetNetworkSettingsRequest_networkId = GetNetworkSettingsRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
 
 	GetNetworkSettingsResponse_settings = GetNetworkSettingsResponse.AddMember("settings", _SettingsList)
@@ -2820,6 +3027,14 @@ func init() {
 	GetSecurityGroupRequest_groupId = GetSecurityGroupRequest.AddMember("groupId", _GenericString, &smithytraits.HTTPLabel{})
 
 	GetSecurityGroupResponse_securityGroup = GetSecurityGroupResponse.AddMember("securityGroup", SecurityGroup)
+
+	GetServerlessDataRetentionResourcesRequest_networkId = GetServerlessDataRetentionResourcesRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
+
+	GetServerlessDataRetentionResourcesResponse_s3BucketName = GetServerlessDataRetentionResourcesResponse.AddMember("s3BucketName", _GenericString)
+
+	GetServerlessDataRetentionResourcesResponse_kmsKeyArn = GetServerlessDataRetentionResourcesResponse.AddMember("kmsKeyArn", _GenericString)
+
+	GetServerlessDataRetentionResourcesResponse_passwordRecoveryKmsKeyArn = GetServerlessDataRetentionResourcesResponse.AddMember("passwordRecoveryKmsKeyArn", _GenericString)
 
 	GetUserRequest_networkId = GetUserRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
 
@@ -2981,6 +3196,10 @@ func init() {
 
 	ListSecurityGroupUsersResponse_nextToken = ListSecurityGroupUsersResponse.AddMember("nextToken", _GenericString)
 
+	ListTagsForResourceRequest_arn = ListTagsForResourceRequest.AddMember("arn", _NetworkResourceArn, &smithytraits.HTTPLabel{})
+
+	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _NetworkTags)
+
 	ListUsersRequest_networkId = ListUsersRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
 
 	ListUsersRequest_nextToken = ListUsersRequest.AddMember("nextToken", _GenericString, &smithytraits.HTTPQuery{Name: "nextToken"})
@@ -3004,6 +3223,16 @@ func init() {
 	ListUsersResponse_nextToken = ListUsersResponse.AddMember("nextToken", _GenericString)
 
 	ListUsersResponse_users = ListUsersResponse.AddMember("users", _Users)
+
+	PutServerlessDataRetentionResourcesRequest_networkId = PutServerlessDataRetentionResourcesRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
+
+	PutServerlessDataRetentionResourcesRequest_s3BucketName = PutServerlessDataRetentionResourcesRequest.AddMember("s3BucketName", _GenericString)
+
+	PutServerlessDataRetentionResourcesRequest_kmsKeyArn = PutServerlessDataRetentionResourcesRequest.AddMember("kmsKeyArn", _GenericString)
+
+	PutServerlessDataRetentionResourcesRequest_passwordRecoveryKmsKeyArn = PutServerlessDataRetentionResourcesRequest.AddMember("passwordRecoveryKmsKeyArn", _GenericString)
+
+	PutServerlessDataRetentionResourcesResponse_message = PutServerlessDataRetentionResourcesResponse.AddMember("message", _GenericString)
 
 	RegisterOidcConfigRequest_networkId = RegisterOidcConfigRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
 
@@ -3104,6 +3333,28 @@ func init() {
 	RegisterOpentdfConfigResponse_clientSecret = RegisterOpentdfConfigResponse.AddMember("clientSecret", _SensitiveString)
 
 	RegisterOpentdfConfigResponse_provider = RegisterOpentdfConfigResponse.AddMember("provider", _GenericString)
+
+	RegisterServerlessDataRetentionPortfolioRequest_networkId = RegisterServerlessDataRetentionPortfolioRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
+
+	RegisterServerlessDataRetentionPortfolioResponse_portfolioId = RegisterServerlessDataRetentionPortfolioResponse.AddMember("portfolioId", _GenericString)
+
+	StartServerlessDataRetentionBotDeviceRequest_networkId = StartServerlessDataRetentionBotDeviceRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
+
+	StartServerlessDataRetentionBotDeviceResponse_message = StartServerlessDataRetentionBotDeviceResponse.AddMember("message", _GenericString)
+
+	StopDataRetentionBotDeviceRequest_networkId = StopDataRetentionBotDeviceRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
+
+	StopDataRetentionBotDeviceRequest_dataRetentionType = StopDataRetentionBotDeviceRequest.AddMember("dataRetentionType", _GenericString)
+
+	StopDataRetentionBotDeviceResponse_message = StopDataRetentionBotDeviceResponse.AddMember("message", _GenericString)
+
+	TagResourceRequest_arn = TagResourceRequest.AddMember("arn", _NetworkResourceArn, &smithytraits.HTTPLabel{})
+
+	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _NetworkTags)
+
+	UntagResourceRequest_arn = UntagResourceRequest.AddMember("arn", _NetworkResourceArn, &smithytraits.HTTPLabel{})
+
+	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
 
 	UpdateBotRequest_networkId = UpdateBotRequest.AddMember("networkId", _NetworkId, &smithytraits.HTTPLabel{})
 

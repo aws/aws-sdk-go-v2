@@ -3,7 +3,53 @@
 package types
 
 import (
+	"github.com/aws/aws-sdk-go-v2/service/marketplacereporting/schemas"
+	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
 )
+
+// A summary of a data subscription.
+type DataSubscriptionSummary struct {
+
+	// The ARN of a data subscription.
+	//
+	// This member is required.
+	DataSubscriptionIdentifier *string
+
+	// The ARN of a seller dataset.
+	//
+	// This member is required.
+	DatasetIdentifier *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataSubscriptionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataSubscriptionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataSubscriptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataSubscriptionIdentifier != nil {
+		s.WriteString(schemas.DataSubscriptionSummary_dataSubscriptionIdentifier, *v.DataSubscriptionIdentifier)
+	}
+	if v.DatasetIdentifier != nil {
+		s.WriteString(schemas.DataSubscriptionSummary_datasetIdentifier, *v.DatasetIdentifier)
+	}
+}
+func (v *DataSubscriptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataSubscriptionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataSubscriptionSummary_dataSubscriptionIdentifier:
+			v.DataSubscriptionIdentifier = new(string)
+			return d.ReadString(schemas.DataSubscriptionSummary_dataSubscriptionIdentifier, v.DataSubscriptionIdentifier)
+		case schemas.DataSubscriptionSummary_datasetIdentifier:
+			v.DatasetIdentifier = new(string)
+			return d.ReadString(schemas.DataSubscriptionSummary_datasetIdentifier, v.DatasetIdentifier)
+		}
+		return nil
+	})
+}
 
 type noSmithyDocumentSerde = smithydocument.NoSerde

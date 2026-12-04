@@ -8,7 +8,14 @@
     "files": [
         "api_client.go",
         "api_client_test.go",
+        "api_op_CreateDataSubscription.go",
+        "api_op_DeleteDataSubscription.go",
         "api_op_GetBuyerDashboard.go",
+        "api_op_GetDataSubscription.go",
+        "api_op_ListDataSubscriptions.go",
+        "api_op_ListTagsForResource.go",
+        "api_op_TagResource.go",
+        "api_op_UntagResource.go",
         "auth.go",
         "common_serde.go",
         "doc.go",
@@ -27,6 +34,7 @@
         "sra_operation_order_test.go",
         "type_registry.go",
         "types/common_serde.go",
+        "types/enums.go",
         "types/errors.go",
         "types/types.go",
         "validators.go"

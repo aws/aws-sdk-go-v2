@@ -1,0 +1,5 @@
+POST /createDataSubscription
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","datasetIdentifier":"__DatasetIdentifier__","deliveryMethod":"S3","kmsKeyArn":"__KmsKeyArn__","s3Arn":"__S3Arn__","tags":{"key0":"__Value__"}}

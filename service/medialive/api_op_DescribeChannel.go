@@ -99,7 +99,10 @@ type DescribeChannelOutput struct {
 	// Specification of network and file inputs for this channel
 	InputSpecification *types.InputSpecification
 
-	// Specification of JPEG XS inputs for this channel
+	// Specification of the JPEG XS (TR-07) input for this channel. This field is
+	// present only on a channel that ingests JPEG XS video in an MPEG-2 transport
+	// stream. Such a channel uses this specification instead of inputSpecification,
+	// and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
 	JpegXsInputSpecification *types.JpegXsInputSpecification
 
 	// Linked Channel Settings for this channel.

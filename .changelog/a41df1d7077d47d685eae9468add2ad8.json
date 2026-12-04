@@ -1,0 +1,8 @@
+{
+    "id": "a41df1d7-077d-47d6-85ea-e9468add2ad8",
+    "type": "feature",
+    "description": "Add Zip as an AWS-supported 3rd party procurement portal.",
+    "modules": [
+        "service/invoicing"
+    ]
+}

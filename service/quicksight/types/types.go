@@ -10498,6 +10498,12 @@ func (v *CalculatedMeasureField) Deserialize(d smithy.ShapeDeserializer) error {
 // A set of actions that correspond to Amazon Quick Sight permissions.
 type Capabilities struct {
 
+	// The ability to use coding agents.
+	ACPAgents CapabilityState
+
+	// The ability to perform actions using AWS Events Central connectors.
+	AWSEventsCentralAction CapabilityState
+
 	// The ability to access the native data store for new and existing apps.
 	AccessAppsNativeDataStore CapabilityState
 
@@ -10528,6 +10534,12 @@ type Capabilities struct {
 
 	// The ability to perform actions using Amazon S3 connectors.
 	AmazonSThreeAction CapabilityState
+
+	// The ability to perform actions using Amazon Selling Partner connectors.
+	AmazonSellingPartnerAction CapabilityState
+
+	// The ability to perform actions using Amplitude connectors.
+	AmplitudeAction CapabilityState
 
 	// The ability to perform analysis-related actions.
 	Analysis CapabilityState
@@ -10583,6 +10595,12 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	BoxKnowledgeBase CapabilityState
 
+	// The ability to use briefings.
+	Briefing CapabilityState
+
+	// The ability to automate browser actions.
+	BrowserAutomation CapabilityState
+
 	// The ability to Build Calculation with AI
 	BuildCalculatedFieldWithQ CapabilityState
 
@@ -10592,12 +10610,21 @@ type Capabilities struct {
 	// The ability to perform chat-related actions.
 	ChatAgent CapabilityState
 
+	// The ability to receive chat notifications.
+	ChatNotifications CapabilityState
+
 	// The ability to perform actions using Cisco Webex Meetings connectors.
 	CiscoWebexMeetingsAction CapabilityState
 
 	// The ability to perform actions using Cisco Webex Video Messaging Agent
 	// connectors.
 	CiscoWebexVidcastAction CapabilityState
+
+	// The ability to perform actions using Clio connectors.
+	ClioAction CapabilityState
+
+	// The ability to execute code locally.
+	CodeExecution CapabilityState
 
 	// The ability to perform actions using Comprehend connectors.
 	ComprehendAction CapabilityState
@@ -10623,6 +10650,9 @@ type Capabilities struct {
 	// The ability to create Adobe Analytics data sources.
 	CreateAdobeAnalyticsDataSource CapabilityState
 
+	// The ability to create and update AWS Events Central actions.
+	CreateAndUpdateAWSEventsCentralAction CapabilityState
+
 	// The ability to create and update Adobe Marketing Agent actions.
 	CreateAndUpdateAdobeAction CapabilityState
 
@@ -10640,6 +10670,12 @@ type Capabilities struct {
 
 	// The ability to create and update Amazon S3 actions.
 	CreateAndUpdateAmazonSThreeAction CapabilityState
+
+	// The ability to create and update Amazon Selling Partner actions.
+	CreateAndUpdateAmazonSellingPartnerAction CapabilityState
+
+	// The ability to create and update Amplitude actions.
+	CreateAndUpdateAmplitudeAction CapabilityState
 
 	// The ability to create or update apps.
 	CreateAndUpdateApps CapabilityState
@@ -10680,6 +10716,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateBoxKnowledgeBase CapabilityState
 
+	// The ability to create and update brand kits.
+	CreateAndUpdateBrandKit CapabilityState
+
 	// The ability to create and update Canva Agent actions.
 	CreateAndUpdateCanvaAgentAction CapabilityState
 
@@ -10688,6 +10727,9 @@ type Capabilities struct {
 
 	// The ability to create and update Cisco Webex Video Messaging Agent actions.
 	CreateAndUpdateCiscoWebexVidcastAction CapabilityState
+
+	// The ability to create and update Clio actions.
+	CreateAndUpdateClioAction CapabilityState
 
 	// The ability to create and update Comprehend actions.
 	CreateAndUpdateComprehendAction CapabilityState
@@ -10719,11 +10761,17 @@ type Capabilities struct {
 	// The ability to create and update datasets.
 	CreateAndUpdateDatasets CapabilityState
 
+	// The ability to create and update Docusign actions.
+	CreateAndUpdateDocusignAction CapabilityState
+
 	// The ability to create and update Dropbox actions.
 	CreateAndUpdateDropboxAction CapabilityState
 
 	// The ability to create and update Dun and Bradstreet actions.
 	CreateAndUpdateDunAndBradstreetAction CapabilityState
+
+	// The ability to create and update Epiq AI actions.
+	CreateAndUpdateEpiqAIAction CapabilityState
 
 	// The ability to create and update FactSet actions.
 	CreateAndUpdateFactSetAction CapabilityState
@@ -10782,6 +10830,9 @@ type Capabilities struct {
 	// The ability to create and update HG Insights Agent actions.
 	CreateAndUpdateHGInsightsAction CapabilityState
 
+	// The ability to create and update Harvey Legal AI actions.
+	CreateAndUpdateHarveyLegalAIAction CapabilityState
+
 	// The ability to create and update Hubspot actions.
 	CreateAndUpdateHubspotAction CapabilityState
 
@@ -10799,6 +10850,12 @@ type Capabilities struct {
 	//   . In a governed category, this value overrides the category-level
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateIDCKnowledgeBase CapabilityState
+
+	// The ability to create and update Informatica Catalog Discovery actions.
+	CreateAndUpdateInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to create and update Informatica Data Exploration Agent actions.
+	CreateAndUpdateInformaticaDataExplorerAction CapabilityState
 
 	// The ability to create and update Intercom actions.
 	CreateAndUpdateIntercomAction CapabilityState
@@ -10818,6 +10875,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	CreateAndUpdateKnowledgeBases CapabilityState
 
+	// The ability to create and update Legora actions.
+	CreateAndUpdateLegoraAction CapabilityState
+
 	// The ability to create and update Linear actions.
 	CreateAndUpdateLinearAction CapabilityState
 
@@ -10835,11 +10895,17 @@ type Capabilities struct {
 	// The ability to create and update Microsoft Teams actions.
 	CreateAndUpdateMSTeamsAction CapabilityState
 
+	// The ability to create and update Meta Ads actions.
+	CreateAndUpdateMetaAdsAction CapabilityState
+
 	// The ability to create and update Monday actions.
 	CreateAndUpdateMondayAction CapabilityState
 
 	// The ability to create and update Moody's GenAI Ready Data actions.
 	CreateAndUpdateMoodysAction CapabilityState
+
+	// The ability to create and update NetDocuments actions.
+	CreateAndUpdateNetDocumentsAction CapabilityState
 
 	// The ability to create and update New Relic actions.
 	CreateAndUpdateNewRelicAction CapabilityState
@@ -10955,6 +11021,9 @@ type Capabilities struct {
 	// The ability to create and update Snowflake Cortex Agent actions.
 	CreateAndUpdateSnowFlakeAction CapabilityState
 
+	// The ability to create and update Tableau actions.
+	CreateAndUpdateTableauAction CapabilityState
+
 	// The ability to create and update Textract actions.
 	CreateAndUpdateTextractAction CapabilityState
 
@@ -10963,6 +11032,9 @@ type Capabilities struct {
 
 	// The ability to create and update threshold alerts.
 	CreateAndUpdateThresholdAlerts CapabilityState
+
+	// The ability to create and update Verisk Underwriting Intelligence actions.
+	CreateAndUpdateVeriskAction CapabilityState
 
 	// The ability to create and update Visier Agent actions.
 	CreateAndUpdateVisierAgentAction CapabilityState
@@ -11156,6 +11228,9 @@ type Capabilities struct {
 	// The ability to create, update, and share Amazon DocumentDB data sources.
 	DocumentDbDataSource CapabilityState
 
+	// The ability to perform actions using Docusign connectors.
+	DocusignAction CapabilityState
+
 	// The ability to create, update, and share Dremio data sources.
 	DremioDataSource CapabilityState
 
@@ -11170,6 +11245,12 @@ type Capabilities struct {
 
 	// The ability to Edit Visual with AI
 	EditVisualWithQ CapabilityState
+
+	// The ability to build and manage engrams.
+	EngramBuilder CapabilityState
+
+	// The ability to perform actions using Epiq AI connectors.
+	EpiqAIAction CapabilityState
 
 	// The ability to create, update, and share Exasol data sources.
 	ExasolDataSource CapabilityState
@@ -11273,6 +11354,9 @@ type Capabilities struct {
 	// The ability to perform actions using HG Insights Agent connectors.
 	HGInsightsAction CapabilityState
 
+	// The ability to perform actions using Harvey Legal AI connectors.
+	HarveyLegalAIAction CapabilityState
+
 	// The ability to perform actions using Hubspot connectors.
 	HubspotAction CapabilityState
 
@@ -11291,6 +11375,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	IDCKnowledgeBase CapabilityState
 
+	// The ability to generate images.
+	ImageGeneration CapabilityState
+
 	// The ability to create, update, and share Impala data sources.
 	ImpalaDataSource CapabilityState
 
@@ -11300,6 +11387,13 @@ type Capabilities struct {
 
 	// The ability to include content in scheduled email reports.
 	IncludeContentInScheduledReportsEmail CapabilityState
+
+	// The ability to perform actions using Informatica Catalog Discovery connectors.
+	InformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to perform actions using Informatica Data Exploration Agent
+	// connectors.
+	InformaticaDataExplorerAction CapabilityState
 
 	// The ability to perform actions using Intercom connectors.
 	IntercomAction CapabilityState
@@ -11316,6 +11410,12 @@ type Capabilities struct {
 	// The ability to use knowledge bases to specify content from external
 	// applications.
 	KnowledgeBase CapabilityState
+
+	// The ability to create and access knowledge memory.
+	KnowledgeMemory CapabilityState
+
+	// The ability to perform actions using Legora connectors.
+	LegoraAction CapabilityState
 
 	// The ability to perform actions using Linear connectors.
 	LinearAction CapabilityState
@@ -11342,8 +11442,14 @@ type Capabilities struct {
 	// them through folder membership.
 	ManageSharedFolders CapabilityState
 
+	// The ability to manage triggers.
+	ManageTriggers CapabilityState
+
 	// The ability to create, update, and share MariaDB data sources.
 	MariaDbDataSource CapabilityState
+
+	// The ability to perform actions using Meta Ads connectors.
+	MetaAdsAction CapabilityState
 
 	// The ability to perform actions using Monday connectors.
 	MondayAction CapabilityState
@@ -11359,6 +11465,9 @@ type Capabilities struct {
 
 	// The ability to create, update, and share MySQL data sources.
 	MySqlDataSource CapabilityState
+
+	// The ability to perform actions using NetDocuments connectors.
+	NetDocumentsAction CapabilityState
 
 	// The ability to perform actions using New Relic connectors.
 	NewRelicAction CapabilityState
@@ -11405,6 +11514,9 @@ type Capabilities struct {
 	// The ability to use UI Agent step to perform tasks on public websites.
 	PerformFlowUiTask CapabilityState
 
+	// The ability to use plugins.
+	Plugin CapabilityState
+
 	// The ability to create, update, and share PostgreSQL data sources.
 	PostgreSqlDataSource CapabilityState
 
@@ -11432,6 +11544,9 @@ type Capabilities struct {
 	// The ability to perform actions using QuickBooks connectors.
 	QuickBooksAction CapabilityState
 
+	// The ability to use desktop features.
+	QuickDesktop CapabilityState
+
 	// The ability to create, view, edit, delete, and run Quick event triggers for
 	// flows and automations.
 	QuickEventTrigger CapabilityState
@@ -11450,6 +11565,9 @@ type Capabilities struct {
 	// The ability to create, update, and share manually configured Amazon Redshift
 	// data sources.
 	RedshiftManualDataSource CapabilityState
+
+	// The ability to automate remote managed browser actions.
+	RemoteManagedBrowserAutomation CapabilityState
 
 	// The ability to rename shared folders.
 	RenameSharedFolders CapabilityState
@@ -11524,6 +11642,20 @@ type Capabilities struct {
 	// The ability to create, update, and share ServiceNow data sources.
 	ServiceNowDataSource CapabilityState
 
+	// The ability to publish chat agents that are installed by default for other
+	// users.
+	SetChatAgentDefaultInstall CapabilityState
+
+	// The ability to publish skills that are installed by default for other users.
+	SetSkillDefaultInstall CapabilityState
+
+	// The ability to publish skills that are installed by default for all users in
+	// the namespace.
+	SetSkillDefaultInstallForNamespace CapabilityState
+
+	// The ability to share AWS Events Central actions.
+	ShareAWSEventsCentralAction CapabilityState
+
 	// The ability to share Adobe Marketing Agent actions.
 	ShareAdobeAction CapabilityState
 
@@ -11544,6 +11676,12 @@ type Capabilities struct {
 
 	// The ability to share Amazon S3 actions.
 	ShareAmazonSThreeAction CapabilityState
+
+	// The ability to share Amazon Selling Partner actions.
+	ShareAmazonSellingPartnerAction CapabilityState
+
+	// The ability to share Amplitude actions.
+	ShareAmplitudeAction CapabilityState
 
 	// The ability to share analyses.
 	ShareAnalyses CapabilityState
@@ -11605,6 +11743,9 @@ type Capabilities struct {
 	// The ability to share Cisco Webex Video Messaging Agent actions.
 	ShareCiscoWebexVidcastAction CapabilityState
 
+	// The ability to share Clio actions.
+	ShareClioAction CapabilityState
+
 	// The ability to share Comprehend actions.
 	ShareComprehendAction CapabilityState
 
@@ -11647,6 +11788,9 @@ type Capabilities struct {
 	// The ability to share Amazon DocumentDB data sources.
 	ShareDocumentDbDataSource CapabilityState
 
+	// The ability to share Docusign actions.
+	ShareDocusignAction CapabilityState
+
 	// The ability to share Dremio data sources.
 	ShareDremioDataSource CapabilityState
 
@@ -11659,6 +11803,9 @@ type Capabilities struct {
 	// The ability to share Amazon DynamoDB data sources.
 	ShareDynamoDbDataSource CapabilityState
 
+	// The ability to share Epiq AI actions.
+	ShareEpiqAIAction CapabilityState
+
 	// The ability to share Exasol data sources.
 	ShareExasolDataSource CapabilityState
 
@@ -11670,6 +11817,12 @@ type Capabilities struct {
 
 	// The ability to share file data sources.
 	ShareFileDataSource CapabilityState
+
+	// The ability to share flows.
+	ShareFlows CapabilityState
+
+	// The ability to share flows with all users in the namespace.
+	ShareFlowsWithNamespace CapabilityState
 
 	// The ability to share REST API connection actions.
 	ShareGenericHTTPAction CapabilityState
@@ -11734,6 +11887,9 @@ type Capabilities struct {
 	// The ability to share HG Insights Agent actions.
 	ShareHGInsightsAction CapabilityState
 
+	// The ability to share Harvey Legal AI actions.
+	ShareHarveyLegalAIAction CapabilityState
+
 	// The ability to share Hubspot actions.
 	ShareHubspotAction CapabilityState
 
@@ -11754,6 +11910,12 @@ type Capabilities struct {
 
 	// The ability to share Impala data sources.
 	ShareImpalaDataSource CapabilityState
+
+	// The ability to share Informatica Catalog Discovery actions.
+	ShareInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to share Informatica Data Exploration Agent actions.
+	ShareInformaticaDataExplorerAction CapabilityState
 
 	// The ability to share Intercom actions.
 	ShareIntercomAction CapabilityState
@@ -11776,6 +11938,9 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	ShareKnowledgeBases CapabilityState
 
+	// The ability to share Legora actions.
+	ShareLegoraAction CapabilityState
+
 	// The ability to share Linear actions.
 	ShareLinearAction CapabilityState
 
@@ -11791,6 +11956,9 @@ type Capabilities struct {
 	// The ability to share MariaDB data sources.
 	ShareMariaDbDataSource CapabilityState
 
+	// The ability to share Meta Ads actions.
+	ShareMetaAdsAction CapabilityState
+
 	// The ability to share Monday actions.
 	ShareMondayAction CapabilityState
 
@@ -11805,6 +11973,9 @@ type Capabilities struct {
 
 	// The ability to share MySQL data sources.
 	ShareMySqlDataSource CapabilityState
+
+	// The ability to share NetDocuments actions.
+	ShareNetDocumentsAction CapabilityState
 
 	// The ability to share New Relic actions.
 	ShareNewRelicAction CapabilityState
@@ -11847,6 +12018,9 @@ type Capabilities struct {
 
 	// The ability to share PayPal data sources.
 	SharePayPalDataSource CapabilityState
+
+	// The ability to share plugins.
+	SharePlugin CapabilityState
 
 	// The ability to perform actions using Microsoft SharePoint Online connectors.
 	SharePointAction CapabilityState
@@ -11971,6 +12145,12 @@ type Capabilities struct {
 	// The ability to share Shopify actions.
 	ShareShopifyAction CapabilityState
 
+	// The ability to share skills.
+	ShareSkill CapabilityState
+
+	// The ability to share skills with all users in the namespace.
+	ShareSkillWithNamespace CapabilityState
+
 	// The ability to share Slack actions.
 	ShareSlackAction CapabilityState
 
@@ -11998,6 +12178,9 @@ type Capabilities struct {
 	// The ability to share Starburst data sources.
 	ShareStarburstDataSource CapabilityState
 
+	// The ability to share Tableau actions.
+	ShareTableauAction CapabilityState
+
 	// The ability to share Teradata data sources.
 	ShareTeradataDataSource CapabilityState
 
@@ -12012,6 +12195,9 @@ type Capabilities struct {
 
 	// The ability to share Twitter data sources.
 	ShareTwitterDataSource CapabilityState
+
+	// The ability to share Verisk Underwriting Intelligence actions.
+	ShareVeriskAction CapabilityState
 
 	// The ability to share Visier Agent actions.
 	ShareVisierAgentAction CapabilityState
@@ -12046,6 +12232,9 @@ type Capabilities struct {
 	// The ability to perform actions using Shopify connectors.
 	ShopifyAction CapabilityState
 
+	// The ability to use skills.
+	Skill CapabilityState
+
 	// The ability to perform actions using Slack connectors.
 	SlackAction CapabilityState
 
@@ -12078,6 +12267,12 @@ type Capabilities struct {
 
 	// The ability to subscribe to email reports.
 	SubscribeDashboardEmailReports CapabilityState
+
+	// The ability to perform actions using Tableau connectors.
+	TableauAction CapabilityState
+
+	// The ability to manage tasks.
+	TaskManagement CapabilityState
 
 	// The ability to create, update, and share Teradata data sources.
 	TeradataDataSource CapabilityState
@@ -12235,6 +12430,9 @@ type Capabilities struct {
 	// The ability to update Twitter data sources.
 	UpdateTwitterDataSource CapabilityState
 
+	// The ability to use AWS Events Central actions.
+	UseAWSEventsCentralAction CapabilityState
+
 	// The ability to use Adobe Marketing Agent actions.
 	UseAdobeAction CapabilityState
 
@@ -12257,6 +12455,12 @@ type Capabilities struct {
 
 	// The ability to use Amazon S3 actions.
 	UseAmazonSThreeAction CapabilityState
+
+	// The ability to use Amazon Selling Partner actions.
+	UseAmazonSellingPartnerAction CapabilityState
+
+	// The ability to use Amplitude actions.
+	UseAmplitudeAction CapabilityState
 
 	// The ability to use Asana actions.
 	UseAsanaAction CapabilityState
@@ -12310,6 +12514,9 @@ type Capabilities struct {
 	// The ability to use Cisco Webex Video Messaging Agent actions.
 	UseCiscoWebexVidcastAction CapabilityState
 
+	// The ability to use Clio actions.
+	UseClioAction CapabilityState
+
 	// The ability to use Comprehend actions.
 	UseComprehendAction CapabilityState
 
@@ -12331,11 +12538,17 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	UseConfluenceKnowledgeBase CapabilityState
 
+	// The ability to use Docusign actions.
+	UseDocusignAction CapabilityState
+
 	// The ability to use Dropbox actions.
 	UseDropboxAction CapabilityState
 
 	// The ability to use Dun and Bradstreet actions.
 	UseDunAndBradstreetAction CapabilityState
+
+	// The ability to use Epiq AI actions.
+	UseEpiqAIAction CapabilityState
 
 	// The ability to use Amazon Quick through the Microsoft Excel add-in.
 	UseExcelAddInExtension CapabilityState
@@ -12397,6 +12610,9 @@ type Capabilities struct {
 	// The ability to use HG Insights Agent actions.
 	UseHGInsightsAction CapabilityState
 
+	// The ability to use Harvey Legal AI actions.
+	UseHarveyLegalAIAction CapabilityState
+
 	// The ability to use Hubspot actions.
 	UseHubspotAction CapabilityState
 
@@ -12415,11 +12631,20 @@ type Capabilities struct {
 	//   deny-by-default behavior for that capability only.
 	UseIDCKnowledgeBase CapabilityState
 
+	// The ability to use Informatica Catalog Discovery actions.
+	UseInformaticaCatalogDiscoveryAction CapabilityState
+
+	// The ability to use Informatica Data Exploration Agent actions.
+	UseInformaticaDataExplorerAction CapabilityState
+
 	// The ability to use Intercom actions.
 	UseIntercomAction CapabilityState
 
 	// The ability to use Jira actions.
 	UseJiraAction CapabilityState
+
+	// The ability to use Legora actions.
+	UseLegoraAction CapabilityState
 
 	// The ability to use Linear actions.
 	UseLinearAction CapabilityState
@@ -12437,11 +12662,17 @@ type Capabilities struct {
 	// The ability to use Microsoft Teams actions.
 	UseMSTeamsAction CapabilityState
 
+	// The ability to use Meta Ads actions.
+	UseMetaAdsAction CapabilityState
+
 	// The ability to use Monday actions.
 	UseMondayAction CapabilityState
 
 	// The ability to use Moody's GenAI Ready Data actions.
 	UseMoodysAction CapabilityState
+
+	// The ability to use NetDocuments actions.
+	UseNetDocumentsAction CapabilityState
 
 	// The ability to use New Relic actions.
 	UseNewRelicAction CapabilityState
@@ -12557,17 +12788,29 @@ type Capabilities struct {
 	// The ability to use Slack actions.
 	UseSlackAction CapabilityState
 
+	// The ability to use smart approvals.
+	UseSmartApprovals CapabilityState
+
 	// The ability to use Smartsheet actions.
 	UseSmartsheetAction CapabilityState
 
 	// The ability to use Snowflake Cortex Agent actions.
 	UseSnowFlakeAction CapabilityState
 
+	// The ability to use Tableau actions.
+	UseTableauAction CapabilityState
+
 	// The ability to use Textract actions.
 	UseTextractAction CapabilityState
 
+	// The ability to use Verisk Underwriting Intelligence actions.
+	UseVeriskAction CapabilityState
+
 	// The ability to use Visier Agent actions.
 	UseVisierAgentAction CapabilityState
+
+	// The ability to use voice mode.
+	UseVoiceMode CapabilityState
 
 	// The permission state of a capability in a custom permissions profile. Valid
 	// values:
@@ -12598,6 +12841,10 @@ type Capabilities struct {
 
 	// The ability to use ZoomInfo Agent actions.
 	UseZoomInfoAction CapabilityState
+
+	// The ability to perform actions using Verisk Underwriting Intelligence
+	// connectors.
+	VeriskAction CapabilityState
 
 	// The ability to view account SPICE capacity.
 	ViewAccountSPICECapacity CapabilityState
@@ -12642,6 +12889,12 @@ func (v *Capabilities) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ACPAgents != "" {
+		s.WriteString(schemas.Capabilities_ACPAgents, string(v.ACPAgents))
+	}
+	if v.AWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_AWSEventsCentralAction, string(v.AWSEventsCentralAction))
+	}
 	if v.AccessAppsNativeDataStore != "" {
 		s.WriteString(schemas.Capabilities_AccessAppsNativeDataStore, string(v.AccessAppsNativeDataStore))
 	}
@@ -12671,6 +12924,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.AmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_AmazonSThreeAction, string(v.AmazonSThreeAction))
+	}
+	if v.AmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_AmazonSellingPartnerAction, string(v.AmazonSellingPartnerAction))
+	}
+	if v.AmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_AmplitudeAction, string(v.AmplitudeAction))
 	}
 	if v.Analysis != "" {
 		s.WriteString(schemas.Capabilities_Analysis, string(v.Analysis))
@@ -12708,6 +12967,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.BoxKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_BoxKnowledgeBase, string(v.BoxKnowledgeBase))
 	}
+	if v.Briefing != "" {
+		s.WriteString(schemas.Capabilities_Briefing, string(v.Briefing))
+	}
+	if v.BrowserAutomation != "" {
+		s.WriteString(schemas.Capabilities_BrowserAutomation, string(v.BrowserAutomation))
+	}
 	if v.BuildCalculatedFieldWithQ != "" {
 		s.WriteString(schemas.Capabilities_BuildCalculatedFieldWithQ, string(v.BuildCalculatedFieldWithQ))
 	}
@@ -12717,11 +12982,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ChatAgent != "" {
 		s.WriteString(schemas.Capabilities_ChatAgent, string(v.ChatAgent))
 	}
+	if v.ChatNotifications != "" {
+		s.WriteString(schemas.Capabilities_ChatNotifications, string(v.ChatNotifications))
+	}
 	if v.CiscoWebexMeetingsAction != "" {
 		s.WriteString(schemas.Capabilities_CiscoWebexMeetingsAction, string(v.CiscoWebexMeetingsAction))
 	}
 	if v.CiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_CiscoWebexVidcastAction, string(v.CiscoWebexVidcastAction))
+	}
+	if v.ClioAction != "" {
+		s.WriteString(schemas.Capabilities_ClioAction, string(v.ClioAction))
+	}
+	if v.CodeExecution != "" {
+		s.WriteString(schemas.Capabilities_CodeExecution, string(v.CodeExecution))
 	}
 	if v.ComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_ComprehendAction, string(v.ComprehendAction))
@@ -12737,6 +13011,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAdobeAnalyticsDataSource != "" {
 		s.WriteString(schemas.Capabilities_CreateAdobeAnalyticsDataSource, string(v.CreateAdobeAnalyticsDataSource))
+	}
+	if v.CreateAndUpdateAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction, string(v.CreateAndUpdateAWSEventsCentralAction))
 	}
 	if v.CreateAndUpdateAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateAdobeAction, string(v.CreateAndUpdateAdobeAction))
@@ -12755,6 +13032,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateAmazonSThreeAction, string(v.CreateAndUpdateAmazonSThreeAction))
+	}
+	if v.CreateAndUpdateAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction, string(v.CreateAndUpdateAmazonSellingPartnerAction))
+	}
+	if v.CreateAndUpdateAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateAmplitudeAction, string(v.CreateAndUpdateAmplitudeAction))
 	}
 	if v.CreateAndUpdateApps != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateApps, string(v.CreateAndUpdateApps))
@@ -12777,6 +13060,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateBoxKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateBoxKnowledgeBase, string(v.CreateAndUpdateBoxKnowledgeBase))
 	}
+	if v.CreateAndUpdateBrandKit != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateBrandKit, string(v.CreateAndUpdateBrandKit))
+	}
 	if v.CreateAndUpdateCanvaAgentAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateCanvaAgentAction, string(v.CreateAndUpdateCanvaAgentAction))
 	}
@@ -12785,6 +13071,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateCiscoWebexVidcastAction, string(v.CreateAndUpdateCiscoWebexVidcastAction))
+	}
+	if v.CreateAndUpdateClioAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateClioAction, string(v.CreateAndUpdateClioAction))
 	}
 	if v.CreateAndUpdateComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateComprehendAction, string(v.CreateAndUpdateComprehendAction))
@@ -12807,11 +13096,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateDatasets != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDatasets, string(v.CreateAndUpdateDatasets))
 	}
+	if v.CreateAndUpdateDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateDocusignAction, string(v.CreateAndUpdateDocusignAction))
+	}
 	if v.CreateAndUpdateDropboxAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDropboxAction, string(v.CreateAndUpdateDropboxAction))
 	}
 	if v.CreateAndUpdateDunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateDunAndBradstreetAction, string(v.CreateAndUpdateDunAndBradstreetAction))
+	}
+	if v.CreateAndUpdateEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateEpiqAIAction, string(v.CreateAndUpdateEpiqAIAction))
 	}
 	if v.CreateAndUpdateFactSetAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateFactSetAction, string(v.CreateAndUpdateFactSetAction))
@@ -12861,6 +13156,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateHGInsightsAction, string(v.CreateAndUpdateHGInsightsAction))
 	}
+	if v.CreateAndUpdateHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction, string(v.CreateAndUpdateHarveyLegalAIAction))
+	}
 	if v.CreateAndUpdateHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateHubspotAction, string(v.CreateAndUpdateHubspotAction))
 	}
@@ -12870,6 +13168,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateIDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateIDCKnowledgeBase, string(v.CreateAndUpdateIDCKnowledgeBase))
 	}
+	if v.CreateAndUpdateInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction, string(v.CreateAndUpdateInformaticaCatalogDiscoveryAction))
+	}
+	if v.CreateAndUpdateInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction, string(v.CreateAndUpdateInformaticaDataExplorerAction))
+	}
 	if v.CreateAndUpdateIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateIntercomAction, string(v.CreateAndUpdateIntercomAction))
 	}
@@ -12878,6 +13182,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateKnowledgeBases != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateKnowledgeBases, string(v.CreateAndUpdateKnowledgeBases))
+	}
+	if v.CreateAndUpdateLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateLegoraAction, string(v.CreateAndUpdateLegoraAction))
 	}
 	if v.CreateAndUpdateLinearAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateLinearAction, string(v.CreateAndUpdateLinearAction))
@@ -12894,11 +13201,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateMSTeamsAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMSTeamsAction, string(v.CreateAndUpdateMSTeamsAction))
 	}
+	if v.CreateAndUpdateMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateMetaAdsAction, string(v.CreateAndUpdateMetaAdsAction))
+	}
 	if v.CreateAndUpdateMondayAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMondayAction, string(v.CreateAndUpdateMondayAction))
 	}
 	if v.CreateAndUpdateMoodysAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateMoodysAction, string(v.CreateAndUpdateMoodysAction))
+	}
+	if v.CreateAndUpdateNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateNetDocumentsAction, string(v.CreateAndUpdateNetDocumentsAction))
 	}
 	if v.CreateAndUpdateNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateNewRelicAction, string(v.CreateAndUpdateNewRelicAction))
@@ -12978,6 +13291,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.CreateAndUpdateSnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateSnowFlakeAction, string(v.CreateAndUpdateSnowFlakeAction))
 	}
+	if v.CreateAndUpdateTableauAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateTableauAction, string(v.CreateAndUpdateTableauAction))
+	}
 	if v.CreateAndUpdateTextractAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateTextractAction, string(v.CreateAndUpdateTextractAction))
 	}
@@ -12986,6 +13302,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreateAndUpdateThresholdAlerts != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateThresholdAlerts, string(v.CreateAndUpdateThresholdAlerts))
+	}
+	if v.CreateAndUpdateVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_CreateAndUpdateVeriskAction, string(v.CreateAndUpdateVeriskAction))
 	}
 	if v.CreateAndUpdateVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_CreateAndUpdateVisierAgentAction, string(v.CreateAndUpdateVisierAgentAction))
@@ -13170,6 +13489,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DocumentDbDataSource != "" {
 		s.WriteString(schemas.Capabilities_DocumentDbDataSource, string(v.DocumentDbDataSource))
 	}
+	if v.DocusignAction != "" {
+		s.WriteString(schemas.Capabilities_DocusignAction, string(v.DocusignAction))
+	}
 	if v.DremioDataSource != "" {
 		s.WriteString(schemas.Capabilities_DremioDataSource, string(v.DremioDataSource))
 	}
@@ -13184,6 +13506,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.EditVisualWithQ != "" {
 		s.WriteString(schemas.Capabilities_EditVisualWithQ, string(v.EditVisualWithQ))
+	}
+	if v.EngramBuilder != "" {
+		s.WriteString(schemas.Capabilities_EngramBuilder, string(v.EngramBuilder))
+	}
+	if v.EpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_EpiqAIAction, string(v.EpiqAIAction))
 	}
 	if v.ExasolDataSource != "" {
 		s.WriteString(schemas.Capabilities_ExasolDataSource, string(v.ExasolDataSource))
@@ -13278,6 +13606,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_HGInsightsAction, string(v.HGInsightsAction))
 	}
+	if v.HarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_HarveyLegalAIAction, string(v.HarveyLegalAIAction))
+	}
 	if v.HubspotAction != "" {
 		s.WriteString(schemas.Capabilities_HubspotAction, string(v.HubspotAction))
 	}
@@ -13287,6 +13618,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_IDCKnowledgeBase, string(v.IDCKnowledgeBase))
 	}
+	if v.ImageGeneration != "" {
+		s.WriteString(schemas.Capabilities_ImageGeneration, string(v.ImageGeneration))
+	}
 	if v.ImpalaDataSource != "" {
 		s.WriteString(schemas.Capabilities_ImpalaDataSource, string(v.ImpalaDataSource))
 	}
@@ -13295,6 +13629,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IncludeContentInScheduledReportsEmail != "" {
 		s.WriteString(schemas.Capabilities_IncludeContentInScheduledReportsEmail, string(v.IncludeContentInScheduledReportsEmail))
+	}
+	if v.InformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_InformaticaCatalogDiscoveryAction, string(v.InformaticaCatalogDiscoveryAction))
+	}
+	if v.InformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_InformaticaDataExplorerAction, string(v.InformaticaDataExplorerAction))
 	}
 	if v.IntercomAction != "" {
 		s.WriteString(schemas.Capabilities_IntercomAction, string(v.IntercomAction))
@@ -13310,6 +13650,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.KnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_KnowledgeBase, string(v.KnowledgeBase))
+	}
+	if v.KnowledgeMemory != "" {
+		s.WriteString(schemas.Capabilities_KnowledgeMemory, string(v.KnowledgeMemory))
+	}
+	if v.LegoraAction != "" {
+		s.WriteString(schemas.Capabilities_LegoraAction, string(v.LegoraAction))
 	}
 	if v.LinearAction != "" {
 		s.WriteString(schemas.Capabilities_LinearAction, string(v.LinearAction))
@@ -13329,8 +13675,14 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ManageSharedFolders != "" {
 		s.WriteString(schemas.Capabilities_ManageSharedFolders, string(v.ManageSharedFolders))
 	}
+	if v.ManageTriggers != "" {
+		s.WriteString(schemas.Capabilities_ManageTriggers, string(v.ManageTriggers))
+	}
 	if v.MariaDbDataSource != "" {
 		s.WriteString(schemas.Capabilities_MariaDbDataSource, string(v.MariaDbDataSource))
+	}
+	if v.MetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_MetaAdsAction, string(v.MetaAdsAction))
 	}
 	if v.MondayAction != "" {
 		s.WriteString(schemas.Capabilities_MondayAction, string(v.MondayAction))
@@ -13346,6 +13698,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.MySqlDataSource != "" {
 		s.WriteString(schemas.Capabilities_MySqlDataSource, string(v.MySqlDataSource))
+	}
+	if v.NetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_NetDocumentsAction, string(v.NetDocumentsAction))
 	}
 	if v.NewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_NewRelicAction, string(v.NewRelicAction))
@@ -13383,6 +13738,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PerformFlowUiTask != "" {
 		s.WriteString(schemas.Capabilities_PerformFlowUiTask, string(v.PerformFlowUiTask))
 	}
+	if v.Plugin != "" {
+		s.WriteString(schemas.Capabilities_Plugin, string(v.Plugin))
+	}
 	if v.PostgreSqlDataSource != "" {
 		s.WriteString(schemas.Capabilities_PostgreSqlDataSource, string(v.PostgreSqlDataSource))
 	}
@@ -13401,6 +13759,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.QuickBooksAction != "" {
 		s.WriteString(schemas.Capabilities_QuickBooksAction, string(v.QuickBooksAction))
 	}
+	if v.QuickDesktop != "" {
+		s.WriteString(schemas.Capabilities_QuickDesktop, string(v.QuickDesktop))
+	}
 	if v.QuickEventTrigger != "" {
 		s.WriteString(schemas.Capabilities_QuickEventTrigger, string(v.QuickEventTrigger))
 	}
@@ -13415,6 +13776,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RedshiftManualDataSource != "" {
 		s.WriteString(schemas.Capabilities_RedshiftManualDataSource, string(v.RedshiftManualDataSource))
+	}
+	if v.RemoteManagedBrowserAutomation != "" {
+		s.WriteString(schemas.Capabilities_RemoteManagedBrowserAutomation, string(v.RemoteManagedBrowserAutomation))
 	}
 	if v.RenameSharedFolders != "" {
 		s.WriteString(schemas.Capabilities_RenameSharedFolders, string(v.RenameSharedFolders))
@@ -13479,6 +13843,18 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ServiceNowDataSource != "" {
 		s.WriteString(schemas.Capabilities_ServiceNowDataSource, string(v.ServiceNowDataSource))
 	}
+	if v.SetChatAgentDefaultInstall != "" {
+		s.WriteString(schemas.Capabilities_SetChatAgentDefaultInstall, string(v.SetChatAgentDefaultInstall))
+	}
+	if v.SetSkillDefaultInstall != "" {
+		s.WriteString(schemas.Capabilities_SetSkillDefaultInstall, string(v.SetSkillDefaultInstall))
+	}
+	if v.SetSkillDefaultInstallForNamespace != "" {
+		s.WriteString(schemas.Capabilities_SetSkillDefaultInstallForNamespace, string(v.SetSkillDefaultInstallForNamespace))
+	}
+	if v.ShareAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAWSEventsCentralAction, string(v.ShareAWSEventsCentralAction))
+	}
 	if v.ShareAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAdobeAction, string(v.ShareAdobeAction))
 	}
@@ -13499,6 +13875,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_ShareAmazonSThreeAction, string(v.ShareAmazonSThreeAction))
+	}
+	if v.ShareAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAmazonSellingPartnerAction, string(v.ShareAmazonSellingPartnerAction))
+	}
+	if v.ShareAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_ShareAmplitudeAction, string(v.ShareAmplitudeAction))
 	}
 	if v.ShareAnalyses != "" {
 		s.WriteString(schemas.Capabilities_ShareAnalyses, string(v.ShareAnalyses))
@@ -13542,6 +13924,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_ShareCiscoWebexVidcastAction, string(v.ShareCiscoWebexVidcastAction))
 	}
+	if v.ShareClioAction != "" {
+		s.WriteString(schemas.Capabilities_ShareClioAction, string(v.ShareClioAction))
+	}
 	if v.ShareComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_ShareComprehendAction, string(v.ShareComprehendAction))
 	}
@@ -13575,6 +13960,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareDocumentDbDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareDocumentDbDataSource, string(v.ShareDocumentDbDataSource))
 	}
+	if v.ShareDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_ShareDocusignAction, string(v.ShareDocusignAction))
+	}
 	if v.ShareDremioDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareDremioDataSource, string(v.ShareDremioDataSource))
 	}
@@ -13587,6 +13975,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareDynamoDbDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareDynamoDbDataSource, string(v.ShareDynamoDbDataSource))
 	}
+	if v.ShareEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_ShareEpiqAIAction, string(v.ShareEpiqAIAction))
+	}
 	if v.ShareExasolDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareExasolDataSource, string(v.ShareExasolDataSource))
 	}
@@ -13598,6 +13989,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareFileDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareFileDataSource, string(v.ShareFileDataSource))
+	}
+	if v.ShareFlows != "" {
+		s.WriteString(schemas.Capabilities_ShareFlows, string(v.ShareFlows))
+	}
+	if v.ShareFlowsWithNamespace != "" {
+		s.WriteString(schemas.Capabilities_ShareFlowsWithNamespace, string(v.ShareFlowsWithNamespace))
 	}
 	if v.ShareGenericHTTPAction != "" {
 		s.WriteString(schemas.Capabilities_ShareGenericHTTPAction, string(v.ShareGenericHTTPAction))
@@ -13653,6 +14050,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_ShareHGInsightsAction, string(v.ShareHGInsightsAction))
 	}
+	if v.ShareHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_ShareHarveyLegalAIAction, string(v.ShareHarveyLegalAIAction))
+	}
 	if v.ShareHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_ShareHubspotAction, string(v.ShareHubspotAction))
 	}
@@ -13665,6 +14065,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareImpalaDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareImpalaDataSource, string(v.ShareImpalaDataSource))
 	}
+	if v.ShareInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction, string(v.ShareInformaticaCatalogDiscoveryAction))
+	}
+	if v.ShareInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_ShareInformaticaDataExplorerAction, string(v.ShareInformaticaDataExplorerAction))
+	}
 	if v.ShareIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_ShareIntercomAction, string(v.ShareIntercomAction))
 	}
@@ -13676,6 +14082,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareKnowledgeBases != "" {
 		s.WriteString(schemas.Capabilities_ShareKnowledgeBases, string(v.ShareKnowledgeBases))
+	}
+	if v.ShareLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_ShareLegoraAction, string(v.ShareLegoraAction))
 	}
 	if v.ShareLinearAction != "" {
 		s.WriteString(schemas.Capabilities_ShareLinearAction, string(v.ShareLinearAction))
@@ -13692,6 +14101,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareMariaDbDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareMariaDbDataSource, string(v.ShareMariaDbDataSource))
 	}
+	if v.ShareMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_ShareMetaAdsAction, string(v.ShareMetaAdsAction))
+	}
 	if v.ShareMondayAction != "" {
 		s.WriteString(schemas.Capabilities_ShareMondayAction, string(v.ShareMondayAction))
 	}
@@ -13706,6 +14118,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareMySqlDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareMySqlDataSource, string(v.ShareMySqlDataSource))
+	}
+	if v.ShareNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_ShareNetDocumentsAction, string(v.ShareNetDocumentsAction))
 	}
 	if v.ShareNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_ShareNewRelicAction, string(v.ShareNewRelicAction))
@@ -13739,6 +14154,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SharePayPalDataSource != "" {
 		s.WriteString(schemas.Capabilities_SharePayPalDataSource, string(v.SharePayPalDataSource))
+	}
+	if v.SharePlugin != "" {
+		s.WriteString(schemas.Capabilities_SharePlugin, string(v.SharePlugin))
 	}
 	if v.SharePointAction != "" {
 		s.WriteString(schemas.Capabilities_SharePointAction, string(v.SharePointAction))
@@ -13827,6 +14245,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareShopifyAction != "" {
 		s.WriteString(schemas.Capabilities_ShareShopifyAction, string(v.ShareShopifyAction))
 	}
+	if v.ShareSkill != "" {
+		s.WriteString(schemas.Capabilities_ShareSkill, string(v.ShareSkill))
+	}
+	if v.ShareSkillWithNamespace != "" {
+		s.WriteString(schemas.Capabilities_ShareSkillWithNamespace, string(v.ShareSkillWithNamespace))
+	}
 	if v.ShareSlackAction != "" {
 		s.WriteString(schemas.Capabilities_ShareSlackAction, string(v.ShareSlackAction))
 	}
@@ -13854,6 +14278,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShareStarburstDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareStarburstDataSource, string(v.ShareStarburstDataSource))
 	}
+	if v.ShareTableauAction != "" {
+		s.WriteString(schemas.Capabilities_ShareTableauAction, string(v.ShareTableauAction))
+	}
 	if v.ShareTeradataDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareTeradataDataSource, string(v.ShareTeradataDataSource))
 	}
@@ -13868,6 +14295,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShareTwitterDataSource != "" {
 		s.WriteString(schemas.Capabilities_ShareTwitterDataSource, string(v.ShareTwitterDataSource))
+	}
+	if v.ShareVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_ShareVeriskAction, string(v.ShareVeriskAction))
 	}
 	if v.ShareVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_ShareVisierAgentAction, string(v.ShareVisierAgentAction))
@@ -13892,6 +14322,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ShopifyAction != "" {
 		s.WriteString(schemas.Capabilities_ShopifyAction, string(v.ShopifyAction))
+	}
+	if v.Skill != "" {
+		s.WriteString(schemas.Capabilities_Skill, string(v.Skill))
 	}
 	if v.SlackAction != "" {
 		s.WriteString(schemas.Capabilities_SlackAction, string(v.SlackAction))
@@ -13925,6 +14358,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.SubscribeDashboardEmailReports != "" {
 		s.WriteString(schemas.Capabilities_SubscribeDashboardEmailReports, string(v.SubscribeDashboardEmailReports))
+	}
+	if v.TableauAction != "" {
+		s.WriteString(schemas.Capabilities_TableauAction, string(v.TableauAction))
+	}
+	if v.TaskManagement != "" {
+		s.WriteString(schemas.Capabilities_TaskManagement, string(v.TaskManagement))
 	}
 	if v.TeradataDataSource != "" {
 		s.WriteString(schemas.Capabilities_TeradataDataSource, string(v.TeradataDataSource))
@@ -14082,6 +14521,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UpdateTwitterDataSource != "" {
 		s.WriteString(schemas.Capabilities_UpdateTwitterDataSource, string(v.UpdateTwitterDataSource))
 	}
+	if v.UseAWSEventsCentralAction != "" {
+		s.WriteString(schemas.Capabilities_UseAWSEventsCentralAction, string(v.UseAWSEventsCentralAction))
+	}
 	if v.UseAdobeAction != "" {
 		s.WriteString(schemas.Capabilities_UseAdobeAction, string(v.UseAdobeAction))
 	}
@@ -14102,6 +14544,12 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UseAmazonSThreeAction != "" {
 		s.WriteString(schemas.Capabilities_UseAmazonSThreeAction, string(v.UseAmazonSThreeAction))
+	}
+	if v.UseAmazonSellingPartnerAction != "" {
+		s.WriteString(schemas.Capabilities_UseAmazonSellingPartnerAction, string(v.UseAmazonSellingPartnerAction))
+	}
+	if v.UseAmplitudeAction != "" {
+		s.WriteString(schemas.Capabilities_UseAmplitudeAction, string(v.UseAmplitudeAction))
 	}
 	if v.UseAsanaAction != "" {
 		s.WriteString(schemas.Capabilities_UseAsanaAction, string(v.UseAsanaAction))
@@ -14136,6 +14584,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseCiscoWebexVidcastAction != "" {
 		s.WriteString(schemas.Capabilities_UseCiscoWebexVidcastAction, string(v.UseCiscoWebexVidcastAction))
 	}
+	if v.UseClioAction != "" {
+		s.WriteString(schemas.Capabilities_UseClioAction, string(v.UseClioAction))
+	}
 	if v.UseComprehendAction != "" {
 		s.WriteString(schemas.Capabilities_UseComprehendAction, string(v.UseComprehendAction))
 	}
@@ -14148,11 +14599,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseConfluenceKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseConfluenceKnowledgeBase, string(v.UseConfluenceKnowledgeBase))
 	}
+	if v.UseDocusignAction != "" {
+		s.WriteString(schemas.Capabilities_UseDocusignAction, string(v.UseDocusignAction))
+	}
 	if v.UseDropboxAction != "" {
 		s.WriteString(schemas.Capabilities_UseDropboxAction, string(v.UseDropboxAction))
 	}
 	if v.UseDunAndBradstreetAction != "" {
 		s.WriteString(schemas.Capabilities_UseDunAndBradstreetAction, string(v.UseDunAndBradstreetAction))
+	}
+	if v.UseEpiqAIAction != "" {
+		s.WriteString(schemas.Capabilities_UseEpiqAIAction, string(v.UseEpiqAIAction))
 	}
 	if v.UseExcelAddInExtension != "" {
 		s.WriteString(schemas.Capabilities_UseExcelAddInExtension, string(v.UseExcelAddInExtension))
@@ -14205,6 +14662,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseHGInsightsAction != "" {
 		s.WriteString(schemas.Capabilities_UseHGInsightsAction, string(v.UseHGInsightsAction))
 	}
+	if v.UseHarveyLegalAIAction != "" {
+		s.WriteString(schemas.Capabilities_UseHarveyLegalAIAction, string(v.UseHarveyLegalAIAction))
+	}
 	if v.UseHubspotAction != "" {
 		s.WriteString(schemas.Capabilities_UseHubspotAction, string(v.UseHubspotAction))
 	}
@@ -14214,11 +14674,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseIDCKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseIDCKnowledgeBase, string(v.UseIDCKnowledgeBase))
 	}
+	if v.UseInformaticaCatalogDiscoveryAction != "" {
+		s.WriteString(schemas.Capabilities_UseInformaticaCatalogDiscoveryAction, string(v.UseInformaticaCatalogDiscoveryAction))
+	}
+	if v.UseInformaticaDataExplorerAction != "" {
+		s.WriteString(schemas.Capabilities_UseInformaticaDataExplorerAction, string(v.UseInformaticaDataExplorerAction))
+	}
 	if v.UseIntercomAction != "" {
 		s.WriteString(schemas.Capabilities_UseIntercomAction, string(v.UseIntercomAction))
 	}
 	if v.UseJiraAction != "" {
 		s.WriteString(schemas.Capabilities_UseJiraAction, string(v.UseJiraAction))
+	}
+	if v.UseLegoraAction != "" {
+		s.WriteString(schemas.Capabilities_UseLegoraAction, string(v.UseLegoraAction))
 	}
 	if v.UseLinearAction != "" {
 		s.WriteString(schemas.Capabilities_UseLinearAction, string(v.UseLinearAction))
@@ -14235,11 +14704,17 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseMSTeamsAction != "" {
 		s.WriteString(schemas.Capabilities_UseMSTeamsAction, string(v.UseMSTeamsAction))
 	}
+	if v.UseMetaAdsAction != "" {
+		s.WriteString(schemas.Capabilities_UseMetaAdsAction, string(v.UseMetaAdsAction))
+	}
 	if v.UseMondayAction != "" {
 		s.WriteString(schemas.Capabilities_UseMondayAction, string(v.UseMondayAction))
 	}
 	if v.UseMoodysAction != "" {
 		s.WriteString(schemas.Capabilities_UseMoodysAction, string(v.UseMoodysAction))
+	}
+	if v.UseNetDocumentsAction != "" {
+		s.WriteString(schemas.Capabilities_UseNetDocumentsAction, string(v.UseNetDocumentsAction))
 	}
 	if v.UseNewRelicAction != "" {
 		s.WriteString(schemas.Capabilities_UseNewRelicAction, string(v.UseNewRelicAction))
@@ -14319,17 +14794,29 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.UseSlackAction != "" {
 		s.WriteString(schemas.Capabilities_UseSlackAction, string(v.UseSlackAction))
 	}
+	if v.UseSmartApprovals != "" {
+		s.WriteString(schemas.Capabilities_UseSmartApprovals, string(v.UseSmartApprovals))
+	}
 	if v.UseSmartsheetAction != "" {
 		s.WriteString(schemas.Capabilities_UseSmartsheetAction, string(v.UseSmartsheetAction))
 	}
 	if v.UseSnowFlakeAction != "" {
 		s.WriteString(schemas.Capabilities_UseSnowFlakeAction, string(v.UseSnowFlakeAction))
 	}
+	if v.UseTableauAction != "" {
+		s.WriteString(schemas.Capabilities_UseTableauAction, string(v.UseTableauAction))
+	}
 	if v.UseTextractAction != "" {
 		s.WriteString(schemas.Capabilities_UseTextractAction, string(v.UseTextractAction))
 	}
+	if v.UseVeriskAction != "" {
+		s.WriteString(schemas.Capabilities_UseVeriskAction, string(v.UseVeriskAction))
+	}
 	if v.UseVisierAgentAction != "" {
 		s.WriteString(schemas.Capabilities_UseVisierAgentAction, string(v.UseVisierAgentAction))
+	}
+	if v.UseVoiceMode != "" {
+		s.WriteString(schemas.Capabilities_UseVoiceMode, string(v.UseVoiceMode))
 	}
 	if v.UseWebCrawlerKnowledgeBase != "" {
 		s.WriteString(schemas.Capabilities_UseWebCrawlerKnowledgeBase, string(v.UseWebCrawlerKnowledgeBase))
@@ -14351,6 +14838,9 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UseZoomInfoAction != "" {
 		s.WriteString(schemas.Capabilities_UseZoomInfoAction, string(v.UseZoomInfoAction))
+	}
+	if v.VeriskAction != "" {
+		s.WriteString(schemas.Capabilities_VeriskAction, string(v.VeriskAction))
 	}
 	if v.ViewAccountSPICECapacity != "" {
 		s.WriteString(schemas.Capabilities_ViewAccountSPICECapacity, string(v.ViewAccountSPICECapacity))
@@ -14380,6 +14870,20 @@ func (v *Capabilities) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Capabilities, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Capabilities_ACPAgents:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ACPAgents, &ev); err != nil {
+				return err
+			}
+			v.ACPAgents = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.AWSEventsCentralAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_AccessAppsNativeDataStore:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_AccessAppsNativeDataStore, &ev); err != nil {
@@ -14449,6 +14953,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.AmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.AmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_AmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_AmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.AmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_Analysis:
 			var ev string
@@ -14534,6 +15052,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.BoxKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_Briefing:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Briefing, &ev); err != nil {
+				return err
+			}
+			v.Briefing = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_BrowserAutomation:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_BrowserAutomation, &ev); err != nil {
+				return err
+			}
+			v.BrowserAutomation = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_BuildCalculatedFieldWithQ:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_BuildCalculatedFieldWithQ, &ev); err != nil {
@@ -14555,6 +15087,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ChatAgent = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ChatNotifications:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ChatNotifications, &ev); err != nil {
+				return err
+			}
+			v.ChatNotifications = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CiscoWebexMeetingsAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CiscoWebexMeetingsAction, &ev); err != nil {
@@ -14568,6 +15107,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CiscoWebexVidcastAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ClioAction, &ev); err != nil {
+				return err
+			}
+			v.ClioAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CodeExecution:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CodeExecution, &ev); err != nil {
+				return err
+			}
+			v.CodeExecution = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ComprehendAction:
 			var ev string
@@ -14603,6 +15156,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAdobeAnalyticsDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAWSEventsCentralAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateAdobeAction:
 			var ev string
@@ -14645,6 +15205,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateAmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateAmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateApps:
 			var ev string
@@ -14695,6 +15269,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateBoxKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateBrandKit:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateBrandKit, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateBrandKit = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateCanvaAgentAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateCanvaAgentAction, &ev); err != nil {
@@ -14715,6 +15296,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateCiscoWebexVidcastAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateClioAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateClioAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateComprehendAction:
 			var ev string
@@ -14765,6 +15353,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateDatasets = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateDocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateDropboxAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateDropboxAction, &ev); err != nil {
@@ -14778,6 +15373,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateDunAndBradstreetAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateEpiqAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateFactSetAction:
 			var ev string
@@ -14891,6 +15493,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateHGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateHarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateHubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateHubspotAction, &ev); err != nil {
@@ -14912,6 +15521,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateIDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateInformaticaDataExplorerAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateIntercomAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateIntercomAction, &ev); err != nil {
@@ -14932,6 +15555,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateKnowledgeBases = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateLegoraAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateLinearAction:
 			var ev string
@@ -14968,6 +15598,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateMSTeamsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateMondayAction, &ev); err != nil {
@@ -14981,6 +15618,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateMoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateNewRelicAction:
 			var ev string
@@ -15164,6 +15808,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.CreateAndUpdateSnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_CreateAndUpdateTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateTableauAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateTableauAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_CreateAndUpdateTextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateTextractAction, &ev); err != nil {
@@ -15184,6 +15835,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.CreateAndUpdateThresholdAlerts = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_CreateAndUpdateVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_CreateAndUpdateVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.CreateAndUpdateVeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_CreateAndUpdateVisierAgentAction:
 			var ev string
@@ -15612,6 +16270,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.DocumentDbDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_DocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_DocusignAction, &ev); err != nil {
+				return err
+			}
+			v.DocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_DremioDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_DremioDataSource, &ev); err != nil {
@@ -15646,6 +16311,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.EditVisualWithQ = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_EngramBuilder:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_EngramBuilder, &ev); err != nil {
+				return err
+			}
+			v.EngramBuilder = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_EpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_EpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.EpiqAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ExasolDataSource:
 			var ev string
@@ -15864,6 +16543,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.HGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_HarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_HarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.HarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_HubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_HubspotAction, &ev); err != nil {
@@ -15885,6 +16571,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.IDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ImageGeneration:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ImageGeneration, &ev); err != nil {
+				return err
+			}
+			v.ImageGeneration = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ImpalaDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ImpalaDataSource, &ev); err != nil {
@@ -15905,6 +16598,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.IncludeContentInScheduledReportsEmail = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_InformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_InformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.InformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_InformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_InformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.InformaticaDataExplorerAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_IntercomAction:
 			var ev string
@@ -15940,6 +16647,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.KnowledgeBase = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_KnowledgeMemory:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_KnowledgeMemory, &ev); err != nil {
+				return err
+			}
+			v.KnowledgeMemory = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_LegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_LegoraAction, &ev); err != nil {
+				return err
+			}
+			v.LegoraAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_LinearAction:
 			var ev string
@@ -15983,12 +16704,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ManageSharedFolders = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ManageTriggers:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ManageTriggers, &ev); err != nil {
+				return err
+			}
+			v.ManageTriggers = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_MariaDbDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_MariaDbDataSource, &ev); err != nil {
 				return err
 			}
 			v.MariaDbDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_MetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_MetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.MetaAdsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_MondayAction:
 			var ev string
@@ -16024,6 +16759,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.MySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_NetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_NetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.NetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_NewRelicAction:
 			var ev string
@@ -16109,6 +16851,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.PerformFlowUiTask = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_Plugin:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Plugin, &ev); err != nil {
+				return err
+			}
+			v.Plugin = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_PostgreSqlDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_PostgreSqlDataSource, &ev); err != nil {
@@ -16151,6 +16900,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.QuickBooksAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_QuickDesktop:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_QuickDesktop, &ev); err != nil {
+				return err
+			}
+			v.QuickDesktop = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_QuickEventTrigger:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_QuickEventTrigger, &ev); err != nil {
@@ -16185,6 +16941,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.RedshiftManualDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_RemoteManagedBrowserAutomation:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_RemoteManagedBrowserAutomation, &ev); err != nil {
+				return err
+			}
+			v.RemoteManagedBrowserAutomation = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_RenameSharedFolders:
 			var ev string
@@ -16333,6 +17096,34 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ServiceNowDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_SetChatAgentDefaultInstall:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetChatAgentDefaultInstall, &ev); err != nil {
+				return err
+			}
+			v.SetChatAgentDefaultInstall = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SetSkillDefaultInstall:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetSkillDefaultInstall, &ev); err != nil {
+				return err
+			}
+			v.SetSkillDefaultInstall = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SetSkillDefaultInstallForNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SetSkillDefaultInstallForNamespace, &ev); err != nil {
+				return err
+			}
+			v.SetSkillDefaultInstallForNamespace = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAWSEventsCentralAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareAdobeAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareAdobeAction, &ev); err != nil {
@@ -16381,6 +17172,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareAmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.ShareAmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareAnalyses:
 			var ev string
@@ -16480,6 +17285,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareCiscoWebexVidcastAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareClioAction, &ev); err != nil {
+				return err
+			}
+			v.ShareClioAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareComprehendAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareComprehendAction, &ev); err != nil {
@@ -16557,6 +17369,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareDocumentDbDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.ShareDocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareDremioDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareDremioDataSource, &ev); err != nil {
@@ -16585,6 +17404,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareDynamoDbDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.ShareEpiqAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareExasolDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareExasolDataSource, &ev); err != nil {
@@ -16612,6 +17438,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareFileDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareFlows:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareFlows, &ev); err != nil {
+				return err
+			}
+			v.ShareFlows = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareFlowsWithNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareFlowsWithNamespace, &ev); err != nil {
+				return err
+			}
+			v.ShareFlowsWithNamespace = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareGenericHTTPAction:
 			var ev string
@@ -16739,6 +17579,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareHGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.ShareHarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareHubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareHubspotAction, &ev); err != nil {
@@ -16767,6 +17614,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareImpalaDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.ShareInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.ShareInformaticaDataExplorerAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareIntercomAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareIntercomAction, &ev); err != nil {
@@ -16794,6 +17655,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareKnowledgeBases = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.ShareLegoraAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareLinearAction:
 			var ev string
@@ -16830,6 +17698,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareMariaDbDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.ShareMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareMondayAction, &ev); err != nil {
@@ -16864,6 +17739,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareMySqlDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.ShareNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareNewRelicAction:
 			var ev string
@@ -16941,6 +17823,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.SharePayPalDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_SharePlugin:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_SharePlugin, &ev); err != nil {
+				return err
+			}
+			v.SharePlugin = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_SharePointAction:
 			var ev string
@@ -17145,6 +18034,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareShopifyAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareSkill:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSkill, &ev); err != nil {
+				return err
+			}
+			v.ShareSkill = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareSkillWithNamespace:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareSkillWithNamespace, &ev); err != nil {
+				return err
+			}
+			v.ShareSkillWithNamespace = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareSlackAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareSlackAction, &ev); err != nil {
@@ -17208,6 +18111,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ShareStarburstDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_ShareTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareTableauAction, &ev); err != nil {
+				return err
+			}
+			v.ShareTableauAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_ShareTeradataDataSource:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_ShareTeradataDataSource, &ev); err != nil {
@@ -17242,6 +18152,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShareTwitterDataSource = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_ShareVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_ShareVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.ShareVeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ShareVisierAgentAction:
 			var ev string
@@ -17298,6 +18215,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ShopifyAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_Skill:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_Skill, &ev); err != nil {
+				return err
+			}
+			v.Skill = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_SlackAction:
 			var ev string
@@ -17375,6 +18299,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.SubscribeDashboardEmailReports = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TableauAction, &ev); err != nil {
+				return err
+			}
+			v.TableauAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_TaskManagement:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_TaskManagement, &ev); err != nil {
+				return err
+			}
+			v.TaskManagement = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_TeradataDataSource:
 			var ev string
@@ -17740,6 +18678,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UpdateTwitterDataSource = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseAWSEventsCentralAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAWSEventsCentralAction, &ev); err != nil {
+				return err
+			}
+			v.UseAWSEventsCentralAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseAdobeAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseAdobeAction, &ev); err != nil {
@@ -17788,6 +18733,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseAmazonSThreeAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseAmazonSellingPartnerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAmazonSellingPartnerAction, &ev); err != nil {
+				return err
+			}
+			v.UseAmazonSellingPartnerAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseAmplitudeAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseAmplitudeAction, &ev); err != nil {
+				return err
+			}
+			v.UseAmplitudeAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseAsanaAction:
 			var ev string
@@ -17866,6 +18825,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseCiscoWebexVidcastAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseClioAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseClioAction, &ev); err != nil {
+				return err
+			}
+			v.UseClioAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseComprehendAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseComprehendAction, &ev); err != nil {
@@ -17894,6 +18860,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseConfluenceKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseDocusignAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseDocusignAction, &ev); err != nil {
+				return err
+			}
+			v.UseDocusignAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseDropboxAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseDropboxAction, &ev); err != nil {
@@ -17907,6 +18880,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseDunAndBradstreetAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseEpiqAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseEpiqAIAction, &ev); err != nil {
+				return err
+			}
+			v.UseEpiqAIAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseExcelAddInExtension:
 			var ev string
@@ -18027,6 +19007,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseHGInsightsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseHarveyLegalAIAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseHarveyLegalAIAction, &ev); err != nil {
+				return err
+			}
+			v.UseHarveyLegalAIAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseHubspotAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseHubspotAction, &ev); err != nil {
@@ -18048,6 +19035,20 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseIDCKnowledgeBase = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseInformaticaCatalogDiscoveryAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseInformaticaCatalogDiscoveryAction, &ev); err != nil {
+				return err
+			}
+			v.UseInformaticaCatalogDiscoveryAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseInformaticaDataExplorerAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseInformaticaDataExplorerAction, &ev); err != nil {
+				return err
+			}
+			v.UseInformaticaDataExplorerAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseIntercomAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseIntercomAction, &ev); err != nil {
@@ -18061,6 +19062,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseJiraAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseLegoraAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseLegoraAction, &ev); err != nil {
+				return err
+			}
+			v.UseLegoraAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseLinearAction:
 			var ev string
@@ -18097,6 +19105,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseMSTeamsAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseMetaAdsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseMetaAdsAction, &ev); err != nil {
+				return err
+			}
+			v.UseMetaAdsAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseMondayAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseMondayAction, &ev); err != nil {
@@ -18110,6 +19125,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseMoodysAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseNetDocumentsAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseNetDocumentsAction, &ev); err != nil {
+				return err
+			}
+			v.UseNetDocumentsAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseNewRelicAction:
 			var ev string
@@ -18293,6 +19315,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseSlackAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseSmartApprovals:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseSmartApprovals, &ev); err != nil {
+				return err
+			}
+			v.UseSmartApprovals = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseSmartsheetAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseSmartsheetAction, &ev); err != nil {
@@ -18307,6 +19336,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseSnowFlakeAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseTableauAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseTableauAction, &ev); err != nil {
+				return err
+			}
+			v.UseTableauAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseTextractAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseTextractAction, &ev); err != nil {
@@ -18314,12 +19350,26 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.UseTextractAction = CapabilityState(ev)
 			return nil
+		case schemas.Capabilities_UseVeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseVeriskAction, &ev); err != nil {
+				return err
+			}
+			v.UseVeriskAction = CapabilityState(ev)
+			return nil
 		case schemas.Capabilities_UseVisierAgentAction:
 			var ev string
 			if err := d.ReadString(schemas.Capabilities_UseVisierAgentAction, &ev); err != nil {
 				return err
 			}
 			v.UseVisierAgentAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_UseVoiceMode:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_UseVoiceMode, &ev); err != nil {
+				return err
+			}
+			v.UseVoiceMode = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_UseWebCrawlerKnowledgeBase:
 			var ev string
@@ -18369,6 +19419,13 @@ func (v *Capabilities) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.UseZoomInfoAction = CapabilityState(ev)
+			return nil
+		case schemas.Capabilities_VeriskAction:
+			var ev string
+			if err := d.ReadString(schemas.Capabilities_VeriskAction, &ev); err != nil {
+				return err
+			}
+			v.VeriskAction = CapabilityState(ev)
 			return nil
 		case schemas.Capabilities_ViewAccountSPICECapacity:
 			var ev string

@@ -1,0 +1,5 @@
+PUT /networks/__NetworkId__/data-retention-bots/serverless/resources
+
+Content-Type: application/json
+
+{"kmsKeyArn":"__KmsKeyArn__","passwordRecoveryKmsKeyArn":"__PasswordRecoveryKmsKeyArn__","s3BucketName":"__S3BucketName__"}

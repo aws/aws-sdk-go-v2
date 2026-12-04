@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"catalog":"__Catalog__","createTimestamp":946684800,"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetName":"__DatasetName__","deleteTimestamp":946684800,"deliveredThrough":946684800,"deliveryCompleteness":946684800,"deliveryMethod":"S3","deliveryState":"ACTIVE","deliveryStateMessage":"__DeliveryStateMessage__","deliveryStatus":"Initiated","deliveryStatusMessage":"__DeliveryStatusMessage__","initialDeliveryProgress":{"daysDelivered":1,"daysTotal":1},"kmsKeyArn":"__KmsKeyArn__","lastDeliveryTime":946684800,"s3Arn":"__S3Arn__"}

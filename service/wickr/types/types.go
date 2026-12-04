@@ -936,6 +936,9 @@ type Network struct {
 	// The current standing or status of the network.
 	Standing *int32
 
+	// The tag key-value pairs associated with the network.
+	Tags map[string]string
+
 	noSmithyDocumentSerde
 }
 
@@ -973,6 +976,9 @@ func (v *Network) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Standing != nil {
 		s.WriteInt32(schemas.Network_standing, *v.Standing)
 	}
+	if v.Tags != nil {
+		serializeNetworkTags(s, schemas.Network_tags, v.Tags)
+	}
 }
 func (v *Network) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Network, func(s *smithy.Schema) error {
@@ -1008,6 +1014,8 @@ func (v *Network) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Network_standing:
 			v.Standing = new(int32)
 			return d.ReadInt32(schemas.Network_standing, v.Standing)
+		case schemas.Network_tags:
+			return deserializeNetworkTags(d, schemas.Network_tags, &v.Tags)
 		}
 		return nil
 	})
@@ -1257,36 +1265,52 @@ func (v *OidcConfigInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Contains OAuth token information returned from the identity provider, including
-// access tokens, ID tokens, and PKCE parameters used for secure authentication.
+// Deprecated. This shape is retained only for backward compatibility. Do not use
+// GetOidcInfo for OIDC token exchange. Contains OAuth token information returned
+// from the identity provider, including access tokens, ID tokens, and PKCE
+// parameters used for secure authentication.
 type OidcTokenInfo struct {
 
-	// The OAuth access token that can be used to access protected resources on behalf
-	// of the authenticated user.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The OAuth access
+	// token that can be used to access protected resources on behalf of the
+	// authenticated user.
 	AccessToken *string
 
-	// The PKCE code challenge, a transformed version of the code verifier sent during
-	// the authorization request for verification.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The PKCE code
+	// challenge, a transformed version of the code verifier sent during the
+	// authorization request for verification.
 	CodeChallenge *string
 
-	// The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically
-	// random string used to enhance security in the OAuth flow.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The PKCE (Proof
+	// Key for Code Exchange) code verifier, a cryptographically random string used to
+	// enhance security in the OAuth flow.
 	CodeVerifier *string
 
-	// The lifetime of the access token in seconds, indicating when the token will
-	// expire and need to be refreshed.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The lifetime of
+	// the access token in seconds, indicating when the token will expire and need to
+	// be refreshed.
 	ExpiresIn *int64
 
-	// The OpenID Connect ID token containing user identity information and
-	// authentication context as a signed JWT.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The OpenID
+	// Connect ID token containing user identity information and authentication context
+	// as a signed JWT.
 	IdToken *string
 
-	// The OAuth refresh token that can be used to obtain new access tokens without
-	// requiring the user to re-authenticate.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The OAuth
+	// refresh token that can be used to obtain new access tokens without requiring the
+	// user to re-authenticate.
 	RefreshToken *string
 
-	// The type of access token issued, typically 'Bearer', which indicates how the
-	// token should be used in API requests.
+	// Deprecated as part of OidcTokenInfo , which is retained only for backward
+	// compatibility. Do not use GetOidcInfo for OIDC token exchange. The type of
+	// access token issued, typically 'Bearer', which indicates how the token should be
+	// used in API requests.
 	TokenType *string
 
 	noSmithyDocumentSerde

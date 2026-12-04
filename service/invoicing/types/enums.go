@@ -166,9 +166,11 @@ type InvoiceType string
 
 // Enum values for InvoiceType
 const (
-	InvoiceTypeInvoice        InvoiceType = "INVOICE"
-	InvoiceTypeCreditMemo     InvoiceType = "CREDIT_MEMO"
-	InvoiceTypePaymentReceipt InvoiceType = "PAYMENT_RECEIPT"
+	InvoiceTypeInvoice                   InvoiceType = "INVOICE"
+	InvoiceTypeCreditMemo                InvoiceType = "CREDIT_MEMO"
+	InvoiceTypePaymentReceipt            InvoiceType = "PAYMENT_RECEIPT"
+	InvoiceTypeSettlementStatement       InvoiceType = "SETTLEMENT_STATEMENT"
+	InvoiceTypeSettlementStatementCredit InvoiceType = "SETTLEMENT_STATEMENT_CREDIT"
 )
 
 // Values returns all known values for InvoiceType. Note that this can be expanded
@@ -180,6 +182,8 @@ func (InvoiceType) Values() []InvoiceType {
 		"INVOICE",
 		"CREDIT_MEMO",
 		"PAYMENT_RECEIPT",
+		"SETTLEMENT_STATEMENT",
+		"SETTLEMENT_STATEMENT_CREDIT",
 	}
 }
 
@@ -230,6 +234,7 @@ type ProcurementPortalName string
 const (
 	ProcurementPortalNameSapBusinessNetwork ProcurementPortalName = "SAP_BUSINESS_NETWORK"
 	ProcurementPortalNameCoupa              ProcurementPortalName = "COUPA"
+	ProcurementPortalNameZip                ProcurementPortalName = "ZIP"
 )
 
 // Values returns all known values for ProcurementPortalName. Note that this can
@@ -240,6 +245,7 @@ func (ProcurementPortalName) Values() []ProcurementPortalName {
 	return []ProcurementPortalName{
 		"SAP_BUSINESS_NETWORK",
 		"COUPA",
+		"ZIP",
 	}
 }
 
@@ -277,7 +283,11 @@ type Protocol string
 
 // Enum values for Protocol
 const (
+	// The cXML protocol. Use this protocol for every procurement portal other than
+	// Zip.
 	ProtocolCxml Protocol = "CXML"
+	// The Universal Business Language (UBL) protocol. Use this protocol only for Zip.
+	ProtocolUbl Protocol = "UBL"
 )
 
 // Values returns all known values for Protocol. Note that this can be expanded in
@@ -287,6 +297,7 @@ const (
 func (Protocol) Values() []Protocol {
 	return []Protocol{
 		"CXML",
+		"UBL",
 	}
 }
 

@@ -190,6 +190,26 @@ func (m *validateOpCreateDomainLayout) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateDomainReplicaDefinition struct {
+}
+
+func (*validateOpCreateDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateDomainReplicaDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateEventStream struct {
 }
 
@@ -930,6 +950,26 @@ func (m *validateOpGetDomainObjectType) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetDomainReplicaDefinition struct {
+}
+
+func (*validateOpGetDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetDomainReplicaDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetEventStream struct {
 }
 
@@ -1525,6 +1565,26 @@ func (m *validateOpListDomainObjectTypes) HandleInitialize(ctx context.Context, 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListDomainObjectTypesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListDomainReplicaDefinitions struct {
+}
+
+func (*validateOpListDomainReplicaDefinitions) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDomainReplicaDefinitions) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDomainReplicaDefinitionsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDomainReplicaDefinitionsInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -2270,6 +2330,26 @@ func (m *validateOpUpdateDomainLayout) HandleInitialize(ctx context.Context, in 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateDomainReplicaDefinition struct {
+}
+
+func (*validateOpUpdateDomainReplicaDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateDomainReplicaDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateDomainReplicaDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateDomainReplicaDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateEventTrigger struct {
 }
 
@@ -2364,6 +2444,10 @@ func addOpCreateDomainValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpCreateDomainLayoutValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDomainLayout{}, middleware.After)
+}
+
+func addOpCreateDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateDomainReplicaDefinition{}, middleware.After)
 }
 
 func addOpCreateEventStreamValidationMiddleware(stack *middleware.Stack) error {
@@ -2514,6 +2598,10 @@ func addOpGetDomainObjectTypeValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpGetDomainObjectType{}, middleware.After)
 }
 
+func addOpGetDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetDomainReplicaDefinition{}, middleware.After)
+}
+
 func addOpGetEventStreamValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetEventStream{}, middleware.After)
 }
@@ -2632,6 +2720,10 @@ func addOpListDomainLayoutsValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListDomainObjectTypesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListDomainObjectTypes{}, middleware.After)
+}
+
+func addOpListDomainReplicaDefinitionsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDomainReplicaDefinitions{}, middleware.After)
 }
 
 func addOpListEventStreamsValidationMiddleware(stack *middleware.Stack) error {
@@ -2780,6 +2872,10 @@ func addOpUpdateDomainValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateDomainLayoutValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDomainLayout{}, middleware.After)
+}
+
+func addOpUpdateDomainReplicaDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateDomainReplicaDefinition{}, middleware.After)
 }
 
 func addOpUpdateEventTriggerValidationMiddleware(stack *middleware.Stack) error {
@@ -5097,6 +5193,27 @@ func validateOpCreateDomainLayoutInput(v *CreateDomainLayoutInput) error {
 	}
 }
 
+func validateOpCreateDomainReplicaDefinitionInput(v *CreateDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.KmsKey == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KmsKey"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateEventStreamInput(v *CreateEventStreamInput) error {
 	if v == nil {
 		return nil
@@ -5855,6 +5972,24 @@ func validateOpGetDomainObjectTypeInput(v *GetDomainObjectTypeInput) error {
 	}
 }
 
+func validateOpGetDomainReplicaDefinitionInput(v *GetDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetEventStreamInput(v *GetEventStreamInput) error {
 	if v == nil {
 		return nil
@@ -6390,6 +6525,21 @@ func validateOpListDomainObjectTypesInput(v *ListDomainObjectTypesInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListDomainObjectTypesInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListDomainReplicaDefinitionsInput(v *ListDomainReplicaDefinitionsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDomainReplicaDefinitionsInput"}
 	if v.DomainName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
 	}
@@ -7095,6 +7245,27 @@ func validateOpUpdateDomainLayoutInput(v *UpdateDomainLayoutInput) error {
 	}
 	if v.LayoutDefinitionName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("LayoutDefinitionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateDomainReplicaDefinitionInput(v *UpdateDomainReplicaDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateDomainReplicaDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if v.DeadLetterQueueUrl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeadLetterQueueUrl"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -360,7 +360,7 @@ var EinvoiceDeliveryStatus_NOT_DELIVERED *smithy.Schema
 var _EmailString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "EmailString",
-}, smithy.ShapeTypeString, 0)
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var Entity = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
@@ -559,12 +559,16 @@ var InvoiceSummary_PaymentCurrencyAmount *smithy.Schema
 var InvoiceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "InvoiceType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 5)
 var InvoiceType_INVOICE *smithy.Schema
 
 var InvoiceType_CREDIT_MEMO *smithy.Schema
 
 var InvoiceType_PAYMENT_RECEIPT *smithy.Schema
+
+var InvoiceType_SETTLEMENT_STATEMENT *smithy.Schema
+
+var InvoiceType_SETTLEMENT_STATEMENT_CREDIT *smithy.Schema
 
 var InvoiceUnit = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
@@ -687,15 +691,17 @@ var _ProcurementPortalIdString = smithy.NewSchema(smithy.ShapeID{
 var ProcurementPortalName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "ProcurementPortalName",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 3)
 var ProcurementPortalName_SAP_BUSINESS_NETWORK *smithy.Schema
 
 var ProcurementPortalName_COUPA *smithy.Schema
 
+var ProcurementPortalName_ZIP *smithy.Schema
+
 var ProcurementPortalPreference = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "ProcurementPortalPreference",
-}, smithy.ShapeTypeStructure, 25)
+}, smithy.ShapeTypeStructure, 26)
 var ProcurementPortalPreference_AwsAccountId *smithy.Schema
 
 var ProcurementPortalPreference_ProcurementPortalPreferenceArn *smithy.Schema
@@ -705,6 +711,8 @@ var ProcurementPortalPreference_ProcurementPortalName *smithy.Schema
 var ProcurementPortalPreference_BuyerDomain *smithy.Schema
 
 var ProcurementPortalPreference_BuyerIdentifier *smithy.Schema
+
+var ProcurementPortalPreference_EinvoiceDeliveryEmail *smithy.Schema
 
 var ProcurementPortalPreference_SupplierDomain *smithy.Schema
 
@@ -856,8 +864,10 @@ var _ProfileList_member *smithy.Schema
 var Protocol = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "Protocol",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var Protocol_CXML *smithy.Schema
+
+var Protocol_UBL *smithy.Schema
 
 var PurchaseOrderDataSource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
@@ -1071,7 +1081,7 @@ var _TaxInheritanceDisabledFlag = smithy.NewSchema(smithy.ShapeID{
 var TestEnvPreference = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "TestEnvPreference",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var TestEnvPreference_BuyerDomain *smithy.Schema
 
 var TestEnvPreference_BuyerIdentifier *smithy.Schema
@@ -1086,10 +1096,12 @@ var TestEnvPreference_ProcurementPortalInstanceEndpoint *smithy.Schema
 
 var TestEnvPreference_PurchaseOrderRetrievalEndpoint *smithy.Schema
 
+var TestEnvPreference_EinvoiceDeliveryEmail *smithy.Schema
+
 var TestEnvPreferenceInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "TestEnvPreferenceInput",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var TestEnvPreferenceInput_BuyerDomain *smithy.Schema
 
 var TestEnvPreferenceInput_BuyerIdentifier *smithy.Schema
@@ -1101,6 +1113,8 @@ var TestEnvPreferenceInput_SupplierIdentifier *smithy.Schema
 var TestEnvPreferenceInput_ProcurementPortalSharedSecret *smithy.Schema
 
 var TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint *smithy.Schema
+
+var TestEnvPreferenceInput_EinvoiceDeliveryEmail *smithy.Schema
 
 var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
@@ -1216,12 +1230,14 @@ var CreateInvoiceUnitResponse_InvoiceUnitArn *smithy.Schema
 var CreateProcurementPortalPreferenceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.invoicing",
 	Name:      "CreateProcurementPortalPreferenceRequest",
-}, smithy.ShapeTypeStructure, 17)
+}, smithy.ShapeTypeStructure, 18)
 var CreateProcurementPortalPreferenceRequest_ProcurementPortalName *smithy.Schema
 
 var CreateProcurementPortalPreferenceRequest_BuyerDomain *smithy.Schema
 
 var CreateProcurementPortalPreferenceRequest_BuyerIdentifier *smithy.Schema
+
+var CreateProcurementPortalPreferenceRequest_EinvoiceDeliveryEmail *smithy.Schema
 
 var CreateProcurementPortalPreferenceRequest_SupplierDomain *smithy.Schema
 
@@ -1686,6 +1702,8 @@ func init() {
 
 	Protocol_CXML = Protocol.AddMember("CXML", smithyprelude.Unit)
 
+	Protocol_UBL = Protocol.AddMember("UBL", smithyprelude.Unit)
+
 	PurchaseOrderDataSourceType_ASSOCIATED_PURCHASE_ORDER_REQUIRED = PurchaseOrderDataSourceType.AddMember("ASSOCIATED_PURCHASE_ORDER_REQUIRED", smithyprelude.Unit)
 
 	PurchaseOrderDataSourceType_PURCHASE_ORDER_NOT_REQUIRED = PurchaseOrderDataSourceType.AddMember("PURCHASE_ORDER_NOT_REQUIRED", smithyprelude.Unit)
@@ -1818,6 +1836,10 @@ func init() {
 
 	InvoiceType_PAYMENT_RECEIPT = InvoiceType.AddMember("PAYMENT_RECEIPT", smithyprelude.Unit)
 
+	InvoiceType_SETTLEMENT_STATEMENT = InvoiceType.AddMember("SETTLEMENT_STATEMENT", smithyprelude.Unit)
+
+	InvoiceType_SETTLEMENT_STATEMENT_CREDIT = InvoiceType.AddMember("SETTLEMENT_STATEMENT_CREDIT", smithyprelude.Unit)
+
 	TaxAuthorityStatus_ISSUED = TaxAuthorityStatus.AddMember("ISSUED", smithyprelude.Unit)
 
 	TaxAuthorityStatus_CANCELLED = TaxAuthorityStatus.AddMember("CANCELLED", smithyprelude.Unit)
@@ -1910,6 +1932,8 @@ func init() {
 
 	ProcurementPortalName_COUPA = ProcurementPortalName.AddMember("COUPA", smithyprelude.Unit)
 
+	ProcurementPortalName_ZIP = ProcurementPortalName.AddMember("ZIP", smithyprelude.Unit)
+
 	ProcurementPortal_PortalIdentifier = ProcurementPortal.AddMember("PortalIdentifier", _ProcurementPortalIdString)
 
 	ProcurementPortal_PortalName = ProcurementPortal.AddMember("PortalName", ProcurementPortalName)
@@ -1944,6 +1968,8 @@ func init() {
 
 	TestEnvPreference_PurchaseOrderRetrievalEndpoint = TestEnvPreference.AddMember("PurchaseOrderRetrievalEndpoint", _BasicStringWithoutSpace)
 
+	TestEnvPreference_EinvoiceDeliveryEmail = TestEnvPreference.AddMember("EinvoiceDeliveryEmail", _EmailString)
+
 	ProcurementPortalPreferenceStatus_PENDING_VERIFICATION = ProcurementPortalPreferenceStatus.AddMember("PENDING_VERIFICATION", smithyprelude.Unit)
 
 	ProcurementPortalPreferenceStatus_VALIDATED = ProcurementPortalPreferenceStatus.AddMember("VALIDATED", smithyprelude.Unit)
@@ -1967,6 +1993,8 @@ func init() {
 	ProcurementPortalPreference_BuyerDomain = ProcurementPortalPreference.AddMember("BuyerDomain", BuyerDomain)
 
 	ProcurementPortalPreference_BuyerIdentifier = ProcurementPortalPreference.AddMember("BuyerIdentifier", _BasicStringWithoutSpace)
+
+	ProcurementPortalPreference_EinvoiceDeliveryEmail = ProcurementPortalPreference.AddMember("EinvoiceDeliveryEmail", _EmailString)
 
 	ProcurementPortalPreference_SupplierDomain = ProcurementPortalPreference.AddMember("SupplierDomain", SupplierDomain)
 
@@ -2086,6 +2114,8 @@ func init() {
 
 	TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint = TestEnvPreferenceInput.AddMember("ProcurementPortalInstanceEndpoint", _BasicStringWithoutSpace)
 
+	TestEnvPreferenceInput_EinvoiceDeliveryEmail = TestEnvPreferenceInput.AddMember("EinvoiceDeliveryEmail", _EmailString)
+
 	ThrottlingException_message = ThrottlingException.AddMember("message", _BasicString)
 
 	ValidationExceptionReason_NON_MEMBERS_PRESENT = ValidationExceptionReason.AddMember("NON_MEMBERS_PRESENT", smithyprelude.Unit)
@@ -2155,6 +2185,8 @@ func init() {
 	CreateProcurementPortalPreferenceRequest_BuyerDomain = CreateProcurementPortalPreferenceRequest.AddMember("BuyerDomain", BuyerDomain)
 
 	CreateProcurementPortalPreferenceRequest_BuyerIdentifier = CreateProcurementPortalPreferenceRequest.AddMember("BuyerIdentifier", _BasicStringWithoutSpace)
+
+	CreateProcurementPortalPreferenceRequest_EinvoiceDeliveryEmail = CreateProcurementPortalPreferenceRequest.AddMember("EinvoiceDeliveryEmail", _EmailString)
 
 	CreateProcurementPortalPreferenceRequest_SupplierDomain = CreateProcurementPortalPreferenceRequest.AddMember("SupplierDomain", SupplierDomain)
 

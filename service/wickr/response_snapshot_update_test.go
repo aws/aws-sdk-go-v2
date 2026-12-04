@@ -891,6 +891,9 @@ func TestUpdateResponseSnapshot_GetNetwork(t *testing.T) {
 		FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 		MigrationState:      ptr.Int32(1),
 		EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	proto := restjson1.New(schemas.WickrAdminApi)
 	opSchema := smithy.NewOperationSchema(schemas.GetNetwork, schemas.GetNetworkResponse, schemas.GetNetworkResponse)
@@ -1128,6 +1131,32 @@ func TestUpdateResponseSnapshot_GetSecurityGroup(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetSecurityGroup.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetServerlessDataRetentionResources(t *testing.T) {
+	want := &GetServerlessDataRetentionResourcesOutput{
+		S3BucketName:              ptr.String("__S3BucketName__"),
+		KmsKeyArn:                 ptr.String("__KmsKeyArn__"),
+		PasswordRecoveryKmsKeyArn: ptr.String("__PasswordRecoveryKmsKeyArn__"),
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.GetServerlessDataRetentionResources, schemas.GetServerlessDataRetentionResourcesResponse, schemas.GetServerlessDataRetentionResourcesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetServerlessDataRetentionResources.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1375,6 +1404,9 @@ func TestUpdateResponseSnapshot_ListNetworks(t *testing.T) {
 				FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 				MigrationState:      ptr.Int32(1),
 				EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
 			},
 			{
 				NetworkId:           ptr.String("__NetworkId__"),
@@ -1386,6 +1418,9 @@ func TestUpdateResponseSnapshot_ListNetworks(t *testing.T) {
 				FreeTrialExpiration: ptr.String("__FreeTrialExpiration__"),
 				MigrationState:      ptr.Int32(1),
 				EncryptionKeyArn:    ptr.String("__EncryptionKeyArn__"),
+				Tags: map[string]string{
+					"key0": "__Value__",
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1684,6 +1719,32 @@ func TestUpdateResponseSnapshot_ListSecurityGroups(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceResponse, schemas.ListTagsForResourceResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTagsForResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListUsers(t *testing.T) {
 	want := &ListUsersOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -1754,6 +1815,30 @@ func TestUpdateResponseSnapshot_ListUsers(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListUsers.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutServerlessDataRetentionResources(t *testing.T) {
+	want := &PutServerlessDataRetentionResourcesOutput{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.PutServerlessDataRetentionResources, schemas.PutServerlessDataRetentionResourcesResponse, schemas.PutServerlessDataRetentionResourcesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutServerlessDataRetentionResources.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1865,6 +1950,122 @@ func TestUpdateResponseSnapshot_RegisterOpentdfConfig(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("RegisterOpentdfConfig.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RegisterServerlessDataRetentionPortfolio(t *testing.T) {
+	want := &RegisterServerlessDataRetentionPortfolioOutput{
+		PortfolioId: ptr.String("__PortfolioId__"),
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.RegisterServerlessDataRetentionPortfolio, schemas.RegisterServerlessDataRetentionPortfolioResponse, schemas.RegisterServerlessDataRetentionPortfolioResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RegisterServerlessDataRetentionPortfolio.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartServerlessDataRetentionBotDevice(t *testing.T) {
+	want := &StartServerlessDataRetentionBotDeviceOutput{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.StartServerlessDataRetentionBotDevice, schemas.StartServerlessDataRetentionBotDeviceResponse, schemas.StartServerlessDataRetentionBotDeviceResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartServerlessDataRetentionBotDevice.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StopDataRetentionBotDevice(t *testing.T) {
+	want := &StopDataRetentionBotDeviceOutput{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.StopDataRetentionBotDevice, schemas.StopDataRetentionBotDeviceResponse, schemas.StopDataRetentionBotDeviceResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StopDataRetentionBotDevice.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.TagResource, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("TagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	proto := restjson1.New(schemas.WickrAdminApi)
+	opSchema := smithy.NewOperationSchema(schemas.UntagResource, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UntagResource.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

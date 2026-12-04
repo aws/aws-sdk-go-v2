@@ -1,0 +1,8 @@
+{
+    "id": "ab5eee2c-4eea-4eeb-bea1-ad558d97ec0c",
+    "type": "feature",
+    "description": "Adds support for new capability configurations.",
+    "modules": [
+        "service/quicksight"
+    ]
+}

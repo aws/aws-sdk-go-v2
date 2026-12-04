@@ -19,9 +19,37 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.BadRequestException,
 			New:    func() any { return &types.BadRequestException{} },
 		},
+		"com.amazonaws.marketplacereporting#ConflictException": {
+			Schema: schemas.ConflictException,
+			New:    func() any { return &types.ConflictException{} },
+		},
+		"com.amazonaws.marketplacereporting#IdempotentParameterMismatchException": {
+			Schema: schemas.IdempotentParameterMismatchException,
+			New:    func() any { return &types.IdempotentParameterMismatchException{} },
+		},
 		"com.amazonaws.marketplacereporting#InternalServerException": {
 			Schema: schemas.InternalServerException,
 			New:    func() any { return &types.InternalServerException{} },
+		},
+		"com.amazonaws.marketplacereporting#KmsKeyAccessException": {
+			Schema: schemas.KmsKeyAccessException,
+			New:    func() any { return &types.KmsKeyAccessException{} },
+		},
+		"com.amazonaws.marketplacereporting#ResourceNotFoundException": {
+			Schema: schemas.ResourceNotFoundException,
+			New:    func() any { return &types.ResourceNotFoundException{} },
+		},
+		"com.amazonaws.marketplacereporting#S3AccessException": {
+			Schema: schemas.S3AccessException,
+			New:    func() any { return &types.S3AccessException{} },
+		},
+		"com.amazonaws.marketplacereporting#ServiceQuotaExceededException": {
+			Schema: schemas.ServiceQuotaExceededException,
+			New:    func() any { return &types.ServiceQuotaExceededException{} },
+		},
+		"com.amazonaws.marketplacereporting#ThrottlingException": {
+			Schema: schemas.ThrottlingException,
+			New:    func() any { return &types.ThrottlingException{} },
 		},
 		"com.amazonaws.marketplacereporting#UnauthorizedException": {
 			Schema: schemas.UnauthorizedException,

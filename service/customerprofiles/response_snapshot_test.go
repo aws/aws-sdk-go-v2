@@ -1087,6 +1087,38 @@ func TestCheckResponseSnapshot_CreateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	want := &CreateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateDomainReplicaDefinition(context.Background(), &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateEventStream(t *testing.T) {
 	want := &CreateEventStreamOutput{
 		EventStreamArn: ptr.String("__EventStreamArn__"),
@@ -5538,6 +5570,36 @@ func TestCheckResponseSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	want := &GetDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDomainReplicaDefinition(context.Background(), &GetDomainReplicaDefinitionInput{
+		DomainName: ptr.String("__DomainName__"),
+		Region:     ptr.String("__Region__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetEventStream(t *testing.T) {
 	want := &GetEventStreamOutput{
 		DomainName:     ptr.String("__DomainName__"),
@@ -8713,6 +8775,47 @@ func TestCheckResponseSnapshot_ListDomainObjectTypes(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	want := &ListDomainReplicaDefinitionsOutput{
+		DomainReplicaDefinitions: []types.DomainReplicaDefinition{
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDomainReplicaDefinitions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDomainReplicaDefinitions(context.Background(), &ListDomainReplicaDefinitionsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDomainReplicaDefinitions.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListDomains(t *testing.T) {
 	want := &ListDomainsOutput{
 		Items: []types.ListDomainItem{
@@ -11321,6 +11424,37 @@ func TestCheckResponseSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	want := &UpdateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateDomainReplicaDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateDomainReplicaDefinition(context.Background(), &UpdateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDomainReplicaDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 	want := &UpdateEventTriggerOutput{
 		EventTriggerName: ptr.String("__EventTriggerName__"),
@@ -11967,6 +12101,38 @@ func TestCheckResponseSnapshot_Error_BadRequestException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "BadRequestException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreateDomainReplicaDefinition(context.Background(), &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
 	}
 }
 

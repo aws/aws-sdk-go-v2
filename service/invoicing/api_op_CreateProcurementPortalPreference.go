@@ -75,7 +75,14 @@ type CreateProcurementPortalPreferenceInput struct {
 	// This member is required.
 	SupplierDomain types.SupplierDomain
 
-	// The unique identifier for the supplier in the procurement portal.
+	// Specifies the supplier identifier in the procurement portal. The value depends
+	// on the portal:
+	//
+	//   - For Coupa, specify a free-form value.
+	//
+	//   - For all other portals, call ListProcurementPortals to get the portal
+	//   identifier, and then call ListProcurementPortalSuppliers . Use the exact
+	//   SupplierIdentifier that the operation returns for the appropriate environment.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -84,14 +91,19 @@ type CreateProcurementPortalPreferenceInput struct {
 	// the request.
 	ClientToken *string
 
+	// The production email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
+
 	// Specifies the e-invoice delivery configuration including document types,
 	// attachment types, and customization settings for the portal.
 	EinvoiceDeliveryPreference *types.EinvoiceDeliveryPreference
 
-	// Defaults to false if not provided.
+	// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// procurement portal connection. The default value is false.
 	MarketplacePunchOutEnabled *bool
 
-	// Required for Coupa when MarketplacePunchOutEnabled is true.
+	// The configuration for Amazon Web Services Marketplace PunchOut. This member is
+	// required for Coupa when MarketplacePunchOutEnabled is true .
 	MarketplacePunchOutPreference *types.MarketplacePunchOutPreference
 
 	// The endpoint URL where e-invoices will be delivered to the procurement portal.
@@ -136,6 +148,9 @@ func (v *CreateProcurementPortalPreferenceInput) SerializeMembers(s smithy.Shape
 	}
 	if v.Contacts != nil {
 		serializeContacts(s, schemas.CreateProcurementPortalPreferenceRequest_Contacts, v.Contacts)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.CreateProcurementPortalPreferenceRequest_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.EinvoiceDeliveryEnabled != nil {
 		s.WriteBool(schemas.CreateProcurementPortalPreferenceRequest_EinvoiceDeliveryEnabled, *v.EinvoiceDeliveryEnabled)

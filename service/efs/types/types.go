@@ -561,8 +561,8 @@ type FileSystemDescription struct {
 	// [Using EFS storage classes]: https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html
 	AvailabilityZoneName *string
 
-	// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon
-	// EFS encrypts all new file systems.
+	// Specifies whether the file system is encrypted. Starting in December 2026,
+	// Amazon EFS encrypts all new file systems.
 	Encrypted *bool
 
 	// The Amazon Resource Name (ARN) for the EFS file system, in the format

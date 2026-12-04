@@ -1,0 +1,5 @@
+POST /DeleteDataSubscription
+
+Content-Type: application/json
+
+{"catalog":"__Catalog__","dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__"}

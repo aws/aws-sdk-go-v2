@@ -684,6 +684,36 @@ func TestCheckRequestSnapshot_CreateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	input := &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDomainReplicaDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateEventStream(t *testing.T) {
 	input := &CreateEventStreamInput{
 		DomainName:      ptr.String("__DomainName__"),
@@ -4772,6 +4802,34 @@ func TestCheckRequestSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	input := &GetDomainReplicaDefinitionInput{
+		DomainName: ptr.String("__DomainName__"),
+		Region:     ptr.String("__Region__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDomainReplicaDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetEventStream(t *testing.T) {
 	input := &GetEventStreamInput{
 		DomainName:      ptr.String("__DomainName__"),
@@ -5681,6 +5739,35 @@ func TestCheckRequestSnapshot_ListDomainObjectTypes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainObjectTypes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	input := &ListDomainReplicaDefinitionsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainReplicaDefinitions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7271,6 +7358,35 @@ func TestCheckRequestSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	input := &UpdateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateDomainReplicaDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateEventTrigger(t *testing.T) {
 	input := &UpdateEventTriggerInput{
 		DomainName:       ptr.String("__DomainName__"),
@@ -8155,6 +8271,36 @@ func TestUpdateRequestSnapshot_CreateDomainLayout(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDomainLayout"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	input := &CreateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		KmsKey:             ptr.String("__KmsKey__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDomainReplicaDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12247,6 +12393,34 @@ func TestUpdateRequestSnapshot_GetDomainObjectType(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	input := &GetDomainReplicaDefinitionInput{
+		DomainName: ptr.String("__DomainName__"),
+		Region:     ptr.String("__Region__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDomainReplicaDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetEventStream(t *testing.T) {
 	input := &GetEventStreamInput{
 		DomainName:      ptr.String("__DomainName__"),
@@ -13156,6 +13330,35 @@ func TestUpdateRequestSnapshot_ListDomainObjectTypes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainObjectTypes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	input := &ListDomainReplicaDefinitionsInput{
+		DomainName: ptr.String("__DomainName__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDomainReplicaDefinitions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDomainReplicaDefinitions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14742,6 +14945,35 @@ func TestUpdateRequestSnapshot_UpdateDomainLayout(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateDomainLayout"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	input := &UpdateDomainReplicaDefinitionInput{
+		DomainName:         ptr.String("__DomainName__"),
+		Region:             ptr.String("__Region__"),
+		DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateDomainReplicaDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateDomainReplicaDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }

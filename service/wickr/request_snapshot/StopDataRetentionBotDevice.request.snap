@@ -1,0 +1,5 @@
+POST /networks/__NetworkId__/data-retention-bots/device/stop
+
+Content-Type: application/json
+
+{"dataRetentionType":"__DataRetentionType__"}

@@ -317,6 +317,16 @@ func serializeDomainObjectTypesList(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseList()
 }
 
+func serializeDomainReplicaDefinitionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []DomainReplicaDefinition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeEmailList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1555,6 +1565,28 @@ func deserializeDomainObjectTypesList(d smithy.ShapeDeserializer, s *smithy.Sche
 		}
 
 		vv = DomainObjectTypesListItem{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeDomainReplicaDefinitionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]DomainReplicaDefinition) error {
+	*v = make([]DomainReplicaDefinition, 0)
+	var vv DomainReplicaDefinition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero DomainReplicaDefinition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = DomainReplicaDefinition{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

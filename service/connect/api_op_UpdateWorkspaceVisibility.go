@@ -10,8 +10,9 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Updates the visibility setting of a workspace, controlling whether it is
-// available to all users, assigned users only, or none.
+// Updates the visibility setting of a workspace. The setting controls whether the
+// workspace is available to all users, only to assigned users and routing
+// profiles, to end customers who sign in with a customer profile, or to no one.
 func (c *Client) UpdateWorkspaceVisibility(ctx context.Context, params *UpdateWorkspaceVisibilityInput, optFns ...func(*Options)) (*UpdateWorkspaceVisibilityOutput, error) {
 	if params == nil {
 		params = &UpdateWorkspaceVisibilityInput{}

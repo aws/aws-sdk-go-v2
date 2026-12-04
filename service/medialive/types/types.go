@@ -152,15 +152,23 @@ func (v *AacSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The vendor-specified custom profile options
+// Choose this profile when watermark robustness and detectability are your top
+// priority. Provides direct control over embedding strength (PSNR) and frequency.
 type AbWatermarkingCustomProfile struct {
 
-	// The frequency with which watermarks will be embedded, in milliseconds.
+	// The frequency at which watermarks will be embedded When frequencyMode is
+	// milliseconds, this field represents milliseconds When frequencyMode is frames or
+	// periodical, this field represents a frame count When frequencyMode is none,
+	// watermarking is disabled and this field will have no effect See the
+	// documentation for frequencyMode for more detail about how these values are used.
+	// It is recommended that this setting results in at least one watermarked frame
+	// per GOP.
 	//
 	// This member is required.
 	EmbeddingFrequency *float64
 
-	// The number of frames after scene-cut to embed the watermark.
+	// The number of frames after scene-cut to embed the watermark. Set to -1 to
+	// disable watermarking by scene-cut detection.
 	//
 	// This member is required.
 	SceneCut *float64
@@ -169,6 +177,24 @@ type AbWatermarkingCustomProfile struct {
 	//
 	// This member is required.
 	TargetPsnr *float64
+
+	// The frequency mode to use with the embeddingFrequency and initialOffset
+	// parameters. Default is milliseconds. 'none' - Periodic watermarking is disabled
+	// 'periodical' - The embeddingFrequency parameter specifies a regular distance (in
+	// frames) between embedded watermarks. It guarantees that each Nth frame is
+	// watermarked 'frames' - The embeddingFrequency parameter specifies the maximum
+	// interval between embedded watermarks in frames. At least one frame will be
+	// watermarked during the specified period. 'milliseconds' - The embeddingFrequency
+	// parameter specifies the maximum interval between embedded watermarks in
+	// milliseconds. At least one frame will be watermarked during the specified
+	// period.
+	FrequencyMode AbWatermarkingFrequencyMode
+
+	// The initial offset for the first embedded watermark (in frames). This parameter
+	// is used for periodic watermarking only when frequencyMode is either "periodical"
+	// or "frames". The offset value cannot exceed the value of the embeddingFrequency
+	// parameter. Set this paramter to -1 if there are no particular preferences.
+	InitialOffset *int32
 
 	noSmithyDocumentSerde
 }
@@ -183,6 +209,12 @@ func (v *AbWatermarkingCustomProfile) SerializeMembers(s smithy.ShapeSerializer)
 	if v.EmbeddingFrequency != nil {
 		s.WriteFloat64(schemas.AbWatermarkingCustomProfile_EmbeddingFrequency, *v.EmbeddingFrequency)
 	}
+	if v.FrequencyMode != "" {
+		s.WriteString(schemas.AbWatermarkingCustomProfile_FrequencyMode, string(v.FrequencyMode))
+	}
+	if v.InitialOffset != nil {
+		s.WriteInt32(schemas.AbWatermarkingCustomProfile_InitialOffset, *v.InitialOffset)
+	}
 	if v.SceneCut != nil {
 		s.WriteFloat64(schemas.AbWatermarkingCustomProfile_SceneCut, *v.SceneCut)
 	}
@@ -196,12 +228,158 @@ func (v *AbWatermarkingCustomProfile) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.AbWatermarkingCustomProfile_EmbeddingFrequency:
 			v.EmbeddingFrequency = new(float64)
 			return d.ReadFloat64(schemas.AbWatermarkingCustomProfile_EmbeddingFrequency, v.EmbeddingFrequency)
+		case schemas.AbWatermarkingCustomProfile_FrequencyMode:
+			var ev string
+			if err := d.ReadString(schemas.AbWatermarkingCustomProfile_FrequencyMode, &ev); err != nil {
+				return err
+			}
+			v.FrequencyMode = AbWatermarkingFrequencyMode(ev)
+			return nil
+		case schemas.AbWatermarkingCustomProfile_InitialOffset:
+			v.InitialOffset = new(int32)
+			return d.ReadInt32(schemas.AbWatermarkingCustomProfile_InitialOffset, v.InitialOffset)
 		case schemas.AbWatermarkingCustomProfile_SceneCut:
 			v.SceneCut = new(float64)
 			return d.ReadFloat64(schemas.AbWatermarkingCustomProfile_SceneCut, v.SceneCut)
 		case schemas.AbWatermarkingCustomProfile_TargetPsnr:
 			v.TargetPsnr = new(float64)
 			return d.ReadFloat64(schemas.AbWatermarkingCustomProfile_TargetPsnr, v.TargetPsnr)
+		}
+		return nil
+	})
+}
+
+// Choose this profile when preserving video fidelity is your top priority. Offers
+// content-aware watermark placement with fine-grained control over visibility.
+type AbWatermarkingVmaskProfile struct {
+
+	// The frequency at which watermarks will be embedded When frequencyMode is
+	// milliseconds, this field represents milliseconds When frequencyMode is frames or
+	// periodical, this field represents a frame count When frequencyMode is none,
+	// watermarking is disabled and this field will have no effect See the
+	// documentation for frequencyMode for more detail about how these values are used.
+	// It is recommended that this setting results in at least one watermarked frame
+	// per GOP.
+	//
+	// This member is required.
+	EmbeddingFrequency *float64
+
+	// The visibility mask preset. When set to "custom", the psnrLf, psnrHf, and
+	// strength values are used directly. Other presets use predefined PSNR and
+	// strength values.
+	//
+	// This member is required.
+	Preset AbWatermarkingVmaskPreset
+
+	// The number of frames after scene-cut to embed the watermark. Set to -1 to
+	// disable watermarking by scene-cut detection.
+	//
+	// This member is required.
+	SceneCut *float64
+
+	// The frequency mode to use with the embeddingFrequency and initialOffset
+	// parameters. Default is milliseconds. 'none' - Periodic watermarking is disabled
+	// 'periodical' - The embeddingFrequency parameter specifies a regular distance (in
+	// frames) between embedded watermarks. It guarantees that each Nth frame is
+	// watermarked 'frames' - The embeddingFrequency parameter specifies the maximum
+	// interval between embedded watermarks in frames. At least one frame will be
+	// watermarked during the specified period. 'milliseconds' - The embeddingFrequency
+	// parameter specifies the maximum interval between embedded watermarks in
+	// milliseconds. At least one frame will be watermarked during the specified
+	// period.
+	FrequencyMode AbWatermarkingFrequencyMode
+
+	// The initial offset for the first embedded watermark (in frames). This parameter
+	// is used for periodic watermarking only when frequencyMode is either "periodical"
+	// or "frames". The offset value cannot exceed the value of the embeddingFrequency
+	// parameter. Set this paramter to -1 if there are no particular preferences.
+	InitialOffset *int32
+
+	// The base PSNR value for high-frequency embedding. Controls watermark strength
+	// in textured/detailed areas of the frame. This value is required when preset is
+	// set to "custom"
+	PsnrHf *float64
+
+	// The base PSNR value for low-frequency embedding. Controls watermark strength in
+	// smooth/flat areas of the frame. This value is required when preset is set to
+	// "custom"
+	PsnrLf *float64
+
+	// The visibility mask strength. Higher values provide stronger masking of the
+	// watermark in visually sensitive regions. This value is required when preset is
+	// set to "custom"
+	Strength *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *AbWatermarkingVmaskProfile) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AbWatermarkingVmaskProfile)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AbWatermarkingVmaskProfile) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EmbeddingFrequency != nil {
+		s.WriteFloat64(schemas.AbWatermarkingVmaskProfile_EmbeddingFrequency, *v.EmbeddingFrequency)
+	}
+	if v.FrequencyMode != "" {
+		s.WriteString(schemas.AbWatermarkingVmaskProfile_FrequencyMode, string(v.FrequencyMode))
+	}
+	if v.InitialOffset != nil {
+		s.WriteInt32(schemas.AbWatermarkingVmaskProfile_InitialOffset, *v.InitialOffset)
+	}
+	if v.Preset != "" {
+		s.WriteString(schemas.AbWatermarkingVmaskProfile_Preset, string(v.Preset))
+	}
+	if v.PsnrHf != nil {
+		s.WriteFloat64(schemas.AbWatermarkingVmaskProfile_PsnrHf, *v.PsnrHf)
+	}
+	if v.PsnrLf != nil {
+		s.WriteFloat64(schemas.AbWatermarkingVmaskProfile_PsnrLf, *v.PsnrLf)
+	}
+	if v.SceneCut != nil {
+		s.WriteFloat64(schemas.AbWatermarkingVmaskProfile_SceneCut, *v.SceneCut)
+	}
+	if v.Strength != nil {
+		s.WriteFloat64(schemas.AbWatermarkingVmaskProfile_Strength, *v.Strength)
+	}
+}
+func (v *AbWatermarkingVmaskProfile) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AbWatermarkingVmaskProfile, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AbWatermarkingVmaskProfile_EmbeddingFrequency:
+			v.EmbeddingFrequency = new(float64)
+			return d.ReadFloat64(schemas.AbWatermarkingVmaskProfile_EmbeddingFrequency, v.EmbeddingFrequency)
+		case schemas.AbWatermarkingVmaskProfile_FrequencyMode:
+			var ev string
+			if err := d.ReadString(schemas.AbWatermarkingVmaskProfile_FrequencyMode, &ev); err != nil {
+				return err
+			}
+			v.FrequencyMode = AbWatermarkingFrequencyMode(ev)
+			return nil
+		case schemas.AbWatermarkingVmaskProfile_InitialOffset:
+			v.InitialOffset = new(int32)
+			return d.ReadInt32(schemas.AbWatermarkingVmaskProfile_InitialOffset, v.InitialOffset)
+		case schemas.AbWatermarkingVmaskProfile_Preset:
+			var ev string
+			if err := d.ReadString(schemas.AbWatermarkingVmaskProfile_Preset, &ev); err != nil {
+				return err
+			}
+			v.Preset = AbWatermarkingVmaskPreset(ev)
+			return nil
+		case schemas.AbWatermarkingVmaskProfile_PsnrHf:
+			v.PsnrHf = new(float64)
+			return d.ReadFloat64(schemas.AbWatermarkingVmaskProfile_PsnrHf, v.PsnrHf)
+		case schemas.AbWatermarkingVmaskProfile_PsnrLf:
+			v.PsnrLf = new(float64)
+			return d.ReadFloat64(schemas.AbWatermarkingVmaskProfile_PsnrLf, v.PsnrLf)
+		case schemas.AbWatermarkingVmaskProfile_SceneCut:
+			v.SceneCut = new(float64)
+			return d.ReadFloat64(schemas.AbWatermarkingVmaskProfile_SceneCut, v.SceneCut)
+		case schemas.AbWatermarkingVmaskProfile_Strength:
+			v.Strength = new(float64)
+			return d.ReadFloat64(schemas.AbWatermarkingVmaskProfile_Strength, v.Strength)
 		}
 		return nil
 	})
@@ -3979,7 +4157,10 @@ type Channel struct {
 	// Specification of network and file inputs for this channel
 	InputSpecification *InputSpecification
 
-	// Specification of JPEG XS inputs for this channel
+	// Specification of the JPEG XS (TR-07) input for this channel. This field is
+	// present only on a channel that ingests JPEG XS video in an MPEG-2 transport
+	// stream. Such a channel uses this specification instead of inputSpecification,
+	// and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
 	JpegXsInputSpecification *JpegXsInputSpecification
 
 	// Linked Channel Settings for this channel.
@@ -4435,7 +4616,9 @@ type ChannelSummary struct {
 	// Specification of network and file inputs for this channel
 	InputSpecification *InputSpecification
 
-	// Specification of JPEG XS inputs for this channel
+	// Specification of the JPEG XS (TR-07) input for this channel. This field is
+	// present only on a channel that ingests JPEG XS video. Such a channel uses this
+	// specification instead of inputSpecification.
 	JpegXsInputSpecification *JpegXsInputSpecification
 
 	// Linked Channel Settings for this channel.
@@ -5260,6 +5443,11 @@ type CmafIngestAbWatermarkerIrdetoSettings struct {
 	// emitted by the downstream packager.
 	PolyPeriod *int32
 
+	// The vendor-provided visibility mask profile values. Used when profile is set to
+	// "vmask". Vmask provides content-adaptive embedding that masks out frame areas
+	// where the watermark may become visible.
+	VmaskProfile *AbWatermarkingVmaskProfile
+
 	// The number of bits that compose the watermarking identifier to be embedded.
 	WatermarkIdLength AbWatermarkerIdLength
 
@@ -5298,6 +5486,11 @@ func (v *CmafIngestAbWatermarkerIrdetoSettings) SerializeMembers(s smithy.ShapeS
 	if v.Profile != "" {
 		s.WriteString(schemas.CmafIngestAbWatermarkerIrdetoSettings_Profile, string(v.Profile))
 	}
+	if v.VmaskProfile != nil {
+		s.WriteStruct(schemas.CmafIngestAbWatermarkerIrdetoSettings_VmaskProfile)
+		v.VmaskProfile.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.WatermarkIdLength != "" {
 		s.WriteString(schemas.CmafIngestAbWatermarkerIrdetoSettings_WatermarkIdLength, string(v.WatermarkIdLength))
 	}
@@ -5329,6 +5522,9 @@ func (v *CmafIngestAbWatermarkerIrdetoSettings) Deserialize(d smithy.ShapeDeseri
 			}
 			v.Profile = AbWatermarkingProfile(ev)
 			return nil
+		case schemas.CmafIngestAbWatermarkerIrdetoSettings_VmaskProfile:
+			v.VmaskProfile = &AbWatermarkingVmaskProfile{}
+			return v.VmaskProfile.Deserialize(d)
 		case schemas.CmafIngestAbWatermarkerIrdetoSettings_WatermarkIdLength:
 			var ev string
 			if err := d.ReadString(schemas.CmafIngestAbWatermarkerIrdetoSettings_WatermarkIdLength, &ev); err != nil {
@@ -6544,6 +6740,30 @@ func (v *DolbyVision81Settings) SerializeMembers(s smithy.ShapeSerializer) {
 }
 func (v *DolbyVision81Settings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DolbyVision81Settings, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+// Two signaling forms exist, depending on whether or not to support SDR backward
+// compatibility, selected by the alternative_transfer_function field in
+// H265Settings.
+type DolbyVision84Settings struct {
+	noSmithyDocumentSerde
+}
+
+func (v *DolbyVision84Settings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DolbyVision84Settings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DolbyVision84Settings) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *DolbyVision84Settings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DolbyVision84Settings, func(s *smithy.Schema) error {
 		switch s {
 		}
 		return nil
@@ -9838,6 +10058,12 @@ type H265ColorSpaceSettings struct {
 	// Dolby Vision81 Settings
 	DolbyVision81Settings *DolbyVision81Settings
 
+	// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+	// Two signaling forms exist, depending on whether or not to support SDR backward
+	// compatibility, selected by the alternative_transfer_function field in
+	// H265Settings.
+	DolbyVision84Settings *DolbyVision84Settings
+
 	// Hdr10 Settings
 	Hdr10Settings *Hdr10Settings
 
@@ -9870,6 +10096,11 @@ func (v *H265ColorSpaceSettings) SerializeMembers(s smithy.ShapeSerializer) {
 		v.DolbyVision81Settings.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DolbyVision84Settings != nil {
+		s.WriteStruct(schemas.H265ColorSpaceSettings_DolbyVision84Settings)
+		v.DolbyVision84Settings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Hdr10Settings != nil {
 		s.WriteStruct(schemas.H265ColorSpaceSettings_Hdr10Settings)
 		v.Hdr10Settings.SerializeMembers(s)
@@ -9900,6 +10131,9 @@ func (v *H265ColorSpaceSettings) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.H265ColorSpaceSettings_DolbyVision81Settings:
 			v.DolbyVision81Settings = &DolbyVision81Settings{}
 			return v.DolbyVision81Settings.Deserialize(d)
+		case schemas.H265ColorSpaceSettings_DolbyVision84Settings:
+			v.DolbyVision84Settings = &DolbyVision84Settings{}
+			return v.DolbyVision84Settings.Deserialize(d)
 		case schemas.H265ColorSpaceSettings_Hdr10Settings:
 			v.Hdr10Settings = &Hdr10Settings{}
 			return v.Hdr10Settings.Deserialize(d)
@@ -10033,8 +10267,15 @@ type H265Settings struct {
 	// will be the value configured in the fixedAfd parameter.
 	AfdSignaling AfdSignaling
 
-	// Whether or not EML should insert an Alternative Transfer Function SEI message
-	// to support backwards compatibility with non-HDR decoders and displays.
+	// When video uses HLG color space, whether to support backward compatibility with
+	// SDR decoders and displays.
+	//
+	//   - 'insert': support SDR backward compatibility. Writes the VUI
+	//   transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer
+	//   Characteristics SEI carrying preferredTransferCharacteristics=18.
+	//   - 'omit' (the default): do not support SDR backward compatibility. Write the
+	//   VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby
+	//   Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
 	AlternativeTransferFunction H265AlternativeTransferFunction
 
 	// Average bitrate in bits/second. Required when the rate control mode is VBR or
@@ -14840,17 +15081,19 @@ func (v *IpPoolUpdateRequest) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Specification of the JPEG XS input for this channel. Use instead of
-// inputSpecification when the input codec is JPEG XS.
+// Specification of the JPEG XS (TR-07) input for a channel. Use this
+// specification instead of InputSpecification for a channel that ingests JPEG XS
+// video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER
+// inputs. All three fields are required, and each field has one valid value.
 type JpegXsInputSpecification struct {
 
-	// Input codec. Must be JPEGXS.
+	// The input codec. The only valid value is JPEGXS.
 	Codec InputCodec
 
-	// Maximum JPEG XS input bitrate
+	// The maximum input bitrate. The only valid value is MAX_500_MBPS.
 	MaximumBitrate JpegXsInputMaximumBitrate
 
-	// Maximum JPEG XS input resolution
+	// The maximum input resolution. The only valid value is HD.
 	Resolution JpegXsInputResolution
 
 	noSmithyDocumentSerde
@@ -16551,6 +16794,11 @@ type MediaPackageV2AbWatermarkerIrdetoSettings struct {
 	// emitted by the downstream packager.
 	PolyPeriod *int32
 
+	// The vendor-provided visibility mask profile values. Used when profile is set to
+	// "vmask". Vmask provides content-adaptive embedding that masks out frame areas
+	// where the watermark may become visible.
+	VmaskProfile *AbWatermarkingVmaskProfile
+
 	// The number of bits that compose the watermarking identifier to be embedded.
 	WatermarkIdLength AbWatermarkerIdLength
 
@@ -16589,6 +16837,11 @@ func (v *MediaPackageV2AbWatermarkerIrdetoSettings) SerializeMembers(s smithy.Sh
 	if v.Profile != "" {
 		s.WriteString(schemas.MediaPackageV2AbWatermarkerIrdetoSettings_Profile, string(v.Profile))
 	}
+	if v.VmaskProfile != nil {
+		s.WriteStruct(schemas.MediaPackageV2AbWatermarkerIrdetoSettings_VmaskProfile)
+		v.VmaskProfile.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.WatermarkIdLength != "" {
 		s.WriteString(schemas.MediaPackageV2AbWatermarkerIrdetoSettings_WatermarkIdLength, string(v.WatermarkIdLength))
 	}
@@ -16620,6 +16873,9 @@ func (v *MediaPackageV2AbWatermarkerIrdetoSettings) Deserialize(d smithy.ShapeDe
 			}
 			v.Profile = AbWatermarkingProfile(ev)
 			return nil
+		case schemas.MediaPackageV2AbWatermarkerIrdetoSettings_VmaskProfile:
+			v.VmaskProfile = &AbWatermarkingVmaskProfile{}
+			return v.VmaskProfile.Deserialize(d)
 		case schemas.MediaPackageV2AbWatermarkerIrdetoSettings_WatermarkIdLength:
 			var ev string
 			if err := d.ReadString(schemas.MediaPackageV2AbWatermarkerIrdetoSettings_WatermarkIdLength, &ev); err != nil {

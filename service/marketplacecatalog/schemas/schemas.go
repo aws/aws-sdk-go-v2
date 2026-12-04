@@ -2086,8 +2086,10 @@ var _OfferTargetAgreementIntentFilterValueList_member *smithy.Schema
 var OfferTargetAgreementIntentString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacecatalog",
 	Name:      "OfferTargetAgreementIntentString",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var OfferTargetAgreementIntentString_Renew *smithy.Schema
+
+var OfferTargetAgreementIntentString_Amend *smithy.Schema
 
 var OfferTargetingFilter = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacecatalog",
@@ -4206,6 +4208,8 @@ func init() {
 	_OfferTargetingList_member = _OfferTargetingList.AddMember("member", OfferTargetingString)
 
 	OfferTargetAgreementIntentString_Renew = OfferTargetAgreementIntentString.AddMember("Renew", smithyprelude.Unit)
+
+	OfferTargetAgreementIntentString_Amend = OfferTargetAgreementIntentString.AddMember("Amend", smithyprelude.Unit)
 
 	OfferCreatedBySourceString_Seller = OfferCreatedBySourceString.AddMember("Seller", smithyprelude.Unit)
 

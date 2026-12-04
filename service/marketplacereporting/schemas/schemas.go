@@ -8,11 +8,60 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
+var CreateDataSubscription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "CreateDataSubscription",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/createDataSubscription",
+	Code: 200})
+
+var DeleteDataSubscription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeleteDataSubscription",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/deleteDataSubscription",
+	Code: 200})
+
 var GetBuyerDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacereporting",
 	Name:      "GetBuyerDashboard",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/getBuyerDashboard",
+	Code: 200})
+
+var GetDataSubscription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "GetDataSubscription",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/getDataSubscription",
+	Code: 200})
+
+var ListDataSubscriptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListDataSubscriptions",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listDataSubscriptions",
+	Code: 200})
+
+var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListTagsForResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/listTagsForResource",
+	Code: 200})
+
+var TagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tagResource",
+	Code: 200})
+
+var UntagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "UntagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/untagResource",
 	Code: 200})
 
 var _AWSMarketplaceReporting = smithy.NewSchema(smithy.ShapeID{
@@ -36,9 +85,67 @@ var BadRequestException = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.HTTPError{Code: 400})
 var BadRequestException_message *smithy.Schema
 
+var _ClientToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ClientToken",
+}, smithy.ShapeTypeString, 0)
+
+var ConflictException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ConflictException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 409})
+var ConflictException_message *smithy.Schema
+
 var _DashboardIdentifier = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacereporting",
 	Name:      "DashboardIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _DataSubscriptionIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DataSubscriptionIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var DataSubscriptionSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DataSubscriptionSummary",
+}, smithy.ShapeTypeStructure, 2)
+var DataSubscriptionSummary_dataSubscriptionIdentifier *smithy.Schema
+
+var DataSubscriptionSummary_datasetIdentifier *smithy.Schema
+
+var _DataSubscriptionSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DataSubscriptionSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _DataSubscriptionSummaryList_member *smithy.Schema
+
+var DeliveryMethod = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeliveryMethod",
+}, smithy.ShapeTypeEnum, 1)
+var DeliveryMethod_S3 *smithy.Schema
+
+var DeliveryStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeliveryStatus",
+}, smithy.ShapeTypeEnum, 6)
+var DeliveryStatus_INITIATED *smithy.Schema
+
+var DeliveryStatus_PENDING *smithy.Schema
+
+var DeliveryStatus_CREATED *smithy.Schema
+
+var DeliveryStatus_CREATE_FAILED *smithy.Schema
+
+var DeliveryStatus_DELETED *smithy.Schema
+
+var DeliveryStatus_DELETE_FAILED *smithy.Schema
+
+var _DeliveryStatusMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeliveryStatusMessage",
 }, smithy.ShapeTypeString, 0)
 
 var _EmbeddingDomain = smithy.NewSchema(smithy.ShapeID{
@@ -52,6 +159,13 @@ var _EmbeddingDomains = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _EmbeddingDomains_member *smithy.Schema
 
+var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "IdempotentParameterMismatchException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 409})
+var IdempotentParameterMismatchException_message *smithy.Schema
+
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacereporting",
 	Name:      "InternalServerException",
@@ -59,12 +173,124 @@ var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.HTTPError{Code: 500})
 var InternalServerException_message *smithy.Schema
 
+var KmsKeyAccessException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "KmsKeyAccessException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400})
+var KmsKeyAccessException_message *smithy.Schema
+
+var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "KmsKeyArn",
+}, smithy.ShapeTypeString, 0)
+
+var _NextToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "NextToken",
+}, smithy.ShapeTypeString, 0)
+
+var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ResourceNotFoundException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 404})
+var ResourceNotFoundException_message *smithy.Schema
+
+var S3AccessException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "S3AccessException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400})
+var S3AccessException_message *smithy.Schema
+
+var _S3BucketArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "S3BucketArn",
+}, smithy.ShapeTypeString, 0)
+
+var _SellerDatasetIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "SellerDatasetIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ServiceQuotaExceededException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 402})
+var ServiceQuotaExceededException_message *smithy.Schema
+
+var _TagKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagKey",
+}, smithy.ShapeTypeString, 0)
+
+var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagKeyList",
+}, smithy.ShapeTypeList, 1)
+var _TagKeyList_member *smithy.Schema
+
+var _TagMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagMap",
+}, smithy.ShapeTypeMap, 2)
+var _TagMap_key *smithy.Schema
+
+var _TagMap_value *smithy.Schema
+
+var _TagValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagValue",
+}, smithy.ShapeTypeString, 0)
+
+var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ThrottlingException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 429})
+var ThrottlingException_message *smithy.Schema
+
 var UnauthorizedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacereporting",
 	Name:      "UnauthorizedException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 401})
 var UnauthorizedException_message *smithy.Schema
+
+var CreateDataSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "CreateDataSubscriptionInput",
+}, smithy.ShapeTypeStructure, 6)
+var CreateDataSubscriptionInput_datasetIdentifier *smithy.Schema
+
+var CreateDataSubscriptionInput_deliveryMethod *smithy.Schema
+
+var CreateDataSubscriptionInput_s3Arn *smithy.Schema
+
+var CreateDataSubscriptionInput_kmsKeyArn *smithy.Schema
+
+var CreateDataSubscriptionInput_clientToken *smithy.Schema
+
+var CreateDataSubscriptionInput_tags *smithy.Schema
+
+var CreateDataSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "CreateDataSubscriptionOutput",
+}, smithy.ShapeTypeStructure, 1)
+var CreateDataSubscriptionOutput_dataSubscriptionIdentifier *smithy.Schema
+
+var DeleteDataSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeleteDataSubscriptionInput",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteDataSubscriptionInput_dataSubscriptionIdentifier *smithy.Schema
+
+var DeleteDataSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "DeleteDataSubscriptionOutput",
+}, smithy.ShapeTypeStructure, 0)
 
 var GetBuyerDashboardInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.marketplacereporting",
@@ -84,6 +310,90 @@ var GetBuyerDashboardOutput_dashboardIdentifier *smithy.Schema
 
 var GetBuyerDashboardOutput_embeddingDomains *smithy.Schema
 
+var GetDataSubscriptionInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "GetDataSubscriptionInput",
+}, smithy.ShapeTypeStructure, 1)
+var GetDataSubscriptionInput_dataSubscriptionIdentifier *smithy.Schema
+
+var GetDataSubscriptionOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "GetDataSubscriptionOutput",
+}, smithy.ShapeTypeStructure, 10)
+var GetDataSubscriptionOutput_dataSubscriptionIdentifier *smithy.Schema
+
+var GetDataSubscriptionOutput_datasetIdentifier *smithy.Schema
+
+var GetDataSubscriptionOutput_deliveryMethod *smithy.Schema
+
+var GetDataSubscriptionOutput_s3Arn *smithy.Schema
+
+var GetDataSubscriptionOutput_kmsKeyArn *smithy.Schema
+
+var GetDataSubscriptionOutput_createTimestamp *smithy.Schema
+
+var GetDataSubscriptionOutput_deliveryCompleteness *smithy.Schema
+
+var GetDataSubscriptionOutput_deliveryStatus *smithy.Schema
+
+var GetDataSubscriptionOutput_deliveryStatusMessage *smithy.Schema
+
+var GetDataSubscriptionOutput_deleteTimestamp *smithy.Schema
+
+var ListDataSubscriptionsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListDataSubscriptionsInput",
+}, smithy.ShapeTypeStructure, 2)
+var ListDataSubscriptionsInput_maxResults *smithy.Schema
+
+var ListDataSubscriptionsInput_nextToken *smithy.Schema
+
+var ListDataSubscriptionsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListDataSubscriptionsOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListDataSubscriptionsOutput_dataSubscriptions *smithy.Schema
+
+var ListDataSubscriptionsOutput_nextToken *smithy.Schema
+
+var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListTagsForResourceInput",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceInput_resourceArn *smithy.Schema
+
+var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "ListTagsForResourceOutput",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceOutput_tags *smithy.Schema
+
+var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagResourceInput",
+}, smithy.ShapeTypeStructure, 2)
+var TagResourceInput_resourceArn *smithy.Schema
+
+var TagResourceInput_tags *smithy.Schema
+
+var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "TagResourceOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "UntagResourceInput",
+}, smithy.ShapeTypeStructure, 2)
+var UntagResourceInput_resourceArn *smithy.Schema
+
+var UntagResourceInput_tagKeys *smithy.Schema
+
+var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.marketplacereporting",
+	Name:      "UntagResourceOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
@@ -91,11 +401,67 @@ func init() {
 
 	BadRequestException_message = BadRequestException.AddMember("message", smithyprelude.String)
 
+	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
+
+	DataSubscriptionSummary_dataSubscriptionIdentifier = DataSubscriptionSummary.AddMember("dataSubscriptionIdentifier", _DataSubscriptionIdentifier)
+
+	DataSubscriptionSummary_datasetIdentifier = DataSubscriptionSummary.AddMember("datasetIdentifier", _SellerDatasetIdentifier)
+
+	_DataSubscriptionSummaryList_member = _DataSubscriptionSummaryList.AddMember("member", DataSubscriptionSummary)
+
+	DeliveryMethod_S3 = DeliveryMethod.AddMember("S3", smithyprelude.Unit)
+
+	DeliveryStatus_INITIATED = DeliveryStatus.AddMember("INITIATED", smithyprelude.Unit)
+
+	DeliveryStatus_PENDING = DeliveryStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	DeliveryStatus_CREATED = DeliveryStatus.AddMember("CREATED", smithyprelude.Unit)
+
+	DeliveryStatus_CREATE_FAILED = DeliveryStatus.AddMember("CREATE_FAILED", smithyprelude.Unit)
+
+	DeliveryStatus_DELETED = DeliveryStatus.AddMember("DELETED", smithyprelude.Unit)
+
+	DeliveryStatus_DELETE_FAILED = DeliveryStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
+
 	_EmbeddingDomains_member = _EmbeddingDomains.AddMember("member", _EmbeddingDomain)
+
+	IdempotentParameterMismatchException_message = IdempotentParameterMismatchException.AddMember("message", smithyprelude.String)
 
 	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
 
+	KmsKeyAccessException_message = KmsKeyAccessException.AddMember("message", smithyprelude.String)
+
+	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
+
+	S3AccessException_message = S3AccessException.AddMember("message", smithyprelude.String)
+
+	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
+
+	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
+
+	_TagMap_key = _TagMap.AddMember("key", _TagKey)
+
+	_TagMap_value = _TagMap.AddMember("value", _TagValue)
+
+	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
+
 	UnauthorizedException_message = UnauthorizedException.AddMember("message", smithyprelude.String)
+
+	CreateDataSubscriptionInput_datasetIdentifier = CreateDataSubscriptionInput.AddMember("datasetIdentifier", _SellerDatasetIdentifier)
+
+	CreateDataSubscriptionInput_deliveryMethod = CreateDataSubscriptionInput.AddMember("deliveryMethod", DeliveryMethod)
+
+	CreateDataSubscriptionInput_s3Arn = CreateDataSubscriptionInput.AddMember("s3Arn", _S3BucketArn)
+
+	CreateDataSubscriptionInput_kmsKeyArn = CreateDataSubscriptionInput.AddMember("kmsKeyArn", _KmsKeyArn)
+
+	CreateDataSubscriptionInput_clientToken = CreateDataSubscriptionInput.AddMember("clientToken", _ClientToken)
+
+	CreateDataSubscriptionInput_tags = CreateDataSubscriptionInput.AddMember("tags", _TagMap)
+
+	CreateDataSubscriptionOutput_dataSubscriptionIdentifier = CreateDataSubscriptionOutput.AddMember("dataSubscriptionIdentifier", _DataSubscriptionIdentifier)
+
+	DeleteDataSubscriptionInput_dataSubscriptionIdentifier = DeleteDataSubscriptionInput.AddMember("dataSubscriptionIdentifier", _DataSubscriptionIdentifier)
 
 	GetBuyerDashboardInput_dashboardIdentifier = GetBuyerDashboardInput.AddMember("dashboardIdentifier", _DashboardIdentifier)
 
@@ -106,5 +472,47 @@ func init() {
 	GetBuyerDashboardOutput_dashboardIdentifier = GetBuyerDashboardOutput.AddMember("dashboardIdentifier", _DashboardIdentifier)
 
 	GetBuyerDashboardOutput_embeddingDomains = GetBuyerDashboardOutput.AddMember("embeddingDomains", _EmbeddingDomains)
+
+	GetDataSubscriptionInput_dataSubscriptionIdentifier = GetDataSubscriptionInput.AddMember("dataSubscriptionIdentifier", _DataSubscriptionIdentifier)
+
+	GetDataSubscriptionOutput_dataSubscriptionIdentifier = GetDataSubscriptionOutput.AddMember("dataSubscriptionIdentifier", _DataSubscriptionIdentifier)
+
+	GetDataSubscriptionOutput_datasetIdentifier = GetDataSubscriptionOutput.AddMember("datasetIdentifier", _SellerDatasetIdentifier)
+
+	GetDataSubscriptionOutput_deliveryMethod = GetDataSubscriptionOutput.AddMember("deliveryMethod", DeliveryMethod)
+
+	GetDataSubscriptionOutput_s3Arn = GetDataSubscriptionOutput.AddMember("s3Arn", _S3BucketArn)
+
+	GetDataSubscriptionOutput_kmsKeyArn = GetDataSubscriptionOutput.AddMember("kmsKeyArn", _KmsKeyArn)
+
+	GetDataSubscriptionOutput_createTimestamp = GetDataSubscriptionOutput.AddMember("createTimestamp", smithyprelude.Timestamp)
+
+	GetDataSubscriptionOutput_deliveryCompleteness = GetDataSubscriptionOutput.AddMember("deliveryCompleteness", smithyprelude.Timestamp)
+
+	GetDataSubscriptionOutput_deliveryStatus = GetDataSubscriptionOutput.AddMember("deliveryStatus", DeliveryStatus)
+
+	GetDataSubscriptionOutput_deliveryStatusMessage = GetDataSubscriptionOutput.AddMember("deliveryStatusMessage", _DeliveryStatusMessage)
+
+	GetDataSubscriptionOutput_deleteTimestamp = GetDataSubscriptionOutput.AddMember("deleteTimestamp", smithyprelude.Timestamp)
+
+	ListDataSubscriptionsInput_maxResults = ListDataSubscriptionsInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListDataSubscriptionsInput_nextToken = ListDataSubscriptionsInput.AddMember("nextToken", _NextToken)
+
+	ListDataSubscriptionsOutput_dataSubscriptions = ListDataSubscriptionsOutput.AddMember("dataSubscriptions", _DataSubscriptionSummaryList)
+
+	ListDataSubscriptionsOutput_nextToken = ListDataSubscriptionsOutput.AddMember("nextToken", _NextToken)
+
+	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _DataSubscriptionIdentifier)
+
+	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
+
+	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _DataSubscriptionIdentifier)
+
+	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
+
+	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _DataSubscriptionIdentifier)
+
+	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList)
 
 }

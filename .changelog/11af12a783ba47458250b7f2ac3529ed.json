@@ -1,0 +1,8 @@
+{
+    "id": "11af12a7-83ba-4745-8250-b7f2ac3529ed",
+    "type": "feature",
+    "description": "Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.",
+    "modules": [
+        "service/customerprofiles"
+    ]
+}

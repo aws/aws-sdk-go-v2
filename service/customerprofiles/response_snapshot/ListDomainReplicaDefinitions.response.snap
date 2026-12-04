@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"DomainReplicaDefinitions":[{"CreatedAt":946684800,"DeadLetterQueueUrl":"__DeadLetterQueueUrl__","KmsKey":"__KmsKey__","LastUpdatedAt":946684800,"Region":"__Region__"},{"CreatedAt":946684800,"DeadLetterQueueUrl":"__DeadLetterQueueUrl__","KmsKey":"__KmsKey__","LastUpdatedAt":946684800,"Region":"__Region__"}],"NextToken":"__NextToken__"}

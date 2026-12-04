@@ -1,0 +1,5 @@
+POST /domains/__DomainName__/replica-definitions
+
+Content-Type: application/json
+
+{"DeadLetterQueueUrl":"__DeadLetterQueueUrl__","KmsKey":"__KmsKey__","Region":"__Region__"}

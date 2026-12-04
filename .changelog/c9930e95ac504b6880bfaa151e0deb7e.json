@@ -1,0 +1,8 @@
+{
+    "id": "c9930e95-ac50-4b68-80bf-aa151e0deb7e",
+    "type": "feature",
+    "description": "This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.",
+    "modules": [
+        "service/partnercentralanalytics"
+    ]
+}

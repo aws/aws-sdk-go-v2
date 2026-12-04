@@ -1,0 +1,8 @@
+{
+    "id": "f2ac9586-184d-4a28-abc3-f013c5ee7524",
+    "type": "feature",
+    "description": "Documentation update release for AWS service",
+    "modules": [
+        "service/controlcatalog"
+    ]
+}

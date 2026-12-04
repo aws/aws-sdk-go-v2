@@ -5679,7 +5679,7 @@ var CalculatedMeasureField_Expression *smithy.Schema
 var Capabilities = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.quicksight",
 	Name:      "Capabilities",
-}, smithy.ShapeTypeStructure, 578)
+}, smithy.ShapeTypeStructure, 659)
 var Capabilities_ExportToCsv *smithy.Schema
 
 var Capabilities_ExportToExcel *smithy.Schema
@@ -6424,6 +6424,118 @@ var Capabilities_ShareGongAction *smithy.Schema
 
 var Capabilities_UseGongAction *smithy.Schema
 
+var Capabilities_AmplitudeAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateAmplitudeAction *smithy.Schema
+
+var Capabilities_ShareAmplitudeAction *smithy.Schema
+
+var Capabilities_UseAmplitudeAction *smithy.Schema
+
+var Capabilities_AmazonSellingPartnerAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateAmazonSellingPartnerAction *smithy.Schema
+
+var Capabilities_ShareAmazonSellingPartnerAction *smithy.Schema
+
+var Capabilities_UseAmazonSellingPartnerAction *smithy.Schema
+
+var Capabilities_DocusignAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateDocusignAction *smithy.Schema
+
+var Capabilities_ShareDocusignAction *smithy.Schema
+
+var Capabilities_UseDocusignAction *smithy.Schema
+
+var Capabilities_EpiqAIAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateEpiqAIAction *smithy.Schema
+
+var Capabilities_ShareEpiqAIAction *smithy.Schema
+
+var Capabilities_UseEpiqAIAction *smithy.Schema
+
+var Capabilities_InformaticaCatalogDiscoveryAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction *smithy.Schema
+
+var Capabilities_ShareInformaticaCatalogDiscoveryAction *smithy.Schema
+
+var Capabilities_UseInformaticaCatalogDiscoveryAction *smithy.Schema
+
+var Capabilities_InformaticaDataExplorerAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateInformaticaDataExplorerAction *smithy.Schema
+
+var Capabilities_ShareInformaticaDataExplorerAction *smithy.Schema
+
+var Capabilities_UseInformaticaDataExplorerAction *smithy.Schema
+
+var Capabilities_NetDocumentsAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateNetDocumentsAction *smithy.Schema
+
+var Capabilities_ShareNetDocumentsAction *smithy.Schema
+
+var Capabilities_UseNetDocumentsAction *smithy.Schema
+
+var Capabilities_VeriskAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateVeriskAction *smithy.Schema
+
+var Capabilities_ShareVeriskAction *smithy.Schema
+
+var Capabilities_UseVeriskAction *smithy.Schema
+
+var Capabilities_HarveyLegalAIAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateHarveyLegalAIAction *smithy.Schema
+
+var Capabilities_ShareHarveyLegalAIAction *smithy.Schema
+
+var Capabilities_UseHarveyLegalAIAction *smithy.Schema
+
+var Capabilities_AWSEventsCentralAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateAWSEventsCentralAction *smithy.Schema
+
+var Capabilities_ShareAWSEventsCentralAction *smithy.Schema
+
+var Capabilities_UseAWSEventsCentralAction *smithy.Schema
+
+var Capabilities_TableauAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateTableauAction *smithy.Schema
+
+var Capabilities_ShareTableauAction *smithy.Schema
+
+var Capabilities_UseTableauAction *smithy.Schema
+
+var Capabilities_ClioAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateClioAction *smithy.Schema
+
+var Capabilities_ShareClioAction *smithy.Schema
+
+var Capabilities_UseClioAction *smithy.Schema
+
+var Capabilities_LegoraAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateLegoraAction *smithy.Schema
+
+var Capabilities_ShareLegoraAction *smithy.Schema
+
+var Capabilities_UseLegoraAction *smithy.Schema
+
+var Capabilities_MetaAdsAction *smithy.Schema
+
+var Capabilities_CreateAndUpdateMetaAdsAction *smithy.Schema
+
+var Capabilities_ShareMetaAdsAction *smithy.Schema
+
+var Capabilities_UseMetaAdsAction *smithy.Schema
+
 var Capabilities_Topic *smithy.Schema
 
 var Capabilities_EditVisualWithQ *smithy.Schema
@@ -6835,6 +6947,56 @@ var Capabilities_CreateDynamoDbDataSource *smithy.Schema
 var Capabilities_UpdateDynamoDbDataSource *smithy.Schema
 
 var Capabilities_ShareDynamoDbDataSource *smithy.Schema
+
+var Capabilities_RemoteManagedBrowserAutomation *smithy.Schema
+
+var Capabilities_BrowserAutomation *smithy.Schema
+
+var Capabilities_EngramBuilder *smithy.Schema
+
+var Capabilities_KnowledgeMemory *smithy.Schema
+
+var Capabilities_CreateAndUpdateBrandKit *smithy.Schema
+
+var Capabilities_CodeExecution *smithy.Schema
+
+var Capabilities_ShareFlows *smithy.Schema
+
+var Capabilities_ShareFlowsWithNamespace *smithy.Schema
+
+var Capabilities_ImageGeneration *smithy.Schema
+
+var Capabilities_TaskManagement *smithy.Schema
+
+var Capabilities_QuickDesktop *smithy.Schema
+
+var Capabilities_ChatNotifications *smithy.Schema
+
+var Capabilities_Skill *smithy.Schema
+
+var Capabilities_ShareSkill *smithy.Schema
+
+var Capabilities_ShareSkillWithNamespace *smithy.Schema
+
+var Capabilities_Plugin *smithy.Schema
+
+var Capabilities_SharePlugin *smithy.Schema
+
+var Capabilities_UseSmartApprovals *smithy.Schema
+
+var Capabilities_UseVoiceMode *smithy.Schema
+
+var Capabilities_ManageTriggers *smithy.Schema
+
+var Capabilities_Briefing *smithy.Schema
+
+var Capabilities_ACPAgents *smithy.Schema
+
+var Capabilities_SetSkillDefaultInstall *smithy.Schema
+
+var Capabilities_SetSkillDefaultInstallForNamespace *smithy.Schema
+
+var Capabilities_SetChatAgentDefaultInstall *smithy.Schema
 
 var CapabilityState = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.quicksight",
@@ -41082,6 +41244,118 @@ func init() {
 
 	Capabilities_UseGongAction = Capabilities.AddMember("UseGongAction", CapabilityState)
 
+	Capabilities_AmplitudeAction = Capabilities.AddMember("AmplitudeAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateAmplitudeAction = Capabilities.AddMember("CreateAndUpdateAmplitudeAction", CapabilityState)
+
+	Capabilities_ShareAmplitudeAction = Capabilities.AddMember("ShareAmplitudeAction", CapabilityState)
+
+	Capabilities_UseAmplitudeAction = Capabilities.AddMember("UseAmplitudeAction", CapabilityState)
+
+	Capabilities_AmazonSellingPartnerAction = Capabilities.AddMember("AmazonSellingPartnerAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateAmazonSellingPartnerAction = Capabilities.AddMember("CreateAndUpdateAmazonSellingPartnerAction", CapabilityState)
+
+	Capabilities_ShareAmazonSellingPartnerAction = Capabilities.AddMember("ShareAmazonSellingPartnerAction", CapabilityState)
+
+	Capabilities_UseAmazonSellingPartnerAction = Capabilities.AddMember("UseAmazonSellingPartnerAction", CapabilityState)
+
+	Capabilities_DocusignAction = Capabilities.AddMember("DocusignAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateDocusignAction = Capabilities.AddMember("CreateAndUpdateDocusignAction", CapabilityState)
+
+	Capabilities_ShareDocusignAction = Capabilities.AddMember("ShareDocusignAction", CapabilityState)
+
+	Capabilities_UseDocusignAction = Capabilities.AddMember("UseDocusignAction", CapabilityState)
+
+	Capabilities_EpiqAIAction = Capabilities.AddMember("EpiqAIAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateEpiqAIAction = Capabilities.AddMember("CreateAndUpdateEpiqAIAction", CapabilityState)
+
+	Capabilities_ShareEpiqAIAction = Capabilities.AddMember("ShareEpiqAIAction", CapabilityState)
+
+	Capabilities_UseEpiqAIAction = Capabilities.AddMember("UseEpiqAIAction", CapabilityState)
+
+	Capabilities_InformaticaCatalogDiscoveryAction = Capabilities.AddMember("InformaticaCatalogDiscoveryAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateInformaticaCatalogDiscoveryAction = Capabilities.AddMember("CreateAndUpdateInformaticaCatalogDiscoveryAction", CapabilityState)
+
+	Capabilities_ShareInformaticaCatalogDiscoveryAction = Capabilities.AddMember("ShareInformaticaCatalogDiscoveryAction", CapabilityState)
+
+	Capabilities_UseInformaticaCatalogDiscoveryAction = Capabilities.AddMember("UseInformaticaCatalogDiscoveryAction", CapabilityState)
+
+	Capabilities_InformaticaDataExplorerAction = Capabilities.AddMember("InformaticaDataExplorerAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateInformaticaDataExplorerAction = Capabilities.AddMember("CreateAndUpdateInformaticaDataExplorerAction", CapabilityState)
+
+	Capabilities_ShareInformaticaDataExplorerAction = Capabilities.AddMember("ShareInformaticaDataExplorerAction", CapabilityState)
+
+	Capabilities_UseInformaticaDataExplorerAction = Capabilities.AddMember("UseInformaticaDataExplorerAction", CapabilityState)
+
+	Capabilities_NetDocumentsAction = Capabilities.AddMember("NetDocumentsAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateNetDocumentsAction = Capabilities.AddMember("CreateAndUpdateNetDocumentsAction", CapabilityState)
+
+	Capabilities_ShareNetDocumentsAction = Capabilities.AddMember("ShareNetDocumentsAction", CapabilityState)
+
+	Capabilities_UseNetDocumentsAction = Capabilities.AddMember("UseNetDocumentsAction", CapabilityState)
+
+	Capabilities_VeriskAction = Capabilities.AddMember("VeriskAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateVeriskAction = Capabilities.AddMember("CreateAndUpdateVeriskAction", CapabilityState)
+
+	Capabilities_ShareVeriskAction = Capabilities.AddMember("ShareVeriskAction", CapabilityState)
+
+	Capabilities_UseVeriskAction = Capabilities.AddMember("UseVeriskAction", CapabilityState)
+
+	Capabilities_HarveyLegalAIAction = Capabilities.AddMember("HarveyLegalAIAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateHarveyLegalAIAction = Capabilities.AddMember("CreateAndUpdateHarveyLegalAIAction", CapabilityState)
+
+	Capabilities_ShareHarveyLegalAIAction = Capabilities.AddMember("ShareHarveyLegalAIAction", CapabilityState)
+
+	Capabilities_UseHarveyLegalAIAction = Capabilities.AddMember("UseHarveyLegalAIAction", CapabilityState)
+
+	Capabilities_AWSEventsCentralAction = Capabilities.AddMember("AWSEventsCentralAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateAWSEventsCentralAction = Capabilities.AddMember("CreateAndUpdateAWSEventsCentralAction", CapabilityState)
+
+	Capabilities_ShareAWSEventsCentralAction = Capabilities.AddMember("ShareAWSEventsCentralAction", CapabilityState)
+
+	Capabilities_UseAWSEventsCentralAction = Capabilities.AddMember("UseAWSEventsCentralAction", CapabilityState)
+
+	Capabilities_TableauAction = Capabilities.AddMember("TableauAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateTableauAction = Capabilities.AddMember("CreateAndUpdateTableauAction", CapabilityState)
+
+	Capabilities_ShareTableauAction = Capabilities.AddMember("ShareTableauAction", CapabilityState)
+
+	Capabilities_UseTableauAction = Capabilities.AddMember("UseTableauAction", CapabilityState)
+
+	Capabilities_ClioAction = Capabilities.AddMember("ClioAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateClioAction = Capabilities.AddMember("CreateAndUpdateClioAction", CapabilityState)
+
+	Capabilities_ShareClioAction = Capabilities.AddMember("ShareClioAction", CapabilityState)
+
+	Capabilities_UseClioAction = Capabilities.AddMember("UseClioAction", CapabilityState)
+
+	Capabilities_LegoraAction = Capabilities.AddMember("LegoraAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateLegoraAction = Capabilities.AddMember("CreateAndUpdateLegoraAction", CapabilityState)
+
+	Capabilities_ShareLegoraAction = Capabilities.AddMember("ShareLegoraAction", CapabilityState)
+
+	Capabilities_UseLegoraAction = Capabilities.AddMember("UseLegoraAction", CapabilityState)
+
+	Capabilities_MetaAdsAction = Capabilities.AddMember("MetaAdsAction", CapabilityState)
+
+	Capabilities_CreateAndUpdateMetaAdsAction = Capabilities.AddMember("CreateAndUpdateMetaAdsAction", CapabilityState)
+
+	Capabilities_ShareMetaAdsAction = Capabilities.AddMember("ShareMetaAdsAction", CapabilityState)
+
+	Capabilities_UseMetaAdsAction = Capabilities.AddMember("UseMetaAdsAction", CapabilityState)
+
 	Capabilities_Topic = Capabilities.AddMember("Topic", CapabilityState)
 
 	Capabilities_EditVisualWithQ = Capabilities.AddMember("EditVisualWithQ", CapabilityState)
@@ -41493,6 +41767,56 @@ func init() {
 	Capabilities_UpdateDynamoDbDataSource = Capabilities.AddMember("UpdateDynamoDbDataSource", CapabilityState)
 
 	Capabilities_ShareDynamoDbDataSource = Capabilities.AddMember("ShareDynamoDbDataSource", CapabilityState)
+
+	Capabilities_RemoteManagedBrowserAutomation = Capabilities.AddMember("RemoteManagedBrowserAutomation", CapabilityState)
+
+	Capabilities_BrowserAutomation = Capabilities.AddMember("BrowserAutomation", CapabilityState)
+
+	Capabilities_EngramBuilder = Capabilities.AddMember("EngramBuilder", CapabilityState)
+
+	Capabilities_KnowledgeMemory = Capabilities.AddMember("KnowledgeMemory", CapabilityState)
+
+	Capabilities_CreateAndUpdateBrandKit = Capabilities.AddMember("CreateAndUpdateBrandKit", CapabilityState)
+
+	Capabilities_CodeExecution = Capabilities.AddMember("CodeExecution", CapabilityState)
+
+	Capabilities_ShareFlows = Capabilities.AddMember("ShareFlows", CapabilityState)
+
+	Capabilities_ShareFlowsWithNamespace = Capabilities.AddMember("ShareFlowsWithNamespace", CapabilityState)
+
+	Capabilities_ImageGeneration = Capabilities.AddMember("ImageGeneration", CapabilityState)
+
+	Capabilities_TaskManagement = Capabilities.AddMember("TaskManagement", CapabilityState)
+
+	Capabilities_QuickDesktop = Capabilities.AddMember("QuickDesktop", CapabilityState)
+
+	Capabilities_ChatNotifications = Capabilities.AddMember("ChatNotifications", CapabilityState)
+
+	Capabilities_Skill = Capabilities.AddMember("Skill", CapabilityState)
+
+	Capabilities_ShareSkill = Capabilities.AddMember("ShareSkill", CapabilityState)
+
+	Capabilities_ShareSkillWithNamespace = Capabilities.AddMember("ShareSkillWithNamespace", CapabilityState)
+
+	Capabilities_Plugin = Capabilities.AddMember("Plugin", CapabilityState)
+
+	Capabilities_SharePlugin = Capabilities.AddMember("SharePlugin", CapabilityState)
+
+	Capabilities_UseSmartApprovals = Capabilities.AddMember("UseSmartApprovals", CapabilityState)
+
+	Capabilities_UseVoiceMode = Capabilities.AddMember("UseVoiceMode", CapabilityState)
+
+	Capabilities_ManageTriggers = Capabilities.AddMember("ManageTriggers", CapabilityState)
+
+	Capabilities_Briefing = Capabilities.AddMember("Briefing", CapabilityState)
+
+	Capabilities_ACPAgents = Capabilities.AddMember("ACPAgents", CapabilityState)
+
+	Capabilities_SetSkillDefaultInstall = Capabilities.AddMember("SetSkillDefaultInstall", CapabilityState)
+
+	Capabilities_SetSkillDefaultInstallForNamespace = Capabilities.AddMember("SetSkillDefaultInstallForNamespace", CapabilityState)
+
+	Capabilities_SetChatAgentDefaultInstall = Capabilities.AddMember("SetChatAgentDefaultInstall", CapabilityState)
 
 	CapacityBytesRangeFilter_minBytes = CapacityBytesRangeFilter.AddMember("minBytes", _CapacityBytesRangeFilterMinBytesLong)
 

@@ -2336,6 +2336,83 @@ func (v *DomainObjectTypesListItem) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// The configuration for replicating a domain to a replica Region.
+type DomainReplicaDefinition struct {
+
+	// The timestamp of when the replica definition was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The customer managed AWS Key Management Service key ARN in the replica Region
+	// that is used to encrypt the domain's data in the replica Region.
+	//
+	// This member is required.
+	KmsKey *string
+
+	// The timestamp of when the replica definition was most recently updated.
+	//
+	// This member is required.
+	LastUpdatedAt *time.Time
+
+	// The Region that the domain is replicated to.
+	//
+	// This member is required.
+	Region *string
+
+	// The URL of the SQS dead letter queue in the replica Region, which is used for
+	// reporting errors associated with ingesting data from third party applications.
+	DeadLetterQueueUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DomainReplicaDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainReplicaDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainReplicaDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DomainReplicaDefinition_CreatedAt, *v.CreatedAt)
+	}
+	if v.DeadLetterQueueUrl != nil {
+		s.WriteString(schemas.DomainReplicaDefinition_DeadLetterQueueUrl, *v.DeadLetterQueueUrl)
+	}
+	if v.KmsKey != nil {
+		s.WriteString(schemas.DomainReplicaDefinition_KmsKey, *v.KmsKey)
+	}
+	if v.LastUpdatedAt != nil {
+		s.WriteTime(schemas.DomainReplicaDefinition_LastUpdatedAt, *v.LastUpdatedAt)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.DomainReplicaDefinition_Region, *v.Region)
+	}
+}
+func (v *DomainReplicaDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainReplicaDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainReplicaDefinition_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DomainReplicaDefinition_CreatedAt, v.CreatedAt)
+		case schemas.DomainReplicaDefinition_DeadLetterQueueUrl:
+			v.DeadLetterQueueUrl = new(string)
+			return d.ReadString(schemas.DomainReplicaDefinition_DeadLetterQueueUrl, v.DeadLetterQueueUrl)
+		case schemas.DomainReplicaDefinition_KmsKey:
+			v.KmsKey = new(string)
+			return d.ReadString(schemas.DomainReplicaDefinition_KmsKey, v.KmsKey)
+		case schemas.DomainReplicaDefinition_LastUpdatedAt:
+			v.LastUpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DomainReplicaDefinition_LastUpdatedAt, v.LastUpdatedAt)
+		case schemas.DomainReplicaDefinition_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.DomainReplicaDefinition_Region, v.Region)
+		}
+		return nil
+	})
+}
+
 // Usage-specific statistics about the domain.
 type DomainStats struct {
 

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"createTimestamp":946684800,"dataSubscriptionIdentifier":"__DataSubscriptionIdentifier__","datasetIdentifier":"__DatasetIdentifier__","deleteTimestamp":946684800,"deliveryCompleteness":946684800,"deliveryMethod":"S3","deliveryStatus":"Initiated","deliveryStatusMessage":"__DeliveryStatusMessage__","kmsKeyArn":"__KmsKeyArn__","s3Arn":"__S3Arn__"}

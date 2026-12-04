@@ -3,7 +3,8 @@
 // Package appfabric provides the API client, operations, and parameter types for
 // AppFabric.
 //
-// Amazon Web Services AppFabric quickly connects software as a service (SaaS)
+//	Amazon Web Services AppFabric quickly connects software as a service (SaaS)
+//
 // applications across your organization. This allows IT and security teams to
 // easily manage and secure applications using a standard schema, and employees can
 // complete everyday tasks faster using generative artificial intelligence (AI).

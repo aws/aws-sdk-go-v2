@@ -895,6 +895,36 @@ func TestUpdateResponseSnapshot_CreateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateDomainReplicaDefinition(t *testing.T) {
+	want := &CreateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDomainReplicaDefinition, schemas.CreateDomainReplicaDefinitionResponse, schemas.CreateDomainReplicaDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateDomainReplicaDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateEventStream(t *testing.T) {
 	want := &CreateEventStreamOutput{
 		EventStreamArn: ptr.String("__EventStreamArn__"),
@@ -2290,6 +2320,36 @@ func TestUpdateResponseSnapshot_GetDomainObjectType(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetDomainObjectType.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetDomainReplicaDefinition(t *testing.T) {
+	want := &GetDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.GetDomainReplicaDefinition, schemas.GetDomainReplicaDefinitionResponse, schemas.GetDomainReplicaDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetDomainReplicaDefinition.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5396,6 +5456,46 @@ func TestUpdateResponseSnapshot_ListDomainObjectTypes(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListDomainReplicaDefinitions(t *testing.T) {
+	want := &ListDomainReplicaDefinitionsOutput{
+		DomainReplicaDefinitions: []types.DomainReplicaDefinition{
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Region:             ptr.String("__Region__"),
+				KmsKey:             ptr.String("__KmsKey__"),
+				DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+				CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.ListDomainReplicaDefinitions, schemas.ListDomainReplicaDefinitionsResponse, schemas.ListDomainReplicaDefinitionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListDomainReplicaDefinitions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListDomains(t *testing.T) {
 	want := &ListDomainsOutput{
 		Items: []types.ListDomainItem{
@@ -7566,6 +7666,36 @@ func TestUpdateResponseSnapshot_UpdateDomainLayout(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateDomainReplicaDefinition(t *testing.T) {
+	want := &UpdateDomainReplicaDefinitionOutput{
+		DomainReplicaDefinition: &types.DomainReplicaDefinition{
+			Region:             ptr.String("__Region__"),
+			KmsKey:             ptr.String("__KmsKey__"),
+			DeadLetterQueueUrl: ptr.String("__DeadLetterQueueUrl__"),
+			CreatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateDomainReplicaDefinition, schemas.UpdateDomainReplicaDefinitionResponse, schemas.UpdateDomainReplicaDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateDomainReplicaDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 	want := &UpdateEventTriggerOutput{
 		EventTriggerName: ptr.String("__EventTriggerName__"),
@@ -7868,6 +7998,33 @@ func TestUpdateResponseSnapshot_Error_BadRequestException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("BadRequestException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.CreateDomainReplicaDefinition, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

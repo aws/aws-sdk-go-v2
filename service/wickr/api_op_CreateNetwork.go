@@ -4,6 +4,7 @@ package wickr
 
 import (
 	"context"
+	"fmt"
 	"github.com/aws/aws-sdk-go-v2/service/wickr/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/wickr/types"
 	smithy "github.com/aws/smithy-go"
@@ -40,6 +41,11 @@ type CreateNetworkInput struct {
 	// This member is required.
 	NetworkName *string
 
+	// A unique token used to make CreateNetwork idempotent. Requests using the same
+	// token and identical parameters return the original result for eight hours;
+	// reusing the token with different parameters returns a validation error.
+	ClientToken *string
+
 	// Specifies whether to enable a premium free trial for the network. It is
 	// optional and has a default value as false. When set to true, the network starts
 	// with premium features for a limited trial period.
@@ -48,6 +54,10 @@ type CreateNetworkInput struct {
 	// The ARN of the Amazon Web Services KMS customer managed key to use for
 	// encrypting sensitive data in the network.
 	EncryptionKeyArn *string
+
+	// The tag key-value pairs to apply to the network when it is created. If you
+	// don't specify tags, the network is created without any.
+	Tags map[string]string
 
 	noSmithyDocumentSerde
 }
@@ -62,6 +72,9 @@ func (v *CreateNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AccessLevel != "" {
 		s.WriteString(schemas.CreateNetworkRequest_accessLevel, string(v.AccessLevel))
 	}
+	if v.ClientToken != nil {
+		s.WriteString(schemas.CreateNetworkRequest_clientToken, *v.ClientToken)
+	}
 	if v.EnablePremiumFreeTrial != nil {
 		s.WriteBool(schemas.CreateNetworkRequest_enablePremiumFreeTrial, *v.EnablePremiumFreeTrial)
 	}
@@ -70,6 +83,9 @@ func (v *CreateNetworkInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.NetworkName != nil {
 		s.WriteString(schemas.CreateNetworkRequest_networkName, *v.NetworkName)
+	}
+	if v.Tags != nil {
+		serializeNetworkTags(s, schemas.CreateNetworkRequest_tags, v.Tags)
 	}
 }
 
@@ -143,6 +159,9 @@ func (c *Client) addOperationCreateNetworkMiddlewares(stack *middleware.Stack, o
 	if err = addCredentialSource(stack, options); err != nil {
 		return err
 	}
+	if err = addIdempotencyToken_opCreateNetworkMiddleware(stack, options); err != nil {
+		return err
+	}
 	if err = addOpCreateNetworkValidationMiddleware(stack); err != nil {
 		return err
 	}
@@ -162,4 +181,37 @@ func (c *Client) addOperationCreateNetworkMiddlewares(stack *middleware.Stack, o
 		return err
 	}
 	return nil
+}
+
+type idempotencyToken_initializeOpCreateNetwork struct {
+	tokenProvider IdempotencyTokenProvider
+}
+
+func (*idempotencyToken_initializeOpCreateNetwork) ID() string {
+	return "OperationIdempotencyTokenAutoFill"
+}
+
+func (m *idempotencyToken_initializeOpCreateNetwork) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	if m.tokenProvider == nil {
+		return next.HandleInitialize(ctx, in)
+	}
+
+	input, ok := in.Parameters.(*CreateNetworkInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("expected middleware input to be of type *CreateNetworkInput ")
+	}
+
+	if input.ClientToken == nil {
+		t, err := m.tokenProvider.GetIdempotencyToken()
+		if err != nil {
+			return out, metadata, err
+		}
+		input.ClientToken = &t
+	}
+	return next.HandleInitialize(ctx, in)
+}
+func addIdempotencyToken_opCreateNetworkMiddleware(stack *middleware.Stack, cfg Options) error {
+	return stack.Initialize.Add(&idempotencyToken_initializeOpCreateNetwork{tokenProvider: cfg.IdempotencyTokenProvider}, middleware.Before)
 }

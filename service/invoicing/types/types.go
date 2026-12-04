@@ -363,7 +363,13 @@ type EinvoiceDeliveryPreference struct {
 	// This member is required.
 	EinvoiceDeliveryDocumentTypes []EinvoiceDeliveryDocumentType
 
-	// The communication protocol to use for e-invoice delivery.
+	// The communication protocol to use for e-invoice delivery. The value depends on
+	// the portal:
+	//
+	//   - For Zip, use Universal Business Language ( UBL ).
+	//
+	//   - For all other procurement portals, use commerce eXtensible Markup Language
+	//   (cXML).
 	//
 	// This member is required.
 	Protocol Protocol
@@ -1413,8 +1419,8 @@ func (v *InvoiceUnitRule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Represents the Marketplace PunchOut configuration for a procurement portal
-// preference.
+// Represents the Amazon Web Services Marketplace PunchOut configuration for a
+// procurement portal preference.
 type MarketplacePunchOutPreference struct {
 
 	// The URL that buyers are redirected to for approval requests in the procurement
@@ -1574,7 +1580,7 @@ type ProcurementPortalPreference struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the procurement portal.
+	// The supplier identifier in the procurement portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -1587,6 +1593,9 @@ type ProcurementPortalPreference struct {
 	// List of contact information for portal administrators and technical contacts.
 	Contacts []Contact
 
+	// The production email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
+
 	// The e-invoice delivery configuration including document types, attachment
 	// types, and customization settings.
 	EinvoiceDeliveryPreference *EinvoiceDeliveryPreference
@@ -1597,12 +1606,12 @@ type ProcurementPortalPreference struct {
 	// The reason for the current e-invoice delivery preference status.
 	EinvoiceDeliveryPreferenceStatusReason *string
 
-	// Indicates whether Marketplace PunchOut is enabled for this procurement portal
-	// preference. Defaults to false .
+	// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// procurement portal preference. Defaults to false .
 	MarketplacePunchOutEnabled *bool
 
-	// The Marketplace PunchOut configuration for this procurement portal preference.
-	// This is present when MarketplacePunchOutEnabled is true .
+	// The Amazon Web Services Marketplace PunchOut configuration for this procurement
+	// portal preference. This is present when MarketplacePunchOutEnabled is true .
 	MarketplacePunchOutPreference *MarketplacePunchOutPreference
 
 	// The endpoint URL where e-invoices are delivered to the procurement portal.
@@ -1653,6 +1662,9 @@ func (v *ProcurementPortalPreference) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.CreateDate != nil {
 		s.WriteTime(schemas.ProcurementPortalPreference_CreateDate, *v.CreateDate)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.EinvoiceDeliveryEnabled != nil {
 		s.WriteBool(schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled, *v.EinvoiceDeliveryEnabled)
@@ -1744,6 +1756,9 @@ func (v *ProcurementPortalPreference) Deserialize(d smithy.ShapeDeserializer) er
 		case schemas.ProcurementPortalPreference_CreateDate:
 			v.CreateDate = new(time.Time)
 			return d.ReadTime(schemas.ProcurementPortalPreference_CreateDate, v.CreateDate)
+		case schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.ProcurementPortalPreference_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled:
 			v.EinvoiceDeliveryEnabled = new(bool)
 			return d.ReadBool(schemas.ProcurementPortalPreference_EinvoiceDeliveryEnabled, v.EinvoiceDeliveryEnabled)
@@ -1922,7 +1937,7 @@ type ProcurementPortalPreferenceSummary struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the procurement portal.
+	// The supplier identifier in the procurement portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -1939,8 +1954,8 @@ type ProcurementPortalPreferenceSummary struct {
 	// The reason for the current e-invoice delivery preference status in this summary.
 	EinvoiceDeliveryPreferenceStatusReason *string
 
-	// Indicates whether Marketplace PunchOut is enabled for this procurement portal
-	// preference. Defaults to false .
+	// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this
+	// procurement portal preference. Defaults to false .
 	MarketplacePunchOutEnabled *bool
 
 	// The current status of the purchase order retrieval preference in this summary.
@@ -2106,7 +2121,9 @@ func (v *ProcurementPortalPreferenceSummary) Deserialize(d smithy.ShapeDeseriali
 // Contains metadata for a supplier configured within a procurement portal.
 type ProcurementPortalSupplier struct {
 
-	// The unique identifier of the supplier within the procurement portal.
+	// The allowlisted supplier identifier in the procurement portal. Use this exact
+	// value as the SupplierIdentifier when you create the procurement portal
+	// preference.
 	//
 	// This member is required.
 	SupplierIdentifier *string
@@ -2537,11 +2554,14 @@ type TestEnvPreference struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier for the supplier in the test environment of the
-	// procurement portal.
+	// Specifies the supplier identifier in the test environment of the procurement
+	// portal.
 	//
 	// This member is required.
 	SupplierIdentifier *string
+
+	// The test environment email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
 
 	// The endpoint URL where e-invoices are delivered in the test environment.
 	ProcurementPortalInstanceEndpoint *string
@@ -2568,6 +2588,9 @@ func (v *TestEnvPreference) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.BuyerIdentifier != nil {
 		s.WriteString(schemas.TestEnvPreference_BuyerIdentifier, *v.BuyerIdentifier)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.TestEnvPreference_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {
 		s.WriteString(schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
@@ -2598,6 +2621,9 @@ func (v *TestEnvPreference) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestEnvPreference_BuyerIdentifier:
 			v.BuyerIdentifier = new(string)
 			return d.ReadString(schemas.TestEnvPreference_BuyerIdentifier, v.BuyerIdentifier)
+		case schemas.TestEnvPreference_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.TestEnvPreference_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint:
 			v.ProcurementPortalInstanceEndpoint = new(string)
 			return d.ReadString(schemas.TestEnvPreference_ProcurementPortalInstanceEndpoint, v.ProcurementPortalInstanceEndpoint)
@@ -2641,10 +2667,19 @@ type TestEnvPreferenceInput struct {
 	// This member is required.
 	SupplierDomain SupplierDomain
 
-	// The unique identifier to use for the supplier in the test environment.
+	// Specifies the supplier identifier in the test environment. The value depends on
+	// the portal:
+	//
+	//   - For Coupa, specify a free-form value.
+	//
+	//   - For all other portals, use the exact SupplierIdentifier that
+	//   ListProcurementPortalSuppliers returns for the test environment.
 	//
 	// This member is required.
 	SupplierIdentifier *string
+
+	// The test environment email address that receives customer invoices for Zip.
+	EinvoiceDeliveryEmail *string
 
 	// The endpoint URL where e-invoices will be delivered in the test environment.
 	ProcurementPortalInstanceEndpoint *string
@@ -2668,6 +2703,9 @@ func (v *TestEnvPreferenceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.BuyerIdentifier != nil {
 		s.WriteString(schemas.TestEnvPreferenceInput_BuyerIdentifier, *v.BuyerIdentifier)
+	}
+	if v.EinvoiceDeliveryEmail != nil {
+		s.WriteString(schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail, *v.EinvoiceDeliveryEmail)
 	}
 	if v.ProcurementPortalInstanceEndpoint != nil {
 		s.WriteString(schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint, *v.ProcurementPortalInstanceEndpoint)
@@ -2695,6 +2733,9 @@ func (v *TestEnvPreferenceInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestEnvPreferenceInput_BuyerIdentifier:
 			v.BuyerIdentifier = new(string)
 			return d.ReadString(schemas.TestEnvPreferenceInput_BuyerIdentifier, v.BuyerIdentifier)
+		case schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail:
+			v.EinvoiceDeliveryEmail = new(string)
+			return d.ReadString(schemas.TestEnvPreferenceInput_EinvoiceDeliveryEmail, v.EinvoiceDeliveryEmail)
 		case schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint:
 			v.ProcurementPortalInstanceEndpoint = new(string)
 			return d.ReadString(schemas.TestEnvPreferenceInput_ProcurementPortalInstanceEndpoint, v.ProcurementPortalInstanceEndpoint)

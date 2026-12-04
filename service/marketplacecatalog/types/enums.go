@@ -537,6 +537,7 @@ type OfferTargetAgreementIntentString string
 // Enum values for OfferTargetAgreementIntentString
 const (
 	OfferTargetAgreementIntentStringRenew OfferTargetAgreementIntentString = "Renew"
+	OfferTargetAgreementIntentStringAmend OfferTargetAgreementIntentString = "Amend"
 )
 
 // Values returns all known values for OfferTargetAgreementIntentString. Note that
@@ -547,6 +548,7 @@ const (
 func (OfferTargetAgreementIntentString) Values() []OfferTargetAgreementIntentString {
 	return []OfferTargetAgreementIntentString{
 		"Renew",
+		"Amend",
 	}
 }
 
