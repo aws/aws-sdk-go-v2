@@ -1,3 +1,7 @@
+# v1.16.4 (2026-12-04)
+
+* **Documentation**: Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+
 # v1.16.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

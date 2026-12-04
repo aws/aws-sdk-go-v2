@@ -1,8 +1,0 @@
-{
-    "id": "3608dc87-deec-4c00-ab1f-b16351b7df60",
-    "type": "documentation",
-    "description": "Updating workspace visibility in docs for end customer workspace launch",
-    "modules": [
-        "service/connect"
-    ]
-}

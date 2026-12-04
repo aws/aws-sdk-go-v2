@@ -1,8 +1,0 @@
-{
-    "id": "5a05b1df-8a64-427d-aefd-bb14c5c803d0",
-    "type": "feature",
-    "description": "This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.",
-    "modules": [
-        "service/marketplacereporting"
-    ]
-}

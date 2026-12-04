@@ -1,3 +1,7 @@
+# v1.29.0 (2026-12-04)
+
+* **Feature**: Documentation update release for AWS service
+
 # v1.28.12 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

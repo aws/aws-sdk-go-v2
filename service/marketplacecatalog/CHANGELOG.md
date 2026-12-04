@@ -1,3 +1,7 @@
+# v1.56.0 (2026-12-04)
+
+* **Feature**: This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+
 # v1.55.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

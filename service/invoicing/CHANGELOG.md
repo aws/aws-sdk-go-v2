@@ -1,3 +1,7 @@
+# v1.25.0 (2026-12-04)
+
+* **Feature**: Add Zip as an AWS-supported 3rd party procurement portal.
+
 # v1.24.12 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

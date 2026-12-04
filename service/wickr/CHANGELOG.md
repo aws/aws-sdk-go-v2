@@ -1,3 +1,7 @@
+# v1.12.0 (2026-12-04)
+
+* **Feature**: Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+
 # v1.11.8 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

@@ -1,3 +1,7 @@
+# v1.142.0 (2026-12-04)
+
+* **Feature**: Adds support for new capability configurations.
+
 # v1.141.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

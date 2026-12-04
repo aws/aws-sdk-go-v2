@@ -1,8 +1,0 @@
-{
-    "id": "df6838b7-f970-45f9-890a-d1242b4d04ba",
-    "type": "feature",
-    "description": "AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.",
-    "modules": [
-        "service/medialive"
-    ]
-}

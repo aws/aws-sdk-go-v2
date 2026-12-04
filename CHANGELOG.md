@@ -1,3 +1,32 @@
+# Release (2026-12-04)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/appfabric`: [v1.29.0](service/appfabric/CHANGELOG.md#v1290-2026-12-04)
+  * **Feature**: Documentation update release for AWS service
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.220.2](service/connect/CHANGELOG.md#v12202-2026-12-04)
+  * **Documentation**: Updating workspace visibility in docs for end customer workspace launch
+* `github.com/aws/aws-sdk-go-v2/service/connecthealth`: [v1.16.4](service/connecthealth/CHANGELOG.md#v1164-2026-12-04)
+  * **Documentation**: Documentation update for EncounterContext.unstructuredContext. The description now covers its two uses, background context the service uses to generate the clinical documentation after the session, and the optional periodontal exam setup block for real-time periodontal chart events (preview).
+* `github.com/aws/aws-sdk-go-v2/service/customerprofiles`: [v1.77.0](service/customerprofiles/CHANGELOG.md#v1770-2026-12-04)
+  * **Feature**: Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+* `github.com/aws/aws-sdk-go-v2/service/efs`: [v1.53.0](service/efs/CHANGELOG.md#v1530-2026-12-04)
+  * **Feature**: We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.
+* `github.com/aws/aws-sdk-go-v2/service/invoicing`: [v1.25.0](service/invoicing/CHANGELOG.md#v1250-2026-12-04)
+  * **Feature**: Add Zip as an AWS-supported 3rd party procurement portal.
+* `github.com/aws/aws-sdk-go-v2/service/marketplacecatalog`: [v1.56.0](service/marketplacecatalog/CHANGELOG.md#v1560-2026-12-04)
+  * **Feature**: This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.
+* `github.com/aws/aws-sdk-go-v2/service/marketplacereporting`: [v1.17.0](service/marketplacereporting/CHANGELOG.md#v1170-2026-12-04)
+  * **Feature**: This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own.
+* `github.com/aws/aws-sdk-go-v2/service/medialive`: [v1.118.0](service/medialive/CHANGELOG.md#v11180-2026-12-04)
+  * **Feature**: AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs.
+* `github.com/aws/aws-sdk-go-v2/service/partnercentralanalytics`: [v1.0.0](service/partnercentralanalytics/CHANGELOG.md#v100-2026-12-04)
+  * **Release**: New AWS service client module
+  * **Feature**: This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own.
+* `github.com/aws/aws-sdk-go-v2/service/quicksight`: [v1.142.0](service/quicksight/CHANGELOG.md#v11420-2026-12-04)
+  * **Feature**: Adds support for new capability configurations.
+* `github.com/aws/aws-sdk-go-v2/service/wickr`: [v1.12.0](service/wickr/CHANGELOG.md#v1120-2026-12-04)
+  * **Feature**: Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags.
+
 # Release (2026-12-02)
 
 ## General Highlights

@@ -1,3 +1,7 @@
+# v1.77.0 (2026-12-04)
+
+* **Feature**: Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region.
+
 # v1.76.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

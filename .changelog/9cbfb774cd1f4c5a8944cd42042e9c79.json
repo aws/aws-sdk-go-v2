@@ -1,8 +1,0 @@
-{
-    "id": "9cbfb774-cd1f-4c5a-8944-cd42042e9c79",
-    "type": "feature",
-    "description": "We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted.",
-    "modules": [
-        "service/efs"
-    ]
-}

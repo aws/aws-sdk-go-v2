@@ -1,8 +1,0 @@
-{
-    "id": "f63e89df-ecee-472a-a773-d87ef88781b0",
-    "type": "feature",
-    "description": "Documentation update release for AWS service",
-    "modules": [
-        "service/appfabric"
-    ]
-}

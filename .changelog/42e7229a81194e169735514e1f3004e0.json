@@ -1,8 +1,0 @@
-{
-    "id": "42e7229a-8119-4e16-9735-514e1f3004e0",
-    "type": "feature",
-    "description": "Documentation update release for AWS service",
-    "modules": [
-        "service/groundstation"
-    ]
-}

@@ -1,3 +1,7 @@
+# v1.220.2 (2026-12-04)
+
+* **Documentation**: Updating workspace visibility in docs for end customer workspace launch
+
 # v1.220.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions
