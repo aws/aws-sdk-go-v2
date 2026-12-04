@@ -449,7 +449,7 @@
                 "Encrypted": {
                     "target": "com.amazonaws.efs#Encrypted",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new\n      file systems. The file system is encrypted even if you set this value to <code>false</code>. When creating a file system, you can specify an existing Key Management Service key (KMS key).\n      If you don't specify a KMS key, then the default KMS key for\n      Amazon EFS, <code>/aws/elasticfilesystem</code>, protects the file system.\n    </p>"
+                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new\n      file systems. The file system is encrypted even if you set this value to <code>false</code>. When creating a file system, you can specify an existing Key Management Service key (KMS key).\n      If you don't specify a KMS key, then the default KMS key for\n      Amazon EFS, <code>/aws/elasticfilesystem</code>, protects the file system.\n    </p>"
                     }
                 },
                 "KmsKeyId": {
@@ -2322,7 +2322,7 @@
                 "Encrypted": {
                     "target": "com.amazonaws.efs#Encrypted",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new\n      file systems.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new\n      file systems.</p>"
                     }
                 },
                 "KmsKeyId": {

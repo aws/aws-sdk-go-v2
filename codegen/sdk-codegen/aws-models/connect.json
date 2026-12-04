@@ -71425,7 +71425,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users\n   only, or none.</p>",
+                "smithy.api#documentation": "<p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all\n   users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no\n   one.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/workspaces/{InstanceId}/{WorkspaceId}/visibility",
@@ -74249,7 +74249,7 @@
                 "Visibility": {
                     "target": "com.amazonaws.connect#Visibility",
                     "traits": {
-                        "smithy.api#documentation": "<p>The visibility setting of the workspace.</p>"
+                        "smithy.api#documentation": "<p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>\n   (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer\n   profile), and <code>NONE</code> (not visible).</p>"
                     }
                 },
                 "Description": {

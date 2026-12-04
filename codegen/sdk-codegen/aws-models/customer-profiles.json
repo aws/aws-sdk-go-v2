@@ -1888,6 +1888,34 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.customerprofiles#ConflictException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.customerprofiles#message",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "ResourceId": {
+                    "target": "com.amazonaws.customerprofiles#string1To255",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the resource that caused the conflict, if available.</p>"
+                    }
+                },
+                "ResourceType": {
+                    "target": "com.amazonaws.customerprofiles#string1To255",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the resource that caused the conflict, if available.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The request conflicts with the current state of the resource.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 409
+            }
+        },
         "com.amazonaws.customerprofiles#ConflictResolution": {
             "type": "structure",
             "members": {
@@ -2491,6 +2519,94 @@
                     "target": "com.amazonaws.customerprofiles#timestamp",
                     "traits": {
                         "smithy.api#documentation": "<p>The timestamp of when the layout was most recently updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#CreateDomainReplicaDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#CreateDomainReplicaDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#CreateDomainReplicaDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a replica definition for a domain. The replica definition enables replication of\n         the domain's Customer Profiles configuration to the specified replica Region.</p>\n         <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect\n         Global Resiliency, contact AWS Support.</p>\n         <p>A domain can have only one replica definition. Replication is supported between US East\n         (N. Virginia) and US West (Oregon), so the replica Region is the other Region of this pair.\n         You can create a replica definition only for a domain that contains no profiles, and you\n         cannot create one for a domain that was itself created by replication. After you create a\n         replica definition, you cannot change its <code>KmsKey</code>.</p>\n         <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer\n         instance, and the caller must have permission to call\n         <code>connect:DescribeInstanceAttribute</code> on it.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/domains/{DomainName}/replica-definitions",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#CreateDomainReplicaDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Region": {
+                    "target": "com.amazonaws.customerprofiles#awsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this\n         must be US West (Oregon), and the other way around.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsKey": {
+                    "target": "com.amazonaws.customerprofiles#encryptionKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt\n         the domain's data in the replica Region. You cannot change this value after the replica\n         definition is created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeadLetterQueueUrl": {
+                    "target": "com.amazonaws.customerprofiles#sqsQueueUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting\n         errors associated with ingesting data from third party applications.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#CreateDomainReplicaDefinitionResponse": {
+            "type": "structure",
+            "members": {
+                "DomainReplicaDefinition": {
+                    "target": "com.amazonaws.customerprofiles#DomainReplicaDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica definition that was created.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -4015,6 +4131,9 @@
                     "target": "com.amazonaws.customerprofiles#CreateDomainLayout"
                 },
                 {
+                    "target": "com.amazonaws.customerprofiles#CreateDomainReplicaDefinition"
+                },
+                {
                     "target": "com.amazonaws.customerprofiles#CreateEventStream"
                 },
                 {
@@ -4126,6 +4245,9 @@
                     "target": "com.amazonaws.customerprofiles#GetDomainObjectType"
                 },
                 {
+                    "target": "com.amazonaws.customerprofiles#GetDomainReplicaDefinition"
+                },
+                {
                     "target": "com.amazonaws.customerprofiles#GetEventStream"
                 },
                 {
@@ -4214,6 +4336,9 @@
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#ListDomainObjectTypes"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ListDomainReplicaDefinitions"
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#ListDomains"
@@ -4337,6 +4462,9 @@
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#UpdateDomainLayout"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinition"
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#UpdateEventTrigger"
@@ -7160,6 +7288,54 @@
                 "smithy.api#documentation": "<p>Represents an item in the list of domain object types, containing basic information about a specific object type within a domain.</p>"
             }
         },
+        "com.amazonaws.customerprofiles#DomainReplicaDefinition": {
+            "type": "structure",
+            "members": {
+                "Region": {
+                    "target": "com.amazonaws.customerprofiles#awsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Region that the domain is replicated to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KmsKey": {
+                    "target": "com.amazonaws.customerprofiles#encryptionKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The customer managed AWS Key Management Service key ARN in the replica Region that is used to encrypt the\n         domain's data in the replica Region.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeadLetterQueueUrl": {
+                    "target": "com.amazonaws.customerprofiles#sqsQueueUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting\n         errors associated with ingesting data from third party applications.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the replica definition was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LastUpdatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the replica definition was most recently updated.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for replicating a domain to a replica Region.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#DomainReplicaDefinitionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#DomainReplicaDefinition"
+            }
+        },
         "com.amazonaws.customerprofiles#DomainStats": {
             "type": "structure",
             "members": {
@@ -8926,6 +9102,79 @@
                     "target": "com.amazonaws.customerprofiles#TagMap",
                     "traits": {
                         "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#GetDomainReplicaDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#GetDomainReplicaDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#GetDomainReplicaDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the replica definition of a domain for the specified replica Region.</p>\n         <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect\n         Global Resiliency, contact AWS Support.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/domains/{DomainName}/replica-definitions/{Region}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#GetDomainReplicaDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Region": {
+                    "target": "com.amazonaws.customerprofiles#awsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Region of the definition to return.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#GetDomainReplicaDefinitionResponse": {
+            "type": "structure",
+            "members": {
+                "DomainReplicaDefinition": {
+                    "target": "com.amazonaws.customerprofiles#DomainReplicaDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica definition for the specified Region.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -13679,6 +13928,97 @@
                     "target": "com.amazonaws.customerprofiles#token",
                     "traits": {
                         "smithy.api#documentation": "<p>The pagination token from the previous call to ListDomainObjectTypes.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#ListDomainReplicaDefinitions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#ListDomainReplicaDefinitionsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#ListDomainReplicaDefinitionsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the replica definitions of a domain.</p>\n         <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect\n         Global Resiliency, contact AWS Support.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/domains/{DomainName}/replica-definitions",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "DomainReplicaDefinitions",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#ListDomainReplicaDefinitionsRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.customerprofiles#maxSize100",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return per page.</p>",
+                        "smithy.api#httpQuery": "max-results"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.customerprofiles#token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next set of results. Use the value returned in the previous \nresponse in the next request to retrieve the next set of results.</p>",
+                        "smithy.api#httpQuery": "next-token"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#ListDomainReplicaDefinitionsResponse": {
+            "type": "structure",
+            "members": {
+                "DomainReplicaDefinitions": {
+                    "target": "com.amazonaws.customerprofiles#DomainReplicaDefinitionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica definitions of the domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.customerprofiles#token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If there are additional results, this is the token for the next set of results.</p>"
                     }
                 }
             },
@@ -22432,6 +22772,86 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates the replica definition of a domain for the specified replica Region. Only\n         <code>DeadLetterQueueUrl</code> can be updated. <code>Region</code> and <code>KmsKey</code>\n         cannot be changed.</p>\n         <p>If the domain is associated with an Amazon Connect instance, it must be an Amazon Connect Customer\n         instance, and the caller must have permission to call\n         <code>connect:DescribeInstanceAttribute</code> on it.</p>\n         <p>This API is available only to Amazon Connect Global Resiliency customers. To onboard Customer Profiles to Amazon Connect\n         Global Resiliency, contact AWS Support.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/domains/{DomainName}/replica-definitions/{Region}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Region": {
+                    "target": "com.amazonaws.customerprofiles#awsRegion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The replica Region of the definition to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "DeadLetterQueueUrl": {
+                    "target": "com.amazonaws.customerprofiles#sqsQueueUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting\n         errors associated with ingesting data from third party applications. To remove the dead\n         letter queue, specify an empty string.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#UpdateDomainReplicaDefinitionResponse": {
+            "type": "structure",
+            "members": {
+                "DomainReplicaDefinition": {
+                    "target": "com.amazonaws.customerprofiles#DomainReplicaDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated replica definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.customerprofiles#UpdateDomainRequest": {
             "type": "structure",
             "members": {
@@ -23420,6 +23840,16 @@
                     "max": 64
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9_.-]+$"
+            }
+        },
+        "com.amazonaws.customerprofiles#awsRegion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 8,
+                    "max": 31
+                },
+                "smithy.api#pattern": "^[a-z]{2,4}(-[a-z]+){1,3}(-[0-9]+)?$"
             }
         },
         "com.amazonaws.customerprofiles#boolean": {

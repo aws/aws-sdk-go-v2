@@ -6635,6 +6635,12 @@
                     "traits": {
                         "smithy.api#enumValue": "Renew"
                     }
+                },
+                "Amend": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Amend"
+                    }
                 }
             }
         },
