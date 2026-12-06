@@ -10,6 +10,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"io"
 	"net/http"
 	"os"
@@ -18,6 +19,7 @@ import (
 	"time"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/internal/credentials/nonrecoverable"
 	"github.com/aws/aws-sdk-go-v2/internal/sdk"
 	"github.com/aws/aws-sdk-go-v2/service/signin"
 	"github.com/aws/aws-sdk-go-v2/service/signin/types"
@@ -351,6 +353,48 @@ func TestRetrieve_Failure_Refresh(t *testing.T) {
 	}
 	if !strings.Contains(err.Error(), "create oauth2 token") {
 		t.Errorf("unexpected error: %v", err)
+	}
+}
+
+// A ValidationException from CreateOAuth2Token is non-recoverable: refreshing cannot resolve it.
+func TestRetrieve_Failure_Refresh_ValidationException(t *testing.T) {
+	token, _ := mockToken()
+	restoreOpen := mockOpenFile(token, nil)
+	restoreNowTime := mockNowTime(time.Unix(60, 0).UTC())
+	defer restoreOpen()
+	defer restoreNowTime()
+
+	svc := mockTokenAPIClient(nil, &types.ValidationException{
+		Message: aws.String("invalid request"),
+	})
+
+	p := New(svc, "mocktokenpath")
+	_, err := p.Retrieve(context.Background())
+	if err == nil {
+		t.Fatal("expect err, got none")
+	}
+	var nr *nonrecoverable.Failure
+	if !errors.As(err, &nr) {
+		t.Errorf("expect a non-recoverable failure, got %v", err)
+	}
+}
+
+// A cached login token that isn't valid JSON is non-recoverable: it cannot be refreshed.
+func TestRetrieve_Failure_MalformedToken(t *testing.T) {
+	orig := openFile
+	openFile = func(name string) (io.ReadCloser, error) {
+		return io.NopCloser(strings.NewReader("this is not json")), nil
+	}
+	defer func() { openFile = orig }()
+
+	p := New(mockTokenAPIClient(nil, nil), "mocktokenpath")
+	_, err := p.Retrieve(context.Background())
+	if err == nil {
+		t.Fatal("expect err, got none")
+	}
+	var nr *nonrecoverable.Failure
+	if !errors.As(err, &nr) {
+		t.Errorf("expect a non-recoverable failure, got %v", err)
 	}
 }
 

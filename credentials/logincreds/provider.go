@@ -110,9 +110,19 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 		},
 	}, opts...)
 	if err != nil {
-		var terr *types.AccessDeniedException
-		if errors.As(err, &terr) {
-			err = toAccessDeniedError(terr)
+		var adErr *types.AccessDeniedException
+		var veErr *types.ValidationException
+		switch {
+		case errors.As(err, &adErr):
+		case errors.As(err, &adErr):
+			err = toAccessDeniedError(adErr)
+		case errors.As(err, &veErr):
+			// A ValidationException from CreateOAuth2Token rejects the refresh grant; refreshing
+			// can't resolve it, so surface it as non-recoverable rather than backing off.
+			err = &nonrecoverable.Failure{
+				Err:               veErr,
+				ActionableMessage: "login session is invalid, please reauthenticate",
+			}
 		}
 		return aws.Credentials{}, fmt.Errorf("create oauth2 token: %w", err)
 	}
@@ -155,7 +165,11 @@ func (p *Provider) loadToken() (*loginToken, error) {
 
 	var t *loginToken
 	if err := json.Unmarshal(j, &t); err != nil {
-		return nil, err
+		// A cached token that isn't valid JSON can't be refreshed, so it is non-recoverable.
+		return nil, &nonrecoverable.Failure{
+			Err:               err,
+			ActionableMessage: "cached login token is malformed, please reauthenticate",
+		}
 	}
 
 	return t, nil
