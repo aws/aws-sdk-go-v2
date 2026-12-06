@@ -112,6 +112,35 @@ func TestProvider(t *testing.T) {
 				AccountID:       "012345678901",
 			},
 		},
+		"missing expiration is treated as non-expiring": {
+			Client: mockClient{
+				ExpectedAccountID:   "012345678901",
+				ExpectedRoleName:    "TestRole",
+				ExpectedAccessToken: "dGhpcyBpcyBub3QgYSByZWFsIHZhbHVl",
+				Response: func(mock mockClient) (*sso.GetRoleCredentialsOutput, error) {
+					return &sso.GetRoleCredentialsOutput{
+						RoleCredentials: &types.RoleCredentials{
+							AccessKeyId:     aws.String("AccessKey"),
+							SecretAccessKey: aws.String("SecretKey"),
+							SessionToken:    aws.String("SessionToken"),
+							// Expiration omitted: its modeled zero value means no expiration.
+						},
+					}, nil
+				},
+			},
+			AccountID: "012345678901",
+			Region:    "us-west-2",
+			RoleName:  "TestRole",
+			StartURL:  "https://valid-required-only",
+			ExpectedCredentials: aws.Credentials{
+				AccessKeyID:     "AccessKey",
+				SecretAccessKey: "SecretKey",
+				SessionToken:    "SessionToken",
+				CanExpire:       false,
+				Source:          ProviderName,
+				AccountID:       "012345678901",
+			},
+		},
 		"custom cached token file": {
 			Client: mockClient{
 				ExpectedAccountID:   "012345678901",

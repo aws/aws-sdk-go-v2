@@ -97,6 +97,24 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 	if p.options.SSOTokenProvider != nil {
 		token, err := p.options.SSOTokenProvider.RetrieveBearerToken(ctx)
 		if err != nil {
+			const actionable = "the SSO session has expired or is invalid, run `aws sso login`"
+			var expired *TokenExpiredError
+			if errors.As(err, &expired) {
+				// Expired token that can't be refreshed: recoverable while the cached role
+				// credentials are still valid, non-recoverable once they have expired.
+				return aws.Credentials{}, &nonrecoverable.RecoverableWhileValid{
+					Err:               err,
+					ActionableMessage: actionable,
+				}
+			}
+			var invalid *InvalidTokenError
+			if errors.As(err, &invalid) {
+				// Missing or malformed cached token: can't be refreshed, so non-recoverable.
+				return aws.Credentials{}, &nonrecoverable.Failure{
+					Err:               err,
+					ActionableMessage: actionable,
+				}
+			}
 			return aws.Credentials{}, err
 		}
 		accessToken = &token.Value
@@ -121,7 +139,10 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 		}
 
 		if tokenFile.ExpiresAt == nil || sdk.NowTime().After(time.Time(*tokenFile.ExpiresAt)) {
-			return aws.Credentials{}, &nonrecoverable.Failure{
+			// The SSO token has expired. This only blocks fetching new role credentials; any role
+			// credentials already cached stay usable until they expire, so this is recoverable while
+			// the cached credentials are still valid and non-recoverable once they are gone.
+			return aws.Credentials{}, &nonrecoverable.RecoverableWhileValid{
 				Err:               &InvalidTokenError{},
 				ActionableMessage: "the SSO session has expired or is invalid, run `aws sso login`",
 			}
@@ -146,15 +167,21 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 		return aws.Credentials{}, err
 	}
 
-	return aws.Credentials{
+	creds := aws.Credentials{
 		AccessKeyID:     aws.ToString(output.RoleCredentials.AccessKeyId),
 		SecretAccessKey: aws.ToString(output.RoleCredentials.SecretAccessKey),
 		SessionToken:    aws.ToString(output.RoleCredentials.SessionToken),
-		CanExpire:       true,
-		Expires:         time.Unix(0, output.RoleCredentials.Expiration*int64(time.Millisecond)).UTC(),
 		Source:          ProviderName,
 		AccountID:       p.options.AccountID,
-	}, nil
+	}
+	// GetRoleCredentials can omit Expiration; its modeled zero value means no expiration, so treat it
+	// as credentials that do not expire rather than ones expiring at the Unix epoch (1970-01-01),
+	// which the cache would otherwise reject as already expired.
+	if exp := output.RoleCredentials.Expiration; exp != 0 {
+		creds.CanExpire = true
+		creds.Expires = time.Unix(0, exp*int64(time.Millisecond)).UTC()
+	}
+	return creds, nil
 }
 
 // ProviderSources returns the credential chain that was used to construct this provider
@@ -182,4 +209,23 @@ func (i *InvalidTokenError) Error() string {
 		return msg
 	}
 	return msg + ": " + i.Err.Error()
+}
+
+// TokenExpiredError is returned when a cached SSO token has expired and cannot be refreshed, for
+// example because it lacks the client registration needed to refresh it. It is recoverable while the
+// cached role credentials are still valid, and non-recoverable once they have expired.
+type TokenExpiredError struct {
+	Err error
+}
+
+func (e *TokenExpiredError) Unwrap() error {
+	return e.Err
+}
+
+func (e *TokenExpiredError) Error() string {
+	const msg = "cached SSO token is expired, or not present, and cannot be refreshed"
+	if e.Err == nil {
+		return msg
+	}
+	return msg + ": " + e.Err.Error()
 }
