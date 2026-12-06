@@ -47,13 +47,26 @@ func (v *CredentialsProviderAdapter) GetIdentity(ctx context.Context, _ smithy.P
 	return &CredentialsAdapter{Credentials: creds}, nil
 }
 
-// InvalidateIdentity marks the cached credentials for refresh if the service rejected them as expired or invalid.
+// InvalidateIdentity marks the cached credentials for refresh when a target service rejects a request
+// because the signing credentials are no longer valid.
 func (v *CredentialsProviderAdapter) InvalidateIdentity(_ context.Context, identity auth.Identity, err error) {
 	var apiErr smithy.APIError
 	if !errors.As(err, &apiErr) {
 		return
 	}
-	if code := apiErr.ErrorCode(); code != "ExpiredToken" && code != "InvalidToken" {
+	switch apiErr.ErrorCode() {
+	case "ExpiredToken", "ExpiredTokenException", "InvalidToken":
+		// Authentication failures meaning the signing credentials are no longer valid.
+	default:
+		return
+	}
+
+	// Skip an error the called operation, or as a fallback the service, models: a modeled error
+	// deserializes to a concrete typed shape, while an unmodeled authentication rejection surfaces as
+	// a generic API error. A few operations model ExpiredTokenException for an expired token in the
+	// request input, which refreshing the signing credentials cannot resolve.
+	var generic *smithy.GenericAPIError
+	if !errors.As(err, &generic) {
 		return
 	}
 
