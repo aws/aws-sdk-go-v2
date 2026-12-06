@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -78,6 +79,15 @@ type staticStableRefresher struct {
 	options  CredentialsCacheOptions
 	creds    atomic.Pointer[cacheEntry]
 	sf       singleflight.Group
+
+	// mu serializes the credential-state mutations - the store/backoff decision in the tail of
+	// singleRetrieve and the whole of invalidate/invalidateCredentials - so an Invalidate cannot
+	// interleave with a refresh. It also guards invalidatedAccessKeyIDs, the set of access key IDs a
+	// service rejected: a refresh that returns one of these is a failed refresh, never a success, and
+	// the set is cleared on a successful refresh. Hot-path reads (retrieve, and the pre-retrieve
+	// checks in singleRetrieve) use the atomic creds pointer without taking this lock.
+	mu                      sync.Mutex
+	invalidatedAccessKeyIDs map[string]struct{}
 }
 
 type cacheEntry struct {
@@ -324,8 +334,12 @@ func inScope(provider CredentialsProvider) bool {
 
 // Refresh timing values for the credentials cache.
 const (
-	refreshBackoffMin = 300 * time.Second
-	refreshBackoffMax = 600 * time.Second
+	// The refresh backoff after a failed refresh is a jittered duration in
+	// [refreshBackoffFloor, max(refreshBackoffUpperFloor, min(remaining/2, refreshBackoffCeiling))],
+	// where remaining is the cached credentials' remaining lifetime.
+	refreshBackoffFloor      = 60 * time.Second
+	refreshBackoffUpperFloor = 90 * time.Second
+	refreshBackoffCeiling    = 600 * time.Second
 
 	nonRecoverableErrTTLMin = 1 * time.Second
 	nonRecoverableErrTTLMax = 5 * time.Second
@@ -418,9 +432,12 @@ func (p *staticStableRefresher) singleRetrieve(ctx context.Context) (Credentials
 	newCreds, err := p.provider.Retrieve(ctx)
 	now = sdk.NowTime()
 
-	if err == nil && newCreds.CanExpire && !newCreds.Expires.After(now) {
-		err = errors.New("credential source returned already-expired credentials")
-	}
+	// The store decision runs under the lock, serialized with Invalidate, and re-reads the cached
+	// entry and rejected-key set so it accounts for any invalidation that landed during the retrieve.
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	currCreds = p.creds.Load()
+	hasCreds = currCreds != nil && currCreds.creds.HasKeys()
 
 	if err != nil {
 		var nr *nonrecoverable.Failure
@@ -428,17 +445,43 @@ func (p *staticStableRefresher) singleRetrieve(ctx context.Context) (Credentials
 			p.creds.Store(currCreds.withErr(err, now.Add(jitter(nonRecoverableErrTTLMin, nonRecoverableErrTTLMax))))
 			return Credentials{}, err
 		}
-
-		if !hasCreds {
-			return Credentials{}, fmt.Errorf("failed to refresh cached credentials, %w", err)
+		var rwv *nonrecoverable.RecoverableWhileValid
+		if errors.As(err, &rwv) {
+			// Recoverable while the cached credentials are still valid: keep serving them under a
+			// backoff. Once none remain (missing or expired), it becomes a non-recoverable error that
+			// is raised and cached briefly.
+			if hasCreds && (!currCreds.creds.CanExpire || currCreds.creds.Expires.After(now)) {
+				return p.failedRefresh(ctx, currCreds, now, err)
+			}
+			nrErr := &nonrecoverable.Failure{Err: rwv.Err, ActionableMessage: rwv.ActionableMessage}
+			p.creds.Store(currCreds.withErr(nrErr, now.Add(jitter(nonRecoverableErrTTLMin, nonRecoverableErrTTLMax))))
+			return Credentials{}, nrErr
 		}
-
-		backoff := jitter(refreshBackoffMin, refreshBackoffMax)
-		p.creds.Store(currCreds.withBackoff(now.Add(backoff)))
-		logFailedRefresh(ctx, err, backoff)
-		return currCreds.creds, nil
+		return p.failedRefresh(ctx, currCreds, now, err)
 	}
 
+	// A refresh that returns an access key a service rejected is a failed refresh, never a success.
+	if _, rejected := p.invalidatedAccessKeyIDs[newCreds.AccessKeyID]; rejected {
+		return p.failedRefresh(ctx, currCreds, now,
+			errors.New("credential source returned the rejected access key"))
+	}
+
+	// On a refresh of existing credentials, a result that is already expired, or that lacks an
+	// expiration the cached credentials had, is a failed refresh. On the initial fetch there are no
+	// credentials to fall back on, so even already-expired credentials are cached and returned.
+	if hasCreds {
+		if newCreds.CanExpire && !newCreds.Expires.After(now) {
+			return p.failedRefresh(ctx, currCreds, now,
+				errors.New("credential source returned already-expired credentials"))
+		}
+		if currCreds.creds.CanExpire && !newCreds.CanExpire {
+			return p.failedRefresh(ctx, currCreds, now,
+				errors.New("credential source returned credentials without an expiration"))
+		}
+	}
+
+	// Successful refresh: clear any recorded rejections and cache the new credentials.
+	p.invalidatedAccessKeyIDs = nil
 	p.creds.Store(&cacheEntry{
 		creds:          newCreds,
 		advisoryWindow: p.advisoryWindowFor(now, newCreds),
@@ -446,18 +489,59 @@ func (p *staticStableRefresher) singleRetrieve(ctx context.Context) (Credentials
 	return newCreds, nil
 }
 
-// invalidate drops the cached credentials and any cached error.
-func (p *staticStableRefresher) invalidate() {
-	p.creds.Store(nil)
+// failedRefresh keeps the cached credentials and sets the refresh backoff, returning those credentials.
+// With no credentials cached it returns the error so the next call tries the source again right away.
+// The caller must hold p.mu.
+func (p *staticStableRefresher) failedRefresh(ctx context.Context, currCreds *cacheEntry, now time.Time, err error) (Credentials, error) {
+	if currCreds == nil || !currCreds.creds.HasKeys() {
+		return Credentials{}, fmt.Errorf("failed to refresh cached credentials, %w", err)
+	}
+
+	next := *currCreds
+	// If the cached credentials were themselves rejected, treat them as having no remaining lifetime
+	// so the backoff is the 60-90s band for expired credentials.
+	if _, rejected := p.invalidatedAccessKeyIDs[currCreds.creds.AccessKeyID]; rejected {
+		next.creds.CanExpire = true
+		next.creds.Expires = now
+	}
+	backoff := refreshBackoff(next.creds, now)
+	next.nextRefreshAllowedAt = now.Add(backoff)
+	p.creds.Store(&next)
+	logFailedRefresh(ctx, err, backoff)
+	return currCreds.creds, nil
 }
 
-// invalidateCredentials expires the cached credentials if they're the ones a service rejected.
+// invalidate drops the cached credentials, any cached error, and any recorded rejections.
+func (p *staticStableRefresher) invalidate() {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	p.creds.Store(nil)
+	p.invalidatedAccessKeyIDs = nil
+}
+
+// invalidateCredentials handles a service rejecting the cached credentials. It records the rejected
+// access key ID so a refresh that returns it again is treated as a failed refresh, expires the cached
+// credentials so the next retrieve refreshes them, and shortens an active long backoff so the retry
+// is not delayed beyond the 60-90s band for expired credentials.
 func (p *staticStableRefresher) invalidateCredentials(rejected Credentials) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+
 	v := p.creds.Load()
 	if v == nil || !v.creds.HasKeys() || v.creds.AccessKeyID != rejected.AccessKeyID {
 		return
 	}
-	p.creds.CompareAndSwap(v, v.withExpiration(sdk.NowTime()))
+	if p.invalidatedAccessKeyIDs == nil {
+		p.invalidatedAccessKeyIDs = make(map[string]struct{})
+	}
+	p.invalidatedAccessKeyIDs[rejected.AccessKeyID] = struct{}{}
+
+	now := sdk.NowTime()
+	next := v.withExpiration(now)
+	if !v.nextRefreshAllowedAt.IsZero() && v.nextRefreshAllowedAt.Sub(now) > refreshBackoffUpperFloor {
+		next = next.withBackoff(now.Add(refreshBackoff(next.creds, now)))
+	}
+	p.creds.Store(next)
 }
 
 // logFailedRefresh logs a warning that a refresh failed and the cached credentials will be used until the backoff ends.
@@ -567,4 +651,18 @@ func jitter(lo, hi time.Duration) time.Duration {
 		return lo
 	}
 	return lo + time.Duration(r*float64(hi-lo))
+}
+
+// refreshBackoff returns the jittered wait after a failed refresh, scaling with the cached
+// credentials' remaining lifetime: uniform(60s, max(90s, min(remaining/2, 600s))).
+// Credentials with no remaining lifetime (expired, or no expiration) use the 60-90s band.
+func refreshBackoff(creds Credentials, now time.Time) time.Duration {
+	var remaining time.Duration
+	if creds.CanExpire {
+		if r := creds.Expires.Sub(now); r > 0 {
+			remaining = r
+		}
+	}
+	upper := max(refreshBackoffUpperFloor, min(remaining/2, refreshBackoffCeiling))
+	return jitter(refreshBackoffFloor, upper)
 }
