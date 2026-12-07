@@ -468,6 +468,11 @@ var UpdateSMBFileShareVisibility = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateSMBFileShareVisibility",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateSMBLdapsSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "UpdateSMBLdapsSettings",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateSMBLocalGroups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "UpdateSMBLocalGroups",
@@ -975,7 +980,7 @@ var _EndpointType = smithy.NewSchema(smithy.ShapeID{
 var ErrorCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "ErrorCode",
-}, smithy.ShapeTypeEnum, 62)
+}, smithy.ShapeTypeEnum, 65)
 var ErrorCode_ActivationKeyExpired *smithy.Schema
 
 var ErrorCode_ActivationKeyInvalid *smithy.Schema
@@ -1039,6 +1044,12 @@ var ErrorCode_LunAlreadyAllocated_ *smithy.Schema
 var ErrorCode_LunInvalid *smithy.Schema
 
 var ErrorCode_JoinDomainInProgress *smithy.Schema
+
+var ErrorCode_LdapsCertificateExpired *smithy.Schema
+
+var ErrorCode_LdapsCertificateInvalid *smithy.Schema
+
+var ErrorCode_LdapsCertificateNotFound *smithy.Schema
 
 var ErrorCode_MaximumContentLengthExceeded *smithy.Schema
 
@@ -1453,6 +1464,19 @@ var _LastSoftwareUpdate = smithy.NewSchema(smithy.ShapeID{
 	Name:      "LastSoftwareUpdate",
 }, smithy.ShapeTypeString, 0)
 
+var _LdapsCaCertificateBundle = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "LdapsCaCertificateBundle",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var LdapTransport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "LdapTransport",
+}, smithy.ShapeTypeEnum, 2)
+var LdapTransport_LDAP *smithy.Schema
+
+var LdapTransport_LDAPS *smithy.Schema
+
 var _LocalConsolePassword = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "LocalConsolePassword",
@@ -1813,6 +1837,37 @@ var _SMBGuestPassword = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SMBGuestPassword",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
+var SMBLdapsCertificateInfo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "SMBLdapsCertificateInfo",
+}, smithy.ShapeTypeStructure, 4)
+var SMBLdapsCertificateInfo_CommonName *smithy.Schema
+
+var SMBLdapsCertificateInfo_Issuer *smithy.Schema
+
+var SMBLdapsCertificateInfo_ExpiresAt *smithy.Schema
+
+var SMBLdapsCertificateInfo_ImportedAt *smithy.Schema
+
+var _SMBLdapsCertificateInfoList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "SMBLdapsCertificateInfoList",
+}, smithy.ShapeTypeList, 1)
+var _SMBLdapsCertificateInfoList_member *smithy.Schema
+
+var _SMBLdapsCertificateName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "SMBLdapsCertificateName",
+}, smithy.ShapeTypeString, 0)
+
+var SMBLdapsSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "SMBLdapsSettings",
+}, smithy.ShapeTypeStructure, 2)
+var SMBLdapsSettings_Transport *smithy.Schema
+
+var SMBLdapsSettings_Certificates *smithy.Schema
+
 var SMBLocalGroups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "SMBLocalGroups",
@@ -2139,6 +2194,11 @@ var _TargetARN = smithy.NewSchema(smithy.ShapeID{
 var _TargetName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "TargetName",
+}, smithy.ShapeTypeString, 0)
+
+var _TargetSoftwareVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "TargetSoftwareVersion",
 }, smithy.ShapeTypeString, 0)
 
 var _Time = smithy.NewSchema(smithy.ShapeID{
@@ -3159,7 +3219,7 @@ var DescribeSMBSettingsInput_GatewayARN *smithy.Schema
 var DescribeSMBSettingsOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "DescribeSMBSettingsOutput",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var DescribeSMBSettingsOutput_GatewayARN *smithy.Schema
 
 var DescribeSMBSettingsOutput_DomainName *smithy.Schema
@@ -3173,6 +3233,8 @@ var DescribeSMBSettingsOutput_SMBSecurityStrategy *smithy.Schema
 var DescribeSMBSettingsOutput_FileSharesVisible *smithy.Schema
 
 var DescribeSMBSettingsOutput_SMBLocalGroups *smithy.Schema
+
+var DescribeSMBSettingsOutput_SMBLdapsSettings *smithy.Schema
 
 var DescribeSnapshotScheduleInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
@@ -3889,14 +3951,18 @@ var UpdateGatewayInformationOutput_GatewayName *smithy.Schema
 var UpdateGatewaySoftwareNowInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "UpdateGatewaySoftwareNowInput",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var UpdateGatewaySoftwareNowInput_GatewayARN *smithy.Schema
+
+var UpdateGatewaySoftwareNowInput_TargetSoftwareVersion *smithy.Schema
 
 var UpdateGatewaySoftwareNowOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
 	Name:      "UpdateGatewaySoftwareNowOutput",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var UpdateGatewaySoftwareNowOutput_GatewayARN *smithy.Schema
+
+var UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion *smithy.Schema
 
 var UpdateMaintenanceStartTimeInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
@@ -4025,6 +4091,22 @@ var UpdateSMBFileShareVisibilityOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateSMBFileShareVisibilityOutput",
 }, smithy.ShapeTypeStructure, 1)
 var UpdateSMBFileShareVisibilityOutput_GatewayARN *smithy.Schema
+
+var UpdateSMBLdapsSettingsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "UpdateSMBLdapsSettingsInput",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateSMBLdapsSettingsInput_GatewayARN *smithy.Schema
+
+var UpdateSMBLdapsSettingsInput_Transport *smithy.Schema
+
+var UpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle *smithy.Schema
+
+var UpdateSMBLdapsSettingsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.storagegateway",
+	Name:      "UpdateSMBLdapsSettingsOutput",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateSMBLdapsSettingsOutput_GatewayARN *smithy.Schema
 
 var UpdateSMBLocalGroupsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.storagegateway",
@@ -4365,6 +4447,12 @@ func init() {
 
 	ErrorCode_JoinDomainInProgress = ErrorCode.AddMember("JoinDomainInProgress", smithyprelude.Unit)
 
+	ErrorCode_LdapsCertificateExpired = ErrorCode.AddMember("LdapsCertificateExpired", smithyprelude.Unit)
+
+	ErrorCode_LdapsCertificateInvalid = ErrorCode.AddMember("LdapsCertificateInvalid", smithyprelude.Unit)
+
+	ErrorCode_LdapsCertificateNotFound = ErrorCode.AddMember("LdapsCertificateNotFound", smithyprelude.Unit)
+
 	ErrorCode_MaximumContentLengthExceeded = ErrorCode.AddMember("MaximumContentLengthExceeded", smithyprelude.Unit)
 
 	ErrorCode_MaximumTapeCartridgeCountExceeded = ErrorCode.AddMember("MaximumTapeCartridgeCountExceeded", smithyprelude.Unit)
@@ -4553,6 +4641,10 @@ func init() {
 
 	InvalidGatewayRequestException_error = InvalidGatewayRequestException.AddMember("error", StorageGatewayError)
 
+	LdapTransport_LDAP = LdapTransport.AddMember("LDAP", smithyprelude.Unit)
+
+	LdapTransport_LDAPS = LdapTransport.AddMember("LDAPS", smithyprelude.Unit)
+
 	NFSFileShareDefaults_FileMode = NFSFileShareDefaults.AddMember("FileMode", _PermissionMode)
 
 	NFSFileShareDefaults_DirectoryMode = NFSFileShareDefaults.AddMember("DirectoryMode", _PermissionMode)
@@ -4724,6 +4816,20 @@ func init() {
 	SMBFileShareInfo_OplocksEnabled = SMBFileShareInfo.AddMember("OplocksEnabled", _Boolean)
 
 	_SMBFileShareInfoList_member = _SMBFileShareInfoList.AddMember("member", SMBFileShareInfo)
+
+	SMBLdapsCertificateInfo_CommonName = SMBLdapsCertificateInfo.AddMember("CommonName", _SMBLdapsCertificateName)
+
+	SMBLdapsCertificateInfo_Issuer = SMBLdapsCertificateInfo.AddMember("Issuer", _SMBLdapsCertificateName)
+
+	SMBLdapsCertificateInfo_ExpiresAt = SMBLdapsCertificateInfo.AddMember("ExpiresAt", _Time)
+
+	SMBLdapsCertificateInfo_ImportedAt = SMBLdapsCertificateInfo.AddMember("ImportedAt", _Time)
+
+	_SMBLdapsCertificateInfoList_member = _SMBLdapsCertificateInfoList.AddMember("member", SMBLdapsCertificateInfo)
+
+	SMBLdapsSettings_Transport = SMBLdapsSettings.AddMember("Transport", LdapTransport)
+
+	SMBLdapsSettings_Certificates = SMBLdapsSettings.AddMember("Certificates", _SMBLdapsCertificateInfoList)
 
 	SMBLocalGroups_GatewayAdmins = SMBLocalGroups.AddMember("GatewayAdmins", _UserList)
 
@@ -5423,6 +5529,8 @@ func init() {
 
 	DescribeSMBSettingsOutput_SMBLocalGroups = DescribeSMBSettingsOutput.AddMember("SMBLocalGroups", SMBLocalGroups)
 
+	DescribeSMBSettingsOutput_SMBLdapsSettings = DescribeSMBSettingsOutput.AddMember("SMBLdapsSettings", SMBLdapsSettings)
+
 	DescribeSnapshotScheduleInput_VolumeARN = DescribeSnapshotScheduleInput.AddMember("VolumeARN", _VolumeARN)
 
 	DescribeSnapshotScheduleOutput_VolumeARN = DescribeSnapshotScheduleOutput.AddMember("VolumeARN", _VolumeARN)
@@ -5793,7 +5901,11 @@ func init() {
 
 	UpdateGatewaySoftwareNowInput_GatewayARN = UpdateGatewaySoftwareNowInput.AddMember("GatewayARN", _GatewayARN)
 
+	UpdateGatewaySoftwareNowInput_TargetSoftwareVersion = UpdateGatewaySoftwareNowInput.AddMember("TargetSoftwareVersion", _TargetSoftwareVersion)
+
 	UpdateGatewaySoftwareNowOutput_GatewayARN = UpdateGatewaySoftwareNowOutput.AddMember("GatewayARN", _GatewayARN)
+
+	UpdateGatewaySoftwareNowOutput_TargetSoftwareVersion = UpdateGatewaySoftwareNowOutput.AddMember("TargetSoftwareVersion", _TargetSoftwareVersion)
 
 	UpdateMaintenanceStartTimeInput_GatewayARN = UpdateMaintenanceStartTimeInput.AddMember("GatewayARN", _GatewayARN)
 
@@ -5890,6 +6002,14 @@ func init() {
 	UpdateSMBFileShareVisibilityInput_FileSharesVisible = UpdateSMBFileShareVisibilityInput.AddMember("FileSharesVisible", _Boolean)
 
 	UpdateSMBFileShareVisibilityOutput_GatewayARN = UpdateSMBFileShareVisibilityOutput.AddMember("GatewayARN", _GatewayARN)
+
+	UpdateSMBLdapsSettingsInput_GatewayARN = UpdateSMBLdapsSettingsInput.AddMember("GatewayARN", _GatewayARN)
+
+	UpdateSMBLdapsSettingsInput_Transport = UpdateSMBLdapsSettingsInput.AddMember("Transport", LdapTransport)
+
+	UpdateSMBLdapsSettingsInput_LdapsCaCertificateBundle = UpdateSMBLdapsSettingsInput.AddMember("LdapsCaCertificateBundle", _LdapsCaCertificateBundle)
+
+	UpdateSMBLdapsSettingsOutput_GatewayARN = UpdateSMBLdapsSettingsOutput.AddMember("GatewayARN", _GatewayARN)
 
 	UpdateSMBLocalGroupsInput_GatewayARN = UpdateSMBLocalGroupsInput.AddMember("GatewayARN", _GatewayARN)
 

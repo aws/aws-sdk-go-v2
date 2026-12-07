@@ -1739,8 +1739,8 @@ func (v *InstanceHealthChecksRequest) Deserialize(d smithy.ShapeDeserializer) er
 type JobSubmitPlugin struct {
 
 	// A unique name for the plugin. The name can be up to 64 characters long. Valid
-	// characters are letters, numbers, spaces, underscores ( _ ), and hyphens ( - ).
-	// The first character must be a letter or a number.
+	// characters are letters, numbers, underscores ( _ ), and hyphens ( - ). The first
+	// character must be a letter or a number.
 	//
 	// This member is required.
 	Name *string

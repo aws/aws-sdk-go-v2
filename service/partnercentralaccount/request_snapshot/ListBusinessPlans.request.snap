@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.ListBusinessPlans
+
+{"Catalog":"__Catalog__","EndedAfter":"2000-01-01T00:00:00Z","EndedBefore":"2000-01-01T00:00:00Z","Location":"GLOBAL","MaxResults":1,"Name":"__Name__","NextToken":"__NextToken__","Status":"DRAFT"}

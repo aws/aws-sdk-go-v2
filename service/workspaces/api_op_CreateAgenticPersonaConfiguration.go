@@ -58,6 +58,26 @@ type CreateAgenticPersonaConfigurationInput struct {
 	// configuration.
 	AgenticContextIds []string
 
+	// The management mode of WorkSpaces that you create with this persona
+	// configuration. The management mode specifies who manages the agent. Valid
+	// values:
+	//
+	//   - AMAZON_MANAGED – WorkSpaces applies the configuration's models, connectors,
+	//   contexts, and policies to the WorkSpace, and routes the agent's model requests
+	//   through the WorkSpaces gateway.
+	//
+	//   - SELF_MANAGED – You manage how the agent is configured and used, and users
+	//   sign in with the methods that you allow. WorkSpaces stores the configuration but
+	//   doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you
+	//   create with this configuration don't enforce its WorkSpace-enforced or
+	//   agent-enforced policies.
+	//
+	// If you don't specify a management mode, the persona configuration is
+	// AMAZON_MANAGED .
+	//
+	// You can't change the management mode after you create the configuration.
+	AgenticManagementMode types.AgenticManagementMode
+
 	// A unique, case-sensitive identifier that you provide to ensure that the
 	// operation completes no more than one time. If this token matches a previous
 	// request with the same parameters, the service returns the result of that request
@@ -96,6 +116,9 @@ func (v *CreateAgenticPersonaConfigurationInput) SerializeMembers(s smithy.Shape
 	}
 	if v.AgenticContextIds != nil {
 		serializeAgenticContextIdList(s, schemas.CreateAgenticPersonaConfigurationRequest_AgenticContextIds, v.AgenticContextIds)
+	}
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.CreateAgenticPersonaConfigurationRequest_AgenticManagementMode, string(v.AgenticManagementMode))
 	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateAgenticPersonaConfigurationRequest_ClientToken, *v.ClientToken)

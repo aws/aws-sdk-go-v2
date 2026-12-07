@@ -8961,11 +8961,13 @@ func TestCheckResponseSnapshot_DescribeInstance(t *testing.T) {
 					Region:                  ptr.String("__Region__"),
 					ReplicationStatus:       types.InstanceReplicationStatus("INSTANCE_REPLICATION_COMPLETE"),
 					ReplicationStatusReason: ptr.String("__ReplicationStatusReason__"),
+					RegionalAccessUrl:       ptr.String("__RegionalAccessUrl__"),
 				},
 				{
 					Region:                  ptr.String("__Region__"),
 					ReplicationStatus:       types.InstanceReplicationStatus("INSTANCE_REPLICATION_COMPLETE"),
 					ReplicationStatusReason: ptr.String("__ReplicationStatusReason__"),
+					RegionalAccessUrl:       ptr.String("__RegionalAccessUrl__"),
 				},
 			},
 			SourceRegion:         ptr.String("__SourceRegion__"),

@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.DisassociateBusinessPlan
+
+{"AssociationResourceIdentifier":"__AssociationResourceIdentifier__","Catalog":"__Catalog__","PlanIdentifier":"__PlanIdentifier__","PlanItemId":"__PlanItemId__"}

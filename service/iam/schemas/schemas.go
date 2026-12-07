@@ -1924,6 +1924,11 @@ var _identityCenterInstanceArnType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "identityCenterInstanceArnType",
 }, smithy.ShapeTypeString, 0)
 
+var _identityStoreArnType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "identityStoreArnType",
+}, smithy.ShapeTypeString, 0)
+
 var _idType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "idType",
@@ -9103,7 +9108,7 @@ func init() {
 
 	GetOpenIDConnectProviderResponse_IdentityCenterInstanceArn = GetOpenIDConnectProviderResponse.AddMember("IdentityCenterInstanceArn", _identityCenterInstanceArnType)
 
-	GetOpenIDConnectProviderResponse_IdentityStoreArn = GetOpenIDConnectProviderResponse.AddMember("IdentityStoreArn", _arnType)
+	GetOpenIDConnectProviderResponse_IdentityStoreArn = GetOpenIDConnectProviderResponse.AddMember("IdentityStoreArn", _identityStoreArnType)
 
 	GetOrganizationsAccessReportRequest_JobId = GetOrganizationsAccessReportRequest.AddMember("JobId", _jobIDType)
 
@@ -9187,7 +9192,7 @@ func init() {
 
 	GetSAMLProviderResponse_IdentityCenterInstanceArn = GetSAMLProviderResponse.AddMember("IdentityCenterInstanceArn", _identityCenterInstanceArnType)
 
-	GetSAMLProviderResponse_IdentityStoreArn = GetSAMLProviderResponse.AddMember("IdentityStoreArn", _arnType)
+	GetSAMLProviderResponse_IdentityStoreArn = GetSAMLProviderResponse.AddMember("IdentityStoreArn", _identityStoreArnType)
 
 	GetServerCertificateRequest_ServerCertificateName = GetServerCertificateRequest.AddMember("ServerCertificateName", _serverCertificateNameType)
 

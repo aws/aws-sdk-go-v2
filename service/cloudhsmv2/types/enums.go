@@ -90,6 +90,7 @@ const (
 	ClusterStateUpdateInProgress     ClusterState = "UPDATE_IN_PROGRESS"
 	ClusterStateModifyInProgress     ClusterState = "MODIFY_IN_PROGRESS"
 	ClusterStateRollbackInProgress   ClusterState = "ROLLBACK_IN_PROGRESS"
+	ClusterStatePendingRollback      ClusterState = "PENDING_ROLLBACK"
 	ClusterStateDeleteInProgress     ClusterState = "DELETE_IN_PROGRESS"
 	ClusterStateDeleted              ClusterState = "DELETED"
 	ClusterStateDegraded             ClusterState = "DEGRADED"
@@ -109,6 +110,7 @@ func (ClusterState) Values() []ClusterState {
 		"UPDATE_IN_PROGRESS",
 		"MODIFY_IN_PROGRESS",
 		"ROLLBACK_IN_PROGRESS",
+		"PENDING_ROLLBACK",
 		"DELETE_IN_PROGRESS",
 		"DELETED",
 		"DEGRADED",

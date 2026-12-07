@@ -65,6 +65,7 @@
         "api_op_PutResourcePolicy.go",
         "api_op_RegisterDelegatedAdministrator.go",
         "api_op_RemoveAccountFromOrganization.go",
+        "api_op_ResendOneTimePasscode.go",
         "api_op_TagResource.go",
         "api_op_TerminateResponsibilityTransfer.go",
         "api_op_UntagResource.go",

@@ -85,6 +85,16 @@ type StartCacheReportInput struct {
 
 	// The ARN of the IAM role used when saving the cache report to Amazon S3.
 	//
+	// The IAM role you specify must have the following permissions to write objects
+	// and stop multipart uploads to the report bucket:
+	//
+	//   - s3:PutObject
+	//
+	//   - s3:AbortMultipartUpload
+	//
+	// The role must also allow the storagegateway.amazonaws.com service to assume the
+	// role using the sts:AssumeRole action.
+	//
 	// This member is required.
 	Role *string
 
@@ -103,8 +113,13 @@ type StartCacheReportInput struct {
 	// search results.
 	Tags []types.Tag
 
-	// The DNS name of the VPC endpoint associated with the Amazon S3 where you want
-	// to save the cache report. Optional.
+	// The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you
+	// want to save the cache report. Optional.
+	//
+	// If your file share uses a VPC endpoint to connect to Amazon S3 for normal
+	// operations, we recommend using the same VPC in your StartCacheReport request.
+	// Cache report creation will fail if the gateway can't connect to the Amazon S3
+	// bucket for any reason, including invalid VPC configuration.
 	VPCEndpointDNSName *string
 
 	noSmithyDocumentSerde

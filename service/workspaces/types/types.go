@@ -1644,6 +1644,10 @@ type AgenticPersonaConfiguration struct {
 	// The identifiers of the contexts.
 	AgenticContextIds []string
 
+	// The management mode of the persona configuration: AMAZON_MANAGED or SELF_MANAGED
+	// . For what each value means, see CreateAgenticPersonaConfiguration .
+	AgenticManagementMode AgenticManagementMode
+
 	// The description of the persona configuration.
 	Description *string
 
@@ -1671,6 +1675,9 @@ func (v *AgenticPersonaConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.AgenticContextIds != nil {
 		serializeAgenticContextIdList(s, schemas.AgenticPersonaConfiguration_AgenticContextIds, v.AgenticContextIds)
+	}
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticPersonaConfiguration_AgenticManagementMode, string(v.AgenticManagementMode))
 	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.AgenticPersonaConfiguration_CreatedAt, *v.CreatedAt)
@@ -1704,6 +1711,13 @@ func (v *AgenticPersonaConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 			return deserializeAgenticConnectorIdList(d, schemas.AgenticPersonaConfiguration_AgenticConnectorIds, &v.AgenticConnectorIds)
 		case schemas.AgenticPersonaConfiguration_AgenticContextIds:
 			return deserializeAgenticContextIdList(d, schemas.AgenticPersonaConfiguration_AgenticContextIds, &v.AgenticContextIds)
+		case schemas.AgenticPersonaConfiguration_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticPersonaConfiguration_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
 		case schemas.AgenticPersonaConfiguration_CreatedAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.AgenticPersonaConfiguration_CreatedAt, v.CreatedAt)
@@ -1799,6 +1813,9 @@ type AgenticPersonaConfigurationSummary struct {
 	// This member is required.
 	Name *string
 
+	// The management mode of the persona configuration.
+	AgenticManagementMode AgenticManagementMode
+
 	// The description of the persona configuration.
 	Description *string
 
@@ -1812,6 +1829,9 @@ func (v *AgenticPersonaConfigurationSummary) Serialize(s smithy.ShapeSerializer)
 }
 
 func (v *AgenticPersonaConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode, string(v.AgenticManagementMode))
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.AgenticPersonaConfigurationSummary_Description, *v.Description)
 	}
@@ -1825,6 +1845,13 @@ func (v *AgenticPersonaConfigurationSummary) SerializeMembers(s smithy.ShapeSeri
 func (v *AgenticPersonaConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgenticPersonaConfigurationSummary, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticPersonaConfigurationSummary_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
 		case schemas.AgenticPersonaConfigurationSummary_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.AgenticPersonaConfigurationSummary_Description, v.Description)
@@ -1922,6 +1949,10 @@ type AgenticWorkspaceConfiguration struct {
 	// if none is associated.
 	AgentEnforcedPolicy *AgentEnforcedPolicyAssociation
 
+	// The management mode of the persona configuration that the WorkSpace was created
+	// from.
+	AgenticManagementMode AgenticManagementMode
+
 	// The health of the agent on the WorkSpace. This field isn't returned if the
 	// service can't get the agent's health.
 	AgenticRuntimeState *AgenticRuntimeState
@@ -1956,6 +1987,9 @@ func (v *AgenticWorkspaceConfiguration) SerializeMembers(s smithy.ShapeSerialize
 		v.AgentRuntime.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.AgenticManagementMode != "" {
+		s.WriteString(schemas.AgenticWorkspaceConfiguration_AgenticManagementMode, string(v.AgenticManagementMode))
+	}
 	if v.AgenticRuntimeState != nil {
 		s.WriteStruct(schemas.AgenticWorkspaceConfiguration_AgenticRuntimeState)
 		v.AgenticRuntimeState.SerializeMembers(s)
@@ -1985,6 +2019,13 @@ func (v *AgenticWorkspaceConfiguration) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.AgenticWorkspaceConfiguration_AgentRuntime:
 			v.AgentRuntime = &WorkspaceAgentRuntime{}
 			return v.AgentRuntime.Deserialize(d)
+		case schemas.AgenticWorkspaceConfiguration_AgenticManagementMode:
+			var ev string
+			if err := d.ReadString(schemas.AgenticWorkspaceConfiguration_AgenticManagementMode, &ev); err != nil {
+				return err
+			}
+			v.AgenticManagementMode = AgenticManagementMode(ev)
+			return nil
 		case schemas.AgenticWorkspaceConfiguration_AgenticRuntimeState:
 			v.AgenticRuntimeState = &AgenticRuntimeState{}
 			return v.AgenticRuntimeState.Deserialize(d)

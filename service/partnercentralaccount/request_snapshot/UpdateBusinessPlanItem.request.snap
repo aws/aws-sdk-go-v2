@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.UpdateBusinessPlanItem
+
+{"Catalog":"__Catalog__","ContributesToItemIds":["__Member__","__Member__"],"Detail":"__Document__","DueAt":"2000-01-01T00:00:00Z","Keywords":["__Member__","__Member__"],"Location":"GLOBAL","Name":"__Name__","Owner":"__Owner__","ParentItemId":"__ParentItemId__","PlanIdentifier":"__PlanIdentifier__","PlanItemId":"__PlanItemId__","Stage":"BUILD","Status":"NOT_STARTED","Type":"GOAL"}

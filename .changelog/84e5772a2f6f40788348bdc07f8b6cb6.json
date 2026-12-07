@@ -1,0 +1,8 @@
+{
+    "id": "84e5772a-2f6f-4078-8348-bdc07f8b6cb6",
+    "type": "feature",
+    "description": "AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.",
+    "modules": [
+        "service/sts"
+    ]
+}

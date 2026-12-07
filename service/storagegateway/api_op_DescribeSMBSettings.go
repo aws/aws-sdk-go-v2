@@ -95,6 +95,12 @@ type DescribeSMBSettingsOutput struct {
 	// Valid Values: true | false
 	SMBGuestPasswordSet *bool
 
+	// The transport that is set for the gateway's communication with your Active
+	// Directory domain controllers, and details of the certificates in the certificate
+	// authority (CA) certificate bundle that the gateway stores for LDAPS. Only
+	// supported for Amazon S3 File Gateways.
+	SMBLdapsSettings *types.SMBLdapsSettings
+
 	// A list of Active Directory users and groups that have special permissions for
 	// SMB file shares on the gateway.
 	SMBLocalGroups *types.SMBLocalGroups
@@ -152,6 +158,11 @@ func (v *DescribeSMBSettingsOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.SMBGuestPasswordSet != nil {
 		s.WriteBool(schemas.DescribeSMBSettingsOutput_SMBGuestPasswordSet, *v.SMBGuestPasswordSet)
 	}
+	if v.SMBLdapsSettings != nil {
+		s.WriteStruct(schemas.DescribeSMBSettingsOutput_SMBLdapsSettings)
+		v.SMBLdapsSettings.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SMBLocalGroups != nil {
 		s.WriteStruct(schemas.DescribeSMBSettingsOutput_SMBLocalGroups)
 		v.SMBLocalGroups.SerializeMembers(s)
@@ -183,6 +194,9 @@ func (v *DescribeSMBSettingsOutput) Deserialize(d smithy.ShapeDeserializer) erro
 		case schemas.DescribeSMBSettingsOutput_SMBGuestPasswordSet:
 			v.SMBGuestPasswordSet = new(bool)
 			return d.ReadBool(schemas.DescribeSMBSettingsOutput_SMBGuestPasswordSet, v.SMBGuestPasswordSet)
+		case schemas.DescribeSMBSettingsOutput_SMBLdapsSettings:
+			v.SMBLdapsSettings = &types.SMBLdapsSettings{}
+			return v.SMBLdapsSettings.Deserialize(d)
 		case schemas.DescribeSMBSettingsOutput_SMBLocalGroups:
 			v.SMBLocalGroups = &types.SMBLocalGroups{}
 			return v.SMBLocalGroups.Deserialize(d)

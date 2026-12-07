@@ -46,7 +46,9 @@ type ListStatementsInput struct {
 	ClusterIdentifier *string
 
 	// The name of the database when listing statements run against a ClusterIdentifier
-	// or WorkgroupName .
+	// or WorkgroupName . When listing statements run against the express-default
+	// workgroup, omit this parameter to list statements for all databases, or specify
+	// dev or an external database in the format database@catalog .
 	Database *string
 
 	// The maximum number of SQL statements to return in the response. If more SQL

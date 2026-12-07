@@ -69,19 +69,24 @@ type SearchTrainingPlanOfferingsInput struct {
 	// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
 	// SageMaker Endpoints, Studio apps) to search for in the offerings.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// SageMaker searches for offerings for the first target resource in the list.
+	// Each offering's EligibleResources lists the target resources that you can
+	// associate with a plan bought from that offering.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	TargetResources []types.SageMakerResourceName
 
 	// The Amazon Resource Name (ARN); of an existing training plan to search for

@@ -293,6 +293,11 @@ var RemoveAccountFromOrganization = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RemoveAccountFromOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
+var ResendOneTimePasscode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "ResendOneTimePasscode",
+}, smithy.ShapeTypeOperation, 0)
+
 var TagResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "TagResource",
@@ -555,7 +560,7 @@ var ConstraintViolationException_Reason *smithy.Schema
 var ConstraintViolationExceptionReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "ConstraintViolationExceptionReason",
-}, smithy.ShapeTypeEnum, 48)
+}, smithy.ShapeTypeEnum, 55)
 var ConstraintViolationExceptionReason_ACCOUNT_NUMBER_LIMIT_EXCEEDED *smithy.Schema
 
 var ConstraintViolationExceptionReason_HANDSHAKE_RATE_LIMIT_EXCEEDED *smithy.Schema
@@ -651,6 +656,20 @@ var ConstraintViolationExceptionReason_UNMET_BILLING_PREREQUISITE *smithy.Schema
 var ConstraintViolationExceptionReason_ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY *smithy.Schema
 
 var ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED *smithy.Schema
+
+var ConstraintViolationExceptionReason_INVALID_RESOURCE_STATE *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED *smithy.Schema
+
+var ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED *smithy.Schema
 
 var CreateAccountFailureReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
@@ -1096,7 +1115,7 @@ var _HandshakeResources_member *smithy.Schema
 var HandshakeResourceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "HandshakeResourceType",
-}, smithy.ShapeTypeEnum, 14)
+}, smithy.ShapeTypeEnum, 15)
 var HandshakeResourceType_ACCOUNT *smithy.Schema
 
 var HandshakeResourceType_ORGANIZATION *smithy.Schema
@@ -1124,6 +1143,8 @@ var HandshakeResourceType_MANAGEMENT_ACCOUNT *smithy.Schema
 var HandshakeResourceType_MANAGEMENT_EMAIL *smithy.Schema
 
 var HandshakeResourceType_MANAGEMENT_NAME *smithy.Schema
+
+var HandshakeResourceType_VERIFICATION_METHOD *smithy.Schema
 
 var _HandshakeResourceValue = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
@@ -1293,6 +1314,25 @@ var _NextToken = smithy.NewSchema(smithy.ShapeID{
 	Name:      "NextToken",
 }, smithy.ShapeTypeString, 0)
 
+var _OneTimePasscode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "OneTimePasscode",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var OneTimePasscodeResendCooldownException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "OneTimePasscodeResendCooldownException",
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 409})
+var OneTimePasscodeResendCooldownException_Message *smithy.Schema
+
+var OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt *smithy.Schema
+
+var _OneTimePasscodeResourceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "OneTimePasscodeResourceId",
+}, smithy.ShapeTypeString, 0)
+
 var Organization = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "Organization",
@@ -1416,6 +1456,11 @@ var ParentType = smithy.NewSchema(smithy.ShapeID{
 var ParentType_ROOT *smithy.Schema
 
 var ParentType_ORGANIZATIONAL_UNIT *smithy.Schema
+
+var _PasscodesRemaining = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "PasscodesRemaining",
+}, smithy.ShapeTypeInteger, 0)
 
 var _Path = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
@@ -1895,8 +1940,10 @@ var UnsupportedAPIEndpointException_Message *smithy.Schema
 var AcceptHandshakeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "AcceptHandshakeRequest",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var AcceptHandshakeRequest_HandshakeId *smithy.Schema
+
+var AcceptHandshakeRequest_OneTimePasscode *smithy.Schema
 
 var AcceptHandshakeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
@@ -2653,6 +2700,18 @@ var RemoveAccountFromOrganizationRequest = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var RemoveAccountFromOrganizationRequest_AccountId *smithy.Schema
 
+var ResendOneTimePasscodeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "ResendOneTimePasscodeRequest",
+}, smithy.ShapeTypeStructure, 1)
+var ResendOneTimePasscodeRequest_ResourceId *smithy.Schema
+
+var ResendOneTimePasscodeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.organizations",
+	Name:      "ResendOneTimePasscodeResponse",
+}, smithy.ShapeTypeStructure, 1)
+var ResendOneTimePasscodeResponse_PasscodesRemaining *smithy.Schema
+
 var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.organizations",
 	Name:      "TagResourceRequest",
@@ -2918,6 +2977,20 @@ func init() {
 
 	ConstraintViolationExceptionReason_TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED = ConstraintViolationExceptionReason.AddMember("TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED", smithyprelude.Unit)
 
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_NOT_APPLICABLE = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_NOT_APPLICABLE", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_INVALID_RESOURCE_STATE = ConstraintViolationExceptionReason.AddMember("INVALID_RESOURCE_STATE", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_REQUIRED = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_REQUIRED", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_INVALID = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_INVALID", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_EXPIRED = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_EXPIRED", smithyprelude.Unit)
+
+	ConstraintViolationExceptionReason_ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED = ConstraintViolationExceptionReason.AddMember("ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED", smithyprelude.Unit)
+
 	ConstraintViolationException_Message = ConstraintViolationException.AddMember("Message", _ExceptionMessage)
 
 	ConstraintViolationException_Reason = ConstraintViolationException.AddMember("Reason", ConstraintViolationExceptionReason)
@@ -3126,6 +3199,8 @@ func init() {
 
 	HandshakeResourceType_MANAGEMENT_NAME = HandshakeResourceType.AddMember("MANAGEMENT_NAME", smithyprelude.Unit)
 
+	HandshakeResourceType_VERIFICATION_METHOD = HandshakeResourceType.AddMember("VERIFICATION_METHOD", smithyprelude.Unit)
+
 	HandshakeResource_Value = HandshakeResource.AddMember("Value", _HandshakeResourceValue)
 
 	HandshakeResource_Type = HandshakeResource.AddMember("Type", HandshakeResourceType)
@@ -3293,6 +3368,10 @@ func init() {
 	MalformedPolicyDocumentException_Message = MalformedPolicyDocumentException.AddMember("Message", _ExceptionMessage)
 
 	MasterCannotLeaveOrganizationException_Message = MasterCannotLeaveOrganizationException.AddMember("Message", _ExceptionMessage)
+
+	OneTimePasscodeResendCooldownException_Message = OneTimePasscodeResendCooldownException.AddMember("Message", _ExceptionMessage)
+
+	OneTimePasscodeResendCooldownException_NextPasscodeAvailableAt = OneTimePasscodeResendCooldownException.AddMember("NextPasscodeAvailableAt", _Timestamp)
 
 	OrganizationFeatureSet_ALL = OrganizationFeatureSet.AddMember("ALL", smithyprelude.Unit)
 
@@ -3517,6 +3596,8 @@ func init() {
 	UnsupportedAPIEndpointException_Message = UnsupportedAPIEndpointException.AddMember("Message", _ExceptionMessage)
 
 	AcceptHandshakeRequest_HandshakeId = AcceptHandshakeRequest.AddMember("HandshakeId", _HandshakeId)
+
+	AcceptHandshakeRequest_OneTimePasscode = AcceptHandshakeRequest.AddMember("OneTimePasscode", _OneTimePasscode)
 
 	AcceptHandshakeResponse_Handshake = AcceptHandshakeResponse.AddMember("Handshake", Handshake)
 
@@ -3895,6 +3976,10 @@ func init() {
 	RegisterDelegatedAdministratorRequest_ServicePrincipal = RegisterDelegatedAdministratorRequest.AddMember("ServicePrincipal", _ServicePrincipal)
 
 	RemoveAccountFromOrganizationRequest_AccountId = RemoveAccountFromOrganizationRequest.AddMember("AccountId", _AccountId)
+
+	ResendOneTimePasscodeRequest_ResourceId = ResendOneTimePasscodeRequest.AddMember("ResourceId", _OneTimePasscodeResourceId)
+
+	ResendOneTimePasscodeResponse_PasscodesRemaining = ResendOneTimePasscodeResponse.AddMember("PasscodesRemaining", _PasscodesRemaining)
 
 	TagResourceRequest_ResourceId = TagResourceRequest.AddMember("ResourceId", _TaggableResourceId)
 

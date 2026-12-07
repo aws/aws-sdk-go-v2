@@ -273,6 +273,16 @@ func serializeSMBFileShareInfoList(s smithy.ShapeSerializer, schema *smithy.Sche
 	s.CloseList()
 }
 
+func serializeSMBLdapsCertificateInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SMBLdapsCertificateInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeStorediSCSIVolumes(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.StorediSCSIVolume) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1028,6 +1038,28 @@ func deserializeSMBFileShareInfoList(d smithy.ShapeDeserializer, s *smithy.Schem
 		}
 
 		vv = types.SMBFileShareInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSMBLdapsCertificateInfoList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SMBLdapsCertificateInfo) error {
+	*v = make([]types.SMBLdapsCertificateInfo, 0)
+	var vv types.SMBLdapsCertificateInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SMBLdapsCertificateInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.SMBLdapsCertificateInfo{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

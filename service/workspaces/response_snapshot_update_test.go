@@ -688,6 +688,7 @@ func TestUpdateResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T
 				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 			},
 			{
 				Id:             ptr.String("__Id__"),
@@ -709,6 +710,7 @@ func TestUpdateResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T
 				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 			},
 		},
 		Errors: []types.AgenticPersonaConfigurationError{
@@ -3843,6 +3845,7 @@ func TestUpdateResponseSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
 				ErrorCode:    types.AgenticRuntimeErrorCode("BOOT"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+			AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.WorkspacesService)
@@ -4187,14 +4190,16 @@ func TestUpdateResponseSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
 	want := &ListAgenticPersonaConfigurationsOutput{
 		AgenticPersonaConfigurationSummaries: []types.AgenticPersonaConfigurationSummary{
 			{
-				Id:          ptr.String("__Id__"),
-				Name:        ptr.String("__Name__"),
-				Description: ptr.String("__Description__"),
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 			},
 			{
-				Id:          ptr.String("__Id__"),
-				Name:        ptr.String("__Name__"),
-				Description: ptr.String("__Description__"),
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),

@@ -3004,7 +3004,8 @@ func TestCheckRequestSnapshot_UpdateGatewayInformation(t *testing.T) {
 
 func TestCheckRequestSnapshot_UpdateGatewaySoftwareNow(t *testing.T) {
 	input := &UpdateGatewaySoftwareNowInput{
-		GatewayARN: ptr.String("__GatewayARN__"),
+		GatewayARN:            ptr.String("__GatewayARN__"),
+		TargetSoftwareVersion: ptr.String("__TargetSoftwareVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3196,6 +3197,35 @@ func TestCheckRequestSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSMBFileShareVisibility"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	input := &UpdateSMBLdapsSettingsInput{
+		GatewayARN:               ptr.String("__GatewayARN__"),
+		Transport:                types.LdapTransport("LDAP"),
+		LdapsCaCertificateBundle: ptr.String("__LdapsCaCertificateBundle__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSMBLdapsSettings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSMBLdapsSettings"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6127,7 +6157,8 @@ func TestUpdateRequestSnapshot_UpdateGatewayInformation(t *testing.T) {
 
 func TestUpdateRequestSnapshot_UpdateGatewaySoftwareNow(t *testing.T) {
 	input := &UpdateGatewaySoftwareNowInput{
-		GatewayARN: ptr.String("__GatewayARN__"),
+		GatewayARN:            ptr.String("__GatewayARN__"),
+		TargetSoftwareVersion: ptr.String("__TargetSoftwareVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -6319,6 +6350,35 @@ func TestUpdateRequestSnapshot_UpdateSMBFileShareVisibility(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSMBFileShareVisibility"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSMBLdapsSettings(t *testing.T) {
+	input := &UpdateSMBLdapsSettingsInput{
+		GatewayARN:               ptr.String("__GatewayARN__"),
+		Transport:                types.LdapTransport("LDAP"),
+		LdapsCaCertificateBundle: ptr.String("__LdapsCaCertificateBundle__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSMBLdapsSettings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSMBLdapsSettings"); err != nil {
 		t.Fatal(err)
 	}
 }

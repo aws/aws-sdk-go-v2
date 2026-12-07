@@ -1,0 +1,8 @@
+{
+    "id": "c6a48a90-293f-4cb4-9dbb-ae92b022c86a",
+    "type": "feature",
+    "description": "Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.",
+    "modules": [
+        "service/chimesdkvoice"
+    ]
+}

@@ -155,7 +155,8 @@ func TestCheckResponseSnapshot_AcceptHandshake(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2469,6 +2470,29 @@ func TestCheckResponseSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ResendOneTimePasscode(t *testing.T) {
+	want := &ResendOneTimePasscodeOutput{
+		PasscodesRemaining: ptr.Int32(1),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResendOneTimePasscode.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ResendOneTimePasscode(context.Background(), &ResendOneTimePasscodeInput{
+		ResourceId: ptr.String("__ResourceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ResendOneTimePasscode.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
 	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
@@ -2685,7 +2709,8 @@ func TestCheckResponseSnapshot_Error_AWSOrganizationsNotInUseException(t *testin
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2712,7 +2737,8 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2740,7 +2766,8 @@ func TestCheckResponseSnapshot_Error_AccessDeniedForDependencyException(t *testi
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -2974,7 +3001,8 @@ func TestCheckResponseSnapshot_Error_ConcurrentModificationException(t *testing.
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3029,7 +3057,8 @@ func TestCheckResponseSnapshot_Error_ConstraintViolationException(t *testing.T) 
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3356,7 +3385,8 @@ func TestCheckResponseSnapshot_Error_HandshakeAlreadyInStateException(t *testing
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3384,7 +3414,8 @@ func TestCheckResponseSnapshot_Error_HandshakeConstraintViolationException(t *te
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3411,7 +3442,8 @@ func TestCheckResponseSnapshot_Error_HandshakeNotFoundException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3438,7 +3470,8 @@ func TestCheckResponseSnapshot_Error_InvalidHandshakeTransitionException(t *test
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3466,7 +3499,8 @@ func TestCheckResponseSnapshot_Error_InvalidInputException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3561,7 +3595,8 @@ func TestCheckResponseSnapshot_Error_MasterCannotLeaveOrganizationException(t *t
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -3572,6 +3607,34 @@ func TestCheckResponseSnapshot_Error_MasterCannotLeaveOrganizationException(t *t
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "MasterCannotLeaveOrganizationException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_OneTimePasscodeResendCooldownException(t *testing.T) {
+	want := &types.OneTimePasscodeResendCooldownException{
+		Message:                 ptr.String("__Message__"),
+		NextPasscodeAvailableAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("OneTimePasscodeResendCooldownException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.ResendOneTimePasscode(context.Background(), &ResendOneTimePasscodeInput{
+		ResourceId: ptr.String("__ResourceId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.OneTimePasscodeResendCooldownException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.OneTimePasscodeResendCooldownException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "OneTimePasscodeResendCooldownException.error", err)
 	}
 }
 
@@ -4020,7 +4083,8 @@ func TestCheckResponseSnapshot_Error_ServiceException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -4105,7 +4169,8 @@ func TestCheckResponseSnapshot_Error_TooManyRequestsException(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	_, opErr := svc.AcceptHandshake(context.Background(), &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

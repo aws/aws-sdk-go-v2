@@ -304,10 +304,10 @@ type CachediSCSIVolume struct {
 	// have this timestamp.
 	CreatedDate *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// If the cached volume was created from a snapshot, this field contains the
@@ -1553,10 +1553,10 @@ type NFSFileShareInfo struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// A custom ARN for the backend storage used for storing data for file shares. It
@@ -2052,10 +2052,10 @@ type SMBFileShareInfo struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// A custom ARN for the backend storage used for storing data for file shares. It
@@ -2382,6 +2382,115 @@ func (v *SMBFileShareInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains the common name, issuer, and expiry of one certificate in the bundle
+// that the gateway stores for LDAPS, and when the gateway accepted that bundle.
+type SMBLdapsCertificateInfo struct {
+
+	// The common name (CN) of the certificate subject, or the full subject
+	// distinguished name if the subject has no CN.
+	CommonName *string
+
+	// The date and time when the certificate expires.
+	ExpiresAt *time.Time
+
+	// The date and time when the gateway accepted the bundle that contains this
+	// certificate. All certificates in one bundle have the same value.
+	ImportedAt *time.Time
+
+	// The common name (CN) of the certificate issuer, or the full issuer
+	// distinguished name if the issuer has no CN.
+	Issuer *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SMBLdapsCertificateInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SMBLdapsCertificateInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SMBLdapsCertificateInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommonName != nil {
+		s.WriteString(schemas.SMBLdapsCertificateInfo_CommonName, *v.CommonName)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.SMBLdapsCertificateInfo_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.ImportedAt != nil {
+		s.WriteTime(schemas.SMBLdapsCertificateInfo_ImportedAt, *v.ImportedAt)
+	}
+	if v.Issuer != nil {
+		s.WriteString(schemas.SMBLdapsCertificateInfo_Issuer, *v.Issuer)
+	}
+}
+func (v *SMBLdapsCertificateInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SMBLdapsCertificateInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SMBLdapsCertificateInfo_CommonName:
+			v.CommonName = new(string)
+			return d.ReadString(schemas.SMBLdapsCertificateInfo_CommonName, v.CommonName)
+		case schemas.SMBLdapsCertificateInfo_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.SMBLdapsCertificateInfo_ExpiresAt, v.ExpiresAt)
+		case schemas.SMBLdapsCertificateInfo_ImportedAt:
+			v.ImportedAt = new(time.Time)
+			return d.ReadTime(schemas.SMBLdapsCertificateInfo_ImportedAt, v.ImportedAt)
+		case schemas.SMBLdapsCertificateInfo_Issuer:
+			v.Issuer = new(string)
+			return d.ReadString(schemas.SMBLdapsCertificateInfo_Issuer, v.Issuer)
+		}
+		return nil
+	})
+}
+
+// Describes how an Amazon S3 file gateway communicates with your Active Directory
+// domain controllers, as configured by UpdateSMBLdapsSettings .
+type SMBLdapsSettings struct {
+
+	// One entry for each certificate in the bundle that the gateway stores. This
+	// field is absent if the gateway has no stored bundle, or if DescribeSMBSettings
+	// can't reach the gateway. The certificate contents are never returned.
+	Certificates []SMBLdapsCertificateInfo
+
+	// The transport set by your last successful UpdateSMBLdapsSettings call: LDAP or
+	// LDAPS . It's LDAP if you have never set the transport.
+	Transport LdapTransport
+
+	noSmithyDocumentSerde
+}
+
+func (v *SMBLdapsSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SMBLdapsSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SMBLdapsSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Certificates != nil {
+		serializeSMBLdapsCertificateInfoList(s, schemas.SMBLdapsSettings_Certificates, v.Certificates)
+	}
+	if v.Transport != "" {
+		s.WriteString(schemas.SMBLdapsSettings_Transport, string(v.Transport))
+	}
+}
+func (v *SMBLdapsSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SMBLdapsSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SMBLdapsSettings_Certificates:
+			return deserializeSMBLdapsCertificateInfoList(d, schemas.SMBLdapsSettings_Certificates, &v.Certificates)
+		case schemas.SMBLdapsSettings_Transport:
+			var ev string
+			if err := d.ReadString(schemas.SMBLdapsSettings_Transport, &ev); err != nil {
+				return err
+			}
+			v.Transport = LdapTransport(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A list of Active Directory users and groups that have special permissions for
 // SMB file shares on the gateway.
 type SMBLocalGroups struct {
@@ -2513,10 +2622,10 @@ type StorediSCSIVolume struct {
 	// have this timestamp.
 	CreatedDate *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// Indicates if when the stored volume was created, existing data on the
@@ -2741,10 +2850,10 @@ func (v *Tag) Deserialize(d smithy.ShapeDeserializer) error {
 // Describes a virtual tape object.
 type Tape struct {
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The date that the tape enters a custom tape pool.
@@ -2897,10 +3006,10 @@ type TapeArchive struct {
 	// YYYY-MM-DD'T'HH:MM:SS'Z' format.
 	CompletionTime *time.Time
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// The time that the tape entered the custom tape pool.

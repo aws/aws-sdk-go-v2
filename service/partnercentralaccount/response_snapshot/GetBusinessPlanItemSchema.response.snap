@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.GetBusinessPlanItemSchema
+
+{"Catalog":"__Catalog__","PlanArn":"__PlanArn__","PlanId":"__PlanId__","Schema":"__Document__"}

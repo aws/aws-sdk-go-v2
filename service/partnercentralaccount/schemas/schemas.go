@@ -18,6 +18,21 @@ var AssociateAwsTrainingCertificationEmailDomain = smithy.NewSchema(smithy.Shape
 	Name:      "AssociateAwsTrainingCertificationEmailDomain",
 }, smithy.ShapeTypeOperation, 0)
 
+var AssociateBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociateBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
+var CancelBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
+var CancelBusinessPlanSubmissionTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlanSubmissionTask",
+}, smithy.ShapeTypeOperation, 0)
+
 var CancelConnection = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CancelConnection",
@@ -33,6 +48,16 @@ var CancelProfileUpdateTask = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CancelProfileUpdateTask",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateBusinessPlanItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlanItem",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateConnectionInvitation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CreateConnectionInvitation",
@@ -43,14 +68,64 @@ var CreatePartner = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreatePartner",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteBusinessPlanAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanAttachment",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteBusinessPlanItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanItem",
+}, smithy.ShapeTypeOperation, 0)
+
 var DisassociateAwsTrainingCertificationEmailDomain = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "DisassociateAwsTrainingCertificationEmailDomain",
 }, smithy.ShapeTypeOperation, 0)
 
+var DisassociateBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DisassociateBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetAllianceLeadContact = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "GetAllianceLeadContact",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachment",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanAttachmentImportTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachmentImportTask",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItem",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanItemSchema = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItemSchema",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSettings",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetBusinessPlanSubmissionTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSubmissionTask",
 }, smithy.ShapeTypeOperation, 0)
 
 var GetConnection = smithy.NewSchema(smithy.ShapeID{
@@ -103,6 +178,41 @@ var GetVerification = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetVerification",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListBusinessPlanAssociations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAssociations",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlanAttachmentImportTasks = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachmentImportTasks",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlanAttachments = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachments",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlanHistory = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanHistory",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlanItems = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanItems",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlans = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlans",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListBusinessPlanSubmissionTasks = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanSubmissionTasks",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListConnectionInvitations = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "ListConnectionInvitations",
@@ -128,6 +238,11 @@ var PutAllianceLeadContact = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutAllianceLeadContact",
 }, smithy.ShapeTypeOperation, 0)
 
+var PutBusinessPlanSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "PutBusinessPlanSettings",
+}, smithy.ShapeTypeOperation, 0)
+
 var PutProfileVisibility = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "PutProfileVisibility",
@@ -141,6 +256,16 @@ var RejectConnectionInvitation = smithy.NewSchema(smithy.ShapeID{
 var SendEmailVerificationCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "SendEmailVerificationCode",
+}, smithy.ShapeTypeOperation, 0)
+
+var StartBusinessPlanAttachmentImportTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanAttachmentImportTask",
+}, smithy.ShapeTypeOperation, 0)
+
+var StartBusinessPlanSubmissionTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanSubmissionTask",
 }, smithy.ShapeTypeOperation, 0)
 
 var StartProfileUpdateTask = smithy.NewSchema(smithy.ShapeID{
@@ -173,6 +298,16 @@ var UntagResource = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UntagResource",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateBusinessPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlan",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateBusinessPlanItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlanItem",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateConnectionPreferences = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "UpdateConnectionPreferences",
@@ -197,10 +332,12 @@ var AccessDeniedException_Reason *smithy.Schema
 var AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 3)
 var AccessDeniedExceptionReason_ACCESS_DENIED *smithy.Schema
 
 var AccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE *smithy.Schema
+
+var AccessDeniedExceptionReason_INCOMPATIBLE_PARTNER_STATE *smithy.Schema
 
 var AccessType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -230,21 +367,1053 @@ var AllianceLeadContact_Email *smithy.Schema
 
 var AllianceLeadContact_BusinessTitle *smithy.Schema
 
+var _AnalysisDocument = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AnalysisDocument",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _AssociatedPartnerList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "AssociatedPartnerList",
 }, smithy.ShapeTypeList, 1)
 var _AssociatedPartnerList_member *smithy.Schema
 
+var _AssociationResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociationResourceIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var AssociationSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociationSummary",
+}, smithy.ShapeTypeStructure, 5)
+var AssociationSummary_Catalog *smithy.Schema
+
+var AssociationSummary_PlanId *smithy.Schema
+
+var AssociationSummary_PlanItemId *smithy.Schema
+
+var AssociationSummary_AssociationResourceArn *smithy.Schema
+
+var AssociationSummary_AssociatedAt *smithy.Schema
+
+var _AssociationSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociationSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _AssociationSummaryList_member *smithy.Schema
+
+var AttachmentDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentDetail",
+}, smithy.ShapeTypeStructure, 6)
+var AttachmentDetail_FileName *smithy.Schema
+
+var AttachmentDetail_Source *smithy.Schema
+
+var AttachmentDetail_PlanItemId *smithy.Schema
+
+var AttachmentDetail_SizeBytes *smithy.Schema
+
+var AttachmentDetail_ContentType *smithy.Schema
+
+var AttachmentDetail_CreatedAt *smithy.Schema
+
+var _AttachmentDownloadUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentDownloadUrl",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _AttachmentSize = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentSize",
+}, smithy.ShapeTypeLong, 0)
+
+var AttachmentSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentSource",
+}, smithy.ShapeTypeEnum, 2)
+var AttachmentSource_AWS *smithy.Schema
+
+var AttachmentSource_PARTNER *smithy.Schema
+
+var AttachmentSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentSummary",
+}, smithy.ShapeTypeStructure, 9)
+var AttachmentSummary_PlanId *smithy.Schema
+
+var AttachmentSummary_PlanArn *smithy.Schema
+
+var AttachmentSummary_Catalog *smithy.Schema
+
+var AttachmentSummary_FileName *smithy.Schema
+
+var AttachmentSummary_Source *smithy.Schema
+
+var AttachmentSummary_PlanItemId *smithy.Schema
+
+var AttachmentSummary_SizeBytes *smithy.Schema
+
+var AttachmentSummary_ContentType *smithy.Schema
+
+var AttachmentSummary_CreatedAt *smithy.Schema
+
+var _AttachmentSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AttachmentSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _AttachmentSummaryList_member *smithy.Schema
+
 var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "AwsAccountId",
 }, smithy.ShapeTypeString, 0)
 
+var AwsEngagement = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AwsEngagement",
+}, smithy.ShapeTypeEnum, 2)
+var AwsEngagement_ENABLED *smithy.Schema
+
+var AwsEngagement_DISABLED *smithy.Schema
+
+var _BusinessPlanArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanArn",
+}, smithy.ShapeTypeString, 0)
+
+var BusinessPlanAttachmentImportTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanAttachmentImportTask",
+}, smithy.ShapeTypeStructure, 10)
+var BusinessPlanAttachmentImportTask_Id *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_Arn *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_Catalog *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_TaskId *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_Status *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_FileName *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_PlanItemId *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_StartedAt *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_EndedAt *smithy.Schema
+
+var BusinessPlanAttachmentImportTask_ErrorDetailList *smithy.Schema
+
+var _BusinessPlanAttachmentImportTaskId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanAttachmentImportTaskId",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanAttachmentImportTaskList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanAttachmentImportTaskList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanAttachmentImportTaskList_member *smithy.Schema
+
+var BusinessPlanAttachmentImportTaskStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanAttachmentImportTaskStatus",
+}, smithy.ShapeTypeEnum, 4)
+var BusinessPlanAttachmentImportTaskStatus_IN_PROGRESS *smithy.Schema
+
+var BusinessPlanAttachmentImportTaskStatus_SUCCEEDED *smithy.Schema
+
+var BusinessPlanAttachmentImportTaskStatus_FAILED *smithy.Schema
+
+var BusinessPlanAttachmentImportTaskStatus_CANCELED *smithy.Schema
+
+var BusinessPlanErrorDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanErrorDetail",
+}, smithy.ShapeTypeStructure, 3)
+var BusinessPlanErrorDetail_Reason *smithy.Schema
+
+var BusinessPlanErrorDetail_Name *smithy.Schema
+
+var BusinessPlanErrorDetail_Message *smithy.Schema
+
+var _BusinessPlanErrorDetailList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanErrorDetailList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanErrorDetailList_member *smithy.Schema
+
+var BusinessPlanHistoryAction = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryAction",
+}, smithy.ShapeTypeEnum, 3)
+var BusinessPlanHistoryAction_CREATE *smithy.Schema
+
+var BusinessPlanHistoryAction_UPDATE *smithy.Schema
+
+var BusinessPlanHistoryAction_DELETE *smithy.Schema
+
+var BusinessPlanHistoryAttributeChange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryAttributeChange",
+}, smithy.ShapeTypeStructure, 3)
+var BusinessPlanHistoryAttributeChange_AttributeName *smithy.Schema
+
+var BusinessPlanHistoryAttributeChange_OldValue *smithy.Schema
+
+var BusinessPlanHistoryAttributeChange_NewValue *smithy.Schema
+
+var _BusinessPlanHistoryAttributeChangeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryAttributeChangeList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanHistoryAttributeChangeList_member *smithy.Schema
+
+var _BusinessPlanHistoryAttributeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryAttributeName",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanHistoryAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryAttributeValue",
+}, smithy.ShapeTypeDocument, 0, &smithytraits.Sensitive{})
+
+var BusinessPlanHistoryChangeActor = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryChangeActor",
+}, smithy.ShapeTypeEnum, 2)
+var BusinessPlanHistoryChangeActor_PARTNER *smithy.Schema
+
+var BusinessPlanHistoryChangeActor_AWS *smithy.Schema
+
+var BusinessPlanHistoryEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryEntry",
+}, smithy.ShapeTypeStructure, 11)
+var BusinessPlanHistoryEntry_Id *smithy.Schema
+
+var BusinessPlanHistoryEntry_Scope *smithy.Schema
+
+var BusinessPlanHistoryEntry_Action *smithy.Schema
+
+var BusinessPlanHistoryEntry_PlanId *smithy.Schema
+
+var BusinessPlanHistoryEntry_PlanArn *smithy.Schema
+
+var BusinessPlanHistoryEntry_PlanItemId *smithy.Schema
+
+var BusinessPlanHistoryEntry_Catalog *smithy.Schema
+
+var BusinessPlanHistoryEntry_Type *smithy.Schema
+
+var BusinessPlanHistoryEntry_ChangedBy *smithy.Schema
+
+var BusinessPlanHistoryEntry_ChangedAt *smithy.Schema
+
+var BusinessPlanHistoryEntry_Changes *smithy.Schema
+
+var _BusinessPlanHistoryEntryId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryEntryId",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanHistoryEntryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryEntryList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanHistoryEntryList_member *smithy.Schema
+
+var BusinessPlanHistoryScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanHistoryScope",
+}, smithy.ShapeTypeEnum, 2)
+var BusinessPlanHistoryScope_PLAN *smithy.Schema
+
+var BusinessPlanHistoryScope_ITEM *smithy.Schema
+
+var _BusinessPlanId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanId",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanItemDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemDetail",
+}, smithy.ShapeTypeDocument, 0, &smithytraits.Sensitive{})
+
+var _BusinessPlanItemDisplayName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemDisplayName",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanItemId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemId",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanItemIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemIdList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanItemIdList_member *smithy.Schema
+
+var _BusinessPlanItemKeyword = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemKeyword",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanItemKeywordList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemKeywordList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanItemKeywordList_member *smithy.Schema
+
+var _BusinessPlanItemName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemName",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanItemOwner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemOwner",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _BusinessPlanItemSchema = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemSchema",
+}, smithy.ShapeTypeDocument, 0)
+
+var BusinessPlanItemStage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemStage",
+}, smithy.ShapeTypeEnum, 4)
+var BusinessPlanItemStage_BUILD *smithy.Schema
+
+var BusinessPlanItemStage_MARKET *smithy.Schema
+
+var BusinessPlanItemStage_SELL *smithy.Schema
+
+var BusinessPlanItemStage_ONBOARD *smithy.Schema
+
+var BusinessPlanItemStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemStatus",
+}, smithy.ShapeTypeEnum, 7)
+var BusinessPlanItemStatus_NOT_STARTED *smithy.Schema
+
+var BusinessPlanItemStatus_ON_TRACK *smithy.Schema
+
+var BusinessPlanItemStatus_AT_RISK *smithy.Schema
+
+var BusinessPlanItemStatus_DROPPED *smithy.Schema
+
+var BusinessPlanItemStatus_COMPLETED *smithy.Schema
+
+var BusinessPlanItemStatus_MISSED *smithy.Schema
+
+var BusinessPlanItemStatus_NOT_COMPLETE *smithy.Schema
+
+var BusinessPlanItemSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemSummary",
+}, smithy.ShapeTypeStructure, 13)
+var BusinessPlanItemSummary_PlanItemId *smithy.Schema
+
+var BusinessPlanItemSummary_PlanId *smithy.Schema
+
+var BusinessPlanItemSummary_PlanArn *smithy.Schema
+
+var BusinessPlanItemSummary_Catalog *smithy.Schema
+
+var BusinessPlanItemSummary_Type *smithy.Schema
+
+var BusinessPlanItemSummary_Name *smithy.Schema
+
+var BusinessPlanItemSummary_DisplayName *smithy.Schema
+
+var BusinessPlanItemSummary_Owner *smithy.Schema
+
+var BusinessPlanItemSummary_Status *smithy.Schema
+
+var BusinessPlanItemSummary_Stage *smithy.Schema
+
+var BusinessPlanItemSummary_Location *smithy.Schema
+
+var BusinessPlanItemSummary_ParentItemId *smithy.Schema
+
+var BusinessPlanItemSummary_UpdatedAt *smithy.Schema
+
+var _BusinessPlanItemSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanItemSummaryList_member *smithy.Schema
+
+var BusinessPlanItemType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanItemType",
+}, smithy.ShapeTypeEnum, 6)
+var BusinessPlanItemType_GOAL *smithy.Schema
+
+var BusinessPlanItemType_KPI *smithy.Schema
+
+var BusinessPlanItemType_INITIATIVE *smithy.Schema
+
+var BusinessPlanItemType_ACTIVITY *smithy.Schema
+
+var BusinessPlanItemType_PARTNERSHIP_GOAL *smithy.Schema
+
+var BusinessPlanItemType_STRATEGIC_GOAL *smithy.Schema
+
+var BusinessPlanLocation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanLocation",
+}, smithy.ShapeTypeEnum, 271)
+var BusinessPlanLocation_GLOBAL *smithy.Schema
+
+var BusinessPlanLocation_ASIA_PACIFIC_AND_JAPAN *smithy.Schema
+
+var BusinessPlanLocation_EUROPE_MIDDLE_EAST_AND_AFRICA *smithy.Schema
+
+var BusinessPlanLocation_GREATER_CHINA *smithy.Schema
+
+var BusinessPlanLocation_LATIN_AMERICA *smithy.Schema
+
+var BusinessPlanLocation_NORTH_AMERICA *smithy.Schema
+
+var BusinessPlanLocation_AUSTRALIA_AND_NEW_ZEALAND *smithy.Schema
+
+var BusinessPlanLocation_BRAZIL_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_CANADA_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_CHINA_MAINLAND_AND_HONG_KONG *smithy.Schema
+
+var BusinessPlanLocation_EUROPE_CENTRAL *smithy.Schema
+
+var BusinessPlanLocation_EUROPE_NORTH *smithy.Schema
+
+var BusinessPlanLocation_EUROPE_SOUTH *smithy.Schema
+
+var BusinessPlanLocation_FRANCE_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_GERMANY_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_INDIA_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_ISRAEL_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_JAPAN_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_KOREA_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_MEXICO_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY *smithy.Schema
+
+var BusinessPlanLocation_NORTHERN_LATIN_AMERICA *smithy.Schema
+
+var BusinessPlanLocation_SOUTHEAST_ASIA *smithy.Schema
+
+var BusinessPlanLocation_SOUTHERN_LATIN_AMERICA *smithy.Schema
+
+var BusinessPlanLocation_SUB_SAHARAN_AFRICA *smithy.Schema
+
+var BusinessPlanLocation_TAIWAN_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_UNITED_KINGDOM_AND_IRELAND *smithy.Schema
+
+var BusinessPlanLocation_UNITED_STATES_SUB_REGION *smithy.Schema
+
+var BusinessPlanLocation_AD *smithy.Schema
+
+var BusinessPlanLocation_AE *smithy.Schema
+
+var BusinessPlanLocation_AF *smithy.Schema
+
+var BusinessPlanLocation_AG *smithy.Schema
+
+var BusinessPlanLocation_AI *smithy.Schema
+
+var BusinessPlanLocation_AL *smithy.Schema
+
+var BusinessPlanLocation_AM *smithy.Schema
+
+var BusinessPlanLocation_AO *smithy.Schema
+
+var BusinessPlanLocation_AQ *smithy.Schema
+
+var BusinessPlanLocation_AR *smithy.Schema
+
+var BusinessPlanLocation_AS *smithy.Schema
+
+var BusinessPlanLocation_AT *smithy.Schema
+
+var BusinessPlanLocation_AU *smithy.Schema
+
+var BusinessPlanLocation_AW *smithy.Schema
+
+var BusinessPlanLocation_AX *smithy.Schema
+
+var BusinessPlanLocation_AZ *smithy.Schema
+
+var BusinessPlanLocation_BA *smithy.Schema
+
+var BusinessPlanLocation_BB *smithy.Schema
+
+var BusinessPlanLocation_BD *smithy.Schema
+
+var BusinessPlanLocation_BE *smithy.Schema
+
+var BusinessPlanLocation_BF *smithy.Schema
+
+var BusinessPlanLocation_BG *smithy.Schema
+
+var BusinessPlanLocation_BH *smithy.Schema
+
+var BusinessPlanLocation_BI *smithy.Schema
+
+var BusinessPlanLocation_BJ *smithy.Schema
+
+var BusinessPlanLocation_BL *smithy.Schema
+
+var BusinessPlanLocation_BM *smithy.Schema
+
+var BusinessPlanLocation_BN *smithy.Schema
+
+var BusinessPlanLocation_BO *smithy.Schema
+
+var BusinessPlanLocation_BQ *smithy.Schema
+
+var BusinessPlanLocation_BR *smithy.Schema
+
+var BusinessPlanLocation_BS *smithy.Schema
+
+var BusinessPlanLocation_BT *smithy.Schema
+
+var BusinessPlanLocation_BV *smithy.Schema
+
+var BusinessPlanLocation_BW *smithy.Schema
+
+var BusinessPlanLocation_BY *smithy.Schema
+
+var BusinessPlanLocation_BZ *smithy.Schema
+
+var BusinessPlanLocation_CA *smithy.Schema
+
+var BusinessPlanLocation_CD *smithy.Schema
+
+var BusinessPlanLocation_CF *smithy.Schema
+
+var BusinessPlanLocation_CG *smithy.Schema
+
+var BusinessPlanLocation_CH *smithy.Schema
+
+var BusinessPlanLocation_CI *smithy.Schema
+
+var BusinessPlanLocation_CL *smithy.Schema
+
+var BusinessPlanLocation_CM *smithy.Schema
+
+var BusinessPlanLocation_CN *smithy.Schema
+
+var BusinessPlanLocation_CO *smithy.Schema
+
+var BusinessPlanLocation_CR *smithy.Schema
+
+var BusinessPlanLocation_CU *smithy.Schema
+
+var BusinessPlanLocation_CV *smithy.Schema
+
+var BusinessPlanLocation_CW *smithy.Schema
+
+var BusinessPlanLocation_CY *smithy.Schema
+
+var BusinessPlanLocation_CZ *smithy.Schema
+
+var BusinessPlanLocation_DE *smithy.Schema
+
+var BusinessPlanLocation_DJ *smithy.Schema
+
+var BusinessPlanLocation_DK *smithy.Schema
+
+var BusinessPlanLocation_DM *smithy.Schema
+
+var BusinessPlanLocation_DO *smithy.Schema
+
+var BusinessPlanLocation_DZ *smithy.Schema
+
+var BusinessPlanLocation_EC *smithy.Schema
+
+var BusinessPlanLocation_EE *smithy.Schema
+
+var BusinessPlanLocation_EG *smithy.Schema
+
+var BusinessPlanLocation_EH *smithy.Schema
+
+var BusinessPlanLocation_ER *smithy.Schema
+
+var BusinessPlanLocation_ES *smithy.Schema
+
+var BusinessPlanLocation_ET *smithy.Schema
+
+var BusinessPlanLocation_FI *smithy.Schema
+
+var BusinessPlanLocation_FJ *smithy.Schema
+
+var BusinessPlanLocation_FK *smithy.Schema
+
+var BusinessPlanLocation_FM *smithy.Schema
+
+var BusinessPlanLocation_FO *smithy.Schema
+
+var BusinessPlanLocation_FR *smithy.Schema
+
+var BusinessPlanLocation_GA *smithy.Schema
+
+var BusinessPlanLocation_GB *smithy.Schema
+
+var BusinessPlanLocation_GD *smithy.Schema
+
+var BusinessPlanLocation_GE *smithy.Schema
+
+var BusinessPlanLocation_GF *smithy.Schema
+
+var BusinessPlanLocation_GG *smithy.Schema
+
+var BusinessPlanLocation_GH *smithy.Schema
+
+var BusinessPlanLocation_GI *smithy.Schema
+
+var BusinessPlanLocation_GL *smithy.Schema
+
+var BusinessPlanLocation_GM *smithy.Schema
+
+var BusinessPlanLocation_GN *smithy.Schema
+
+var BusinessPlanLocation_GP *smithy.Schema
+
+var BusinessPlanLocation_GQ *smithy.Schema
+
+var BusinessPlanLocation_GR *smithy.Schema
+
+var BusinessPlanLocation_GS *smithy.Schema
+
+var BusinessPlanLocation_GT *smithy.Schema
+
+var BusinessPlanLocation_GU *smithy.Schema
+
+var BusinessPlanLocation_GW *smithy.Schema
+
+var BusinessPlanLocation_GY *smithy.Schema
+
+var BusinessPlanLocation_HK *smithy.Schema
+
+var BusinessPlanLocation_HN *smithy.Schema
+
+var BusinessPlanLocation_HR *smithy.Schema
+
+var BusinessPlanLocation_HT *smithy.Schema
+
+var BusinessPlanLocation_HU *smithy.Schema
+
+var BusinessPlanLocation_ID *smithy.Schema
+
+var BusinessPlanLocation_IE *smithy.Schema
+
+var BusinessPlanLocation_IL *smithy.Schema
+
+var BusinessPlanLocation_IM *smithy.Schema
+
+var BusinessPlanLocation_IN *smithy.Schema
+
+var BusinessPlanLocation_IO *smithy.Schema
+
+var BusinessPlanLocation_IQ *smithy.Schema
+
+var BusinessPlanLocation_IR *smithy.Schema
+
+var BusinessPlanLocation_IS *smithy.Schema
+
+var BusinessPlanLocation_IT *smithy.Schema
+
+var BusinessPlanLocation_JE *smithy.Schema
+
+var BusinessPlanLocation_JM *smithy.Schema
+
+var BusinessPlanLocation_JO *smithy.Schema
+
+var BusinessPlanLocation_JP *smithy.Schema
+
+var BusinessPlanLocation_KE *smithy.Schema
+
+var BusinessPlanLocation_KG *smithy.Schema
+
+var BusinessPlanLocation_KH *smithy.Schema
+
+var BusinessPlanLocation_KI *smithy.Schema
+
+var BusinessPlanLocation_KM *smithy.Schema
+
+var BusinessPlanLocation_KN *smithy.Schema
+
+var BusinessPlanLocation_KR *smithy.Schema
+
+var BusinessPlanLocation_KW *smithy.Schema
+
+var BusinessPlanLocation_KY *smithy.Schema
+
+var BusinessPlanLocation_KZ *smithy.Schema
+
+var BusinessPlanLocation_LA *smithy.Schema
+
+var BusinessPlanLocation_LB *smithy.Schema
+
+var BusinessPlanLocation_LC *smithy.Schema
+
+var BusinessPlanLocation_LI *smithy.Schema
+
+var BusinessPlanLocation_LK *smithy.Schema
+
+var BusinessPlanLocation_LR *smithy.Schema
+
+var BusinessPlanLocation_LS *smithy.Schema
+
+var BusinessPlanLocation_LT *smithy.Schema
+
+var BusinessPlanLocation_LU *smithy.Schema
+
+var BusinessPlanLocation_LV *smithy.Schema
+
+var BusinessPlanLocation_LY *smithy.Schema
+
+var BusinessPlanLocation_MA *smithy.Schema
+
+var BusinessPlanLocation_MC *smithy.Schema
+
+var BusinessPlanLocation_MD *smithy.Schema
+
+var BusinessPlanLocation_ME *smithy.Schema
+
+var BusinessPlanLocation_MF *smithy.Schema
+
+var BusinessPlanLocation_MG *smithy.Schema
+
+var BusinessPlanLocation_MH *smithy.Schema
+
+var BusinessPlanLocation_MK *smithy.Schema
+
+var BusinessPlanLocation_ML *smithy.Schema
+
+var BusinessPlanLocation_MM *smithy.Schema
+
+var BusinessPlanLocation_MN *smithy.Schema
+
+var BusinessPlanLocation_MO *smithy.Schema
+
+var BusinessPlanLocation_MP *smithy.Schema
+
+var BusinessPlanLocation_MQ *smithy.Schema
+
+var BusinessPlanLocation_MR *smithy.Schema
+
+var BusinessPlanLocation_MS *smithy.Schema
+
+var BusinessPlanLocation_MT *smithy.Schema
+
+var BusinessPlanLocation_MU *smithy.Schema
+
+var BusinessPlanLocation_MV *smithy.Schema
+
+var BusinessPlanLocation_MW *smithy.Schema
+
+var BusinessPlanLocation_MX *smithy.Schema
+
+var BusinessPlanLocation_MY *smithy.Schema
+
+var BusinessPlanLocation_MZ *smithy.Schema
+
+var BusinessPlanLocation_NA *smithy.Schema
+
+var BusinessPlanLocation_NC *smithy.Schema
+
+var BusinessPlanLocation_NE *smithy.Schema
+
+var BusinessPlanLocation_NF *smithy.Schema
+
+var BusinessPlanLocation_NG *smithy.Schema
+
+var BusinessPlanLocation_NI *smithy.Schema
+
+var BusinessPlanLocation_NL *smithy.Schema
+
+var BusinessPlanLocation_NO *smithy.Schema
+
+var BusinessPlanLocation_NP *smithy.Schema
+
+var BusinessPlanLocation_NR *smithy.Schema
+
+var BusinessPlanLocation_NU *smithy.Schema
+
+var BusinessPlanLocation_NZ *smithy.Schema
+
+var BusinessPlanLocation_OM *smithy.Schema
+
+var BusinessPlanLocation_PA *smithy.Schema
+
+var BusinessPlanLocation_PE *smithy.Schema
+
+var BusinessPlanLocation_PF *smithy.Schema
+
+var BusinessPlanLocation_PG *smithy.Schema
+
+var BusinessPlanLocation_PH *smithy.Schema
+
+var BusinessPlanLocation_PK *smithy.Schema
+
+var BusinessPlanLocation_PL *smithy.Schema
+
+var BusinessPlanLocation_PM *smithy.Schema
+
+var BusinessPlanLocation_PN *smithy.Schema
+
+var BusinessPlanLocation_PR *smithy.Schema
+
+var BusinessPlanLocation_PS *smithy.Schema
+
+var BusinessPlanLocation_PT *smithy.Schema
+
+var BusinessPlanLocation_PW *smithy.Schema
+
+var BusinessPlanLocation_PY *smithy.Schema
+
+var BusinessPlanLocation_QA *smithy.Schema
+
+var BusinessPlanLocation_RE *smithy.Schema
+
+var BusinessPlanLocation_RO *smithy.Schema
+
+var BusinessPlanLocation_RS *smithy.Schema
+
+var BusinessPlanLocation_RU *smithy.Schema
+
+var BusinessPlanLocation_RW *smithy.Schema
+
+var BusinessPlanLocation_SA *smithy.Schema
+
+var BusinessPlanLocation_SB *smithy.Schema
+
+var BusinessPlanLocation_SC *smithy.Schema
+
+var BusinessPlanLocation_SD *smithy.Schema
+
+var BusinessPlanLocation_SE *smithy.Schema
+
+var BusinessPlanLocation_SG *smithy.Schema
+
+var BusinessPlanLocation_SH *smithy.Schema
+
+var BusinessPlanLocation_SI *smithy.Schema
+
+var BusinessPlanLocation_SK *smithy.Schema
+
+var BusinessPlanLocation_SL *smithy.Schema
+
+var BusinessPlanLocation_SM *smithy.Schema
+
+var BusinessPlanLocation_SN *smithy.Schema
+
+var BusinessPlanLocation_SO *smithy.Schema
+
+var BusinessPlanLocation_SR *smithy.Schema
+
+var BusinessPlanLocation_SS *smithy.Schema
+
+var BusinessPlanLocation_ST *smithy.Schema
+
+var BusinessPlanLocation_SV *smithy.Schema
+
+var BusinessPlanLocation_SX *smithy.Schema
+
+var BusinessPlanLocation_SY *smithy.Schema
+
+var BusinessPlanLocation_SZ *smithy.Schema
+
+var BusinessPlanLocation_TC *smithy.Schema
+
+var BusinessPlanLocation_TD *smithy.Schema
+
+var BusinessPlanLocation_TF *smithy.Schema
+
+var BusinessPlanLocation_TG *smithy.Schema
+
+var BusinessPlanLocation_TH *smithy.Schema
+
+var BusinessPlanLocation_TJ *smithy.Schema
+
+var BusinessPlanLocation_TK *smithy.Schema
+
+var BusinessPlanLocation_TL *smithy.Schema
+
+var BusinessPlanLocation_TM *smithy.Schema
+
+var BusinessPlanLocation_TN *smithy.Schema
+
+var BusinessPlanLocation_TO *smithy.Schema
+
+var BusinessPlanLocation_TR *smithy.Schema
+
+var BusinessPlanLocation_TT *smithy.Schema
+
+var BusinessPlanLocation_TV *smithy.Schema
+
+var BusinessPlanLocation_TW *smithy.Schema
+
+var BusinessPlanLocation_TZ *smithy.Schema
+
+var BusinessPlanLocation_UA *smithy.Schema
+
+var BusinessPlanLocation_UG *smithy.Schema
+
+var BusinessPlanLocation_UM *smithy.Schema
+
+var BusinessPlanLocation_US *smithy.Schema
+
+var BusinessPlanLocation_UY *smithy.Schema
+
+var BusinessPlanLocation_UZ *smithy.Schema
+
+var BusinessPlanLocation_VA *smithy.Schema
+
+var BusinessPlanLocation_VC *smithy.Schema
+
+var BusinessPlanLocation_VE *smithy.Schema
+
+var BusinessPlanLocation_VG *smithy.Schema
+
+var BusinessPlanLocation_VI *smithy.Schema
+
+var BusinessPlanLocation_VN *smithy.Schema
+
+var BusinessPlanLocation_VU *smithy.Schema
+
+var BusinessPlanLocation_WF *smithy.Schema
+
+var BusinessPlanLocation_XK *smithy.Schema
+
+var BusinessPlanLocation_YE *smithy.Schema
+
+var BusinessPlanLocation_YT *smithy.Schema
+
+var BusinessPlanLocation_ZA *smithy.Schema
+
+var BusinessPlanLocation_ZM *smithy.Schema
+
+var BusinessPlanLocation_ZW *smithy.Schema
+
+var _BusinessPlanName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanName",
+}, smithy.ShapeTypeString, 0)
+
+var BusinessPlanStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanStatus",
+}, smithy.ShapeTypeEnum, 5)
+var BusinessPlanStatus_DRAFT *smithy.Schema
+
+var BusinessPlanStatus_ACTIVE *smithy.Schema
+
+var BusinessPlanStatus_CANCELED *smithy.Schema
+
+var BusinessPlanStatus_COMPLETED *smithy.Schema
+
+var BusinessPlanStatus_IN_REVIEW *smithy.Schema
+
+var BusinessPlanSubmissionTask = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSubmissionTask",
+}, smithy.ShapeTypeStructure, 8)
+var BusinessPlanSubmissionTask_Id *smithy.Schema
+
+var BusinessPlanSubmissionTask_Arn *smithy.Schema
+
+var BusinessPlanSubmissionTask_Catalog *smithy.Schema
+
+var BusinessPlanSubmissionTask_TaskId *smithy.Schema
+
+var BusinessPlanSubmissionTask_Status *smithy.Schema
+
+var BusinessPlanSubmissionTask_StartedAt *smithy.Schema
+
+var BusinessPlanSubmissionTask_EndedAt *smithy.Schema
+
+var BusinessPlanSubmissionTask_ErrorDetailList *smithy.Schema
+
+var _BusinessPlanSubmissionTaskId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSubmissionTaskId",
+}, smithy.ShapeTypeString, 0)
+
+var _BusinessPlanSubmissionTaskList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSubmissionTaskList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanSubmissionTaskList_member *smithy.Schema
+
+var BusinessPlanSubmissionTaskStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSubmissionTaskStatus",
+}, smithy.ShapeTypeEnum, 4)
+var BusinessPlanSubmissionTaskStatus_IN_PROGRESS *smithy.Schema
+
+var BusinessPlanSubmissionTaskStatus_SUCCEEDED *smithy.Schema
+
+var BusinessPlanSubmissionTaskStatus_FAILED *smithy.Schema
+
+var BusinessPlanSubmissionTaskStatus_CANCELED *smithy.Schema
+
+var BusinessPlanSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSummary",
+}, smithy.ShapeTypeStructure, 9)
+var BusinessPlanSummary_Id *smithy.Schema
+
+var BusinessPlanSummary_Arn *smithy.Schema
+
+var BusinessPlanSummary_Catalog *smithy.Schema
+
+var BusinessPlanSummary_Name *smithy.Schema
+
+var BusinessPlanSummary_Status *smithy.Schema
+
+var BusinessPlanSummary_Location *smithy.Schema
+
+var BusinessPlanSummary_EndedAt *smithy.Schema
+
+var BusinessPlanSummary_CreatedAt *smithy.Schema
+
+var BusinessPlanSummary_UpdatedAt *smithy.Schema
+
+var _BusinessPlanSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "BusinessPlanSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _BusinessPlanSummaryList_member *smithy.Schema
+
 var BusinessValidationCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "BusinessValidationCode",
-}, smithy.ShapeTypeEnum, 14)
+}, smithy.ShapeTypeEnum, 27)
 var BusinessValidationCode_INCOMPATIBLE_CONNECTION_INVITATION_REQUEST *smithy.Schema
 
 var BusinessValidationCode_INCOMPATIBLE_LEGAL_NAME *smithy.Schema
@@ -272,6 +1441,32 @@ var BusinessValidationCode_QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED *smithy.Sch
 var BusinessValidationCode_QUALIFICATIONS_ASSOCIATION_NOT_FOUND *smithy.Schema
 
 var BusinessValidationCode_QUALIFICATIONS_ASSOCIATION_EXISTS *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_DATE *smithy.Schema
+
+var BusinessValidationCode_INVALID_VALUE *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_CATALOG *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_LOCATION *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_ITEM *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_ASSOCIATION_RESOURCE *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_ANALYSIS_DOCUMENT *smithy.Schema
+
+var BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION *smithy.Schema
+
+var BusinessValidationCode_INTERNAL_PROCESSING_ERROR *smithy.Schema
+
+var BusinessValidationCode_REWORK_NEEDED *smithy.Schema
 
 var BusinessValidationError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -313,6 +1508,14 @@ var _ClientToken = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ClientToken",
 }, smithy.ShapeTypeString, 0)
 
+var CompletionStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CompletionStatus",
+}, smithy.ShapeTypeEnum, 2)
+var CompletionStatus_COMPLETED *smithy.Schema
+
+var CompletionStatus_DID_NOT_MEET *smithy.Schema
+
 var _CompletionUrl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CompletionUrl",
@@ -330,7 +1533,7 @@ var ConflictException_Reason *smithy.Schema
 var ConflictExceptionReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "ConflictExceptionReason",
-}, smithy.ShapeTypeEnum, 13)
+}, smithy.ShapeTypeEnum, 18)
 var ConflictExceptionReason_CONFLICT_CLIENT_TOKEN *smithy.Schema
 
 var ConflictExceptionReason_DUPLICATE_PARTNER *smithy.Schema
@@ -356,6 +1559,16 @@ var ConflictExceptionReason_ACCOUNT_ALREADY_VERIFIED *smithy.Schema
 var ConflictExceptionReason_VERIFICATION_ALREADY_IN_PROGRESS *smithy.Schema
 
 var ConflictExceptionReason_INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE *smithy.Schema
+
+var ConflictExceptionReason_DUPLICATE_METRIC_NAME *smithy.Schema
+
+var ConflictExceptionReason_INCOMPATIBLE_TASK_STATE *smithy.Schema
+
+var ConflictExceptionReason_DUPLICATE_BUSINESS_PLAN_NAME *smithy.Schema
+
+var ConflictExceptionReason_INCOMPATIBLE_BUSINESS_PLAN_STATE *smithy.Schema
+
+var ConflictExceptionReason_INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM *smithy.Schema
 
 var Connection = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -515,6 +1728,11 @@ var _ConnectionTypeSummaryMap_key *smithy.Schema
 
 var _ConnectionTypeSummaryMap_value *smithy.Schema
 
+var _ContentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ContentType",
+}, smithy.ShapeTypeString, 0)
+
 var _CountryCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CountryCode",
@@ -559,7 +1777,7 @@ var _ErrorDetailList_member *smithy.Schema
 var FieldValidationCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "FieldValidationCode",
-}, smithy.ShapeTypeEnum, 7)
+}, smithy.ShapeTypeEnum, 8)
 var FieldValidationCode_REQUIRED_FIELD_MISSING *smithy.Schema
 
 var FieldValidationCode_DUPLICATE_VALUE *smithy.Schema
@@ -574,6 +1792,8 @@ var FieldValidationCode_ACTION_NOT_PERMITTED *smithy.Schema
 
 var FieldValidationCode_INVALID_ENUM_VALUE *smithy.Schema
 
+var FieldValidationCode_INVALID_DATE_RANGE *smithy.Schema
+
 var FieldValidationError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "FieldValidationError",
@@ -583,6 +1803,16 @@ var FieldValidationError_Name *smithy.Schema
 var FieldValidationError_Message *smithy.Schema
 
 var FieldValidationError_Code *smithy.Schema
+
+var _FileName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "FileName",
+}, smithy.ShapeTypeString, 0)
+
+var _FileUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "FileUrl",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var Headquarters = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -992,7 +2222,7 @@ var ResourceNotFoundException_Reason *smithy.Schema
 var ResourceNotFoundExceptionReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "ResourceNotFoundExceptionReason",
-}, smithy.ShapeTypeEnum, 11)
+}, smithy.ShapeTypeEnum, 16)
 var ResourceNotFoundExceptionReason_PARTNER_NOT_FOUND *smithy.Schema
 
 var ResourceNotFoundExceptionReason_PARTNER_PROFILE_NOT_FOUND *smithy.Schema
@@ -1014,6 +2244,16 @@ var ResourceNotFoundExceptionReason_VERIFICATION_NOT_FOUND *smithy.Schema
 var ResourceNotFoundExceptionReason_QUALIFICATIONS_ASSOCIATION_TASK_NOT_FOUND *smithy.Schema
 
 var ResourceNotFoundExceptionReason_QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND *smithy.Schema
+
+var ResourceNotFoundExceptionReason_BUSINESS_PLAN_NOT_FOUND *smithy.Schema
+
+var ResourceNotFoundExceptionReason_BUSINESS_PLAN_ITEM_NOT_FOUND *smithy.Schema
+
+var ResourceNotFoundExceptionReason_BUSINESS_PLAN_ATTACHMENT_NOT_FOUND *smithy.Schema
+
+var ResourceNotFoundExceptionReason_BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND *smithy.Schema
+
+var ResourceNotFoundExceptionReason_BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND *smithy.Schema
 
 var _Revision = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -1050,7 +2290,7 @@ var ServiceQuotaExceededException_Reason *smithy.Schema
 var ServiceQuotaExceededExceptionReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "ServiceQuotaExceededExceptionReason",
-}, smithy.ShapeTypeEnum, 7)
+}, smithy.ShapeTypeEnum, 10)
 var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_EMAIL *smithy.Schema
 
 var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_DOMAIN *smithy.Schema
@@ -1064,6 +2304,12 @@ var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION
 var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY *smithy.Schema
 
 var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY *smithy.Schema
+
+var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN *smithy.Schema
+
+var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN *smithy.Schema
+
+var ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR *smithy.Schema
 
 var _SubdivisionCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -1264,6 +2510,89 @@ var AssociateAwsTrainingCertificationEmailDomainResponse = smithy.NewSchema(smit
 	Name:      "AssociateAwsTrainingCertificationEmailDomainResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var AssociateBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociateBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 4)
+var AssociateBusinessPlanRequest_Catalog *smithy.Schema
+
+var AssociateBusinessPlanRequest_PlanIdentifier *smithy.Schema
+
+var AssociateBusinessPlanRequest_PlanItemId *smithy.Schema
+
+var AssociateBusinessPlanRequest_AssociationResourceIdentifier *smithy.Schema
+
+var AssociateBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "AssociateBusinessPlanResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var CancelBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CancelBusinessPlanRequest_Catalog *smithy.Schema
+
+var CancelBusinessPlanRequest_Identifier *smithy.Schema
+
+var CancelBusinessPlanRequest_ClientToken *smithy.Schema
+
+var CancelBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlanResponse",
+}, smithy.ShapeTypeStructure, 10)
+var CancelBusinessPlanResponse_Id *smithy.Schema
+
+var CancelBusinessPlanResponse_Arn *smithy.Schema
+
+var CancelBusinessPlanResponse_Catalog *smithy.Schema
+
+var CancelBusinessPlanResponse_Name *smithy.Schema
+
+var CancelBusinessPlanResponse_EndedAt *smithy.Schema
+
+var CancelBusinessPlanResponse_Location *smithy.Schema
+
+var CancelBusinessPlanResponse_AnalysisDocument *smithy.Schema
+
+var CancelBusinessPlanResponse_Status *smithy.Schema
+
+var CancelBusinessPlanResponse_CreatedAt *smithy.Schema
+
+var CancelBusinessPlanResponse_UpdatedAt *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlanSubmissionTaskRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CancelBusinessPlanSubmissionTaskRequest_Catalog *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskRequest_PlanIdentifier *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskRequest_ClientToken *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskRequest_TaskId *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CancelBusinessPlanSubmissionTaskResponse",
+}, smithy.ShapeTypeStructure, 8)
+var CancelBusinessPlanSubmissionTaskResponse_Id *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_Arn *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_Catalog *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_TaskId *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_Status *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_StartedAt *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_EndedAt *smithy.Schema
+
+var CancelBusinessPlanSubmissionTaskResponse_ErrorDetailList *smithy.Schema
+
 var CancelConnectionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CancelConnectionRequest",
@@ -1370,6 +2699,120 @@ var CancelProfileUpdateTaskResponse_EndedAt *smithy.Schema
 
 var CancelProfileUpdateTaskResponse_ErrorDetailList *smithy.Schema
 
+var CreateBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreateBusinessPlanRequest_Catalog *smithy.Schema
+
+var CreateBusinessPlanRequest_ClientToken *smithy.Schema
+
+var CreateBusinessPlanRequest_Name *smithy.Schema
+
+var CreateBusinessPlanRequest_EndedAt *smithy.Schema
+
+var CreateBusinessPlanRequest_Location *smithy.Schema
+
+var CreateBusinessPlanRequest_AnalysisDocument *smithy.Schema
+
+var CreateBusinessPlanRequest_Tags *smithy.Schema
+
+var CreateBusinessPlanItemRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlanItemRequest",
+}, smithy.ShapeTypeStructure, 14)
+var CreateBusinessPlanItemRequest_Catalog *smithy.Schema
+
+var CreateBusinessPlanItemRequest_PlanIdentifier *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Type *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Name *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Status *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Owner *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Location *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Stage *smithy.Schema
+
+var CreateBusinessPlanItemRequest_DueAt *smithy.Schema
+
+var CreateBusinessPlanItemRequest_ParentItemId *smithy.Schema
+
+var CreateBusinessPlanItemRequest_ContributesToItemIds *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Keywords *smithy.Schema
+
+var CreateBusinessPlanItemRequest_Detail *smithy.Schema
+
+var CreateBusinessPlanItemRequest_ClientToken *smithy.Schema
+
+var CreateBusinessPlanItemResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlanItemResponse",
+}, smithy.ShapeTypeStructure, 18)
+var CreateBusinessPlanItemResponse_PlanId *smithy.Schema
+
+var CreateBusinessPlanItemResponse_PlanArn *smithy.Schema
+
+var CreateBusinessPlanItemResponse_PlanItemId *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Catalog *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Type *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Name *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Owner *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Status *smithy.Schema
+
+var CreateBusinessPlanItemResponse_CompletionStatus *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Stage *smithy.Schema
+
+var CreateBusinessPlanItemResponse_DueAt *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Location *smithy.Schema
+
+var CreateBusinessPlanItemResponse_ParentItemId *smithy.Schema
+
+var CreateBusinessPlanItemResponse_ContributesToItemIds *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Keywords *smithy.Schema
+
+var CreateBusinessPlanItemResponse_Detail *smithy.Schema
+
+var CreateBusinessPlanItemResponse_CreatedAt *smithy.Schema
+
+var CreateBusinessPlanItemResponse_UpdatedAt *smithy.Schema
+
+var CreateBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "CreateBusinessPlanResponse",
+}, smithy.ShapeTypeStructure, 10)
+var CreateBusinessPlanResponse_Id *smithy.Schema
+
+var CreateBusinessPlanResponse_Arn *smithy.Schema
+
+var CreateBusinessPlanResponse_Catalog *smithy.Schema
+
+var CreateBusinessPlanResponse_Name *smithy.Schema
+
+var CreateBusinessPlanResponse_EndedAt *smithy.Schema
+
+var CreateBusinessPlanResponse_Location *smithy.Schema
+
+var CreateBusinessPlanResponse_AnalysisDocument *smithy.Schema
+
+var CreateBusinessPlanResponse_Status *smithy.Schema
+
+var CreateBusinessPlanResponse_CreatedAt *smithy.Schema
+
+var CreateBusinessPlanResponse_UpdatedAt *smithy.Schema
+
 var CreateConnectionInvitationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "CreateConnectionInvitationRequest",
@@ -1458,6 +2901,45 @@ var CreatePartnerResponse_AwsTrainingCertificationEmailDomains *smithy.Schema
 
 var CreatePartnerResponse_AllianceLeadContact *smithy.Schema
 
+var DeleteBusinessPlanAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanAttachmentRequest",
+}, smithy.ShapeTypeStructure, 4)
+var DeleteBusinessPlanAttachmentRequest_Catalog *smithy.Schema
+
+var DeleteBusinessPlanAttachmentRequest_PlanIdentifier *smithy.Schema
+
+var DeleteBusinessPlanAttachmentRequest_FileName *smithy.Schema
+
+var DeleteBusinessPlanAttachmentRequest_ClientToken *smithy.Schema
+
+var DeleteBusinessPlanAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanAttachmentResponse",
+}, smithy.ShapeTypeStructure, 4)
+var DeleteBusinessPlanAttachmentResponse_Id *smithy.Schema
+
+var DeleteBusinessPlanAttachmentResponse_Arn *smithy.Schema
+
+var DeleteBusinessPlanAttachmentResponse_Catalog *smithy.Schema
+
+var DeleteBusinessPlanAttachmentResponse_Attachment *smithy.Schema
+
+var DeleteBusinessPlanItemRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanItemRequest",
+}, smithy.ShapeTypeStructure, 3)
+var DeleteBusinessPlanItemRequest_Catalog *smithy.Schema
+
+var DeleteBusinessPlanItemRequest_PlanIdentifier *smithy.Schema
+
+var DeleteBusinessPlanItemRequest_PlanItemId *smithy.Schema
+
+var DeleteBusinessPlanItemResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DeleteBusinessPlanItemResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var DisassociateAwsTrainingCertificationEmailDomainRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "DisassociateAwsTrainingCertificationEmailDomainRequest",
@@ -1473,6 +2955,23 @@ var DisassociateAwsTrainingCertificationEmailDomainRequest_DomainName *smithy.Sc
 var DisassociateAwsTrainingCertificationEmailDomainResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "DisassociateAwsTrainingCertificationEmailDomainResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var DisassociateBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DisassociateBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 4)
+var DisassociateBusinessPlanRequest_Catalog *smithy.Schema
+
+var DisassociateBusinessPlanRequest_PlanIdentifier *smithy.Schema
+
+var DisassociateBusinessPlanRequest_PlanItemId *smithy.Schema
+
+var DisassociateBusinessPlanRequest_AssociationResourceIdentifier *smithy.Schema
+
+var DisassociateBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "DisassociateBusinessPlanResponse",
 }, smithy.ShapeTypeStructure, 0)
 
 var GetAllianceLeadContactRequest = smithy.NewSchema(smithy.ShapeID{
@@ -1494,6 +2993,210 @@ var GetAllianceLeadContactResponse_Arn *smithy.Schema
 var GetAllianceLeadContactResponse_Id *smithy.Schema
 
 var GetAllianceLeadContactResponse_AllianceLeadContact *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachmentImportTaskRequest",
+}, smithy.ShapeTypeStructure, 3)
+var GetBusinessPlanAttachmentImportTaskRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskRequest_PlanIdentifier *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskRequest_TaskId *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachmentImportTaskResponse",
+}, smithy.ShapeTypeStructure, 10)
+var GetBusinessPlanAttachmentImportTaskResponse_Id *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_Arn *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_TaskId *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_Status *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_FileName *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_PlanItemId *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_StartedAt *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_EndedAt *smithy.Schema
+
+var GetBusinessPlanAttachmentImportTaskResponse_ErrorDetailList *smithy.Schema
+
+var GetBusinessPlanAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachmentRequest",
+}, smithy.ShapeTypeStructure, 3)
+var GetBusinessPlanAttachmentRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanAttachmentRequest_PlanIdentifier *smithy.Schema
+
+var GetBusinessPlanAttachmentRequest_FileName *smithy.Schema
+
+var GetBusinessPlanAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanAttachmentResponse",
+}, smithy.ShapeTypeStructure, 5)
+var GetBusinessPlanAttachmentResponse_Id *smithy.Schema
+
+var GetBusinessPlanAttachmentResponse_Arn *smithy.Schema
+
+var GetBusinessPlanAttachmentResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanAttachmentResponse_Attachment *smithy.Schema
+
+var GetBusinessPlanAttachmentResponse_DownloadUrl *smithy.Schema
+
+var GetBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetBusinessPlanRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanRequest_Identifier *smithy.Schema
+
+var GetBusinessPlanItemRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItemRequest",
+}, smithy.ShapeTypeStructure, 3)
+var GetBusinessPlanItemRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanItemRequest_PlanIdentifier *smithy.Schema
+
+var GetBusinessPlanItemRequest_PlanItemId *smithy.Schema
+
+var GetBusinessPlanItemResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItemResponse",
+}, smithy.ShapeTypeStructure, 18)
+var GetBusinessPlanItemResponse_PlanId *smithy.Schema
+
+var GetBusinessPlanItemResponse_PlanArn *smithy.Schema
+
+var GetBusinessPlanItemResponse_PlanItemId *smithy.Schema
+
+var GetBusinessPlanItemResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanItemResponse_Type *smithy.Schema
+
+var GetBusinessPlanItemResponse_Name *smithy.Schema
+
+var GetBusinessPlanItemResponse_Owner *smithy.Schema
+
+var GetBusinessPlanItemResponse_Status *smithy.Schema
+
+var GetBusinessPlanItemResponse_CompletionStatus *smithy.Schema
+
+var GetBusinessPlanItemResponse_Stage *smithy.Schema
+
+var GetBusinessPlanItemResponse_DueAt *smithy.Schema
+
+var GetBusinessPlanItemResponse_Location *smithy.Schema
+
+var GetBusinessPlanItemResponse_ParentItemId *smithy.Schema
+
+var GetBusinessPlanItemResponse_ContributesToItemIds *smithy.Schema
+
+var GetBusinessPlanItemResponse_Keywords *smithy.Schema
+
+var GetBusinessPlanItemResponse_Detail *smithy.Schema
+
+var GetBusinessPlanItemResponse_CreatedAt *smithy.Schema
+
+var GetBusinessPlanItemResponse_UpdatedAt *smithy.Schema
+
+var GetBusinessPlanItemSchemaRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItemSchemaRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetBusinessPlanItemSchemaRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanItemSchemaRequest_PlanIdentifier *smithy.Schema
+
+var GetBusinessPlanItemSchemaResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanItemSchemaResponse",
+}, smithy.ShapeTypeStructure, 4)
+var GetBusinessPlanItemSchemaResponse_PlanId *smithy.Schema
+
+var GetBusinessPlanItemSchemaResponse_PlanArn *smithy.Schema
+
+var GetBusinessPlanItemSchemaResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanItemSchemaResponse_Schema *smithy.Schema
+
+var GetBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanResponse",
+}, smithy.ShapeTypeStructure, 10)
+var GetBusinessPlanResponse_Id *smithy.Schema
+
+var GetBusinessPlanResponse_Arn *smithy.Schema
+
+var GetBusinessPlanResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanResponse_Name *smithy.Schema
+
+var GetBusinessPlanResponse_EndedAt *smithy.Schema
+
+var GetBusinessPlanResponse_Location *smithy.Schema
+
+var GetBusinessPlanResponse_AnalysisDocument *smithy.Schema
+
+var GetBusinessPlanResponse_Status *smithy.Schema
+
+var GetBusinessPlanResponse_CreatedAt *smithy.Schema
+
+var GetBusinessPlanResponse_UpdatedAt *smithy.Schema
+
+var GetBusinessPlanSettingsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSettingsRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetBusinessPlanSettingsRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanSettingsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSettingsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var GetBusinessPlanSettingsResponse_AllowAwsEngagement *smithy.Schema
+
+var GetBusinessPlanSettingsResponse_UpdatedAt *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSubmissionTaskRequest",
+}, smithy.ShapeTypeStructure, 3)
+var GetBusinessPlanSubmissionTaskRequest_Catalog *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskRequest_PlanIdentifier *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskRequest_TaskId *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "GetBusinessPlanSubmissionTaskResponse",
+}, smithy.ShapeTypeStructure, 8)
+var GetBusinessPlanSubmissionTaskResponse_Id *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_Arn *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_Catalog *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_TaskId *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_Status *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_StartedAt *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_EndedAt *smithy.Schema
+
+var GetBusinessPlanSubmissionTaskResponse_ErrorDetailList *smithy.Schema
 
 var GetConnectionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -1763,6 +3466,176 @@ var GetVerificationResponse_StartedAt *smithy.Schema
 
 var GetVerificationResponse_CompletedAt *smithy.Schema
 
+var ListBusinessPlanAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAssociationsRequest",
+}, smithy.ShapeTypeStructure, 5)
+var ListBusinessPlanAssociationsRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanAssociationsRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanAssociationsRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanAssociationsRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanAssociationsRequest_AssociationResourceIdentifier *smithy.Schema
+
+var ListBusinessPlanAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAssociationsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanAssociationsResponse_Associations *smithy.Schema
+
+var ListBusinessPlanAssociationsResponse_NextToken *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachmentImportTasksRequest",
+}, smithy.ShapeTypeStructure, 4)
+var ListBusinessPlanAttachmentImportTasksRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachmentImportTasksResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanAttachmentImportTasksResponse_Tasks *smithy.Schema
+
+var ListBusinessPlanAttachmentImportTasksResponse_NextToken *smithy.Schema
+
+var ListBusinessPlanAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachmentsRequest",
+}, smithy.ShapeTypeStructure, 5)
+var ListBusinessPlanAttachmentsRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanAttachmentsRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanAttachmentsRequest_PlanItemId *smithy.Schema
+
+var ListBusinessPlanAttachmentsRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanAttachmentsRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanAttachmentsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanAttachmentsResponse_AttachmentSummaryList *smithy.Schema
+
+var ListBusinessPlanAttachmentsResponse_NextToken *smithy.Schema
+
+var ListBusinessPlanHistoryRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanHistoryRequest",
+}, smithy.ShapeTypeStructure, 7)
+var ListBusinessPlanHistoryRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_Scope *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_PlanItemId *smithy.Schema
+
+var ListBusinessPlanHistoryRequest_Type *smithy.Schema
+
+var ListBusinessPlanHistoryResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanHistoryResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanHistoryResponse_Entries *smithy.Schema
+
+var ListBusinessPlanHistoryResponse_NextToken *smithy.Schema
+
+var ListBusinessPlanItemsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanItemsRequest",
+}, smithy.ShapeTypeStructure, 10)
+var ListBusinessPlanItemsRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanItemsRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanItemsRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanItemsRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanItemsRequest_Type *smithy.Schema
+
+var ListBusinessPlanItemsRequest_Status *smithy.Schema
+
+var ListBusinessPlanItemsRequest_Location *smithy.Schema
+
+var ListBusinessPlanItemsRequest_ParentItemId *smithy.Schema
+
+var ListBusinessPlanItemsRequest_ContributionByItemId *smithy.Schema
+
+var ListBusinessPlanItemsRequest_ContributionToItemId *smithy.Schema
+
+var ListBusinessPlanItemsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanItemsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanItemsResponse_BusinessPlanItemSummaryList *smithy.Schema
+
+var ListBusinessPlanItemsResponse_NextToken *smithy.Schema
+
+var ListBusinessPlansRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlansRequest",
+}, smithy.ShapeTypeStructure, 8)
+var ListBusinessPlansRequest_Catalog *smithy.Schema
+
+var ListBusinessPlansRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlansRequest_NextToken *smithy.Schema
+
+var ListBusinessPlansRequest_Status *smithy.Schema
+
+var ListBusinessPlansRequest_Name *smithy.Schema
+
+var ListBusinessPlansRequest_Location *smithy.Schema
+
+var ListBusinessPlansRequest_EndedAfter *smithy.Schema
+
+var ListBusinessPlansRequest_EndedBefore *smithy.Schema
+
+var ListBusinessPlansResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlansResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlansResponse_BusinessPlanSummaryList *smithy.Schema
+
+var ListBusinessPlansResponse_NextToken *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanSubmissionTasksRequest",
+}, smithy.ShapeTypeStructure, 4)
+var ListBusinessPlanSubmissionTasksRequest_Catalog *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksRequest_PlanIdentifier *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksRequest_MaxResults *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksRequest_NextToken *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "ListBusinessPlanSubmissionTasksResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListBusinessPlanSubmissionTasksResponse_Tasks *smithy.Schema
+
+var ListBusinessPlanSubmissionTasksResponse_NextToken *smithy.Schema
+
 var ListConnectionInvitationsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "ListConnectionInvitationsRequest",
@@ -1865,6 +3738,24 @@ var PutAllianceLeadContactResponse_Id *smithy.Schema
 
 var PutAllianceLeadContactResponse_AllianceLeadContact *smithy.Schema
 
+var PutBusinessPlanSettingsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "PutBusinessPlanSettingsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var PutBusinessPlanSettingsRequest_Catalog *smithy.Schema
+
+var PutBusinessPlanSettingsRequest_AllowAwsEngagement *smithy.Schema
+
+var PutBusinessPlanSettingsRequest_ClientToken *smithy.Schema
+
+var PutBusinessPlanSettingsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "PutBusinessPlanSettingsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var PutBusinessPlanSettingsResponse_AllowAwsEngagement *smithy.Schema
+
+var PutBusinessPlanSettingsResponse_UpdatedAt *smithy.Schema
+
 var PutProfileVisibilityRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "PutProfileVisibilityRequest",
@@ -1945,6 +3836,74 @@ var SendEmailVerificationCodeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "SendEmailVerificationCodeResponse",
 }, smithy.ShapeTypeStructure, 0)
+
+var StartBusinessPlanAttachmentImportTaskRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanAttachmentImportTaskRequest",
+}, smithy.ShapeTypeStructure, 5)
+var StartBusinessPlanAttachmentImportTaskRequest_Catalog *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskRequest_PlanIdentifier *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskRequest_FileUrl *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskRequest_PlanItemId *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskRequest_ClientToken *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanAttachmentImportTaskResponse",
+}, smithy.ShapeTypeStructure, 10)
+var StartBusinessPlanAttachmentImportTaskResponse_Id *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_Arn *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_Catalog *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_TaskId *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_Status *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_FileName *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_PlanItemId *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_StartedAt *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_EndedAt *smithy.Schema
+
+var StartBusinessPlanAttachmentImportTaskResponse_ErrorDetailList *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanSubmissionTaskRequest",
+}, smithy.ShapeTypeStructure, 3)
+var StartBusinessPlanSubmissionTaskRequest_Catalog *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskRequest_PlanIdentifier *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskRequest_ClientToken *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "StartBusinessPlanSubmissionTaskResponse",
+}, smithy.ShapeTypeStructure, 8)
+var StartBusinessPlanSubmissionTaskResponse_Id *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_Arn *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_Catalog *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_TaskId *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_Status *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_StartedAt *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_EndedAt *smithy.Schema
+
+var StartBusinessPlanSubmissionTaskResponse_ErrorDetailList *smithy.Schema
 
 var StartProfileUpdateTaskRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
@@ -2090,6 +4049,118 @@ var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UntagResourceResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var UpdateBusinessPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlanRequest",
+}, smithy.ShapeTypeStructure, 6)
+var UpdateBusinessPlanRequest_Catalog *smithy.Schema
+
+var UpdateBusinessPlanRequest_Identifier *smithy.Schema
+
+var UpdateBusinessPlanRequest_Name *smithy.Schema
+
+var UpdateBusinessPlanRequest_EndedAt *smithy.Schema
+
+var UpdateBusinessPlanRequest_Location *smithy.Schema
+
+var UpdateBusinessPlanRequest_AnalysisDocument *smithy.Schema
+
+var UpdateBusinessPlanItemRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlanItemRequest",
+}, smithy.ShapeTypeStructure, 14)
+var UpdateBusinessPlanItemRequest_Catalog *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_PlanIdentifier *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Type *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Name *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Status *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Owner *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Location *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Stage *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_DueAt *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_ParentItemId *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_ContributesToItemIds *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Keywords *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_Detail *smithy.Schema
+
+var UpdateBusinessPlanItemRequest_PlanItemId *smithy.Schema
+
+var UpdateBusinessPlanItemResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlanItemResponse",
+}, smithy.ShapeTypeStructure, 18)
+var UpdateBusinessPlanItemResponse_PlanId *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_PlanArn *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_PlanItemId *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Catalog *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Type *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Name *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Owner *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Status *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_CompletionStatus *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Stage *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_DueAt *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Location *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_ParentItemId *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_ContributesToItemIds *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Keywords *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_Detail *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_CreatedAt *smithy.Schema
+
+var UpdateBusinessPlanItemResponse_UpdatedAt *smithy.Schema
+
+var UpdateBusinessPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.partnercentralaccount",
+	Name:      "UpdateBusinessPlanResponse",
+}, smithy.ShapeTypeStructure, 10)
+var UpdateBusinessPlanResponse_Id *smithy.Schema
+
+var UpdateBusinessPlanResponse_Arn *smithy.Schema
+
+var UpdateBusinessPlanResponse_Catalog *smithy.Schema
+
+var UpdateBusinessPlanResponse_Name *smithy.Schema
+
+var UpdateBusinessPlanResponse_EndedAt *smithy.Schema
+
+var UpdateBusinessPlanResponse_Location *smithy.Schema
+
+var UpdateBusinessPlanResponse_AnalysisDocument *smithy.Schema
+
+var UpdateBusinessPlanResponse_Status *smithy.Schema
+
+var UpdateBusinessPlanResponse_CreatedAt *smithy.Schema
+
+var UpdateBusinessPlanResponse_UpdatedAt *smithy.Schema
+
 var UpdateConnectionPreferencesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.partnercentralaccount",
 	Name:      "UpdateConnectionPreferencesRequest",
@@ -2125,6 +4196,8 @@ func init() {
 
 	AccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE = AccessDeniedExceptionReason.AddMember("INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE", smithyprelude.Unit)
 
+	AccessDeniedExceptionReason_INCOMPATIBLE_PARTNER_STATE = AccessDeniedExceptionReason.AddMember("INCOMPATIBLE_PARTNER_STATE", smithyprelude.Unit)
+
 	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
 
 	AccessDeniedException_Reason = AccessDeniedException.AddMember("Reason", AccessDeniedExceptionReason)
@@ -2150,6 +4223,66 @@ func init() {
 	QualificationsAssociationPartner_AccountId = QualificationsAssociationPartner.AddMember("AccountId", _AwsAccountId)
 
 	_AssociatedPartnerList_member = _AssociatedPartnerList.AddMember("member", QualificationsAssociationPartner)
+
+	AssociationSummary_Catalog = AssociationSummary.AddMember("Catalog", _Catalog)
+
+	AssociationSummary_PlanId = AssociationSummary.AddMember("PlanId", _BusinessPlanId)
+
+	AssociationSummary_PlanItemId = AssociationSummary.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	AssociationSummary_AssociationResourceArn = AssociationSummary.AddMember("AssociationResourceArn", _AssociationResourceIdentifier)
+
+	AssociationSummary_AssociatedAt = AssociationSummary.AddMember("AssociatedAt", _DateTime)
+
+	_AssociationSummaryList_member = _AssociationSummaryList.AddMember("member", AssociationSummary)
+
+	AttachmentSource_AWS = AttachmentSource.AddMember("AWS", smithyprelude.Unit)
+
+	AttachmentSource_PARTNER = AttachmentSource.AddMember("PARTNER", smithyprelude.Unit)
+
+	AttachmentDetail_FileName = AttachmentDetail.AddMember("FileName", _FileName)
+
+	AttachmentDetail_Source = AttachmentDetail.AddMember("Source", AttachmentSource)
+
+	AttachmentDetail_PlanItemId = AttachmentDetail.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	AttachmentDetail_SizeBytes = AttachmentDetail.AddMember("SizeBytes", _AttachmentSize)
+
+	AttachmentDetail_ContentType = AttachmentDetail.AddMember("ContentType", _ContentType)
+
+	AttachmentDetail_CreatedAt = AttachmentDetail.AddMember("CreatedAt", _DateTime)
+
+	AttachmentSummary_PlanId = AttachmentSummary.AddMember("PlanId", _BusinessPlanId)
+
+	AttachmentSummary_PlanArn = AttachmentSummary.AddMember("PlanArn", _BusinessPlanArn)
+
+	AttachmentSummary_Catalog = AttachmentSummary.AddMember("Catalog", _Catalog)
+
+	AttachmentSummary_FileName = AttachmentSummary.AddMember("FileName", _FileName)
+
+	AttachmentSummary_Source = AttachmentSummary.AddMember("Source", AttachmentSource)
+
+	AttachmentSummary_PlanItemId = AttachmentSummary.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	AttachmentSummary_SizeBytes = AttachmentSummary.AddMember("SizeBytes", _AttachmentSize)
+
+	AttachmentSummary_ContentType = AttachmentSummary.AddMember("ContentType", _ContentType)
+
+	AttachmentSummary_CreatedAt = AttachmentSummary.AddMember("CreatedAt", _DateTime)
+
+	_AttachmentSummaryList_member = _AttachmentSummaryList.AddMember("member", AttachmentSummary)
+
+	AwsEngagement_ENABLED = AwsEngagement.AddMember("ENABLED", smithyprelude.Unit)
+
+	AwsEngagement_DISABLED = AwsEngagement.AddMember("DISABLED", smithyprelude.Unit)
+
+	BusinessPlanAttachmentImportTaskStatus_IN_PROGRESS = BusinessPlanAttachmentImportTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
+
+	BusinessPlanAttachmentImportTaskStatus_SUCCEEDED = BusinessPlanAttachmentImportTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
+
+	BusinessPlanAttachmentImportTaskStatus_FAILED = BusinessPlanAttachmentImportTaskStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	BusinessPlanAttachmentImportTaskStatus_CANCELED = BusinessPlanAttachmentImportTaskStatus.AddMember("CANCELED", smithyprelude.Unit)
 
 	BusinessValidationCode_INCOMPATIBLE_CONNECTION_INVITATION_REQUEST = BusinessValidationCode.AddMember("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST", smithyprelude.Unit)
 
@@ -2179,6 +4312,772 @@ func init() {
 
 	BusinessValidationCode_QUALIFICATIONS_ASSOCIATION_EXISTS = BusinessValidationCode.AddMember("QUALIFICATIONS_ASSOCIATION_EXISTS", smithyprelude.Unit)
 
+	BusinessValidationCode_INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION = BusinessValidationCode.AddMember("INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_DATE = BusinessValidationCode.AddMember("INCOMPATIBLE_BUSINESS_PLAN_DATE", smithyprelude.Unit)
+
+	BusinessValidationCode_INVALID_VALUE = BusinessValidationCode.AddMember("INVALID_VALUE", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_CATALOG = BusinessValidationCode.AddMember("INCOMPATIBLE_CATALOG", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_LOCATION = BusinessValidationCode.AddMember("INCOMPATIBLE_LOCATION", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM = BusinessValidationCode.AddMember("INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM = BusinessValidationCode.AddMember("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_ITEM = BusinessValidationCode.AddMember("INCOMPATIBLE_BUSINESS_PLAN_ITEM", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_ASSOCIATION_RESOURCE = BusinessValidationCode.AddMember("INCOMPATIBLE_ASSOCIATION_RESOURCE", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_ANALYSIS_DOCUMENT = BusinessValidationCode.AddMember("INCOMPATIBLE_ANALYSIS_DOCUMENT", smithyprelude.Unit)
+
+	BusinessValidationCode_INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION = BusinessValidationCode.AddMember("INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION", smithyprelude.Unit)
+
+	BusinessValidationCode_INTERNAL_PROCESSING_ERROR = BusinessValidationCode.AddMember("INTERNAL_PROCESSING_ERROR", smithyprelude.Unit)
+
+	BusinessValidationCode_REWORK_NEEDED = BusinessValidationCode.AddMember("REWORK_NEEDED", smithyprelude.Unit)
+
+	BusinessPlanErrorDetail_Reason = BusinessPlanErrorDetail.AddMember("Reason", BusinessValidationCode)
+
+	BusinessPlanErrorDetail_Name = BusinessPlanErrorDetail.AddMember("Name", smithyprelude.String)
+
+	BusinessPlanErrorDetail_Message = BusinessPlanErrorDetail.AddMember("Message", smithyprelude.String)
+
+	_BusinessPlanErrorDetailList_member = _BusinessPlanErrorDetailList.AddMember("member", BusinessPlanErrorDetail)
+
+	BusinessPlanAttachmentImportTask_Id = BusinessPlanAttachmentImportTask.AddMember("Id", _BusinessPlanId)
+
+	BusinessPlanAttachmentImportTask_Arn = BusinessPlanAttachmentImportTask.AddMember("Arn", _BusinessPlanArn)
+
+	BusinessPlanAttachmentImportTask_Catalog = BusinessPlanAttachmentImportTask.AddMember("Catalog", _Catalog)
+
+	BusinessPlanAttachmentImportTask_TaskId = BusinessPlanAttachmentImportTask.AddMember("TaskId", _BusinessPlanAttachmentImportTaskId)
+
+	BusinessPlanAttachmentImportTask_Status = BusinessPlanAttachmentImportTask.AddMember("Status", BusinessPlanAttachmentImportTaskStatus)
+
+	BusinessPlanAttachmentImportTask_FileName = BusinessPlanAttachmentImportTask.AddMember("FileName", _FileName)
+
+	BusinessPlanAttachmentImportTask_PlanItemId = BusinessPlanAttachmentImportTask.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	BusinessPlanAttachmentImportTask_StartedAt = BusinessPlanAttachmentImportTask.AddMember("StartedAt", _DateTime)
+
+	BusinessPlanAttachmentImportTask_EndedAt = BusinessPlanAttachmentImportTask.AddMember("EndedAt", _DateTime)
+
+	BusinessPlanAttachmentImportTask_ErrorDetailList = BusinessPlanAttachmentImportTask.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
+
+	_BusinessPlanAttachmentImportTaskList_member = _BusinessPlanAttachmentImportTaskList.AddMember("member", BusinessPlanAttachmentImportTask)
+
+	BusinessPlanHistoryAction_CREATE = BusinessPlanHistoryAction.AddMember("CREATE", smithyprelude.Unit)
+
+	BusinessPlanHistoryAction_UPDATE = BusinessPlanHistoryAction.AddMember("UPDATE", smithyprelude.Unit)
+
+	BusinessPlanHistoryAction_DELETE = BusinessPlanHistoryAction.AddMember("DELETE", smithyprelude.Unit)
+
+	BusinessPlanHistoryAttributeChange_AttributeName = BusinessPlanHistoryAttributeChange.AddMember("AttributeName", _BusinessPlanHistoryAttributeName)
+
+	BusinessPlanHistoryAttributeChange_OldValue = BusinessPlanHistoryAttributeChange.AddMember("OldValue", _BusinessPlanHistoryAttributeValue)
+
+	BusinessPlanHistoryAttributeChange_NewValue = BusinessPlanHistoryAttributeChange.AddMember("NewValue", _BusinessPlanHistoryAttributeValue)
+
+	_BusinessPlanHistoryAttributeChangeList_member = _BusinessPlanHistoryAttributeChangeList.AddMember("member", BusinessPlanHistoryAttributeChange)
+
+	BusinessPlanHistoryChangeActor_PARTNER = BusinessPlanHistoryChangeActor.AddMember("PARTNER", smithyprelude.Unit)
+
+	BusinessPlanHistoryChangeActor_AWS = BusinessPlanHistoryChangeActor.AddMember("AWS", smithyprelude.Unit)
+
+	BusinessPlanHistoryScope_PLAN = BusinessPlanHistoryScope.AddMember("PLAN", smithyprelude.Unit)
+
+	BusinessPlanHistoryScope_ITEM = BusinessPlanHistoryScope.AddMember("ITEM", smithyprelude.Unit)
+
+	BusinessPlanItemType_GOAL = BusinessPlanItemType.AddMember("GOAL", smithyprelude.Unit)
+
+	BusinessPlanItemType_KPI = BusinessPlanItemType.AddMember("KPI", smithyprelude.Unit)
+
+	BusinessPlanItemType_INITIATIVE = BusinessPlanItemType.AddMember("INITIATIVE", smithyprelude.Unit)
+
+	BusinessPlanItemType_ACTIVITY = BusinessPlanItemType.AddMember("ACTIVITY", smithyprelude.Unit)
+
+	BusinessPlanItemType_PARTNERSHIP_GOAL = BusinessPlanItemType.AddMember("PARTNERSHIP_GOAL", smithyprelude.Unit)
+
+	BusinessPlanItemType_STRATEGIC_GOAL = BusinessPlanItemType.AddMember("STRATEGIC_GOAL", smithyprelude.Unit)
+
+	BusinessPlanHistoryEntry_Id = BusinessPlanHistoryEntry.AddMember("Id", _BusinessPlanHistoryEntryId)
+
+	BusinessPlanHistoryEntry_Scope = BusinessPlanHistoryEntry.AddMember("Scope", BusinessPlanHistoryScope)
+
+	BusinessPlanHistoryEntry_Action = BusinessPlanHistoryEntry.AddMember("Action", BusinessPlanHistoryAction)
+
+	BusinessPlanHistoryEntry_PlanId = BusinessPlanHistoryEntry.AddMember("PlanId", _BusinessPlanId)
+
+	BusinessPlanHistoryEntry_PlanArn = BusinessPlanHistoryEntry.AddMember("PlanArn", _BusinessPlanArn)
+
+	BusinessPlanHistoryEntry_PlanItemId = BusinessPlanHistoryEntry.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	BusinessPlanHistoryEntry_Catalog = BusinessPlanHistoryEntry.AddMember("Catalog", _Catalog)
+
+	BusinessPlanHistoryEntry_Type = BusinessPlanHistoryEntry.AddMember("Type", BusinessPlanItemType)
+
+	BusinessPlanHistoryEntry_ChangedBy = BusinessPlanHistoryEntry.AddMember("ChangedBy", BusinessPlanHistoryChangeActor)
+
+	BusinessPlanHistoryEntry_ChangedAt = BusinessPlanHistoryEntry.AddMember("ChangedAt", _DateTime)
+
+	BusinessPlanHistoryEntry_Changes = BusinessPlanHistoryEntry.AddMember("Changes", _BusinessPlanHistoryAttributeChangeList)
+
+	_BusinessPlanHistoryEntryList_member = _BusinessPlanHistoryEntryList.AddMember("member", BusinessPlanHistoryEntry)
+
+	_BusinessPlanItemIdList_member = _BusinessPlanItemIdList.AddMember("member", _BusinessPlanItemId)
+
+	_BusinessPlanItemKeywordList_member = _BusinessPlanItemKeywordList.AddMember("member", _BusinessPlanItemKeyword)
+
+	BusinessPlanItemStage_BUILD = BusinessPlanItemStage.AddMember("BUILD", smithyprelude.Unit)
+
+	BusinessPlanItemStage_MARKET = BusinessPlanItemStage.AddMember("MARKET", smithyprelude.Unit)
+
+	BusinessPlanItemStage_SELL = BusinessPlanItemStage.AddMember("SELL", smithyprelude.Unit)
+
+	BusinessPlanItemStage_ONBOARD = BusinessPlanItemStage.AddMember("ONBOARD", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_NOT_STARTED = BusinessPlanItemStatus.AddMember("NOT_STARTED", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_ON_TRACK = BusinessPlanItemStatus.AddMember("ON_TRACK", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_AT_RISK = BusinessPlanItemStatus.AddMember("AT_RISK", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_DROPPED = BusinessPlanItemStatus.AddMember("DROPPED", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_COMPLETED = BusinessPlanItemStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_MISSED = BusinessPlanItemStatus.AddMember("MISSED", smithyprelude.Unit)
+
+	BusinessPlanItemStatus_NOT_COMPLETE = BusinessPlanItemStatus.AddMember("NOT_COMPLETE", smithyprelude.Unit)
+
+	BusinessPlanLocation_GLOBAL = BusinessPlanLocation.AddMember("GLOBAL", smithyprelude.Unit)
+
+	BusinessPlanLocation_ASIA_PACIFIC_AND_JAPAN = BusinessPlanLocation.AddMember("ASIA_PACIFIC_AND_JAPAN", smithyprelude.Unit)
+
+	BusinessPlanLocation_EUROPE_MIDDLE_EAST_AND_AFRICA = BusinessPlanLocation.AddMember("EUROPE_MIDDLE_EAST_AND_AFRICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_GREATER_CHINA = BusinessPlanLocation.AddMember("GREATER_CHINA", smithyprelude.Unit)
+
+	BusinessPlanLocation_LATIN_AMERICA = BusinessPlanLocation.AddMember("LATIN_AMERICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_NORTH_AMERICA = BusinessPlanLocation.AddMember("NORTH_AMERICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_AUSTRALIA_AND_NEW_ZEALAND = BusinessPlanLocation.AddMember("AUSTRALIA_AND_NEW_ZEALAND", smithyprelude.Unit)
+
+	BusinessPlanLocation_BRAZIL_SUB_REGION = BusinessPlanLocation.AddMember("BRAZIL_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_CANADA_SUB_REGION = BusinessPlanLocation.AddMember("CANADA_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_CHINA_MAINLAND_AND_HONG_KONG = BusinessPlanLocation.AddMember("CHINA_MAINLAND_AND_HONG_KONG", smithyprelude.Unit)
+
+	BusinessPlanLocation_EUROPE_CENTRAL = BusinessPlanLocation.AddMember("EUROPE_CENTRAL", smithyprelude.Unit)
+
+	BusinessPlanLocation_EUROPE_NORTH = BusinessPlanLocation.AddMember("EUROPE_NORTH", smithyprelude.Unit)
+
+	BusinessPlanLocation_EUROPE_SOUTH = BusinessPlanLocation.AddMember("EUROPE_SOUTH", smithyprelude.Unit)
+
+	BusinessPlanLocation_FRANCE_SUB_REGION = BusinessPlanLocation.AddMember("FRANCE_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_GERMANY_SUB_REGION = BusinessPlanLocation.AddMember("GERMANY_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_INDIA_SUB_REGION = BusinessPlanLocation.AddMember("INDIA_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_ISRAEL_SUB_REGION = BusinessPlanLocation.AddMember("ISRAEL_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_JAPAN_SUB_REGION = BusinessPlanLocation.AddMember("JAPAN_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_KOREA_SUB_REGION = BusinessPlanLocation.AddMember("KOREA_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_MEXICO_SUB_REGION = BusinessPlanLocation.AddMember("MEXICO_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY = BusinessPlanLocation.AddMember("MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY", smithyprelude.Unit)
+
+	BusinessPlanLocation_NORTHERN_LATIN_AMERICA = BusinessPlanLocation.AddMember("NORTHERN_LATIN_AMERICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_SOUTHEAST_ASIA = BusinessPlanLocation.AddMember("SOUTHEAST_ASIA", smithyprelude.Unit)
+
+	BusinessPlanLocation_SOUTHERN_LATIN_AMERICA = BusinessPlanLocation.AddMember("SOUTHERN_LATIN_AMERICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_SUB_SAHARAN_AFRICA = BusinessPlanLocation.AddMember("SUB_SAHARAN_AFRICA", smithyprelude.Unit)
+
+	BusinessPlanLocation_TAIWAN_SUB_REGION = BusinessPlanLocation.AddMember("TAIWAN_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_UNITED_KINGDOM_AND_IRELAND = BusinessPlanLocation.AddMember("UNITED_KINGDOM_AND_IRELAND", smithyprelude.Unit)
+
+	BusinessPlanLocation_UNITED_STATES_SUB_REGION = BusinessPlanLocation.AddMember("UNITED_STATES_SUB_REGION", smithyprelude.Unit)
+
+	BusinessPlanLocation_AD = BusinessPlanLocation.AddMember("AD", smithyprelude.Unit)
+
+	BusinessPlanLocation_AE = BusinessPlanLocation.AddMember("AE", smithyprelude.Unit)
+
+	BusinessPlanLocation_AF = BusinessPlanLocation.AddMember("AF", smithyprelude.Unit)
+
+	BusinessPlanLocation_AG = BusinessPlanLocation.AddMember("AG", smithyprelude.Unit)
+
+	BusinessPlanLocation_AI = BusinessPlanLocation.AddMember("AI", smithyprelude.Unit)
+
+	BusinessPlanLocation_AL = BusinessPlanLocation.AddMember("AL", smithyprelude.Unit)
+
+	BusinessPlanLocation_AM = BusinessPlanLocation.AddMember("AM", smithyprelude.Unit)
+
+	BusinessPlanLocation_AO = BusinessPlanLocation.AddMember("AO", smithyprelude.Unit)
+
+	BusinessPlanLocation_AQ = BusinessPlanLocation.AddMember("AQ", smithyprelude.Unit)
+
+	BusinessPlanLocation_AR = BusinessPlanLocation.AddMember("AR", smithyprelude.Unit)
+
+	BusinessPlanLocation_AS = BusinessPlanLocation.AddMember("AS", smithyprelude.Unit)
+
+	BusinessPlanLocation_AT = BusinessPlanLocation.AddMember("AT", smithyprelude.Unit)
+
+	BusinessPlanLocation_AU = BusinessPlanLocation.AddMember("AU", smithyprelude.Unit)
+
+	BusinessPlanLocation_AW = BusinessPlanLocation.AddMember("AW", smithyprelude.Unit)
+
+	BusinessPlanLocation_AX = BusinessPlanLocation.AddMember("AX", smithyprelude.Unit)
+
+	BusinessPlanLocation_AZ = BusinessPlanLocation.AddMember("AZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_BA = BusinessPlanLocation.AddMember("BA", smithyprelude.Unit)
+
+	BusinessPlanLocation_BB = BusinessPlanLocation.AddMember("BB", smithyprelude.Unit)
+
+	BusinessPlanLocation_BD = BusinessPlanLocation.AddMember("BD", smithyprelude.Unit)
+
+	BusinessPlanLocation_BE = BusinessPlanLocation.AddMember("BE", smithyprelude.Unit)
+
+	BusinessPlanLocation_BF = BusinessPlanLocation.AddMember("BF", smithyprelude.Unit)
+
+	BusinessPlanLocation_BG = BusinessPlanLocation.AddMember("BG", smithyprelude.Unit)
+
+	BusinessPlanLocation_BH = BusinessPlanLocation.AddMember("BH", smithyprelude.Unit)
+
+	BusinessPlanLocation_BI = BusinessPlanLocation.AddMember("BI", smithyprelude.Unit)
+
+	BusinessPlanLocation_BJ = BusinessPlanLocation.AddMember("BJ", smithyprelude.Unit)
+
+	BusinessPlanLocation_BL = BusinessPlanLocation.AddMember("BL", smithyprelude.Unit)
+
+	BusinessPlanLocation_BM = BusinessPlanLocation.AddMember("BM", smithyprelude.Unit)
+
+	BusinessPlanLocation_BN = BusinessPlanLocation.AddMember("BN", smithyprelude.Unit)
+
+	BusinessPlanLocation_BO = BusinessPlanLocation.AddMember("BO", smithyprelude.Unit)
+
+	BusinessPlanLocation_BQ = BusinessPlanLocation.AddMember("BQ", smithyprelude.Unit)
+
+	BusinessPlanLocation_BR = BusinessPlanLocation.AddMember("BR", smithyprelude.Unit)
+
+	BusinessPlanLocation_BS = BusinessPlanLocation.AddMember("BS", smithyprelude.Unit)
+
+	BusinessPlanLocation_BT = BusinessPlanLocation.AddMember("BT", smithyprelude.Unit)
+
+	BusinessPlanLocation_BV = BusinessPlanLocation.AddMember("BV", smithyprelude.Unit)
+
+	BusinessPlanLocation_BW = BusinessPlanLocation.AddMember("BW", smithyprelude.Unit)
+
+	BusinessPlanLocation_BY = BusinessPlanLocation.AddMember("BY", smithyprelude.Unit)
+
+	BusinessPlanLocation_BZ = BusinessPlanLocation.AddMember("BZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_CA = BusinessPlanLocation.AddMember("CA", smithyprelude.Unit)
+
+	BusinessPlanLocation_CD = BusinessPlanLocation.AddMember("CD", smithyprelude.Unit)
+
+	BusinessPlanLocation_CF = BusinessPlanLocation.AddMember("CF", smithyprelude.Unit)
+
+	BusinessPlanLocation_CG = BusinessPlanLocation.AddMember("CG", smithyprelude.Unit)
+
+	BusinessPlanLocation_CH = BusinessPlanLocation.AddMember("CH", smithyprelude.Unit)
+
+	BusinessPlanLocation_CI = BusinessPlanLocation.AddMember("CI", smithyprelude.Unit)
+
+	BusinessPlanLocation_CL = BusinessPlanLocation.AddMember("CL", smithyprelude.Unit)
+
+	BusinessPlanLocation_CM = BusinessPlanLocation.AddMember("CM", smithyprelude.Unit)
+
+	BusinessPlanLocation_CN = BusinessPlanLocation.AddMember("CN", smithyprelude.Unit)
+
+	BusinessPlanLocation_CO = BusinessPlanLocation.AddMember("CO", smithyprelude.Unit)
+
+	BusinessPlanLocation_CR = BusinessPlanLocation.AddMember("CR", smithyprelude.Unit)
+
+	BusinessPlanLocation_CU = BusinessPlanLocation.AddMember("CU", smithyprelude.Unit)
+
+	BusinessPlanLocation_CV = BusinessPlanLocation.AddMember("CV", smithyprelude.Unit)
+
+	BusinessPlanLocation_CW = BusinessPlanLocation.AddMember("CW", smithyprelude.Unit)
+
+	BusinessPlanLocation_CY = BusinessPlanLocation.AddMember("CY", smithyprelude.Unit)
+
+	BusinessPlanLocation_CZ = BusinessPlanLocation.AddMember("CZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_DE = BusinessPlanLocation.AddMember("DE", smithyprelude.Unit)
+
+	BusinessPlanLocation_DJ = BusinessPlanLocation.AddMember("DJ", smithyprelude.Unit)
+
+	BusinessPlanLocation_DK = BusinessPlanLocation.AddMember("DK", smithyprelude.Unit)
+
+	BusinessPlanLocation_DM = BusinessPlanLocation.AddMember("DM", smithyprelude.Unit)
+
+	BusinessPlanLocation_DO = BusinessPlanLocation.AddMember("DO", smithyprelude.Unit)
+
+	BusinessPlanLocation_DZ = BusinessPlanLocation.AddMember("DZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_EC = BusinessPlanLocation.AddMember("EC", smithyprelude.Unit)
+
+	BusinessPlanLocation_EE = BusinessPlanLocation.AddMember("EE", smithyprelude.Unit)
+
+	BusinessPlanLocation_EG = BusinessPlanLocation.AddMember("EG", smithyprelude.Unit)
+
+	BusinessPlanLocation_EH = BusinessPlanLocation.AddMember("EH", smithyprelude.Unit)
+
+	BusinessPlanLocation_ER = BusinessPlanLocation.AddMember("ER", smithyprelude.Unit)
+
+	BusinessPlanLocation_ES = BusinessPlanLocation.AddMember("ES", smithyprelude.Unit)
+
+	BusinessPlanLocation_ET = BusinessPlanLocation.AddMember("ET", smithyprelude.Unit)
+
+	BusinessPlanLocation_FI = BusinessPlanLocation.AddMember("FI", smithyprelude.Unit)
+
+	BusinessPlanLocation_FJ = BusinessPlanLocation.AddMember("FJ", smithyprelude.Unit)
+
+	BusinessPlanLocation_FK = BusinessPlanLocation.AddMember("FK", smithyprelude.Unit)
+
+	BusinessPlanLocation_FM = BusinessPlanLocation.AddMember("FM", smithyprelude.Unit)
+
+	BusinessPlanLocation_FO = BusinessPlanLocation.AddMember("FO", smithyprelude.Unit)
+
+	BusinessPlanLocation_FR = BusinessPlanLocation.AddMember("FR", smithyprelude.Unit)
+
+	BusinessPlanLocation_GA = BusinessPlanLocation.AddMember("GA", smithyprelude.Unit)
+
+	BusinessPlanLocation_GB = BusinessPlanLocation.AddMember("GB", smithyprelude.Unit)
+
+	BusinessPlanLocation_GD = BusinessPlanLocation.AddMember("GD", smithyprelude.Unit)
+
+	BusinessPlanLocation_GE = BusinessPlanLocation.AddMember("GE", smithyprelude.Unit)
+
+	BusinessPlanLocation_GF = BusinessPlanLocation.AddMember("GF", smithyprelude.Unit)
+
+	BusinessPlanLocation_GG = BusinessPlanLocation.AddMember("GG", smithyprelude.Unit)
+
+	BusinessPlanLocation_GH = BusinessPlanLocation.AddMember("GH", smithyprelude.Unit)
+
+	BusinessPlanLocation_GI = BusinessPlanLocation.AddMember("GI", smithyprelude.Unit)
+
+	BusinessPlanLocation_GL = BusinessPlanLocation.AddMember("GL", smithyprelude.Unit)
+
+	BusinessPlanLocation_GM = BusinessPlanLocation.AddMember("GM", smithyprelude.Unit)
+
+	BusinessPlanLocation_GN = BusinessPlanLocation.AddMember("GN", smithyprelude.Unit)
+
+	BusinessPlanLocation_GP = BusinessPlanLocation.AddMember("GP", smithyprelude.Unit)
+
+	BusinessPlanLocation_GQ = BusinessPlanLocation.AddMember("GQ", smithyprelude.Unit)
+
+	BusinessPlanLocation_GR = BusinessPlanLocation.AddMember("GR", smithyprelude.Unit)
+
+	BusinessPlanLocation_GS = BusinessPlanLocation.AddMember("GS", smithyprelude.Unit)
+
+	BusinessPlanLocation_GT = BusinessPlanLocation.AddMember("GT", smithyprelude.Unit)
+
+	BusinessPlanLocation_GU = BusinessPlanLocation.AddMember("GU", smithyprelude.Unit)
+
+	BusinessPlanLocation_GW = BusinessPlanLocation.AddMember("GW", smithyprelude.Unit)
+
+	BusinessPlanLocation_GY = BusinessPlanLocation.AddMember("GY", smithyprelude.Unit)
+
+	BusinessPlanLocation_HK = BusinessPlanLocation.AddMember("HK", smithyprelude.Unit)
+
+	BusinessPlanLocation_HN = BusinessPlanLocation.AddMember("HN", smithyprelude.Unit)
+
+	BusinessPlanLocation_HR = BusinessPlanLocation.AddMember("HR", smithyprelude.Unit)
+
+	BusinessPlanLocation_HT = BusinessPlanLocation.AddMember("HT", smithyprelude.Unit)
+
+	BusinessPlanLocation_HU = BusinessPlanLocation.AddMember("HU", smithyprelude.Unit)
+
+	BusinessPlanLocation_ID = BusinessPlanLocation.AddMember("ID", smithyprelude.Unit)
+
+	BusinessPlanLocation_IE = BusinessPlanLocation.AddMember("IE", smithyprelude.Unit)
+
+	BusinessPlanLocation_IL = BusinessPlanLocation.AddMember("IL", smithyprelude.Unit)
+
+	BusinessPlanLocation_IM = BusinessPlanLocation.AddMember("IM", smithyprelude.Unit)
+
+	BusinessPlanLocation_IN = BusinessPlanLocation.AddMember("IN", smithyprelude.Unit)
+
+	BusinessPlanLocation_IO = BusinessPlanLocation.AddMember("IO", smithyprelude.Unit)
+
+	BusinessPlanLocation_IQ = BusinessPlanLocation.AddMember("IQ", smithyprelude.Unit)
+
+	BusinessPlanLocation_IR = BusinessPlanLocation.AddMember("IR", smithyprelude.Unit)
+
+	BusinessPlanLocation_IS = BusinessPlanLocation.AddMember("IS", smithyprelude.Unit)
+
+	BusinessPlanLocation_IT = BusinessPlanLocation.AddMember("IT", smithyprelude.Unit)
+
+	BusinessPlanLocation_JE = BusinessPlanLocation.AddMember("JE", smithyprelude.Unit)
+
+	BusinessPlanLocation_JM = BusinessPlanLocation.AddMember("JM", smithyprelude.Unit)
+
+	BusinessPlanLocation_JO = BusinessPlanLocation.AddMember("JO", smithyprelude.Unit)
+
+	BusinessPlanLocation_JP = BusinessPlanLocation.AddMember("JP", smithyprelude.Unit)
+
+	BusinessPlanLocation_KE = BusinessPlanLocation.AddMember("KE", smithyprelude.Unit)
+
+	BusinessPlanLocation_KG = BusinessPlanLocation.AddMember("KG", smithyprelude.Unit)
+
+	BusinessPlanLocation_KH = BusinessPlanLocation.AddMember("KH", smithyprelude.Unit)
+
+	BusinessPlanLocation_KI = BusinessPlanLocation.AddMember("KI", smithyprelude.Unit)
+
+	BusinessPlanLocation_KM = BusinessPlanLocation.AddMember("KM", smithyprelude.Unit)
+
+	BusinessPlanLocation_KN = BusinessPlanLocation.AddMember("KN", smithyprelude.Unit)
+
+	BusinessPlanLocation_KR = BusinessPlanLocation.AddMember("KR", smithyprelude.Unit)
+
+	BusinessPlanLocation_KW = BusinessPlanLocation.AddMember("KW", smithyprelude.Unit)
+
+	BusinessPlanLocation_KY = BusinessPlanLocation.AddMember("KY", smithyprelude.Unit)
+
+	BusinessPlanLocation_KZ = BusinessPlanLocation.AddMember("KZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_LA = BusinessPlanLocation.AddMember("LA", smithyprelude.Unit)
+
+	BusinessPlanLocation_LB = BusinessPlanLocation.AddMember("LB", smithyprelude.Unit)
+
+	BusinessPlanLocation_LC = BusinessPlanLocation.AddMember("LC", smithyprelude.Unit)
+
+	BusinessPlanLocation_LI = BusinessPlanLocation.AddMember("LI", smithyprelude.Unit)
+
+	BusinessPlanLocation_LK = BusinessPlanLocation.AddMember("LK", smithyprelude.Unit)
+
+	BusinessPlanLocation_LR = BusinessPlanLocation.AddMember("LR", smithyprelude.Unit)
+
+	BusinessPlanLocation_LS = BusinessPlanLocation.AddMember("LS", smithyprelude.Unit)
+
+	BusinessPlanLocation_LT = BusinessPlanLocation.AddMember("LT", smithyprelude.Unit)
+
+	BusinessPlanLocation_LU = BusinessPlanLocation.AddMember("LU", smithyprelude.Unit)
+
+	BusinessPlanLocation_LV = BusinessPlanLocation.AddMember("LV", smithyprelude.Unit)
+
+	BusinessPlanLocation_LY = BusinessPlanLocation.AddMember("LY", smithyprelude.Unit)
+
+	BusinessPlanLocation_MA = BusinessPlanLocation.AddMember("MA", smithyprelude.Unit)
+
+	BusinessPlanLocation_MC = BusinessPlanLocation.AddMember("MC", smithyprelude.Unit)
+
+	BusinessPlanLocation_MD = BusinessPlanLocation.AddMember("MD", smithyprelude.Unit)
+
+	BusinessPlanLocation_ME = BusinessPlanLocation.AddMember("ME", smithyprelude.Unit)
+
+	BusinessPlanLocation_MF = BusinessPlanLocation.AddMember("MF", smithyprelude.Unit)
+
+	BusinessPlanLocation_MG = BusinessPlanLocation.AddMember("MG", smithyprelude.Unit)
+
+	BusinessPlanLocation_MH = BusinessPlanLocation.AddMember("MH", smithyprelude.Unit)
+
+	BusinessPlanLocation_MK = BusinessPlanLocation.AddMember("MK", smithyprelude.Unit)
+
+	BusinessPlanLocation_ML = BusinessPlanLocation.AddMember("ML", smithyprelude.Unit)
+
+	BusinessPlanLocation_MM = BusinessPlanLocation.AddMember("MM", smithyprelude.Unit)
+
+	BusinessPlanLocation_MN = BusinessPlanLocation.AddMember("MN", smithyprelude.Unit)
+
+	BusinessPlanLocation_MO = BusinessPlanLocation.AddMember("MO", smithyprelude.Unit)
+
+	BusinessPlanLocation_MP = BusinessPlanLocation.AddMember("MP", smithyprelude.Unit)
+
+	BusinessPlanLocation_MQ = BusinessPlanLocation.AddMember("MQ", smithyprelude.Unit)
+
+	BusinessPlanLocation_MR = BusinessPlanLocation.AddMember("MR", smithyprelude.Unit)
+
+	BusinessPlanLocation_MS = BusinessPlanLocation.AddMember("MS", smithyprelude.Unit)
+
+	BusinessPlanLocation_MT = BusinessPlanLocation.AddMember("MT", smithyprelude.Unit)
+
+	BusinessPlanLocation_MU = BusinessPlanLocation.AddMember("MU", smithyprelude.Unit)
+
+	BusinessPlanLocation_MV = BusinessPlanLocation.AddMember("MV", smithyprelude.Unit)
+
+	BusinessPlanLocation_MW = BusinessPlanLocation.AddMember("MW", smithyprelude.Unit)
+
+	BusinessPlanLocation_MX = BusinessPlanLocation.AddMember("MX", smithyprelude.Unit)
+
+	BusinessPlanLocation_MY = BusinessPlanLocation.AddMember("MY", smithyprelude.Unit)
+
+	BusinessPlanLocation_MZ = BusinessPlanLocation.AddMember("MZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_NA = BusinessPlanLocation.AddMember("NA", smithyprelude.Unit)
+
+	BusinessPlanLocation_NC = BusinessPlanLocation.AddMember("NC", smithyprelude.Unit)
+
+	BusinessPlanLocation_NE = BusinessPlanLocation.AddMember("NE", smithyprelude.Unit)
+
+	BusinessPlanLocation_NF = BusinessPlanLocation.AddMember("NF", smithyprelude.Unit)
+
+	BusinessPlanLocation_NG = BusinessPlanLocation.AddMember("NG", smithyprelude.Unit)
+
+	BusinessPlanLocation_NI = BusinessPlanLocation.AddMember("NI", smithyprelude.Unit)
+
+	BusinessPlanLocation_NL = BusinessPlanLocation.AddMember("NL", smithyprelude.Unit)
+
+	BusinessPlanLocation_NO = BusinessPlanLocation.AddMember("NO", smithyprelude.Unit)
+
+	BusinessPlanLocation_NP = BusinessPlanLocation.AddMember("NP", smithyprelude.Unit)
+
+	BusinessPlanLocation_NR = BusinessPlanLocation.AddMember("NR", smithyprelude.Unit)
+
+	BusinessPlanLocation_NU = BusinessPlanLocation.AddMember("NU", smithyprelude.Unit)
+
+	BusinessPlanLocation_NZ = BusinessPlanLocation.AddMember("NZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_OM = BusinessPlanLocation.AddMember("OM", smithyprelude.Unit)
+
+	BusinessPlanLocation_PA = BusinessPlanLocation.AddMember("PA", smithyprelude.Unit)
+
+	BusinessPlanLocation_PE = BusinessPlanLocation.AddMember("PE", smithyprelude.Unit)
+
+	BusinessPlanLocation_PF = BusinessPlanLocation.AddMember("PF", smithyprelude.Unit)
+
+	BusinessPlanLocation_PG = BusinessPlanLocation.AddMember("PG", smithyprelude.Unit)
+
+	BusinessPlanLocation_PH = BusinessPlanLocation.AddMember("PH", smithyprelude.Unit)
+
+	BusinessPlanLocation_PK = BusinessPlanLocation.AddMember("PK", smithyprelude.Unit)
+
+	BusinessPlanLocation_PL = BusinessPlanLocation.AddMember("PL", smithyprelude.Unit)
+
+	BusinessPlanLocation_PM = BusinessPlanLocation.AddMember("PM", smithyprelude.Unit)
+
+	BusinessPlanLocation_PN = BusinessPlanLocation.AddMember("PN", smithyprelude.Unit)
+
+	BusinessPlanLocation_PR = BusinessPlanLocation.AddMember("PR", smithyprelude.Unit)
+
+	BusinessPlanLocation_PS = BusinessPlanLocation.AddMember("PS", smithyprelude.Unit)
+
+	BusinessPlanLocation_PT = BusinessPlanLocation.AddMember("PT", smithyprelude.Unit)
+
+	BusinessPlanLocation_PW = BusinessPlanLocation.AddMember("PW", smithyprelude.Unit)
+
+	BusinessPlanLocation_PY = BusinessPlanLocation.AddMember("PY", smithyprelude.Unit)
+
+	BusinessPlanLocation_QA = BusinessPlanLocation.AddMember("QA", smithyprelude.Unit)
+
+	BusinessPlanLocation_RE = BusinessPlanLocation.AddMember("RE", smithyprelude.Unit)
+
+	BusinessPlanLocation_RO = BusinessPlanLocation.AddMember("RO", smithyprelude.Unit)
+
+	BusinessPlanLocation_RS = BusinessPlanLocation.AddMember("RS", smithyprelude.Unit)
+
+	BusinessPlanLocation_RU = BusinessPlanLocation.AddMember("RU", smithyprelude.Unit)
+
+	BusinessPlanLocation_RW = BusinessPlanLocation.AddMember("RW", smithyprelude.Unit)
+
+	BusinessPlanLocation_SA = BusinessPlanLocation.AddMember("SA", smithyprelude.Unit)
+
+	BusinessPlanLocation_SB = BusinessPlanLocation.AddMember("SB", smithyprelude.Unit)
+
+	BusinessPlanLocation_SC = BusinessPlanLocation.AddMember("SC", smithyprelude.Unit)
+
+	BusinessPlanLocation_SD = BusinessPlanLocation.AddMember("SD", smithyprelude.Unit)
+
+	BusinessPlanLocation_SE = BusinessPlanLocation.AddMember("SE", smithyprelude.Unit)
+
+	BusinessPlanLocation_SG = BusinessPlanLocation.AddMember("SG", smithyprelude.Unit)
+
+	BusinessPlanLocation_SH = BusinessPlanLocation.AddMember("SH", smithyprelude.Unit)
+
+	BusinessPlanLocation_SI = BusinessPlanLocation.AddMember("SI", smithyprelude.Unit)
+
+	BusinessPlanLocation_SK = BusinessPlanLocation.AddMember("SK", smithyprelude.Unit)
+
+	BusinessPlanLocation_SL = BusinessPlanLocation.AddMember("SL", smithyprelude.Unit)
+
+	BusinessPlanLocation_SM = BusinessPlanLocation.AddMember("SM", smithyprelude.Unit)
+
+	BusinessPlanLocation_SN = BusinessPlanLocation.AddMember("SN", smithyprelude.Unit)
+
+	BusinessPlanLocation_SO = BusinessPlanLocation.AddMember("SO", smithyprelude.Unit)
+
+	BusinessPlanLocation_SR = BusinessPlanLocation.AddMember("SR", smithyprelude.Unit)
+
+	BusinessPlanLocation_SS = BusinessPlanLocation.AddMember("SS", smithyprelude.Unit)
+
+	BusinessPlanLocation_ST = BusinessPlanLocation.AddMember("ST", smithyprelude.Unit)
+
+	BusinessPlanLocation_SV = BusinessPlanLocation.AddMember("SV", smithyprelude.Unit)
+
+	BusinessPlanLocation_SX = BusinessPlanLocation.AddMember("SX", smithyprelude.Unit)
+
+	BusinessPlanLocation_SY = BusinessPlanLocation.AddMember("SY", smithyprelude.Unit)
+
+	BusinessPlanLocation_SZ = BusinessPlanLocation.AddMember("SZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_TC = BusinessPlanLocation.AddMember("TC", smithyprelude.Unit)
+
+	BusinessPlanLocation_TD = BusinessPlanLocation.AddMember("TD", smithyprelude.Unit)
+
+	BusinessPlanLocation_TF = BusinessPlanLocation.AddMember("TF", smithyprelude.Unit)
+
+	BusinessPlanLocation_TG = BusinessPlanLocation.AddMember("TG", smithyprelude.Unit)
+
+	BusinessPlanLocation_TH = BusinessPlanLocation.AddMember("TH", smithyprelude.Unit)
+
+	BusinessPlanLocation_TJ = BusinessPlanLocation.AddMember("TJ", smithyprelude.Unit)
+
+	BusinessPlanLocation_TK = BusinessPlanLocation.AddMember("TK", smithyprelude.Unit)
+
+	BusinessPlanLocation_TL = BusinessPlanLocation.AddMember("TL", smithyprelude.Unit)
+
+	BusinessPlanLocation_TM = BusinessPlanLocation.AddMember("TM", smithyprelude.Unit)
+
+	BusinessPlanLocation_TN = BusinessPlanLocation.AddMember("TN", smithyprelude.Unit)
+
+	BusinessPlanLocation_TO = BusinessPlanLocation.AddMember("TO", smithyprelude.Unit)
+
+	BusinessPlanLocation_TR = BusinessPlanLocation.AddMember("TR", smithyprelude.Unit)
+
+	BusinessPlanLocation_TT = BusinessPlanLocation.AddMember("TT", smithyprelude.Unit)
+
+	BusinessPlanLocation_TV = BusinessPlanLocation.AddMember("TV", smithyprelude.Unit)
+
+	BusinessPlanLocation_TW = BusinessPlanLocation.AddMember("TW", smithyprelude.Unit)
+
+	BusinessPlanLocation_TZ = BusinessPlanLocation.AddMember("TZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_UA = BusinessPlanLocation.AddMember("UA", smithyprelude.Unit)
+
+	BusinessPlanLocation_UG = BusinessPlanLocation.AddMember("UG", smithyprelude.Unit)
+
+	BusinessPlanLocation_UM = BusinessPlanLocation.AddMember("UM", smithyprelude.Unit)
+
+	BusinessPlanLocation_US = BusinessPlanLocation.AddMember("US", smithyprelude.Unit)
+
+	BusinessPlanLocation_UY = BusinessPlanLocation.AddMember("UY", smithyprelude.Unit)
+
+	BusinessPlanLocation_UZ = BusinessPlanLocation.AddMember("UZ", smithyprelude.Unit)
+
+	BusinessPlanLocation_VA = BusinessPlanLocation.AddMember("VA", smithyprelude.Unit)
+
+	BusinessPlanLocation_VC = BusinessPlanLocation.AddMember("VC", smithyprelude.Unit)
+
+	BusinessPlanLocation_VE = BusinessPlanLocation.AddMember("VE", smithyprelude.Unit)
+
+	BusinessPlanLocation_VG = BusinessPlanLocation.AddMember("VG", smithyprelude.Unit)
+
+	BusinessPlanLocation_VI = BusinessPlanLocation.AddMember("VI", smithyprelude.Unit)
+
+	BusinessPlanLocation_VN = BusinessPlanLocation.AddMember("VN", smithyprelude.Unit)
+
+	BusinessPlanLocation_VU = BusinessPlanLocation.AddMember("VU", smithyprelude.Unit)
+
+	BusinessPlanLocation_WF = BusinessPlanLocation.AddMember("WF", smithyprelude.Unit)
+
+	BusinessPlanLocation_XK = BusinessPlanLocation.AddMember("XK", smithyprelude.Unit)
+
+	BusinessPlanLocation_YE = BusinessPlanLocation.AddMember("YE", smithyprelude.Unit)
+
+	BusinessPlanLocation_YT = BusinessPlanLocation.AddMember("YT", smithyprelude.Unit)
+
+	BusinessPlanLocation_ZA = BusinessPlanLocation.AddMember("ZA", smithyprelude.Unit)
+
+	BusinessPlanLocation_ZM = BusinessPlanLocation.AddMember("ZM", smithyprelude.Unit)
+
+	BusinessPlanLocation_ZW = BusinessPlanLocation.AddMember("ZW", smithyprelude.Unit)
+
+	BusinessPlanItemSummary_PlanItemId = BusinessPlanItemSummary.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	BusinessPlanItemSummary_PlanId = BusinessPlanItemSummary.AddMember("PlanId", _BusinessPlanId)
+
+	BusinessPlanItemSummary_PlanArn = BusinessPlanItemSummary.AddMember("PlanArn", _BusinessPlanArn)
+
+	BusinessPlanItemSummary_Catalog = BusinessPlanItemSummary.AddMember("Catalog", _Catalog)
+
+	BusinessPlanItemSummary_Type = BusinessPlanItemSummary.AddMember("Type", BusinessPlanItemType)
+
+	BusinessPlanItemSummary_Name = BusinessPlanItemSummary.AddMember("Name", _BusinessPlanItemName)
+
+	BusinessPlanItemSummary_DisplayName = BusinessPlanItemSummary.AddMember("DisplayName", _BusinessPlanItemDisplayName)
+
+	BusinessPlanItemSummary_Owner = BusinessPlanItemSummary.AddMember("Owner", _BusinessPlanItemOwner)
+
+	BusinessPlanItemSummary_Status = BusinessPlanItemSummary.AddMember("Status", BusinessPlanItemStatus)
+
+	BusinessPlanItemSummary_Stage = BusinessPlanItemSummary.AddMember("Stage", BusinessPlanItemStage)
+
+	BusinessPlanItemSummary_Location = BusinessPlanItemSummary.AddMember("Location", BusinessPlanLocation)
+
+	BusinessPlanItemSummary_ParentItemId = BusinessPlanItemSummary.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	BusinessPlanItemSummary_UpdatedAt = BusinessPlanItemSummary.AddMember("UpdatedAt", _DateTime)
+
+	_BusinessPlanItemSummaryList_member = _BusinessPlanItemSummaryList.AddMember("member", BusinessPlanItemSummary)
+
+	BusinessPlanStatus_DRAFT = BusinessPlanStatus.AddMember("DRAFT", smithyprelude.Unit)
+
+	BusinessPlanStatus_ACTIVE = BusinessPlanStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	BusinessPlanStatus_CANCELED = BusinessPlanStatus.AddMember("CANCELED", smithyprelude.Unit)
+
+	BusinessPlanStatus_COMPLETED = BusinessPlanStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	BusinessPlanStatus_IN_REVIEW = BusinessPlanStatus.AddMember("IN_REVIEW", smithyprelude.Unit)
+
+	BusinessPlanSubmissionTaskStatus_IN_PROGRESS = BusinessPlanSubmissionTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
+
+	BusinessPlanSubmissionTaskStatus_SUCCEEDED = BusinessPlanSubmissionTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
+
+	BusinessPlanSubmissionTaskStatus_FAILED = BusinessPlanSubmissionTaskStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	BusinessPlanSubmissionTaskStatus_CANCELED = BusinessPlanSubmissionTaskStatus.AddMember("CANCELED", smithyprelude.Unit)
+
+	BusinessPlanSubmissionTask_Id = BusinessPlanSubmissionTask.AddMember("Id", _BusinessPlanId)
+
+	BusinessPlanSubmissionTask_Arn = BusinessPlanSubmissionTask.AddMember("Arn", _BusinessPlanArn)
+
+	BusinessPlanSubmissionTask_Catalog = BusinessPlanSubmissionTask.AddMember("Catalog", _Catalog)
+
+	BusinessPlanSubmissionTask_TaskId = BusinessPlanSubmissionTask.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	BusinessPlanSubmissionTask_Status = BusinessPlanSubmissionTask.AddMember("Status", BusinessPlanSubmissionTaskStatus)
+
+	BusinessPlanSubmissionTask_StartedAt = BusinessPlanSubmissionTask.AddMember("StartedAt", _DateTime)
+
+	BusinessPlanSubmissionTask_EndedAt = BusinessPlanSubmissionTask.AddMember("EndedAt", _DateTime)
+
+	BusinessPlanSubmissionTask_ErrorDetailList = BusinessPlanSubmissionTask.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
+
+	_BusinessPlanSubmissionTaskList_member = _BusinessPlanSubmissionTaskList.AddMember("member", BusinessPlanSubmissionTask)
+
+	BusinessPlanSummary_Id = BusinessPlanSummary.AddMember("Id", _BusinessPlanId)
+
+	BusinessPlanSummary_Arn = BusinessPlanSummary.AddMember("Arn", _BusinessPlanArn)
+
+	BusinessPlanSummary_Catalog = BusinessPlanSummary.AddMember("Catalog", _Catalog)
+
+	BusinessPlanSummary_Name = BusinessPlanSummary.AddMember("Name", _BusinessPlanName)
+
+	BusinessPlanSummary_Status = BusinessPlanSummary.AddMember("Status", BusinessPlanStatus)
+
+	BusinessPlanSummary_Location = BusinessPlanSummary.AddMember("Location", BusinessPlanLocation)
+
+	BusinessPlanSummary_EndedAt = BusinessPlanSummary.AddMember("EndedAt", _DateTime)
+
+	BusinessPlanSummary_CreatedAt = BusinessPlanSummary.AddMember("CreatedAt", _DateTime)
+
+	BusinessPlanSummary_UpdatedAt = BusinessPlanSummary.AddMember("UpdatedAt", _DateTime)
+
+	_BusinessPlanSummaryList_member = _BusinessPlanSummaryList.AddMember("member", BusinessPlanSummary)
+
 	BusinessValidationError_Message = BusinessValidationError.AddMember("Message", smithyprelude.String)
 
 	BusinessValidationError_Code = BusinessValidationError.AddMember("Code", BusinessValidationCode)
@@ -2196,6 +5095,10 @@ func init() {
 	BusinessVerificationResponse_CompletionUrl = BusinessVerificationResponse.AddMember("CompletionUrl", _CompletionUrl)
 
 	BusinessVerificationResponse_CompletionUrlExpiresAt = BusinessVerificationResponse.AddMember("CompletionUrlExpiresAt", _DateTime)
+
+	CompletionStatus_COMPLETED = CompletionStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	CompletionStatus_DID_NOT_MEET = CompletionStatus.AddMember("DID_NOT_MEET", smithyprelude.Unit)
 
 	ConflictExceptionReason_CONFLICT_CLIENT_TOKEN = ConflictExceptionReason.AddMember("CONFLICT_CLIENT_TOKEN", smithyprelude.Unit)
 
@@ -2222,6 +5125,16 @@ func init() {
 	ConflictExceptionReason_VERIFICATION_ALREADY_IN_PROGRESS = ConflictExceptionReason.AddMember("VERIFICATION_ALREADY_IN_PROGRESS", smithyprelude.Unit)
 
 	ConflictExceptionReason_INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE = ConflictExceptionReason.AddMember("INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE", smithyprelude.Unit)
+
+	ConflictExceptionReason_DUPLICATE_METRIC_NAME = ConflictExceptionReason.AddMember("DUPLICATE_METRIC_NAME", smithyprelude.Unit)
+
+	ConflictExceptionReason_INCOMPATIBLE_TASK_STATE = ConflictExceptionReason.AddMember("INCOMPATIBLE_TASK_STATE", smithyprelude.Unit)
+
+	ConflictExceptionReason_DUPLICATE_BUSINESS_PLAN_NAME = ConflictExceptionReason.AddMember("DUPLICATE_BUSINESS_PLAN_NAME", smithyprelude.Unit)
+
+	ConflictExceptionReason_INCOMPATIBLE_BUSINESS_PLAN_STATE = ConflictExceptionReason.AddMember("INCOMPATIBLE_BUSINESS_PLAN_STATE", smithyprelude.Unit)
+
+	ConflictExceptionReason_INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM = ConflictExceptionReason.AddMember("INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM", smithyprelude.Unit)
 
 	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
 
@@ -2374,6 +5287,8 @@ func init() {
 	FieldValidationCode_ACTION_NOT_PERMITTED = FieldValidationCode.AddMember("ACTION_NOT_PERMITTED", smithyprelude.Unit)
 
 	FieldValidationCode_INVALID_ENUM_VALUE = FieldValidationCode.AddMember("INVALID_ENUM_VALUE", smithyprelude.Unit)
+
+	FieldValidationCode_INVALID_DATE_RANGE = FieldValidationCode.AddMember("INVALID_DATE_RANGE", smithyprelude.Unit)
 
 	FieldValidationError_Name = FieldValidationError.AddMember("Name", smithyprelude.String)
 
@@ -2581,6 +5496,16 @@ func init() {
 
 	ResourceNotFoundExceptionReason_QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("QUALIFICATIONS_DISASSOCIATION_TASK_NOT_FOUND", smithyprelude.Unit)
 
+	ResourceNotFoundExceptionReason_BUSINESS_PLAN_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("BUSINESS_PLAN_NOT_FOUND", smithyprelude.Unit)
+
+	ResourceNotFoundExceptionReason_BUSINESS_PLAN_ITEM_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("BUSINESS_PLAN_ITEM_NOT_FOUND", smithyprelude.Unit)
+
+	ResourceNotFoundExceptionReason_BUSINESS_PLAN_ATTACHMENT_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("BUSINESS_PLAN_ATTACHMENT_NOT_FOUND", smithyprelude.Unit)
+
+	ResourceNotFoundExceptionReason_BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND", smithyprelude.Unit)
+
+	ResourceNotFoundExceptionReason_BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND = ResourceNotFoundExceptionReason.AddMember("BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND", smithyprelude.Unit)
+
 	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
 
 	ResourceNotFoundException_Reason = ResourceNotFoundException.AddMember("Reason", ResourceNotFoundExceptionReason)
@@ -2598,6 +5523,12 @@ func init() {
 	ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY = ServiceQuotaExceededExceptionReason.AddMember("LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY", smithyprelude.Unit)
 
 	ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY = ServiceQuotaExceededExceptionReason.AddMember("LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY", smithyprelude.Unit)
+
+	ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN = ServiceQuotaExceededExceptionReason.AddMember("LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN", smithyprelude.Unit)
+
+	ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN = ServiceQuotaExceededExceptionReason.AddMember("LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN", smithyprelude.Unit)
+
+	ServiceQuotaExceededExceptionReason_LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR = ServiceQuotaExceededExceptionReason.AddMember("LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR", smithyprelude.Unit)
 
 	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", smithyprelude.String)
 
@@ -2691,6 +5622,64 @@ func init() {
 
 	AssociateAwsTrainingCertificationEmailDomainRequest_EmailVerificationCode = AssociateAwsTrainingCertificationEmailDomainRequest.AddMember("EmailVerificationCode", _EmailVerificationCode)
 
+	AssociateBusinessPlanRequest_Catalog = AssociateBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	AssociateBusinessPlanRequest_PlanIdentifier = AssociateBusinessPlanRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	AssociateBusinessPlanRequest_PlanItemId = AssociateBusinessPlanRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	AssociateBusinessPlanRequest_AssociationResourceIdentifier = AssociateBusinessPlanRequest.AddMember("AssociationResourceIdentifier", _AssociationResourceIdentifier)
+
+	CancelBusinessPlanRequest_Catalog = CancelBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	CancelBusinessPlanRequest_Identifier = CancelBusinessPlanRequest.AddMember("Identifier", _BusinessPlanIdentifier)
+
+	CancelBusinessPlanRequest_ClientToken = CancelBusinessPlanRequest.AddMember("ClientToken", _ClientToken)
+
+	CancelBusinessPlanResponse_Id = CancelBusinessPlanResponse.AddMember("Id", _BusinessPlanId)
+
+	CancelBusinessPlanResponse_Arn = CancelBusinessPlanResponse.AddMember("Arn", _BusinessPlanArn)
+
+	CancelBusinessPlanResponse_Catalog = CancelBusinessPlanResponse.AddMember("Catalog", _Catalog)
+
+	CancelBusinessPlanResponse_Name = CancelBusinessPlanResponse.AddMember("Name", _BusinessPlanName)
+
+	CancelBusinessPlanResponse_EndedAt = CancelBusinessPlanResponse.AddMember("EndedAt", _DateTime)
+
+	CancelBusinessPlanResponse_Location = CancelBusinessPlanResponse.AddMember("Location", BusinessPlanLocation)
+
+	CancelBusinessPlanResponse_AnalysisDocument = CancelBusinessPlanResponse.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	CancelBusinessPlanResponse_Status = CancelBusinessPlanResponse.AddMember("Status", BusinessPlanStatus)
+
+	CancelBusinessPlanResponse_CreatedAt = CancelBusinessPlanResponse.AddMember("CreatedAt", _DateTime)
+
+	CancelBusinessPlanResponse_UpdatedAt = CancelBusinessPlanResponse.AddMember("UpdatedAt", _DateTime)
+
+	CancelBusinessPlanSubmissionTaskRequest_Catalog = CancelBusinessPlanSubmissionTaskRequest.AddMember("Catalog", _Catalog)
+
+	CancelBusinessPlanSubmissionTaskRequest_PlanIdentifier = CancelBusinessPlanSubmissionTaskRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	CancelBusinessPlanSubmissionTaskRequest_ClientToken = CancelBusinessPlanSubmissionTaskRequest.AddMember("ClientToken", _ClientToken)
+
+	CancelBusinessPlanSubmissionTaskRequest_TaskId = CancelBusinessPlanSubmissionTaskRequest.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	CancelBusinessPlanSubmissionTaskResponse_Id = CancelBusinessPlanSubmissionTaskResponse.AddMember("Id", _BusinessPlanId)
+
+	CancelBusinessPlanSubmissionTaskResponse_Arn = CancelBusinessPlanSubmissionTaskResponse.AddMember("Arn", _BusinessPlanArn)
+
+	CancelBusinessPlanSubmissionTaskResponse_Catalog = CancelBusinessPlanSubmissionTaskResponse.AddMember("Catalog", _Catalog)
+
+	CancelBusinessPlanSubmissionTaskResponse_TaskId = CancelBusinessPlanSubmissionTaskResponse.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	CancelBusinessPlanSubmissionTaskResponse_Status = CancelBusinessPlanSubmissionTaskResponse.AddMember("Status", BusinessPlanSubmissionTaskStatus)
+
+	CancelBusinessPlanSubmissionTaskResponse_StartedAt = CancelBusinessPlanSubmissionTaskResponse.AddMember("StartedAt", _DateTime)
+
+	CancelBusinessPlanSubmissionTaskResponse_EndedAt = CancelBusinessPlanSubmissionTaskResponse.AddMember("EndedAt", _DateTime)
+
+	CancelBusinessPlanSubmissionTaskResponse_ErrorDetailList = CancelBusinessPlanSubmissionTaskResponse.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
+
 	CancelConnectionRequest_Catalog = CancelConnectionRequest.AddMember("Catalog", _Catalog)
 
 	CancelConnectionRequest_Identifier = CancelConnectionRequest.AddMember("Identifier", _ConnectionId)
@@ -2773,6 +5762,104 @@ func init() {
 
 	CancelProfileUpdateTaskResponse_ErrorDetailList = CancelProfileUpdateTaskResponse.AddMember("ErrorDetailList", _ErrorDetailList)
 
+	CreateBusinessPlanRequest_Catalog = CreateBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	CreateBusinessPlanRequest_ClientToken = CreateBusinessPlanRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateBusinessPlanRequest_Name = CreateBusinessPlanRequest.AddMember("Name", _BusinessPlanName)
+
+	CreateBusinessPlanRequest_EndedAt = CreateBusinessPlanRequest.AddMember("EndedAt", _DateTime)
+
+	CreateBusinessPlanRequest_Location = CreateBusinessPlanRequest.AddMember("Location", BusinessPlanLocation)
+
+	CreateBusinessPlanRequest_AnalysisDocument = CreateBusinessPlanRequest.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	CreateBusinessPlanRequest_Tags = CreateBusinessPlanRequest.AddMember("Tags", _TagList)
+
+	CreateBusinessPlanItemRequest_Catalog = CreateBusinessPlanItemRequest.AddMember("Catalog", _Catalog)
+
+	CreateBusinessPlanItemRequest_PlanIdentifier = CreateBusinessPlanItemRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	CreateBusinessPlanItemRequest_Type = CreateBusinessPlanItemRequest.AddMember("Type", BusinessPlanItemType)
+
+	CreateBusinessPlanItemRequest_Name = CreateBusinessPlanItemRequest.AddMember("Name", _BusinessPlanItemName)
+
+	CreateBusinessPlanItemRequest_Status = CreateBusinessPlanItemRequest.AddMember("Status", BusinessPlanItemStatus)
+
+	CreateBusinessPlanItemRequest_Owner = CreateBusinessPlanItemRequest.AddMember("Owner", _BusinessPlanItemOwner)
+
+	CreateBusinessPlanItemRequest_Location = CreateBusinessPlanItemRequest.AddMember("Location", BusinessPlanLocation)
+
+	CreateBusinessPlanItemRequest_Stage = CreateBusinessPlanItemRequest.AddMember("Stage", BusinessPlanItemStage)
+
+	CreateBusinessPlanItemRequest_DueAt = CreateBusinessPlanItemRequest.AddMember("DueAt", _DateTime)
+
+	CreateBusinessPlanItemRequest_ParentItemId = CreateBusinessPlanItemRequest.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	CreateBusinessPlanItemRequest_ContributesToItemIds = CreateBusinessPlanItemRequest.AddMember("ContributesToItemIds", _BusinessPlanItemIdList)
+
+	CreateBusinessPlanItemRequest_Keywords = CreateBusinessPlanItemRequest.AddMember("Keywords", _BusinessPlanItemKeywordList)
+
+	CreateBusinessPlanItemRequest_Detail = CreateBusinessPlanItemRequest.AddMember("Detail", _BusinessPlanItemDetail)
+
+	CreateBusinessPlanItemRequest_ClientToken = CreateBusinessPlanItemRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateBusinessPlanItemResponse_PlanId = CreateBusinessPlanItemResponse.AddMember("PlanId", _BusinessPlanId)
+
+	CreateBusinessPlanItemResponse_PlanArn = CreateBusinessPlanItemResponse.AddMember("PlanArn", _BusinessPlanArn)
+
+	CreateBusinessPlanItemResponse_PlanItemId = CreateBusinessPlanItemResponse.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	CreateBusinessPlanItemResponse_Catalog = CreateBusinessPlanItemResponse.AddMember("Catalog", _Catalog)
+
+	CreateBusinessPlanItemResponse_Type = CreateBusinessPlanItemResponse.AddMember("Type", BusinessPlanItemType)
+
+	CreateBusinessPlanItemResponse_Name = CreateBusinessPlanItemResponse.AddMember("Name", _BusinessPlanItemName)
+
+	CreateBusinessPlanItemResponse_Owner = CreateBusinessPlanItemResponse.AddMember("Owner", _BusinessPlanItemOwner)
+
+	CreateBusinessPlanItemResponse_Status = CreateBusinessPlanItemResponse.AddMember("Status", BusinessPlanItemStatus)
+
+	CreateBusinessPlanItemResponse_CompletionStatus = CreateBusinessPlanItemResponse.AddMember("CompletionStatus", CompletionStatus)
+
+	CreateBusinessPlanItemResponse_Stage = CreateBusinessPlanItemResponse.AddMember("Stage", BusinessPlanItemStage)
+
+	CreateBusinessPlanItemResponse_DueAt = CreateBusinessPlanItemResponse.AddMember("DueAt", _DateTime)
+
+	CreateBusinessPlanItemResponse_Location = CreateBusinessPlanItemResponse.AddMember("Location", BusinessPlanLocation)
+
+	CreateBusinessPlanItemResponse_ParentItemId = CreateBusinessPlanItemResponse.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	CreateBusinessPlanItemResponse_ContributesToItemIds = CreateBusinessPlanItemResponse.AddMember("ContributesToItemIds", _BusinessPlanItemIdList)
+
+	CreateBusinessPlanItemResponse_Keywords = CreateBusinessPlanItemResponse.AddMember("Keywords", _BusinessPlanItemKeywordList)
+
+	CreateBusinessPlanItemResponse_Detail = CreateBusinessPlanItemResponse.AddMember("Detail", _BusinessPlanItemDetail)
+
+	CreateBusinessPlanItemResponse_CreatedAt = CreateBusinessPlanItemResponse.AddMember("CreatedAt", _DateTime)
+
+	CreateBusinessPlanItemResponse_UpdatedAt = CreateBusinessPlanItemResponse.AddMember("UpdatedAt", _DateTime)
+
+	CreateBusinessPlanResponse_Id = CreateBusinessPlanResponse.AddMember("Id", _BusinessPlanId)
+
+	CreateBusinessPlanResponse_Arn = CreateBusinessPlanResponse.AddMember("Arn", _BusinessPlanArn)
+
+	CreateBusinessPlanResponse_Catalog = CreateBusinessPlanResponse.AddMember("Catalog", _Catalog)
+
+	CreateBusinessPlanResponse_Name = CreateBusinessPlanResponse.AddMember("Name", _BusinessPlanName)
+
+	CreateBusinessPlanResponse_EndedAt = CreateBusinessPlanResponse.AddMember("EndedAt", _DateTime)
+
+	CreateBusinessPlanResponse_Location = CreateBusinessPlanResponse.AddMember("Location", BusinessPlanLocation)
+
+	CreateBusinessPlanResponse_AnalysisDocument = CreateBusinessPlanResponse.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	CreateBusinessPlanResponse_Status = CreateBusinessPlanResponse.AddMember("Status", BusinessPlanStatus)
+
+	CreateBusinessPlanResponse_CreatedAt = CreateBusinessPlanResponse.AddMember("CreatedAt", _DateTime)
+
+	CreateBusinessPlanResponse_UpdatedAt = CreateBusinessPlanResponse.AddMember("UpdatedAt", _DateTime)
+
 	CreateConnectionInvitationRequest_Catalog = CreateConnectionInvitationRequest.AddMember("Catalog", _Catalog)
 
 	CreateConnectionInvitationRequest_ClientToken = CreateConnectionInvitationRequest.AddMember("ClientToken", _ClientToken)
@@ -2845,6 +5932,28 @@ func init() {
 
 	CreatePartnerResponse_AllianceLeadContact = CreatePartnerResponse.AddMember("AllianceLeadContact", AllianceLeadContact)
 
+	DeleteBusinessPlanAttachmentRequest_Catalog = DeleteBusinessPlanAttachmentRequest.AddMember("Catalog", _Catalog)
+
+	DeleteBusinessPlanAttachmentRequest_PlanIdentifier = DeleteBusinessPlanAttachmentRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	DeleteBusinessPlanAttachmentRequest_FileName = DeleteBusinessPlanAttachmentRequest.AddMember("FileName", _FileName)
+
+	DeleteBusinessPlanAttachmentRequest_ClientToken = DeleteBusinessPlanAttachmentRequest.AddMember("ClientToken", _ClientToken)
+
+	DeleteBusinessPlanAttachmentResponse_Id = DeleteBusinessPlanAttachmentResponse.AddMember("Id", _BusinessPlanId)
+
+	DeleteBusinessPlanAttachmentResponse_Arn = DeleteBusinessPlanAttachmentResponse.AddMember("Arn", _BusinessPlanArn)
+
+	DeleteBusinessPlanAttachmentResponse_Catalog = DeleteBusinessPlanAttachmentResponse.AddMember("Catalog", _Catalog)
+
+	DeleteBusinessPlanAttachmentResponse_Attachment = DeleteBusinessPlanAttachmentResponse.AddMember("Attachment", AttachmentSummary)
+
+	DeleteBusinessPlanItemRequest_Catalog = DeleteBusinessPlanItemRequest.AddMember("Catalog", _Catalog)
+
+	DeleteBusinessPlanItemRequest_PlanIdentifier = DeleteBusinessPlanItemRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	DeleteBusinessPlanItemRequest_PlanItemId = DeleteBusinessPlanItemRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
 	DisassociateAwsTrainingCertificationEmailDomainRequest_Catalog = DisassociateAwsTrainingCertificationEmailDomainRequest.AddMember("Catalog", _Catalog)
 
 	DisassociateAwsTrainingCertificationEmailDomainRequest_Identifier = DisassociateAwsTrainingCertificationEmailDomainRequest.AddMember("Identifier", _PartnerIdentifier)
@@ -2852,6 +5961,14 @@ func init() {
 	DisassociateAwsTrainingCertificationEmailDomainRequest_ClientToken = DisassociateAwsTrainingCertificationEmailDomainRequest.AddMember("ClientToken", _ClientToken)
 
 	DisassociateAwsTrainingCertificationEmailDomainRequest_DomainName = DisassociateAwsTrainingCertificationEmailDomainRequest.AddMember("DomainName", _DomainName)
+
+	DisassociateBusinessPlanRequest_Catalog = DisassociateBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	DisassociateBusinessPlanRequest_PlanIdentifier = DisassociateBusinessPlanRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	DisassociateBusinessPlanRequest_PlanItemId = DisassociateBusinessPlanRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	DisassociateBusinessPlanRequest_AssociationResourceIdentifier = DisassociateBusinessPlanRequest.AddMember("AssociationResourceIdentifier", _AssociationResourceIdentifier)
 
 	GetAllianceLeadContactRequest_Catalog = GetAllianceLeadContactRequest.AddMember("Catalog", _Catalog)
 
@@ -2864,6 +5981,154 @@ func init() {
 	GetAllianceLeadContactResponse_Id = GetAllianceLeadContactResponse.AddMember("Id", _PartnerId)
 
 	GetAllianceLeadContactResponse_AllianceLeadContact = GetAllianceLeadContactResponse.AddMember("AllianceLeadContact", AllianceLeadContact)
+
+	GetBusinessPlanAttachmentImportTaskRequest_Catalog = GetBusinessPlanAttachmentImportTaskRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanAttachmentImportTaskRequest_PlanIdentifier = GetBusinessPlanAttachmentImportTaskRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanAttachmentImportTaskRequest_TaskId = GetBusinessPlanAttachmentImportTaskRequest.AddMember("TaskId", _BusinessPlanAttachmentImportTaskId)
+
+	GetBusinessPlanAttachmentImportTaskResponse_Id = GetBusinessPlanAttachmentImportTaskResponse.AddMember("Id", _BusinessPlanId)
+
+	GetBusinessPlanAttachmentImportTaskResponse_Arn = GetBusinessPlanAttachmentImportTaskResponse.AddMember("Arn", _BusinessPlanArn)
+
+	GetBusinessPlanAttachmentImportTaskResponse_Catalog = GetBusinessPlanAttachmentImportTaskResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanAttachmentImportTaskResponse_TaskId = GetBusinessPlanAttachmentImportTaskResponse.AddMember("TaskId", _BusinessPlanAttachmentImportTaskId)
+
+	GetBusinessPlanAttachmentImportTaskResponse_Status = GetBusinessPlanAttachmentImportTaskResponse.AddMember("Status", BusinessPlanAttachmentImportTaskStatus)
+
+	GetBusinessPlanAttachmentImportTaskResponse_FileName = GetBusinessPlanAttachmentImportTaskResponse.AddMember("FileName", _FileName)
+
+	GetBusinessPlanAttachmentImportTaskResponse_PlanItemId = GetBusinessPlanAttachmentImportTaskResponse.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	GetBusinessPlanAttachmentImportTaskResponse_StartedAt = GetBusinessPlanAttachmentImportTaskResponse.AddMember("StartedAt", _DateTime)
+
+	GetBusinessPlanAttachmentImportTaskResponse_EndedAt = GetBusinessPlanAttachmentImportTaskResponse.AddMember("EndedAt", _DateTime)
+
+	GetBusinessPlanAttachmentImportTaskResponse_ErrorDetailList = GetBusinessPlanAttachmentImportTaskResponse.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
+
+	GetBusinessPlanAttachmentRequest_Catalog = GetBusinessPlanAttachmentRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanAttachmentRequest_PlanIdentifier = GetBusinessPlanAttachmentRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanAttachmentRequest_FileName = GetBusinessPlanAttachmentRequest.AddMember("FileName", _FileName)
+
+	GetBusinessPlanAttachmentResponse_Id = GetBusinessPlanAttachmentResponse.AddMember("Id", _BusinessPlanId)
+
+	GetBusinessPlanAttachmentResponse_Arn = GetBusinessPlanAttachmentResponse.AddMember("Arn", _BusinessPlanArn)
+
+	GetBusinessPlanAttachmentResponse_Catalog = GetBusinessPlanAttachmentResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanAttachmentResponse_Attachment = GetBusinessPlanAttachmentResponse.AddMember("Attachment", AttachmentDetail)
+
+	GetBusinessPlanAttachmentResponse_DownloadUrl = GetBusinessPlanAttachmentResponse.AddMember("DownloadUrl", _AttachmentDownloadUrl)
+
+	GetBusinessPlanRequest_Catalog = GetBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanRequest_Identifier = GetBusinessPlanRequest.AddMember("Identifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanItemRequest_Catalog = GetBusinessPlanItemRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanItemRequest_PlanIdentifier = GetBusinessPlanItemRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanItemRequest_PlanItemId = GetBusinessPlanItemRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	GetBusinessPlanItemResponse_PlanId = GetBusinessPlanItemResponse.AddMember("PlanId", _BusinessPlanId)
+
+	GetBusinessPlanItemResponse_PlanArn = GetBusinessPlanItemResponse.AddMember("PlanArn", _BusinessPlanArn)
+
+	GetBusinessPlanItemResponse_PlanItemId = GetBusinessPlanItemResponse.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	GetBusinessPlanItemResponse_Catalog = GetBusinessPlanItemResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanItemResponse_Type = GetBusinessPlanItemResponse.AddMember("Type", BusinessPlanItemType)
+
+	GetBusinessPlanItemResponse_Name = GetBusinessPlanItemResponse.AddMember("Name", _BusinessPlanItemName)
+
+	GetBusinessPlanItemResponse_Owner = GetBusinessPlanItemResponse.AddMember("Owner", _BusinessPlanItemOwner)
+
+	GetBusinessPlanItemResponse_Status = GetBusinessPlanItemResponse.AddMember("Status", BusinessPlanItemStatus)
+
+	GetBusinessPlanItemResponse_CompletionStatus = GetBusinessPlanItemResponse.AddMember("CompletionStatus", CompletionStatus)
+
+	GetBusinessPlanItemResponse_Stage = GetBusinessPlanItemResponse.AddMember("Stage", BusinessPlanItemStage)
+
+	GetBusinessPlanItemResponse_DueAt = GetBusinessPlanItemResponse.AddMember("DueAt", _DateTime)
+
+	GetBusinessPlanItemResponse_Location = GetBusinessPlanItemResponse.AddMember("Location", BusinessPlanLocation)
+
+	GetBusinessPlanItemResponse_ParentItemId = GetBusinessPlanItemResponse.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	GetBusinessPlanItemResponse_ContributesToItemIds = GetBusinessPlanItemResponse.AddMember("ContributesToItemIds", _BusinessPlanItemIdList)
+
+	GetBusinessPlanItemResponse_Keywords = GetBusinessPlanItemResponse.AddMember("Keywords", _BusinessPlanItemKeywordList)
+
+	GetBusinessPlanItemResponse_Detail = GetBusinessPlanItemResponse.AddMember("Detail", _BusinessPlanItemDetail)
+
+	GetBusinessPlanItemResponse_CreatedAt = GetBusinessPlanItemResponse.AddMember("CreatedAt", _DateTime)
+
+	GetBusinessPlanItemResponse_UpdatedAt = GetBusinessPlanItemResponse.AddMember("UpdatedAt", _DateTime)
+
+	GetBusinessPlanItemSchemaRequest_Catalog = GetBusinessPlanItemSchemaRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanItemSchemaRequest_PlanIdentifier = GetBusinessPlanItemSchemaRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanItemSchemaResponse_PlanId = GetBusinessPlanItemSchemaResponse.AddMember("PlanId", _BusinessPlanId)
+
+	GetBusinessPlanItemSchemaResponse_PlanArn = GetBusinessPlanItemSchemaResponse.AddMember("PlanArn", _BusinessPlanArn)
+
+	GetBusinessPlanItemSchemaResponse_Catalog = GetBusinessPlanItemSchemaResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanItemSchemaResponse_Schema = GetBusinessPlanItemSchemaResponse.AddMember("Schema", _BusinessPlanItemSchema)
+
+	GetBusinessPlanResponse_Id = GetBusinessPlanResponse.AddMember("Id", _BusinessPlanId)
+
+	GetBusinessPlanResponse_Arn = GetBusinessPlanResponse.AddMember("Arn", _BusinessPlanArn)
+
+	GetBusinessPlanResponse_Catalog = GetBusinessPlanResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanResponse_Name = GetBusinessPlanResponse.AddMember("Name", _BusinessPlanName)
+
+	GetBusinessPlanResponse_EndedAt = GetBusinessPlanResponse.AddMember("EndedAt", _DateTime)
+
+	GetBusinessPlanResponse_Location = GetBusinessPlanResponse.AddMember("Location", BusinessPlanLocation)
+
+	GetBusinessPlanResponse_AnalysisDocument = GetBusinessPlanResponse.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	GetBusinessPlanResponse_Status = GetBusinessPlanResponse.AddMember("Status", BusinessPlanStatus)
+
+	GetBusinessPlanResponse_CreatedAt = GetBusinessPlanResponse.AddMember("CreatedAt", _DateTime)
+
+	GetBusinessPlanResponse_UpdatedAt = GetBusinessPlanResponse.AddMember("UpdatedAt", _DateTime)
+
+	GetBusinessPlanSettingsRequest_Catalog = GetBusinessPlanSettingsRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanSettingsResponse_AllowAwsEngagement = GetBusinessPlanSettingsResponse.AddMember("AllowAwsEngagement", AwsEngagement)
+
+	GetBusinessPlanSettingsResponse_UpdatedAt = GetBusinessPlanSettingsResponse.AddMember("UpdatedAt", _DateTime)
+
+	GetBusinessPlanSubmissionTaskRequest_Catalog = GetBusinessPlanSubmissionTaskRequest.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanSubmissionTaskRequest_PlanIdentifier = GetBusinessPlanSubmissionTaskRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	GetBusinessPlanSubmissionTaskRequest_TaskId = GetBusinessPlanSubmissionTaskRequest.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	GetBusinessPlanSubmissionTaskResponse_Id = GetBusinessPlanSubmissionTaskResponse.AddMember("Id", _BusinessPlanId)
+
+	GetBusinessPlanSubmissionTaskResponse_Arn = GetBusinessPlanSubmissionTaskResponse.AddMember("Arn", _BusinessPlanArn)
+
+	GetBusinessPlanSubmissionTaskResponse_Catalog = GetBusinessPlanSubmissionTaskResponse.AddMember("Catalog", _Catalog)
+
+	GetBusinessPlanSubmissionTaskResponse_TaskId = GetBusinessPlanSubmissionTaskResponse.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	GetBusinessPlanSubmissionTaskResponse_Status = GetBusinessPlanSubmissionTaskResponse.AddMember("Status", BusinessPlanSubmissionTaskStatus)
+
+	GetBusinessPlanSubmissionTaskResponse_StartedAt = GetBusinessPlanSubmissionTaskResponse.AddMember("StartedAt", _DateTime)
+
+	GetBusinessPlanSubmissionTaskResponse_EndedAt = GetBusinessPlanSubmissionTaskResponse.AddMember("EndedAt", _DateTime)
+
+	GetBusinessPlanSubmissionTaskResponse_ErrorDetailList = GetBusinessPlanSubmissionTaskResponse.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
 
 	GetConnectionRequest_Catalog = GetConnectionRequest.AddMember("Catalog", _Catalog)
 
@@ -3053,6 +6318,120 @@ func init() {
 
 	GetVerificationResponse_CompletedAt = GetVerificationResponse.AddMember("CompletedAt", _DateTime)
 
+	ListBusinessPlanAssociationsRequest_Catalog = ListBusinessPlanAssociationsRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanAssociationsRequest_MaxResults = ListBusinessPlanAssociationsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanAssociationsRequest_NextToken = ListBusinessPlanAssociationsRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanAssociationsRequest_PlanIdentifier = ListBusinessPlanAssociationsRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanAssociationsRequest_AssociationResourceIdentifier = ListBusinessPlanAssociationsRequest.AddMember("AssociationResourceIdentifier", _AssociationResourceIdentifier)
+
+	ListBusinessPlanAssociationsResponse_Associations = ListBusinessPlanAssociationsResponse.AddMember("Associations", _AssociationSummaryList)
+
+	ListBusinessPlanAssociationsResponse_NextToken = ListBusinessPlanAssociationsResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanAttachmentImportTasksRequest_Catalog = ListBusinessPlanAttachmentImportTasksRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanAttachmentImportTasksRequest_PlanIdentifier = ListBusinessPlanAttachmentImportTasksRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanAttachmentImportTasksRequest_MaxResults = ListBusinessPlanAttachmentImportTasksRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanAttachmentImportTasksRequest_NextToken = ListBusinessPlanAttachmentImportTasksRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanAttachmentImportTasksResponse_Tasks = ListBusinessPlanAttachmentImportTasksResponse.AddMember("Tasks", _BusinessPlanAttachmentImportTaskList)
+
+	ListBusinessPlanAttachmentImportTasksResponse_NextToken = ListBusinessPlanAttachmentImportTasksResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanAttachmentsRequest_Catalog = ListBusinessPlanAttachmentsRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanAttachmentsRequest_PlanIdentifier = ListBusinessPlanAttachmentsRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanAttachmentsRequest_PlanItemId = ListBusinessPlanAttachmentsRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	ListBusinessPlanAttachmentsRequest_MaxResults = ListBusinessPlanAttachmentsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanAttachmentsRequest_NextToken = ListBusinessPlanAttachmentsRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanAttachmentsResponse_AttachmentSummaryList = ListBusinessPlanAttachmentsResponse.AddMember("AttachmentSummaryList", _AttachmentSummaryList)
+
+	ListBusinessPlanAttachmentsResponse_NextToken = ListBusinessPlanAttachmentsResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanHistoryRequest_Catalog = ListBusinessPlanHistoryRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanHistoryRequest_PlanIdentifier = ListBusinessPlanHistoryRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanHistoryRequest_MaxResults = ListBusinessPlanHistoryRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanHistoryRequest_NextToken = ListBusinessPlanHistoryRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanHistoryRequest_Scope = ListBusinessPlanHistoryRequest.AddMember("Scope", BusinessPlanHistoryScope)
+
+	ListBusinessPlanHistoryRequest_PlanItemId = ListBusinessPlanHistoryRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	ListBusinessPlanHistoryRequest_Type = ListBusinessPlanHistoryRequest.AddMember("Type", BusinessPlanItemType)
+
+	ListBusinessPlanHistoryResponse_Entries = ListBusinessPlanHistoryResponse.AddMember("Entries", _BusinessPlanHistoryEntryList)
+
+	ListBusinessPlanHistoryResponse_NextToken = ListBusinessPlanHistoryResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanItemsRequest_Catalog = ListBusinessPlanItemsRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanItemsRequest_MaxResults = ListBusinessPlanItemsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanItemsRequest_NextToken = ListBusinessPlanItemsRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanItemsRequest_PlanIdentifier = ListBusinessPlanItemsRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanItemsRequest_Type = ListBusinessPlanItemsRequest.AddMember("Type", BusinessPlanItemType)
+
+	ListBusinessPlanItemsRequest_Status = ListBusinessPlanItemsRequest.AddMember("Status", BusinessPlanItemStatus)
+
+	ListBusinessPlanItemsRequest_Location = ListBusinessPlanItemsRequest.AddMember("Location", BusinessPlanLocation)
+
+	ListBusinessPlanItemsRequest_ParentItemId = ListBusinessPlanItemsRequest.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	ListBusinessPlanItemsRequest_ContributionByItemId = ListBusinessPlanItemsRequest.AddMember("ContributionByItemId", _BusinessPlanItemId)
+
+	ListBusinessPlanItemsRequest_ContributionToItemId = ListBusinessPlanItemsRequest.AddMember("ContributionToItemId", _BusinessPlanItemId)
+
+	ListBusinessPlanItemsResponse_BusinessPlanItemSummaryList = ListBusinessPlanItemsResponse.AddMember("BusinessPlanItemSummaryList", _BusinessPlanItemSummaryList)
+
+	ListBusinessPlanItemsResponse_NextToken = ListBusinessPlanItemsResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlansRequest_Catalog = ListBusinessPlansRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlansRequest_MaxResults = ListBusinessPlansRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlansRequest_NextToken = ListBusinessPlansRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlansRequest_Status = ListBusinessPlansRequest.AddMember("Status", BusinessPlanStatus)
+
+	ListBusinessPlansRequest_Name = ListBusinessPlansRequest.AddMember("Name", _BusinessPlanName)
+
+	ListBusinessPlansRequest_Location = ListBusinessPlansRequest.AddMember("Location", BusinessPlanLocation)
+
+	ListBusinessPlansRequest_EndedAfter = ListBusinessPlansRequest.AddMember("EndedAfter", _DateTime)
+
+	ListBusinessPlansRequest_EndedBefore = ListBusinessPlansRequest.AddMember("EndedBefore", _DateTime)
+
+	ListBusinessPlansResponse_BusinessPlanSummaryList = ListBusinessPlansResponse.AddMember("BusinessPlanSummaryList", _BusinessPlanSummaryList)
+
+	ListBusinessPlansResponse_NextToken = ListBusinessPlansResponse.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanSubmissionTasksRequest_Catalog = ListBusinessPlanSubmissionTasksRequest.AddMember("Catalog", _Catalog)
+
+	ListBusinessPlanSubmissionTasksRequest_PlanIdentifier = ListBusinessPlanSubmissionTasksRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	ListBusinessPlanSubmissionTasksRequest_MaxResults = ListBusinessPlanSubmissionTasksRequest.AddMember("MaxResults", _MaxResults)
+
+	ListBusinessPlanSubmissionTasksRequest_NextToken = ListBusinessPlanSubmissionTasksRequest.AddMember("NextToken", _NextToken)
+
+	ListBusinessPlanSubmissionTasksResponse_Tasks = ListBusinessPlanSubmissionTasksResponse.AddMember("Tasks", _BusinessPlanSubmissionTaskList)
+
+	ListBusinessPlanSubmissionTasksResponse_NextToken = ListBusinessPlanSubmissionTasksResponse.AddMember("NextToken", _NextToken)
+
 	ListConnectionInvitationsRequest_Catalog = ListConnectionInvitationsRequest.AddMember("Catalog", _Catalog)
 
 	ListConnectionInvitationsRequest_NextToken = ListConnectionInvitationsRequest.AddMember("NextToken", _NextToken)
@@ -3115,6 +6494,16 @@ func init() {
 
 	PutAllianceLeadContactResponse_AllianceLeadContact = PutAllianceLeadContactResponse.AddMember("AllianceLeadContact", AllianceLeadContact)
 
+	PutBusinessPlanSettingsRequest_Catalog = PutBusinessPlanSettingsRequest.AddMember("Catalog", _Catalog)
+
+	PutBusinessPlanSettingsRequest_AllowAwsEngagement = PutBusinessPlanSettingsRequest.AddMember("AllowAwsEngagement", AwsEngagement)
+
+	PutBusinessPlanSettingsRequest_ClientToken = PutBusinessPlanSettingsRequest.AddMember("ClientToken", _ClientToken)
+
+	PutBusinessPlanSettingsResponse_AllowAwsEngagement = PutBusinessPlanSettingsResponse.AddMember("AllowAwsEngagement", AwsEngagement)
+
+	PutBusinessPlanSettingsResponse_UpdatedAt = PutBusinessPlanSettingsResponse.AddMember("UpdatedAt", _DateTime)
+
 	PutProfileVisibilityRequest_Catalog = PutProfileVisibilityRequest.AddMember("Catalog", _Catalog)
 
 	PutProfileVisibilityRequest_Identifier = PutProfileVisibilityRequest.AddMember("Identifier", _PartnerIdentifier)
@@ -3170,6 +6559,58 @@ func init() {
 	SendEmailVerificationCodeRequest_Catalog = SendEmailVerificationCodeRequest.AddMember("Catalog", _Catalog)
 
 	SendEmailVerificationCodeRequest_Email = SendEmailVerificationCodeRequest.AddMember("Email", _Email)
+
+	StartBusinessPlanAttachmentImportTaskRequest_Catalog = StartBusinessPlanAttachmentImportTaskRequest.AddMember("Catalog", _Catalog)
+
+	StartBusinessPlanAttachmentImportTaskRequest_PlanIdentifier = StartBusinessPlanAttachmentImportTaskRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	StartBusinessPlanAttachmentImportTaskRequest_FileUrl = StartBusinessPlanAttachmentImportTaskRequest.AddMember("FileUrl", _FileUrl)
+
+	StartBusinessPlanAttachmentImportTaskRequest_PlanItemId = StartBusinessPlanAttachmentImportTaskRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	StartBusinessPlanAttachmentImportTaskRequest_ClientToken = StartBusinessPlanAttachmentImportTaskRequest.AddMember("ClientToken", _ClientToken)
+
+	StartBusinessPlanAttachmentImportTaskResponse_Id = StartBusinessPlanAttachmentImportTaskResponse.AddMember("Id", _BusinessPlanId)
+
+	StartBusinessPlanAttachmentImportTaskResponse_Arn = StartBusinessPlanAttachmentImportTaskResponse.AddMember("Arn", _BusinessPlanArn)
+
+	StartBusinessPlanAttachmentImportTaskResponse_Catalog = StartBusinessPlanAttachmentImportTaskResponse.AddMember("Catalog", _Catalog)
+
+	StartBusinessPlanAttachmentImportTaskResponse_TaskId = StartBusinessPlanAttachmentImportTaskResponse.AddMember("TaskId", _BusinessPlanAttachmentImportTaskId)
+
+	StartBusinessPlanAttachmentImportTaskResponse_Status = StartBusinessPlanAttachmentImportTaskResponse.AddMember("Status", BusinessPlanAttachmentImportTaskStatus)
+
+	StartBusinessPlanAttachmentImportTaskResponse_FileName = StartBusinessPlanAttachmentImportTaskResponse.AddMember("FileName", _FileName)
+
+	StartBusinessPlanAttachmentImportTaskResponse_PlanItemId = StartBusinessPlanAttachmentImportTaskResponse.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	StartBusinessPlanAttachmentImportTaskResponse_StartedAt = StartBusinessPlanAttachmentImportTaskResponse.AddMember("StartedAt", _DateTime)
+
+	StartBusinessPlanAttachmentImportTaskResponse_EndedAt = StartBusinessPlanAttachmentImportTaskResponse.AddMember("EndedAt", _DateTime)
+
+	StartBusinessPlanAttachmentImportTaskResponse_ErrorDetailList = StartBusinessPlanAttachmentImportTaskResponse.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
+
+	StartBusinessPlanSubmissionTaskRequest_Catalog = StartBusinessPlanSubmissionTaskRequest.AddMember("Catalog", _Catalog)
+
+	StartBusinessPlanSubmissionTaskRequest_PlanIdentifier = StartBusinessPlanSubmissionTaskRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	StartBusinessPlanSubmissionTaskRequest_ClientToken = StartBusinessPlanSubmissionTaskRequest.AddMember("ClientToken", _ClientToken)
+
+	StartBusinessPlanSubmissionTaskResponse_Id = StartBusinessPlanSubmissionTaskResponse.AddMember("Id", _BusinessPlanId)
+
+	StartBusinessPlanSubmissionTaskResponse_Arn = StartBusinessPlanSubmissionTaskResponse.AddMember("Arn", _BusinessPlanArn)
+
+	StartBusinessPlanSubmissionTaskResponse_Catalog = StartBusinessPlanSubmissionTaskResponse.AddMember("Catalog", _Catalog)
+
+	StartBusinessPlanSubmissionTaskResponse_TaskId = StartBusinessPlanSubmissionTaskResponse.AddMember("TaskId", _BusinessPlanSubmissionTaskId)
+
+	StartBusinessPlanSubmissionTaskResponse_Status = StartBusinessPlanSubmissionTaskResponse.AddMember("Status", BusinessPlanSubmissionTaskStatus)
+
+	StartBusinessPlanSubmissionTaskResponse_StartedAt = StartBusinessPlanSubmissionTaskResponse.AddMember("StartedAt", _DateTime)
+
+	StartBusinessPlanSubmissionTaskResponse_EndedAt = StartBusinessPlanSubmissionTaskResponse.AddMember("EndedAt", _DateTime)
+
+	StartBusinessPlanSubmissionTaskResponse_ErrorDetailList = StartBusinessPlanSubmissionTaskResponse.AddMember("ErrorDetailList", _BusinessPlanErrorDetailList)
 
 	StartProfileUpdateTaskRequest_Catalog = StartProfileUpdateTaskRequest.AddMember("Catalog", _Catalog)
 
@@ -3264,6 +6705,102 @@ func init() {
 	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
 
 	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
+
+	UpdateBusinessPlanRequest_Catalog = UpdateBusinessPlanRequest.AddMember("Catalog", _Catalog)
+
+	UpdateBusinessPlanRequest_Identifier = UpdateBusinessPlanRequest.AddMember("Identifier", _BusinessPlanIdentifier)
+
+	UpdateBusinessPlanRequest_Name = UpdateBusinessPlanRequest.AddMember("Name", _BusinessPlanName)
+
+	UpdateBusinessPlanRequest_EndedAt = UpdateBusinessPlanRequest.AddMember("EndedAt", _DateTime)
+
+	UpdateBusinessPlanRequest_Location = UpdateBusinessPlanRequest.AddMember("Location", BusinessPlanLocation)
+
+	UpdateBusinessPlanRequest_AnalysisDocument = UpdateBusinessPlanRequest.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	UpdateBusinessPlanItemRequest_Catalog = UpdateBusinessPlanItemRequest.AddMember("Catalog", _Catalog)
+
+	UpdateBusinessPlanItemRequest_PlanIdentifier = UpdateBusinessPlanItemRequest.AddMember("PlanIdentifier", _BusinessPlanIdentifier)
+
+	UpdateBusinessPlanItemRequest_Type = UpdateBusinessPlanItemRequest.AddMember("Type", BusinessPlanItemType)
+
+	UpdateBusinessPlanItemRequest_Name = UpdateBusinessPlanItemRequest.AddMember("Name", _BusinessPlanItemName)
+
+	UpdateBusinessPlanItemRequest_Status = UpdateBusinessPlanItemRequest.AddMember("Status", BusinessPlanItemStatus)
+
+	UpdateBusinessPlanItemRequest_Owner = UpdateBusinessPlanItemRequest.AddMember("Owner", _BusinessPlanItemOwner)
+
+	UpdateBusinessPlanItemRequest_Location = UpdateBusinessPlanItemRequest.AddMember("Location", BusinessPlanLocation)
+
+	UpdateBusinessPlanItemRequest_Stage = UpdateBusinessPlanItemRequest.AddMember("Stage", BusinessPlanItemStage)
+
+	UpdateBusinessPlanItemRequest_DueAt = UpdateBusinessPlanItemRequest.AddMember("DueAt", _DateTime)
+
+	UpdateBusinessPlanItemRequest_ParentItemId = UpdateBusinessPlanItemRequest.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	UpdateBusinessPlanItemRequest_ContributesToItemIds = UpdateBusinessPlanItemRequest.AddMember("ContributesToItemIds", _BusinessPlanItemIdList)
+
+	UpdateBusinessPlanItemRequest_Keywords = UpdateBusinessPlanItemRequest.AddMember("Keywords", _BusinessPlanItemKeywordList)
+
+	UpdateBusinessPlanItemRequest_Detail = UpdateBusinessPlanItemRequest.AddMember("Detail", _BusinessPlanItemDetail)
+
+	UpdateBusinessPlanItemRequest_PlanItemId = UpdateBusinessPlanItemRequest.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	UpdateBusinessPlanItemResponse_PlanId = UpdateBusinessPlanItemResponse.AddMember("PlanId", _BusinessPlanId)
+
+	UpdateBusinessPlanItemResponse_PlanArn = UpdateBusinessPlanItemResponse.AddMember("PlanArn", _BusinessPlanArn)
+
+	UpdateBusinessPlanItemResponse_PlanItemId = UpdateBusinessPlanItemResponse.AddMember("PlanItemId", _BusinessPlanItemId)
+
+	UpdateBusinessPlanItemResponse_Catalog = UpdateBusinessPlanItemResponse.AddMember("Catalog", _Catalog)
+
+	UpdateBusinessPlanItemResponse_Type = UpdateBusinessPlanItemResponse.AddMember("Type", BusinessPlanItemType)
+
+	UpdateBusinessPlanItemResponse_Name = UpdateBusinessPlanItemResponse.AddMember("Name", _BusinessPlanItemName)
+
+	UpdateBusinessPlanItemResponse_Owner = UpdateBusinessPlanItemResponse.AddMember("Owner", _BusinessPlanItemOwner)
+
+	UpdateBusinessPlanItemResponse_Status = UpdateBusinessPlanItemResponse.AddMember("Status", BusinessPlanItemStatus)
+
+	UpdateBusinessPlanItemResponse_CompletionStatus = UpdateBusinessPlanItemResponse.AddMember("CompletionStatus", CompletionStatus)
+
+	UpdateBusinessPlanItemResponse_Stage = UpdateBusinessPlanItemResponse.AddMember("Stage", BusinessPlanItemStage)
+
+	UpdateBusinessPlanItemResponse_DueAt = UpdateBusinessPlanItemResponse.AddMember("DueAt", _DateTime)
+
+	UpdateBusinessPlanItemResponse_Location = UpdateBusinessPlanItemResponse.AddMember("Location", BusinessPlanLocation)
+
+	UpdateBusinessPlanItemResponse_ParentItemId = UpdateBusinessPlanItemResponse.AddMember("ParentItemId", _BusinessPlanItemId)
+
+	UpdateBusinessPlanItemResponse_ContributesToItemIds = UpdateBusinessPlanItemResponse.AddMember("ContributesToItemIds", _BusinessPlanItemIdList)
+
+	UpdateBusinessPlanItemResponse_Keywords = UpdateBusinessPlanItemResponse.AddMember("Keywords", _BusinessPlanItemKeywordList)
+
+	UpdateBusinessPlanItemResponse_Detail = UpdateBusinessPlanItemResponse.AddMember("Detail", _BusinessPlanItemDetail)
+
+	UpdateBusinessPlanItemResponse_CreatedAt = UpdateBusinessPlanItemResponse.AddMember("CreatedAt", _DateTime)
+
+	UpdateBusinessPlanItemResponse_UpdatedAt = UpdateBusinessPlanItemResponse.AddMember("UpdatedAt", _DateTime)
+
+	UpdateBusinessPlanResponse_Id = UpdateBusinessPlanResponse.AddMember("Id", _BusinessPlanId)
+
+	UpdateBusinessPlanResponse_Arn = UpdateBusinessPlanResponse.AddMember("Arn", _BusinessPlanArn)
+
+	UpdateBusinessPlanResponse_Catalog = UpdateBusinessPlanResponse.AddMember("Catalog", _Catalog)
+
+	UpdateBusinessPlanResponse_Name = UpdateBusinessPlanResponse.AddMember("Name", _BusinessPlanName)
+
+	UpdateBusinessPlanResponse_EndedAt = UpdateBusinessPlanResponse.AddMember("EndedAt", _DateTime)
+
+	UpdateBusinessPlanResponse_Location = UpdateBusinessPlanResponse.AddMember("Location", BusinessPlanLocation)
+
+	UpdateBusinessPlanResponse_AnalysisDocument = UpdateBusinessPlanResponse.AddMember("AnalysisDocument", _AnalysisDocument)
+
+	UpdateBusinessPlanResponse_Status = UpdateBusinessPlanResponse.AddMember("Status", BusinessPlanStatus)
+
+	UpdateBusinessPlanResponse_CreatedAt = UpdateBusinessPlanResponse.AddMember("CreatedAt", _DateTime)
+
+	UpdateBusinessPlanResponse_UpdatedAt = UpdateBusinessPlanResponse.AddMember("UpdatedAt", _DateTime)
 
 	UpdateConnectionPreferencesRequest_Catalog = UpdateConnectionPreferencesRequest.AddMember("Catalog", _Catalog)
 

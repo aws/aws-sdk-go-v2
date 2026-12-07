@@ -333,7 +333,7 @@ var _ClustersMaxSize = smithy.NewSchema(smithy.ShapeID{
 var ClusterState = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudhsmv2",
 	Name:      "ClusterState",
-}, smithy.ShapeTypeEnum, 11)
+}, smithy.ShapeTypeEnum, 12)
 var ClusterState_CREATE_IN_PROGRESS *smithy.Schema
 
 var ClusterState_UNINITIALIZED *smithy.Schema
@@ -349,6 +349,8 @@ var ClusterState_UPDATE_IN_PROGRESS *smithy.Schema
 var ClusterState_MODIFY_IN_PROGRESS *smithy.Schema
 
 var ClusterState_ROLLBACK_IN_PROGRESS *smithy.Schema
+
+var ClusterState_PENDING_ROLLBACK *smithy.Schema
 
 var ClusterState_DELETE_IN_PROGRESS *smithy.Schema
 
@@ -992,6 +994,8 @@ func init() {
 	ClusterState_MODIFY_IN_PROGRESS = ClusterState.AddMember("MODIFY_IN_PROGRESS", smithyprelude.Unit)
 
 	ClusterState_ROLLBACK_IN_PROGRESS = ClusterState.AddMember("ROLLBACK_IN_PROGRESS", smithyprelude.Unit)
+
+	ClusterState_PENDING_ROLLBACK = ClusterState.AddMember("PENDING_ROLLBACK", smithyprelude.Unit)
 
 	ClusterState_DELETE_IN_PROGRESS = ClusterState.AddMember("DELETE_IN_PROGRESS", smithyprelude.Unit)
 

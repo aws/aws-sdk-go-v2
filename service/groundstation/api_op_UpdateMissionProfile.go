@@ -41,8 +41,8 @@ type UpdateMissionProfileInput struct {
 	// Contact State Change event indicating the pass has finished.
 	ContactPostPassDurationSeconds *int32
 
-	// Amount of time after a contact ends that you'd like to receive a Ground Station
-	// Contact State Change event indicating the pass has finished.
+	// Amount of time prior to contact start you'd like to receive a Ground Station
+	// Contact State Change event indicating an upcoming pass.
 	ContactPrePassDurationSeconds *int32
 
 	// A list of lists of ARNs. Each list of ARNs is an edge, with a from  Config and

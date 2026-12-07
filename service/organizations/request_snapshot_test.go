@@ -208,7 +208,8 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 }
 func TestCheckRequestSnapshot_AcceptHandshake(t *testing.T) {
 	input := &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1882,6 +1883,33 @@ func TestCheckRequestSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ResendOneTimePasscode(t *testing.T) {
+	input := &ResendOneTimePasscodeInput{
+		ResourceId: ptr.String("__ResourceId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResendOneTimePasscode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResendOneTimePasscode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_TagResource(t *testing.T) {
 	input := &TagResourceInput{
 		ResourceId: ptr.String("__ResourceId__"),
@@ -2065,7 +2093,8 @@ func TestCheckRequestSnapshot_UpdateResponsibilityTransfer(t *testing.T) {
 }
 func TestUpdateRequestSnapshot_AcceptHandshake(t *testing.T) {
 	input := &AcceptHandshakeInput{
-		HandshakeId: ptr.String("__HandshakeId__"),
+		HandshakeId:     ptr.String("__HandshakeId__"),
+		OneTimePasscode: ptr.String("__OneTimePasscode__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3735,6 +3764,33 @@ func TestUpdateRequestSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RemoveAccountFromOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ResendOneTimePasscode(t *testing.T) {
+	input := &ResendOneTimePasscodeInput{
+		ResourceId: ptr.String("__ResourceId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ResendOneTimePasscode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ResendOneTimePasscode"); err != nil {
 		t.Fatal(err)
 	}
 }

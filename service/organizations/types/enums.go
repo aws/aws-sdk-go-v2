@@ -181,6 +181,13 @@ const (
 	ConstraintViolationExceptionReasonUnmetBillingPrerequisite                               ConstraintViolationExceptionReason = "UNMET_BILLING_PREREQUISITE"
 	ConstraintViolationExceptionReasonAccountNotActiveForTransferResponsibility              ConstraintViolationExceptionReason = "ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY"
 	ConstraintViolationExceptionReasonTransferResponsibilityUpdateNotAllowed                 ConstraintViolationExceptionReason = "TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED"
+	ConstraintViolationExceptionReasonOneTimePasscodeNotApplicable                           ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_NOT_APPLICABLE"
+	ConstraintViolationExceptionReasonOneTimePasscodeResendLimitExceeded                     ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"
+	ConstraintViolationExceptionReasonInvalidResourceState                                   ConstraintViolationExceptionReason = "INVALID_RESOURCE_STATE"
+	ConstraintViolationExceptionReasonOneTimePasscodeRequired                                ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_REQUIRED"
+	ConstraintViolationExceptionReasonOneTimePasscodeInvalid                                 ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_INVALID"
+	ConstraintViolationExceptionReasonOneTimePasscodeExpired                                 ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_EXPIRED"
+	ConstraintViolationExceptionReasonOneTimePasscodeAttemptsExceeded                        ConstraintViolationExceptionReason = "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"
 )
 
 // Values returns all known values for ConstraintViolationExceptionReason. Note
@@ -238,6 +245,13 @@ func (ConstraintViolationExceptionReason) Values() []ConstraintViolationExceptio
 		"UNMET_BILLING_PREREQUISITE",
 		"ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY",
 		"TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED",
+		"ONE_TIME_PASSCODE_NOT_APPLICABLE",
+		"ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED",
+		"INVALID_RESOURCE_STATE",
+		"ONE_TIME_PASSCODE_REQUIRED",
+		"ONE_TIME_PASSCODE_INVALID",
+		"ONE_TIME_PASSCODE_EXPIRED",
+		"ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED",
 	}
 }
 
@@ -435,6 +449,7 @@ const (
 	HandshakeResourceTypeManagementAccount      HandshakeResourceType = "MANAGEMENT_ACCOUNT"
 	HandshakeResourceTypeManagementEmail        HandshakeResourceType = "MANAGEMENT_EMAIL"
 	HandshakeResourceTypeManagementName         HandshakeResourceType = "MANAGEMENT_NAME"
+	HandshakeResourceTypeVerificationMethod     HandshakeResourceType = "VERIFICATION_METHOD"
 )
 
 // Values returns all known values for HandshakeResourceType. Note that this can
@@ -457,6 +472,7 @@ func (HandshakeResourceType) Values() []HandshakeResourceType {
 		"MANAGEMENT_ACCOUNT",
 		"MANAGEMENT_EMAIL",
 		"MANAGEMENT_NAME",
+		"VERIFICATION_METHOD",
 	}
 }
 

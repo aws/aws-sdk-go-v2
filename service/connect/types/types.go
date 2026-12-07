@@ -29075,6 +29075,11 @@ type ReplicationStatusSummary struct {
 	// Region, depending where it appears in the summary list.
 	Region *string
 
+	// The URL that you use to access your Connect Customer instance in this Region.
+	// This value is returned only when ReplicationStatus is
+	// INSTANCE_REPLICATION_COMPLETE .
+	RegionalAccessUrl *string
+
 	// The state of the replication.
 	ReplicationStatus InstanceReplicationStatus
 
@@ -29096,6 +29101,9 @@ func (v *ReplicationStatusSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Region != nil {
 		s.WriteString(schemas.ReplicationStatusSummary_Region, *v.Region)
 	}
+	if v.RegionalAccessUrl != nil {
+		s.WriteString(schemas.ReplicationStatusSummary_RegionalAccessUrl, *v.RegionalAccessUrl)
+	}
 	if v.ReplicationStatus != "" {
 		s.WriteString(schemas.ReplicationStatusSummary_ReplicationStatus, string(v.ReplicationStatus))
 	}
@@ -29109,6 +29117,9 @@ func (v *ReplicationStatusSummary) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.ReplicationStatusSummary_Region:
 			v.Region = new(string)
 			return d.ReadString(schemas.ReplicationStatusSummary_Region, v.Region)
+		case schemas.ReplicationStatusSummary_RegionalAccessUrl:
+			v.RegionalAccessUrl = new(string)
+			return d.ReadString(schemas.ReplicationStatusSummary_RegionalAccessUrl, v.RegionalAccessUrl)
 		case schemas.ReplicationStatusSummary_ReplicationStatus:
 			var ev string
 			if err := d.ReadString(schemas.ReplicationStatusSummary_ReplicationStatus, &ev); err != nil {

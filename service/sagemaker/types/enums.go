@@ -9481,6 +9481,29 @@ func (ReservedCapacityType) Values() []ReservedCapacityType {
 	}
 }
 
+type ResourceAssociationStatus string
+
+// Enum values for ResourceAssociationStatus
+const (
+	ResourceAssociationStatusPending  ResourceAssociationStatus = "Pending"
+	ResourceAssociationStatusActive   ResourceAssociationStatus = "Active"
+	ResourceAssociationStatusFailed   ResourceAssociationStatus = "Failed"
+	ResourceAssociationStatusDeleting ResourceAssociationStatus = "Deleting"
+)
+
+// Values returns all known values for ResourceAssociationStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ResourceAssociationStatus) Values() []ResourceAssociationStatus {
+	return []ResourceAssociationStatus{
+		"Pending",
+		"Active",
+		"Failed",
+		"Deleting",
+	}
+}
+
 type ResourceCatalogSortBy string
 
 // Enum values for ResourceCatalogSortBy

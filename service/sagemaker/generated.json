@@ -456,6 +456,7 @@
         "api_op_UpdateProject.go",
         "api_op_UpdateSpace.go",
         "api_op_UpdateTrainingJob.go",
+        "api_op_UpdateTrainingPlan.go",
         "api_op_UpdateTrial.go",
         "api_op_UpdateTrialComponent.go",
         "api_op_UpdateUserProfile.go",

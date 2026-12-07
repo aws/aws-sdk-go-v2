@@ -14954,6 +14954,7 @@ func TestUpdateResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 		ReservedCapacityType:   types.ReservedCapacityType("UltraServer"),
 		Status:                 types.ReservedCapacityStatus("Pending"),
 		AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
 		DurationHours:          ptr.Int64(1),
 		DurationMinutes:        ptr.Int64(1),
 		StartTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -15689,6 +15690,16 @@ func TestUpdateResponseSnapshot_DescribeTrainingPlan(t *testing.T) {
 		TargetResources: []types.SageMakerResourceName{
 			types.SageMakerResourceName("training-job"),
 			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
 		},
 		ReservedCapacitySummaries: []types.ReservedCapacitySummary{
 			{
@@ -34167,6 +34178,10 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -34181,6 +34196,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -34195,6 +34211,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -34210,6 +34227,10 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -34224,6 +34245,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -34238,6 +34260,7 @@ func TestUpdateResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -36037,6 +36060,45 @@ func TestUpdateResponseSnapshot_UpdateTrainingJob(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateTrainingJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateTrainingPlan(t *testing.T) {
+	want := &UpdateTrainingPlanOutput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		Status:          types.TrainingPlanStatus("Pending"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.SageMaker)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateTrainingPlan, schemas.UpdateTrainingPlanResponse, schemas.UpdateTrainingPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateTrainingPlan.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

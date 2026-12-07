@@ -22815,6 +22815,7 @@ func TestCheckResponseSnapshot_DescribeReservedCapacity(t *testing.T) {
 		ReservedCapacityType:   types.ReservedCapacityType("UltraServer"),
 		Status:                 types.ReservedCapacityStatus("Pending"),
 		AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
 		DurationHours:          ptr.Int64(1),
 		DurationMinutes:        ptr.Int64(1),
 		StartTime:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -23547,6 +23548,16 @@ func TestCheckResponseSnapshot_DescribeTrainingPlan(t *testing.T) {
 		TargetResources: []types.SageMakerResourceName{
 			types.SageMakerResourceName("training-job"),
 			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
 		},
 		ReservedCapacitySummaries: []types.ReservedCapacitySummary{
 			{
@@ -42794,6 +42805,10 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -42808,6 +42823,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -42822,6 +42838,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -42837,6 +42854,10 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 					types.SageMakerResourceName("training-job"),
 					types.SageMakerResourceName("training-job"),
 				},
+				EligibleResources: []types.SageMakerResourceName{
+					types.SageMakerResourceName("training-job"),
+					types.SageMakerResourceName("training-job"),
+				},
 				RequestedStartTimeAfter: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				RequestedEndTimeBefore:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				DurationHours:           ptr.Int64(1),
@@ -42851,6 +42872,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -42865,6 +42887,7 @@ func TestCheckResponseSnapshot_SearchTrainingPlanOfferings(t *testing.T) {
 						InstanceType:         types.ReservedCapacityInstanceType("ml.p4d.24xlarge"),
 						InstanceCount:        ptr.Int32(1),
 						AvailabilityZone:     ptr.String("__AvailabilityZone__"),
+						AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 						DurationHours:        ptr.Int64(1),
 						DurationMinutes:      ptr.Int64(1),
 						StartTime:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -47402,6 +47425,48 @@ func TestCheckResponseSnapshot_UpdateTrainingJob(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTrainingJob.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateTrainingPlan(t *testing.T) {
+	want := &UpdateTrainingPlanOutput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		Status:          types.TrainingPlanStatus("Pending"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+		ResourceAssociations: []types.ResourceAssociation{
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+			{
+				TargetResource: types.SageMakerResourceName("training-job"),
+				Status:         types.ResourceAssociationStatus("Pending"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateTrainingPlan.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateTrainingPlan(context.Background(), &UpdateTrainingPlanInput{
+		TrainingPlanArn: ptr.String("__TrainingPlanArn__"),
+		TargetResources: []types.SageMakerResourceName{
+			types.SageMakerResourceName("training-job"),
+			types.SageMakerResourceName("training-job"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateTrainingPlan.response", err)
 	}
 }
 

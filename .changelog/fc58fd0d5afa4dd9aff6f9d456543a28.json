@@ -1,0 +1,8 @@
+{
+    "id": "fc58fd0d-5afa-4dd9-aff6-f9d456543a28",
+    "type": "feature",
+    "description": "SageMaker Training Plans can now be used with multiple SageMaker resource types",
+    "modules": [
+        "service/sagemaker"
+    ]
+}

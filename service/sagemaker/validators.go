@@ -7470,6 +7470,26 @@ func (m *validateOpUpdateTrainingJob) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateTrainingPlan struct {
+}
+
+func (*validateOpUpdateTrainingPlan) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateTrainingPlan) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateTrainingPlanInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateTrainingPlanInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateTrialComponent struct {
 }
 
@@ -9060,6 +9080,10 @@ func addOpUpdateSpaceValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpUpdateTrainingJobValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateTrainingJob{}, middleware.After)
+}
+
+func addOpUpdateTrainingPlanValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateTrainingPlan{}, middleware.After)
 }
 
 func addOpUpdateTrialComponentValidationMiddleware(stack *middleware.Stack) error {
@@ -26086,6 +26110,24 @@ func validateOpUpdateTrainingJobInput(v *UpdateTrainingJobInput) error {
 		if err := validateResourceConfigForUpdate(v.ResourceConfig); err != nil {
 			invalidParams.AddNested("ResourceConfig", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateTrainingPlanInput(v *UpdateTrainingPlanInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateTrainingPlanInput"}
+	if v.TrainingPlanArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TrainingPlanArn"))
+	}
+	if v.TargetResources == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetResources"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

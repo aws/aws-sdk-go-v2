@@ -901,6 +901,7 @@ func TestCheckRequestSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
 		},
 		WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 		AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+		AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -5206,6 +5207,7 @@ func TestUpdateRequestSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
 		},
 		WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 		AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+		AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),

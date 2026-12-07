@@ -807,12 +807,14 @@ var _CustomerEphemerisPriority = smithy.NewSchema(smithy.ShapeID{
 var DataflowDetail = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
 	Name:      "DataflowDetail",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var DataflowDetail_source *smithy.Schema
 
 var DataflowDetail_destination *smithy.Schema
 
 var DataflowDetail_errorMessage *smithy.Schema
+
+var DataflowDetail_dataflowId *smithy.Schema
 
 var _DataflowEdge = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
@@ -1737,6 +1739,11 @@ var _SubnetList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _SubnetList_member *smithy.Schema
 
+var _TagKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.groundstation",
+	Name:      "TagKey",
+}, smithy.ShapeTypeString, 0)
+
 var _TagKeys = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
 	Name:      "TagKeys",
@@ -1750,6 +1757,11 @@ var _TagsMap = smithy.NewSchema(smithy.ShapeID{
 var _TagsMap_key *smithy.Schema
 
 var _TagsMap_value *smithy.Schema
+
+var _TagValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.groundstation",
+	Name:      "TagValue",
+}, smithy.ShapeTypeString, 0)
 
 var TelemetrySinkConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
@@ -1897,10 +1909,12 @@ var UplinkEchoConfig_antennaUplinkConfigArn *smithy.Schema
 var UplinkSpectrumConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
 	Name:      "UplinkSpectrumConfig",
-}, smithy.ShapeTypeStructure, 2)
+}, smithy.ShapeTypeStructure, 3)
 var UplinkSpectrumConfig_centerFrequency *smithy.Schema
 
 var UplinkSpectrumConfig_polarization *smithy.Schema
+
+var UplinkSpectrumConfig_bandwidth *smithy.Schema
 
 var _Uuid = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.groundstation",
@@ -2871,6 +2885,8 @@ func init() {
 
 	UplinkSpectrumConfig_polarization = UplinkSpectrumConfig.AddMember("polarization", Polarization)
 
+	UplinkSpectrumConfig_bandwidth = UplinkSpectrumConfig.AddMember("bandwidth", FrequencyBandwidth)
+
 	EirpUnits_DBW = EirpUnits.AddMember("DBW", smithyprelude.Unit)
 
 	Eirp_value = Eirp.AddMember("value", smithyprelude.Double)
@@ -3183,9 +3199,9 @@ func init() {
 
 	Elevation_unit = Elevation.AddMember("unit", AngleUnits)
 
-	_TagsMap_key = _TagsMap.AddMember("key", smithyprelude.String)
+	_TagsMap_key = _TagsMap.AddMember("key", _TagKey)
 
-	_TagsMap_value = _TagsMap.AddMember("value", smithyprelude.String)
+	_TagsMap_value = _TagsMap.AddMember("value", _TagValue)
 
 	EphemerisType_TLE = EphemerisType.AddMember("TLE", smithyprelude.Unit)
 
@@ -3324,6 +3340,8 @@ func init() {
 	DataflowDetail_destination = DataflowDetail.AddMember("destination", Destination)
 
 	DataflowDetail_errorMessage = DataflowDetail.AddMember("errorMessage", smithyprelude.String)
+
+	DataflowDetail_dataflowId = DataflowDetail.AddMember("dataflowId", _Uuid)
 
 	_DataflowEdge_member = _DataflowEdge.AddMember("member", _ConfigArn)
 
@@ -3621,7 +3639,7 @@ func init() {
 
 	_StatusList_member = _StatusList.AddMember("member", ContactStatus)
 
-	_TagKeys_member = _TagKeys.AddMember("member", _UnboundedString)
+	_TagKeys_member = _TagKeys.AddMember("member", _TagKey)
 
 	TrackingOverrides_programTrackSettings = TrackingOverrides.AddMember("programTrackSettings", ProgramTrackSettings)
 

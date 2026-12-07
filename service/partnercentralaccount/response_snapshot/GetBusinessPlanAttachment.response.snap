@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.GetBusinessPlanAttachment
+
+{"Arn":"__Arn__","Attachment":{"ContentType":"__ContentType__","CreatedAt":"2000-01-01T00:00:00Z","FileName":"__FileName__","PlanItemId":"__PlanItemId__","SizeBytes":1,"Source":"AWS"},"Catalog":"__Catalog__","DownloadUrl":"__DownloadUrl__","Id":"__Id__"}

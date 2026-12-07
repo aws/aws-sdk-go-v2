@@ -29,6 +29,13 @@ import (
 //
 // For more information, see [Responding to invitations] and [Enabling all features] in the Organizations User Guide.
 //
+// Some invitation handshakes require a one-time passcode to join an organization.
+// For these invitations, the handshake's Resources includes a VERIFICATION_METHOD
+// entry with the value ONE_TIME_PASSCODE , and we send a one-time passcode to the
+// primary email address of the invited account. To accept the invitation, specify
+// the passcode in the OneTimePasscode parameter. A passcode is valid for 15
+// minutes. To get a new passcode, call ResendOneTimePasscode.
+//
 // When a handshake is accepted, Organizations logs membership events in
 // CloudTrail, available only in the management account's event history. If the
 // account was standalone and joined a new organization, an
@@ -75,6 +82,14 @@ type AcceptHandshakeInput struct {
 	// This member is required.
 	HandshakeId *string
 
+	// The one-time passcode that we sent to the primary email address of the invited
+	// account. Required only when the handshake's Resources includes a
+	// VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE . If you requested a
+	// new passcode, specify the most recent one. If you specify this parameter for a
+	// handshake that doesn't require a passcode, the operation fails with
+	// ConstraintViolationException and the reason ONE_TIME_PASSCODE_NOT_APPLICABLE .
+	OneTimePasscode *string
+
 	noSmithyDocumentSerde
 }
 
@@ -87,6 +102,9 @@ func (v *AcceptHandshakeInput) Serialize(s smithy.ShapeSerializer) {
 func (v *AcceptHandshakeInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HandshakeId != nil {
 		s.WriteString(schemas.AcceptHandshakeRequest_HandshakeId, *v.HandshakeId)
+	}
+	if v.OneTimePasscode != nil {
+		s.WriteString(schemas.AcceptHandshakeRequest_OneTimePasscode, *v.OneTimePasscode)
 	}
 }
 

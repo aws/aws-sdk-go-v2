@@ -5438,6 +5438,18 @@ func TestCheckSnapshot_UpdateTrainingJob(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateTrainingPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTrainingPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateTrainingPlan")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateTrial(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateTrial(context.Background(), nil, func(o *Options) {
@@ -10866,6 +10878,18 @@ func TestUpdateSnapshot_UpdateTrainingJob(t *testing.T) {
 	_, err := svc.UpdateTrainingJob(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateTrainingJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateTrainingPlan(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateTrainingPlan(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateTrainingPlan")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

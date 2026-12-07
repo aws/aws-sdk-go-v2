@@ -158,10 +158,10 @@ type CreateNFSFileShareInput struct {
 	// Deprecated: KMSEncrypted is deprecated, use EncryptionType instead.
 	KMSEncrypted *bool
 
-	// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key
-	// (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not
-	// support asymmetric CMKs. This value must be set if KMSEncrypted is true , or if
-	// EncryptionType is SseKms or DsseKms .
+	// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon
+	// S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys.
+	// This value must be set if KMSEncrypted is true , or if EncryptionType is SseKms
+	// or DsseKms .
 	KMSKey *string
 
 	// File share default values. Optional.

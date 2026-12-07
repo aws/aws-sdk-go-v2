@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.GetBusinessPlanItem
+
+{"Catalog":"__Catalog__","CompletionStatus":"COMPLETED","ContributesToItemIds":["__Member__","__Member__"],"CreatedAt":"2000-01-01T00:00:00Z","Detail":"__Document__","DueAt":"2000-01-01T00:00:00Z","Keywords":["__Member__","__Member__"],"Location":"GLOBAL","Name":"__Name__","Owner":"__Owner__","ParentItemId":"__ParentItemId__","PlanArn":"__PlanArn__","PlanId":"__PlanId__","PlanItemId":"__PlanItemId__","Stage":"BUILD","Status":"NOT_STARTED","Type":"GOAL","UpdatedAt":"2000-01-01T00:00:00Z"}

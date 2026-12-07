@@ -14580,12 +14580,14 @@ var _ReplicationStatusReason = smithy.NewSchema(smithy.ShapeID{
 var ReplicationStatusSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "ReplicationStatusSummary",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var ReplicationStatusSummary_Region *smithy.Schema
 
 var ReplicationStatusSummary_ReplicationStatus *smithy.Schema
 
 var ReplicationStatusSummary_ReplicationStatusReason *smithy.Schema
+
+var ReplicationStatusSummary_RegionalAccessUrl *smithy.Schema
 
 var _ReplicationStatusSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -32577,6 +32579,8 @@ func init() {
 	ReplicationStatusSummary_ReplicationStatus = ReplicationStatusSummary.AddMember("ReplicationStatus", InstanceReplicationStatus)
 
 	ReplicationStatusSummary_ReplicationStatusReason = ReplicationStatusSummary.AddMember("ReplicationStatusReason", _ReplicationStatusReason)
+
+	ReplicationStatusSummary_RegionalAccessUrl = ReplicationStatusSummary.AddMember("RegionalAccessUrl", _Url)
 
 	_ReplicationStatusSummaryList_member = _ReplicationStatusSummaryList.AddMember("member", ReplicationStatusSummary)
 

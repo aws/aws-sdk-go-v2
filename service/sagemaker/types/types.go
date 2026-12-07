@@ -51785,6 +51785,10 @@ type ReservedCapacityOffering struct {
 	// The availability zone for the reserved capacity offering.
 	AvailabilityZone *string
 
+	// The ID of the Availability Zone for the reserved capacity offering, for example
+	// usw2-az1 .
+	AvailabilityZoneId *string
+
 	// The number of whole hours in the total duration for this reserved capacity
 	// offering.
 	DurationHours *int64
@@ -51828,6 +51832,9 @@ func (v *ReservedCapacityOffering) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AvailabilityZone != nil {
 		s.WriteString(schemas.ReservedCapacityOffering_AvailabilityZone, *v.AvailabilityZone)
 	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.ReservedCapacityOffering_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
 	if v.DurationHours != nil {
 		s.WriteInt64(schemas.ReservedCapacityOffering_DurationHours, *v.DurationHours)
 	}
@@ -51868,6 +51875,9 @@ func (v *ReservedCapacityOffering) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.ReservedCapacityOffering_AvailabilityZone:
 			v.AvailabilityZone = new(string)
 			return d.ReadString(schemas.ReservedCapacityOffering_AvailabilityZone, v.AvailabilityZone)
+		case schemas.ReservedCapacityOffering_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.ReservedCapacityOffering_AvailabilityZoneId, v.AvailabilityZoneId)
 		case schemas.ReservedCapacityOffering_DurationHours:
 			v.DurationHours = new(int64)
 			return d.ReadInt64(schemas.ReservedCapacityOffering_DurationHours, v.DurationHours)
@@ -52132,6 +52142,67 @@ func (v *ResolvedAttributes) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ProblemType = ProblemType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The association of a training plan with a target resource.
+type ResourceAssociation struct {
+
+	// The status of the association:
+	//
+	//   - Pending : SageMaker is associating the plan with the target resource. This
+	//   can take several minutes.
+	//
+	//   - Active : The target resource can use the plan's capacity.
+	//
+	//   - Failed : The association didn't complete. You can try again.
+	//
+	//   - Deleting : SageMaker is removing the target resource from the plan.
+	//
+	// This member is required.
+	Status ResourceAssociationStatus
+
+	// The target resource that the training plan is associated with.
+	//
+	// This member is required.
+	TargetResource SageMakerResourceName
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.ResourceAssociation_Status, string(v.Status))
+	}
+	if v.TargetResource != "" {
+		s.WriteString(schemas.ResourceAssociation_TargetResource, string(v.TargetResource))
+	}
+}
+func (v *ResourceAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceAssociation_Status:
+			var ev string
+			if err := d.ReadString(schemas.ResourceAssociation_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ResourceAssociationStatus(ev)
+			return nil
+		case schemas.ResourceAssociation_TargetResource:
+			var ev string
+			if err := d.ReadString(schemas.ResourceAssociation_TargetResource, &ev); err != nil {
+				return err
+			}
+			v.TargetResource = SageMakerResourceName(ev)
 			return nil
 		}
 		return nil
@@ -58091,10 +58162,9 @@ func (v *TotalHits) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces
-// include the request and response payloads, and SageMaker sends them to the
-// Amazon CloudWatch Logs log group /aws/sagemaker/Endpoints/<endpoint-name>/traces
-// .
+// The tracing configuration of a SageMaker endpoint. Traces include the request
+// and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs
+// log group /aws/sagemaker/Endpoints/<endpoint-name>/traces .
 //
 // You can't enable tracing together with data capture ( EnableCapture set to True
 // in DataCaptureConfig ), with serverless variants, or with multi-model endpoints.
@@ -59651,19 +59721,20 @@ type TrainingPlanOffering struct {
 	// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
 	// SageMaker Endpoints, Studio apps) for this training plan offering.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	//
 	// This member is required.
 	TargetResources []SageMakerResourceName
@@ -59682,6 +59753,12 @@ type TrainingPlanOffering struct {
 	// The additional minutes beyond whole hours in the total duration for this
 	// training plan offering.
 	DurationMinutes *int64
+
+	// The target resources that a training plan bought from this offering can be
+	// associated with by using [UpdateTrainingPlan], in addition to the offering's target resource.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
+	EligibleResources []SageMakerResourceName
 
 	// The requested end time that the user specified when searching for the training
 	// plan offering.
@@ -59717,6 +59794,9 @@ func (v *TrainingPlanOffering) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DurationMinutes != nil {
 		s.WriteInt64(schemas.TrainingPlanOffering_DurationMinutes, *v.DurationMinutes)
 	}
+	if v.EligibleResources != nil {
+		serializeSageMakerResourceNames(s, schemas.TrainingPlanOffering_EligibleResources, v.EligibleResources)
+	}
 	if v.RequestedEndTimeBefore != nil {
 		s.WriteTime(schemas.TrainingPlanOffering_RequestedEndTimeBefore, *v.RequestedEndTimeBefore)
 	}
@@ -59748,6 +59828,8 @@ func (v *TrainingPlanOffering) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TrainingPlanOffering_DurationMinutes:
 			v.DurationMinutes = new(int64)
 			return d.ReadInt64(schemas.TrainingPlanOffering_DurationMinutes, v.DurationMinutes)
+		case schemas.TrainingPlanOffering_EligibleResources:
+			return deserializeSageMakerResourceNames(d, schemas.TrainingPlanOffering_EligibleResources, &v.EligibleResources)
 		case schemas.TrainingPlanOffering_RequestedEndTimeBefore:
 			v.RequestedEndTimeBefore = new(time.Time)
 			return d.ReadTime(schemas.TrainingPlanOffering_RequestedEndTimeBefore, v.RequestedEndTimeBefore)
@@ -59829,19 +59911,23 @@ type TrainingPlanSummary struct {
 	// The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio
 	// apps) that can use this training plan.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// The first value is the target resource that the plan was bought for. The other
+	// values are the other target resources that can use the plan's capacity.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	TargetResources []SageMakerResourceName
 
 	// The total number of instances reserved in this training plan.

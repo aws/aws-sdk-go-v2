@@ -194,6 +194,9 @@ const (
 	ErrorCodeLunAlreadyAllocated               ErrorCode = "LunAlreadyAllocated "
 	ErrorCodeLunInvalid                        ErrorCode = "LunInvalid"
 	ErrorCodeJoinDomainInProgress              ErrorCode = "JoinDomainInProgress"
+	ErrorCodeLdapsCertificateExpired           ErrorCode = "LdapsCertificateExpired"
+	ErrorCodeLdapsCertificateInvalid           ErrorCode = "LdapsCertificateInvalid"
+	ErrorCodeLdapsCertificateNotFound          ErrorCode = "LdapsCertificateNotFound"
 	ErrorCodeMaximumContentLengthExceeded      ErrorCode = "MaximumContentLengthExceeded"
 	ErrorCodeMaximumTapeCartridgeCountExceeded ErrorCode = "MaximumTapeCartridgeCountExceeded"
 	ErrorCodeMaximumVolumeCountExceeded        ErrorCode = "MaximumVolumeCountExceeded"
@@ -264,6 +267,9 @@ func (ErrorCode) Values() []ErrorCode {
 		"LunAlreadyAllocated ",
 		"LunInvalid",
 		"JoinDomainInProgress",
+		"LdapsCertificateExpired",
+		"LdapsCertificateInvalid",
+		"LdapsCertificateNotFound",
 		"MaximumContentLengthExceeded",
 		"MaximumTapeCartridgeCountExceeded",
 		"MaximumVolumeCountExceeded",
@@ -361,6 +367,25 @@ func (HostEnvironment) Values() []HostEnvironment {
 		"KVM",
 		"OTHER",
 		"SNOWBALL",
+	}
+}
+
+type LdapTransport string
+
+// Enum values for LdapTransport
+const (
+	LdapTransportLdap  LdapTransport = "LDAP"
+	LdapTransportLdaps LdapTransport = "LDAPS"
+)
+
+// Values returns all known values for LdapTransport. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LdapTransport) Values() []LdapTransport {
+	return []LdapTransport{
+		"LDAP",
+		"LDAPS",
 	}
 }
 

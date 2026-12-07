@@ -1619,6 +1619,9 @@ func (v *CreateEndpointDetailsMemberUplinkAwsGroundStationAgentEndpoint) Deseria
 // Information about a dataflow edge used in a contact.
 type DataflowDetail struct {
 
+	// The UUID of the dataflow.
+	DataflowId *string
+
 	// Dataflow details for the destination side.
 	Destination *Destination
 
@@ -1638,6 +1641,9 @@ func (v *DataflowDetail) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DataflowDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataflowId != nil {
+		s.WriteString(schemas.DataflowDetail_dataflowId, *v.DataflowId)
+	}
 	if v.Destination != nil {
 		s.WriteStruct(schemas.DataflowDetail_destination)
 		v.Destination.SerializeMembers(s)
@@ -1655,6 +1661,9 @@ func (v *DataflowDetail) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DataflowDetail) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DataflowDetail, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DataflowDetail_dataflowId:
+			v.DataflowId = new(string)
+			return d.ReadString(schemas.DataflowDetail_dataflowId, v.DataflowId)
 		case schemas.DataflowDetail_destination:
 			v.Destination = &Destination{}
 			return v.Destination.Deserialize(d)
@@ -2164,7 +2173,7 @@ type DownlinkDataflowDetails interface {
 	isDownlinkDataflowDetails()
 }
 
-// Downlink connection details for customer to Agent and Agent to Ground Station
+// Downlink connection details for Ground Station to Agent and Agent to customer
 type DownlinkDataflowDetailsMemberAgentConnectionDetails struct {
 	Value DownlinkConnectionDetails
 
@@ -2882,7 +2891,7 @@ func (v *EphemerisTypeDescriptionMemberTle) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
-// Object that describes the frequency.
+// Describes the frequency.
 type Frequency struct {
 
 	// Frequency units.
@@ -2890,8 +2899,12 @@ type Frequency struct {
 	// This member is required.
 	Units FrequencyUnits
 
-	// Frequency value. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz
-	// for downlink and 2025 to 2120 MHz for uplink.
+	// Specifies the frequency value. Valid values depend on the antenna capabilities
+	// at the ground station used for the contact. For the frequency ranges supported
+	// at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have access to a Dedicated Antenna,
+	// the Dedicated Antenna contract holder can provide this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Value *float64
@@ -2931,23 +2944,21 @@ func (v *Frequency) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Object that describes the frequency bandwidth.
+// Describes the signal bandwidth.
 type FrequencyBandwidth struct {
 
-	// Frequency bandwidth units.
+	// Signal bandwidth units.
 	//
 	// This member is required.
 	Units BandwidthUnits
 
-	// Frequency bandwidth value. AWS Ground Station currently has the following
-	// bandwidth limitations:
+	// Specifies the signal bandwidth value. Valid values depend on the Config type
+	// and on the antenna capabilities at the ground station used for the contact. For
+	// the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
 	//
-	//   - For AntennaDownlinkDemodDecodeconfig , valid values are between 125 kHz to
-	//   650 MHz.
-	//
-	//   - For AntennaDownlinkconfig , valid values are between 10 kHz to 54 MHz.
-	//
-	//   - For AntennaUplinkConfig , valid values are between 10 kHz to 54 MHz.
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Value *float64
@@ -4065,21 +4076,26 @@ func (v *Source) Deserialize(d smithy.ShapeDeserializer) error {
 // Object that describes a spectral Config .
 type SpectrumConfig struct {
 
-	// Bandwidth of a spectral Config . AWS Ground Station currently has the following
-	// bandwidth limitations:
+	// Specifies the signal bandwidth of a spectral Config . Valid values depend on the
+	// Config type and on the antenna capabilities at the ground station used for the
+	// contact. For the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If
+	// you have access to a Dedicated Antenna, the Dedicated Antenna contract holder
+	// can provide this information.
 	//
-	//   - For AntennaDownlinkDemodDecodeconfig , valid values are between 125 kHz to
-	//   650 MHz.
+	// For the uplink bandwidth, use the bandwidth field of UplinkSpectrumConfig .
 	//
-	//   - For AntennaDownlinkconfig valid values are between 10 kHz to 54 MHz.
-	//
-	//   - For AntennaUplinkConfig , valid values are between 10 kHz to 54 MHz.
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	Bandwidth *FrequencyBandwidth
 
-	// Center frequency of a spectral Config . Valid values are between 2200 to 2300
-	// MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.
+	// Specifies the center frequency of a spectral Config . Valid values depend on the
+	// antenna capabilities at the ground station used for the contact. For the
+	// frequency ranges supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	CenterFrequency *Frequency
@@ -4774,11 +4790,35 @@ func (v *UplinkEchoConfig) Deserialize(d smithy.ShapeDeserializer) error {
 // Information about the uplink spectral Config .
 type UplinkSpectrumConfig struct {
 
-	// Center frequency of an uplink spectral Config . Valid values are between 2025 to
-	// 2120 MHz.
+	// Specifies the center frequency of an uplink spectral Config . Valid values
+	// depend on the antenna capabilities at the ground station used for the contact.
+	// For the frequency ranges supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you
+	// have access to a Dedicated Antenna, the Dedicated Antenna contract holder can
+	// provide this information.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
 	//
 	// This member is required.
 	CenterFrequency *Frequency
+
+	// Specifies the signal bandwidth of an uplink spectral Config . Valid values
+	// depend on the antenna capabilities at the ground station used for the contact.
+	// For the bandwidths supported at public ground stations, see the [AWS Ground Station Site Capabilities]. If you have
+	// access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide
+	// this information.
+	//
+	// If you don't provide a value, AWS Ground Station uses an effective bandwidth of
+	// 15 MHz for provisioning.
+	//
+	// Provide the bandwidth field so that AWS Ground Station validates your request
+	// against the antenna capabilities at scheduling time. If the bandwidth isn't
+	// supported at the selected ground station, the contact ends in FAILED_TO_SCHEDULE
+	// status. This lets you correct the configuration before the contact runs. The
+	// service can also use this value to configure the data streams, which further
+	// reduces the likelihood of data loss.
+	//
+	// [AWS Ground Station Site Capabilities]: https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html
+	Bandwidth *FrequencyBandwidth
 
 	// Polarization of an uplink spectral Config . Capturing both "RIGHT_HAND" and
 	// "LEFT_HAND" polarization requires two separate configs.
@@ -4794,6 +4834,11 @@ func (v *UplinkSpectrumConfig) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *UplinkSpectrumConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bandwidth != nil {
+		s.WriteStruct(schemas.UplinkSpectrumConfig_bandwidth)
+		v.Bandwidth.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CenterFrequency != nil {
 		s.WriteStruct(schemas.UplinkSpectrumConfig_centerFrequency)
 		v.CenterFrequency.SerializeMembers(s)
@@ -4806,6 +4851,9 @@ func (v *UplinkSpectrumConfig) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *UplinkSpectrumConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UplinkSpectrumConfig, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.UplinkSpectrumConfig_bandwidth:
+			v.Bandwidth = &FrequencyBandwidth{}
+			return v.Bandwidth.Deserialize(d)
 		case schemas.UplinkSpectrumConfig_centerFrequency:
 			v.CenterFrequency = &Frequency{}
 			return v.CenterFrequency.Deserialize(d)

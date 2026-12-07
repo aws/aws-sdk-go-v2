@@ -746,6 +746,18 @@ func TestCheckSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ResendOneTimePasscode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResendOneTimePasscode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ResendOneTimePasscode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_TagResource(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
@@ -1494,6 +1506,18 @@ func TestUpdateSnapshot_RemoveAccountFromOrganization(t *testing.T) {
 	_, err := svc.RemoveAccountFromOrganization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RemoveAccountFromOrganization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ResendOneTimePasscode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ResendOneTimePasscode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ResendOneTimePasscode")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

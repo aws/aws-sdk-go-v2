@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: PartnerCentralAccount.StartBusinessPlanAttachmentImportTask
+
+{"Catalog":"__Catalog__","ClientToken":"__ClientToken__","FileUrl":"__FileUrl__","PlanIdentifier":"__PlanIdentifier__","PlanItemId":"__PlanItemId__"}

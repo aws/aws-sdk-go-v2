@@ -380,6 +380,25 @@ func (AgenticContextType) Values() []AgenticContextType {
 	}
 }
 
+type AgenticManagementMode string
+
+// Enum values for AgenticManagementMode
+const (
+	AgenticManagementModeSelfManaged   AgenticManagementMode = "SELF_MANAGED"
+	AgenticManagementModeAmazonManaged AgenticManagementMode = "AMAZON_MANAGED"
+)
+
+// Values returns all known values for AgenticManagementMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgenticManagementMode) Values() []AgenticManagementMode {
+	return []AgenticManagementMode{
+		"SELF_MANAGED",
+		"AMAZON_MANAGED",
+	}
+}
+
 type AgenticPersonaConfigurationErrorCode string
 
 // Enum values for AgenticPersonaConfigurationErrorCode

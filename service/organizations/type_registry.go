@@ -131,6 +131,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.MasterCannotLeaveOrganizationException,
 			New:    func() any { return &types.MasterCannotLeaveOrganizationException{} },
 		},
+		"com.amazonaws.organizations#OneTimePasscodeResendCooldownException": {
+			Schema: schemas.OneTimePasscodeResendCooldownException,
+			New:    func() any { return &types.OneTimePasscodeResendCooldownException{} },
+		},
 		"com.amazonaws.organizations#OrganizationalUnitNotEmptyException": {
 			Schema: schemas.OrganizationalUnitNotEmptyException,
 			New:    func() any { return &types.OrganizationalUnitNotEmptyException{} },

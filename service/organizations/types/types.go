@@ -989,6 +989,10 @@ type HandshakeResource struct {
 	//   - OWNER_NAME: Name of the sender.
 	//
 	//   - NOTES: Additional text included by the sender for the recipient.
+	//
+	//   - VERIFICATION_METHOD: Verification required to accept the handshake. The
+	//   value ONE_TIME_PASSCODE means the recipient must specify a one-time passcode
+	//   in the OneTimePasscode parameter of AcceptHandshake .
 	Type HandshakeResourceType
 
 	// Additional information for the handshake. The format of the value string must

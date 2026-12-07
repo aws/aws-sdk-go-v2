@@ -41,6 +41,12 @@ import (
 //     identifier, the database name, and the database user name. Also, permission to
 //     call the redshift:GetClusterCredentials operation is required.
 //
+//   - Express configuration - to list the databases in Amazon Redshift Serverless
+//     with express configuration, omit ClusterIdentifier , WorkgroupName , and
+//     Database , or set only WorkgroupName to express-default . The Data API uses
+//     your IAM identity, and SecretArn isn't supported. Also, permission to call the
+//     redshift-serverless:GetCredentials operation is required.
+//
 // For more information about the Amazon Redshift Data API and CLI usage examples,
 // see [Using the Amazon Redshift Data API]in the Amazon Redshift Management Guide.
 //
@@ -67,7 +73,8 @@ type ListDatabasesInput struct {
 	ClusterIdentifier *string
 
 	// The name of the database. This parameter is required when authenticating using
-	// either Secrets Manager or temporary credentials.
+	// either Secrets Manager or temporary credentials. This parameter isn't supported
+	// when connecting to Amazon Redshift Serverless with express configuration.
 	Database *string
 
 	// The database user name. This parameter is required when connecting to a cluster

@@ -685,6 +685,7 @@ func TestCheckResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T)
 				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 			},
 			{
 				Id:             ptr.String("__Id__"),
@@ -706,6 +707,7 @@ func TestCheckResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T)
 				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+				AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 			},
 		},
 		Errors: []types.AgenticPersonaConfigurationError{
@@ -1016,6 +1018,7 @@ func TestCheckResponseSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
 		},
 		WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
 		AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+		AgenticManagementMode:     types.AgenticManagementMode("SELF_MANAGED"),
 		Tags: []types.Tag{
 			{
 				Key:   ptr.String("__Key__"),
@@ -4242,6 +4245,7 @@ func TestCheckResponseSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
 				ErrorCode:    types.AgenticRuntimeErrorCode("BOOT"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
 			},
+			AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgenticWorkspaceConfiguration.response")
@@ -4682,14 +4686,16 @@ func TestCheckResponseSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
 	want := &ListAgenticPersonaConfigurationsOutput{
 		AgenticPersonaConfigurationSummaries: []types.AgenticPersonaConfigurationSummary{
 			{
-				Id:          ptr.String("__Id__"),
-				Name:        ptr.String("__Name__"),
-				Description: ptr.String("__Description__"),
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 			},
 			{
-				Id:          ptr.String("__Id__"),
-				Name:        ptr.String("__Name__"),
-				Description: ptr.String("__Description__"),
+				Id:                    ptr.String("__Id__"),
+				Name:                  ptr.String("__Name__"),
+				Description:           ptr.String("__Description__"),
+				AgenticManagementMode: types.AgenticManagementMode("SELF_MANAGED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),

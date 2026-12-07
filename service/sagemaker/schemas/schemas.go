@@ -2248,6 +2248,11 @@ var UpdateTrainingJob = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateTrainingJob",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateTrainingPlan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateTrainingPlan",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateTrial = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "UpdateTrial",
@@ -22138,7 +22143,7 @@ var ReservedCapacityInstanceType_ML_P6_B300_48XLARGE *smithy.Schema
 var ReservedCapacityOffering = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ReservedCapacityOffering",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 13)
 var ReservedCapacityOffering_ReservedCapacityType *smithy.Schema
 
 var ReservedCapacityOffering_UltraServerType *smithy.Schema
@@ -22150,6 +22155,8 @@ var ReservedCapacityOffering_InstanceType *smithy.Schema
 var ReservedCapacityOffering_InstanceCount *smithy.Schema
 
 var ReservedCapacityOffering_AvailabilityZone *smithy.Schema
+
+var ReservedCapacityOffering_AvailabilityZoneId *smithy.Schema
 
 var ReservedCapacityOffering_DurationHours *smithy.Schema
 
@@ -22247,6 +22254,32 @@ var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ResourceArn",
 }, smithy.ShapeTypeString, 0)
+
+var ResourceAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ResourceAssociation",
+}, smithy.ShapeTypeStructure, 2)
+var ResourceAssociation_TargetResource *smithy.Schema
+
+var ResourceAssociation_Status *smithy.Schema
+
+var _ResourceAssociations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ResourceAssociations",
+}, smithy.ShapeTypeList, 1)
+var _ResourceAssociations_member *smithy.Schema
+
+var ResourceAssociationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ResourceAssociationStatus",
+}, smithy.ShapeTypeEnum, 4)
+var ResourceAssociationStatus_PENDING *smithy.Schema
+
+var ResourceAssociationStatus_ACTIVE *smithy.Schema
+
+var ResourceAssociationStatus_FAILED *smithy.Schema
+
+var ResourceAssociationStatus_DELETING *smithy.Schema
 
 var ResourceCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -25589,10 +25622,12 @@ var _TrainingPlanNameOrArn = smithy.NewSchema(smithy.ShapeID{
 var TrainingPlanOffering = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "TrainingPlanOffering",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var TrainingPlanOffering_TrainingPlanOfferingId *smithy.Schema
 
 var TrainingPlanOffering_TargetResources *smithy.Schema
+
+var TrainingPlanOffering_EligibleResources *smithy.Schema
 
 var TrainingPlanOffering_RequestedStartTimeAfter *smithy.Schema
 
@@ -32769,7 +32804,7 @@ var DescribeReservedCapacityRequest_ReservedCapacityArn *smithy.Schema
 var DescribeReservedCapacityResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeReservedCapacityResponse",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var DescribeReservedCapacityResponse_ReservedCapacityArn *smithy.Schema
 
 var DescribeReservedCapacityResponse_ReservedCapacityType *smithy.Schema
@@ -32777,6 +32812,8 @@ var DescribeReservedCapacityResponse_ReservedCapacityType *smithy.Schema
 var DescribeReservedCapacityResponse_Status *smithy.Schema
 
 var DescribeReservedCapacityResponse_AvailabilityZone *smithy.Schema
+
+var DescribeReservedCapacityResponse_AvailabilityZoneId *smithy.Schema
 
 var DescribeReservedCapacityResponse_DurationHours *smithy.Schema
 
@@ -33027,7 +33064,7 @@ var DescribeTrainingPlanRequest_TrainingPlanName *smithy.Schema
 var DescribeTrainingPlanResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeTrainingPlanResponse",
-}, smithy.ShapeTypeStructure, 18)
+}, smithy.ShapeTypeStructure, 19)
 var DescribeTrainingPlanResponse_TrainingPlanArn *smithy.Schema
 
 var DescribeTrainingPlanResponse_TrainingPlanName *smithy.Schema
@@ -33061,6 +33098,8 @@ var DescribeTrainingPlanResponse_AvailableSpareInstanceCount *smithy.Schema
 var DescribeTrainingPlanResponse_TotalUltraServerCount *smithy.Schema
 
 var DescribeTrainingPlanResponse_TargetResources *smithy.Schema
+
+var DescribeTrainingPlanResponse_ResourceAssociations *smithy.Schema
 
 var DescribeTrainingPlanResponse_ReservedCapacitySummaries *smithy.Schema
 
@@ -37872,6 +37911,26 @@ var UpdateTrainingJobResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateTrainingJobResponse",
 }, smithy.ShapeTypeStructure, 1)
 var UpdateTrainingJobResponse_TrainingJobArn *smithy.Schema
+
+var UpdateTrainingPlanRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateTrainingPlanRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateTrainingPlanRequest_TrainingPlanArn *smithy.Schema
+
+var UpdateTrainingPlanRequest_TargetResources *smithy.Schema
+
+var UpdateTrainingPlanResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateTrainingPlanResponse",
+}, smithy.ShapeTypeStructure, 4)
+var UpdateTrainingPlanResponse_TrainingPlanArn *smithy.Schema
+
+var UpdateTrainingPlanResponse_Status *smithy.Schema
+
+var UpdateTrainingPlanResponse_TargetResources *smithy.Schema
+
+var UpdateTrainingPlanResponse_ResourceAssociations *smithy.Schema
 
 var UpdateTrialComponentRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -50500,6 +50559,8 @@ func init() {
 
 	ReservedCapacityOffering_AvailabilityZone = ReservedCapacityOffering.AddMember("AvailabilityZone", _AvailabilityZone)
 
+	ReservedCapacityOffering_AvailabilityZoneId = ReservedCapacityOffering.AddMember("AvailabilityZoneId", _AvailabilityZoneId)
+
 	ReservedCapacityOffering_DurationHours = ReservedCapacityOffering.AddMember("DurationHours", _ReservedCapacityDurationHours)
 
 	ReservedCapacityOffering_DurationMinutes = ReservedCapacityOffering.AddMember("DurationMinutes", _ReservedCapacityDurationMinutes)
@@ -50559,6 +50620,28 @@ func init() {
 	ResolvedAttributes_CompletionCriteria = ResolvedAttributes.AddMember("CompletionCriteria", AutoMLJobCompletionCriteria)
 
 	ResourceAlreadyExists_Message = ResourceAlreadyExists.AddMember("Message", _FailureReason)
+
+	SageMakerResourceName_TRAINING_JOB = SageMakerResourceName.AddMember("TRAINING_JOB", smithyprelude.Unit)
+
+	SageMakerResourceName_HYPERPOD_CLUSTER = SageMakerResourceName.AddMember("HYPERPOD_CLUSTER", smithyprelude.Unit)
+
+	SageMakerResourceName_ENDPOINT = SageMakerResourceName.AddMember("ENDPOINT", smithyprelude.Unit)
+
+	SageMakerResourceName_STUDIO_APPS = SageMakerResourceName.AddMember("STUDIO_APPS", smithyprelude.Unit)
+
+	ResourceAssociationStatus_PENDING = ResourceAssociationStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	ResourceAssociationStatus_ACTIVE = ResourceAssociationStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	ResourceAssociationStatus_FAILED = ResourceAssociationStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	ResourceAssociationStatus_DELETING = ResourceAssociationStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	ResourceAssociation_TargetResource = ResourceAssociation.AddMember("TargetResource", SageMakerResourceName)
+
+	ResourceAssociation_Status = ResourceAssociation.AddMember("Status", ResourceAssociationStatus)
+
+	_ResourceAssociations_member = _ResourceAssociations.AddMember("member", ResourceAssociation)
 
 	ResourceCatalog_ResourceCatalogArn = ResourceCatalog.AddMember("ResourceCatalogArn", _ResourceCatalogArn)
 
@@ -50681,14 +50764,6 @@ func init() {
 	S3Presign_IamPolicyConstraints = S3Presign.AddMember("IamPolicyConstraints", IamPolicyConstraints)
 
 	_SageMakerImageVersionAliases_member = _SageMakerImageVersionAliases.AddMember("member", _SageMakerImageVersionAlias)
-
-	SageMakerResourceName_TRAINING_JOB = SageMakerResourceName.AddMember("TRAINING_JOB", smithyprelude.Unit)
-
-	SageMakerResourceName_HYPERPOD_CLUSTER = SageMakerResourceName.AddMember("HYPERPOD_CLUSTER", smithyprelude.Unit)
-
-	SageMakerResourceName_ENDPOINT = SageMakerResourceName.AddMember("ENDPOINT", smithyprelude.Unit)
-
-	SageMakerResourceName_STUDIO_APPS = SageMakerResourceName.AddMember("STUDIO_APPS", smithyprelude.Unit)
 
 	_SageMakerResourceNames_member = _SageMakerResourceNames.AddMember("member", SageMakerResourceName)
 
@@ -51519,6 +51594,8 @@ func init() {
 	TrainingPlanOffering_TrainingPlanOfferingId = TrainingPlanOffering.AddMember("TrainingPlanOfferingId", _TrainingPlanOfferingId)
 
 	TrainingPlanOffering_TargetResources = TrainingPlanOffering.AddMember("TargetResources", _SageMakerResourceNames)
+
+	TrainingPlanOffering_EligibleResources = TrainingPlanOffering.AddMember("EligibleResources", _SageMakerResourceNames)
 
 	TrainingPlanOffering_RequestedStartTimeAfter = TrainingPlanOffering.AddMember("RequestedStartTimeAfter", _Timestamp)
 
@@ -55684,6 +55761,8 @@ func init() {
 
 	DescribeReservedCapacityResponse_AvailabilityZone = DescribeReservedCapacityResponse.AddMember("AvailabilityZone", _AvailabilityZone)
 
+	DescribeReservedCapacityResponse_AvailabilityZoneId = DescribeReservedCapacityResponse.AddMember("AvailabilityZoneId", _AvailabilityZoneId)
+
 	DescribeReservedCapacityResponse_DurationHours = DescribeReservedCapacityResponse.AddMember("DurationHours", _ReservedCapacityDurationHours)
 
 	DescribeReservedCapacityResponse_DurationMinutes = DescribeReservedCapacityResponse.AddMember("DurationMinutes", _ReservedCapacityDurationMinutes)
@@ -55911,6 +55990,8 @@ func init() {
 	DescribeTrainingPlanResponse_TotalUltraServerCount = DescribeTrainingPlanResponse.AddMember("TotalUltraServerCount", _UltraServerCount)
 
 	DescribeTrainingPlanResponse_TargetResources = DescribeTrainingPlanResponse.AddMember("TargetResources", _SageMakerResourceNames)
+
+	DescribeTrainingPlanResponse_ResourceAssociations = DescribeTrainingPlanResponse.AddMember("ResourceAssociations", _ResourceAssociations)
 
 	DescribeTrainingPlanResponse_ReservedCapacitySummaries = DescribeTrainingPlanResponse.AddMember("ReservedCapacitySummaries", _ReservedCapacitySummaries)
 
@@ -59105,6 +59186,18 @@ func init() {
 	UpdateTrainingJobRequest_RemoteDebugConfig = UpdateTrainingJobRequest.AddMember("RemoteDebugConfig", RemoteDebugConfigForUpdate)
 
 	UpdateTrainingJobResponse_TrainingJobArn = UpdateTrainingJobResponse.AddMember("TrainingJobArn", _TrainingJobArn)
+
+	UpdateTrainingPlanRequest_TrainingPlanArn = UpdateTrainingPlanRequest.AddMember("TrainingPlanArn", _TrainingPlanArn)
+
+	UpdateTrainingPlanRequest_TargetResources = UpdateTrainingPlanRequest.AddMember("TargetResources", _SageMakerResourceNames)
+
+	UpdateTrainingPlanResponse_TrainingPlanArn = UpdateTrainingPlanResponse.AddMember("TrainingPlanArn", _TrainingPlanArn)
+
+	UpdateTrainingPlanResponse_Status = UpdateTrainingPlanResponse.AddMember("Status", TrainingPlanStatus)
+
+	UpdateTrainingPlanResponse_TargetResources = UpdateTrainingPlanResponse.AddMember("TargetResources", _SageMakerResourceNames)
+
+	UpdateTrainingPlanResponse_ResourceAssociations = UpdateTrainingPlanResponse.AddMember("ResourceAssociations", _ResourceAssociations)
 
 	UpdateTrialComponentRequest_TrialComponentName = UpdateTrialComponentRequest.AddMember("TrialComponentName", _ExperimentEntityName)
 

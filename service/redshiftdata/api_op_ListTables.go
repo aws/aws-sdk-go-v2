@@ -43,6 +43,13 @@ import (
 //     identifier, the database name, and the database user name. Also, permission to
 //     call the redshift:GetClusterCredentials operation is required.
 //
+//   - Express configuration - to look up schemas, tables, or columns in Amazon
+//     Redshift Serverless with express configuration, set Database to the database
+//     that contains them, and omit ClusterIdentifier and WorkgroupName or set
+//     WorkgroupName to express-default . Access uses your IAM identity. Also,
+//     permission to call the redshift-serverless:GetCredentials operation is
+//     required. SecretArn and ConnectedDatabase aren't supported.
+//
 // For more information about the Amazon Redshift Data API and CLI usage examples,
 // see [Using the Amazon Redshift Data API]in the Amazon Redshift Management Guide.
 //
@@ -76,7 +83,8 @@ type ListTablesInput struct {
 	ClusterIdentifier *string
 
 	// A database name. The connected database is specified when you connect with your
-	// authentication credentials.
+	// authentication credentials. This parameter isn't supported when connecting to
+	// Amazon Redshift Serverless with express configuration.
 	ConnectedDatabase *string
 
 	// The database user name. This parameter is required when connecting to a cluster

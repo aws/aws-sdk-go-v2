@@ -3813,6 +3813,16 @@ func serializeReservedCapacitySummaries(s smithy.ShapeSerializer, schema *smithy
 	s.CloseList()
 }
 
+func serializeResourceAssociations(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ResourceAssociation) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeResourceCatalogList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ResourceCatalog) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -11519,6 +11529,28 @@ func deserializeReservedCapacitySummaries(d smithy.ShapeDeserializer, s *smithy.
 		}
 
 		vv = types.ReservedCapacitySummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeResourceAssociations(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ResourceAssociation) error {
+	*v = make([]types.ResourceAssociation, 0)
+	var vv types.ResourceAssociation
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ResourceAssociation
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ResourceAssociation{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

@@ -3910,27 +3910,13 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateSipMediaApplication(context.Background(), &CreateSipMediaApplicationInput{
-		AwsRegion: ptr.String("__AwsRegion__"),
-		Name:      ptr.String("__Name__"),
-		Endpoints: []types.SipMediaApplicationEndpoint{
-			{
-				LambdaArn: ptr.String("__LambdaArn__"),
-			},
-			{
-				LambdaArn: ptr.String("__LambdaArn__"),
-			},
+	_, opErr := svc.AssociatePhoneNumbersWithVoiceConnector(context.Background(), &AssociatePhoneNumbersWithVoiceConnectorInput{
+		VoiceConnectorId: ptr.String("__VoiceConnectorId__"),
+		E164PhoneNumbers: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
+		ForceAssociate: ptr.Bool(true),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

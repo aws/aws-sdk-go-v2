@@ -1329,6 +1329,14 @@ var AgenticContextType_SKILL *smithy.Schema
 
 var AgenticContextType_WORKFLOW *smithy.Schema
 
+var AgenticManagementMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticManagementMode",
+}, smithy.ShapeTypeEnum, 2)
+var AgenticManagementMode_SELF_MANAGED *smithy.Schema
+
+var AgenticManagementMode_AMAZON_MANAGED *smithy.Schema
+
 var _AgenticModelIdList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AgenticModelIdList",
@@ -1338,7 +1346,7 @@ var _AgenticModelIdList_member *smithy.Schema
 var AgenticPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AgenticPersonaConfiguration",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var AgenticPersonaConfiguration_Id *smithy.Schema
 
 var AgenticPersonaConfiguration_Name *smithy.Schema
@@ -1358,6 +1366,8 @@ var AgenticPersonaConfiguration_CreatedAt *smithy.Schema
 var AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId *smithy.Schema
 
 var AgenticPersonaConfiguration_AgentEnforcedPolicyId *smithy.Schema
+
+var AgenticPersonaConfiguration_AgenticManagementMode *smithy.Schema
 
 var _AgenticPersonaConfigurationDescription = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -1411,12 +1421,14 @@ var _AgenticPersonaConfigurationName = smithy.NewSchema(smithy.ShapeID{
 var AgenticPersonaConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AgenticPersonaConfigurationSummary",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var AgenticPersonaConfigurationSummary_Id *smithy.Schema
 
 var AgenticPersonaConfigurationSummary_Name *smithy.Schema
 
 var AgenticPersonaConfigurationSummary_Description *smithy.Schema
+
+var AgenticPersonaConfigurationSummary_AgenticManagementMode *smithy.Schema
 
 var _AgenticPersonaConfigurationSummaryPage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -1496,7 +1508,7 @@ var AgenticRuntimeStatus_UNKNOWN *smithy.Schema
 var AgenticWorkspaceConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AgenticWorkspaceConfiguration",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var AgenticWorkspaceConfiguration_Models *smithy.Schema
 
 var AgenticWorkspaceConfiguration_AgentRuntime *smithy.Schema
@@ -1510,6 +1522,8 @@ var AgenticWorkspaceConfiguration_WorkspaceEnforcedPolicy *smithy.Schema
 var AgenticWorkspaceConfiguration_AgentEnforcedPolicy *smithy.Schema
 
 var AgenticWorkspaceConfiguration_AgenticRuntimeState *smithy.Schema
+
+var AgenticWorkspaceConfiguration_AgenticManagementMode *smithy.Schema
 
 var AgentRuntime = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -5276,7 +5290,7 @@ var CreateAgenticContextResult_AgenticContextId *smithy.Schema
 var CreateAgenticPersonaConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "CreateAgenticPersonaConfigurationRequest",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreateAgenticPersonaConfigurationRequest_ClientToken *smithy.Schema
 
 var CreateAgenticPersonaConfigurationRequest_Name *smithy.Schema
@@ -5292,6 +5306,8 @@ var CreateAgenticPersonaConfigurationRequest_AgenticContextIds *smithy.Schema
 var CreateAgenticPersonaConfigurationRequest_WorkspaceEnforcedPolicyId *smithy.Schema
 
 var CreateAgenticPersonaConfigurationRequest_AgentEnforcedPolicyId *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_AgenticManagementMode *smithy.Schema
 
 var CreateAgenticPersonaConfigurationRequest_Tags *smithy.Schema
 
@@ -7340,6 +7356,10 @@ func init() {
 
 	_AgenticContextSummaryPage_member = _AgenticContextSummaryPage.AddMember("member", AgenticContextSummary)
 
+	AgenticManagementMode_SELF_MANAGED = AgenticManagementMode.AddMember("SELF_MANAGED", smithyprelude.Unit)
+
+	AgenticManagementMode_AMAZON_MANAGED = AgenticManagementMode.AddMember("AMAZON_MANAGED", smithyprelude.Unit)
+
 	_AgenticModelIdList_member = _AgenticModelIdList.AddMember("member", _ModelId)
 
 	AgenticPersonaConfiguration_Id = AgenticPersonaConfiguration.AddMember("Id", _AgenticPersonaConfigurationId)
@@ -7362,6 +7382,8 @@ func init() {
 
 	AgenticPersonaConfiguration_AgentEnforcedPolicyId = AgenticPersonaConfiguration.AddMember("AgentEnforcedPolicyId", _AgentEnforcedPolicyId)
 
+	AgenticPersonaConfiguration_AgenticManagementMode = AgenticPersonaConfiguration.AddMember("AgenticManagementMode", AgenticManagementMode)
+
 	AgenticPersonaConfigurationErrorCode_NOT_FOUND = AgenticPersonaConfigurationErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
 
 	AgenticPersonaConfigurationError_AgenticPersonaConfigurationId = AgenticPersonaConfigurationError.AddMember("AgenticPersonaConfigurationId", _AgenticPersonaConfigurationId)
@@ -7381,6 +7403,8 @@ func init() {
 	AgenticPersonaConfigurationSummary_Name = AgenticPersonaConfigurationSummary.AddMember("Name", _AgenticPersonaConfigurationName)
 
 	AgenticPersonaConfigurationSummary_Description = AgenticPersonaConfigurationSummary.AddMember("Description", _AgenticPersonaConfigurationDescription)
+
+	AgenticPersonaConfigurationSummary_AgenticManagementMode = AgenticPersonaConfigurationSummary.AddMember("AgenticManagementMode", AgenticManagementMode)
 
 	_AgenticPersonaConfigurationSummaryPage_member = _AgenticPersonaConfigurationSummaryPage.AddMember("member", AgenticPersonaConfigurationSummary)
 
@@ -7483,6 +7507,8 @@ func init() {
 	AgenticWorkspaceConfiguration_AgentEnforcedPolicy = AgenticWorkspaceConfiguration.AddMember("AgentEnforcedPolicy", AgentEnforcedPolicyAssociation)
 
 	AgenticWorkspaceConfiguration_AgenticRuntimeState = AgenticWorkspaceConfiguration.AddMember("AgenticRuntimeState", AgenticRuntimeState)
+
+	AgenticWorkspaceConfiguration_AgenticManagementMode = AgenticWorkspaceConfiguration.AddMember("AgenticManagementMode", AgenticManagementMode)
 
 	AgentRuntime_Id = AgentRuntime.AddMember("Id", _AgentRuntimeId)
 
@@ -9283,6 +9309,8 @@ func init() {
 	CreateAgenticPersonaConfigurationRequest_WorkspaceEnforcedPolicyId = CreateAgenticPersonaConfigurationRequest.AddMember("WorkspaceEnforcedPolicyId", _WorkspaceEnforcedPolicyId)
 
 	CreateAgenticPersonaConfigurationRequest_AgentEnforcedPolicyId = CreateAgenticPersonaConfigurationRequest.AddMember("AgentEnforcedPolicyId", _AgentEnforcedPolicyId)
+
+	CreateAgenticPersonaConfigurationRequest_AgenticManagementMode = CreateAgenticPersonaConfigurationRequest.AddMember("AgenticManagementMode", AgenticManagementMode)
 
 	CreateAgenticPersonaConfigurationRequest_Tags = CreateAgenticPersonaConfigurationRequest.AddMember("Tags", _TagList)
 

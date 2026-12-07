@@ -159,6 +159,112 @@ func serializeAssociatedPartnerList(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseList()
 }
 
+func serializeAssociationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AssociationSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeAttachmentSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AttachmentSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanAttachmentImportTaskList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanAttachmentImportTask) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanErrorDetailList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanErrorDetail) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanHistoryAttributeChangeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanHistoryAttributeChange) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanHistoryEntryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanHistoryEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanItemIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanItemKeywordList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanItemSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanItemSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanSubmissionTaskList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanSubmissionTask) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeBusinessPlanSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []BusinessPlanSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeConnectionInvitationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ConnectionInvitationSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -274,6 +380,246 @@ func deserializeAssociatedPartnerList(d smithy.ShapeDeserializer, s *smithy.Sche
 		}
 
 		vv = QualificationsAssociationPartner{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAssociationSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AssociationSummary) error {
+	*v = make([]AssociationSummary, 0)
+	var vv AssociationSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AssociationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AssociationSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAttachmentSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]AttachmentSummary) error {
+	*v = make([]AttachmentSummary, 0)
+	var vv AttachmentSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero AttachmentSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = AttachmentSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanAttachmentImportTaskList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanAttachmentImportTask) error {
+	*v = make([]BusinessPlanAttachmentImportTask, 0)
+	var vv BusinessPlanAttachmentImportTask
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanAttachmentImportTask
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanAttachmentImportTask{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanErrorDetailList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanErrorDetail) error {
+	*v = make([]BusinessPlanErrorDetail, 0)
+	var vv BusinessPlanErrorDetail
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanErrorDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanErrorDetail{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanHistoryAttributeChangeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanHistoryAttributeChange) error {
+	*v = make([]BusinessPlanHistoryAttributeChange, 0)
+	var vv BusinessPlanHistoryAttributeChange
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanHistoryAttributeChange
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanHistoryAttributeChange{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanHistoryEntryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanHistoryEntry) error {
+	*v = make([]BusinessPlanHistoryEntry, 0)
+	var vv BusinessPlanHistoryEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanHistoryEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanHistoryEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanItemIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanItemKeywordList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanItemSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanItemSummary) error {
+	*v = make([]BusinessPlanItemSummary, 0)
+	var vv BusinessPlanItemSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanItemSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanItemSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanSubmissionTaskList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanSubmissionTask) error {
+	*v = make([]BusinessPlanSubmissionTask, 0)
+	var vv BusinessPlanSubmissionTask
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanSubmissionTask
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanSubmissionTask{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeBusinessPlanSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]BusinessPlanSummary) error {
+	*v = make([]BusinessPlanSummary, 0)
+	var vv BusinessPlanSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero BusinessPlanSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = BusinessPlanSummary{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

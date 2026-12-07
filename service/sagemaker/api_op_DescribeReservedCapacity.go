@@ -69,6 +69,10 @@ type DescribeReservedCapacityOutput struct {
 	// The Availability Zone where the reserved capacity is provisioned.
 	AvailabilityZone *string
 
+	// The ID of the Availability Zone where the reserved capacity is provisioned, for
+	// example usw2-az1 .
+	AvailabilityZoneId *string
+
 	// The number of instances currently available for use in this reserved capacity.
 	AvailableInstanceCount *int32
 
@@ -113,6 +117,9 @@ func (v *DescribeReservedCapacityOutput) Serialize(s smithy.ShapeSerializer) {
 func (v *DescribeReservedCapacityOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AvailabilityZone != nil {
 		s.WriteString(schemas.DescribeReservedCapacityResponse_AvailabilityZone, *v.AvailabilityZone)
+	}
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.DescribeReservedCapacityResponse_AvailabilityZoneId, *v.AvailabilityZoneId)
 	}
 	if v.AvailableInstanceCount != nil {
 		s.WriteInt32(schemas.DescribeReservedCapacityResponse_AvailableInstanceCount, *v.AvailableInstanceCount)
@@ -159,6 +166,9 @@ func (v *DescribeReservedCapacityOutput) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.DescribeReservedCapacityResponse_AvailabilityZone:
 			v.AvailabilityZone = new(string)
 			return d.ReadString(schemas.DescribeReservedCapacityResponse_AvailabilityZone, v.AvailabilityZone)
+		case schemas.DescribeReservedCapacityResponse_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.DescribeReservedCapacityResponse_AvailabilityZoneId, v.AvailabilityZoneId)
 		case schemas.DescribeReservedCapacityResponse_AvailableInstanceCount:
 			v.AvailableInstanceCount = new(int32)
 			return d.ReadInt32(schemas.DescribeReservedCapacityResponse_AvailableInstanceCount, v.AvailableInstanceCount)

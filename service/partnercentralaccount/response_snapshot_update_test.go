@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/document"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/partnercentralaccount/types"
 	smithy "github.com/aws/smithy-go"
@@ -209,6 +210,103 @@ func TestUpdateResponseSnapshot_AssociateAwsTrainingCertificationEmailDomain(t *
 	}
 }
 
+func TestUpdateResponseSnapshot_AssociateBusinessPlan(t *testing.T) {
+	want := &AssociateBusinessPlanOutput{}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.AssociateBusinessPlan, schemas.AssociateBusinessPlanResponse, schemas.AssociateBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AssociateBusinessPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CancelBusinessPlan(t *testing.T) {
+	want := &CancelBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.CancelBusinessPlan, schemas.CancelBusinessPlanResponse, schemas.CancelBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelBusinessPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CancelBusinessPlanSubmissionTask(t *testing.T) {
+	want := &CancelBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.CancelBusinessPlanSubmissionTask, schemas.CancelBusinessPlanSubmissionTaskResponse, schemas.CancelBusinessPlanSubmissionTaskResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelBusinessPlanSubmissionTask.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CancelConnection(t *testing.T) {
 	want := &CancelConnectionOutput{
 		Catalog:                   ptr.String("__Catalog__"),
@@ -364,6 +462,86 @@ func TestUpdateResponseSnapshot_CancelProfileUpdateTask(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateBusinessPlan(t *testing.T) {
+	want := &CreateBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.CreateBusinessPlan, schemas.CreateBusinessPlanResponse, schemas.CreateBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateBusinessPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateBusinessPlanItem(t *testing.T) {
+	want := &CreateBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.CreateBusinessPlanItem, schemas.CreateBusinessPlanItemResponse, schemas.CreateBusinessPlanItemResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateBusinessPlanItem.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateConnectionInvitation(t *testing.T) {
 	want := &CreateConnectionInvitationOutput{
 		Catalog:                    ptr.String("__Catalog__"),
@@ -478,6 +656,65 @@ func TestUpdateResponseSnapshot_CreatePartner(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteBusinessPlanAttachment(t *testing.T) {
+	want := &DeleteBusinessPlanAttachmentOutput{
+		Id:      ptr.String("__Id__"),
+		Arn:     ptr.String("__Arn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Attachment: &types.AttachmentSummary{
+			PlanId:      ptr.String("__PlanId__"),
+			PlanArn:     ptr.String("__PlanArn__"),
+			Catalog:     ptr.String("__Catalog__"),
+			FileName:    ptr.String("__FileName__"),
+			Source:      types.AttachmentSource("AWS"),
+			PlanItemId:  ptr.String("__PlanItemId__"),
+			SizeBytes:   ptr.Int64(1),
+			ContentType: ptr.String("__ContentType__"),
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteBusinessPlanAttachment, schemas.DeleteBusinessPlanAttachmentResponse, schemas.DeleteBusinessPlanAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteBusinessPlanAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteBusinessPlanItem(t *testing.T) {
+	want := &DeleteBusinessPlanItemOutput{}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteBusinessPlanItem, schemas.DeleteBusinessPlanItemResponse, schemas.DeleteBusinessPlanItemResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteBusinessPlanItem.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisassociateAwsTrainingCertificationEmailDomain(t *testing.T) {
 	want := &DisassociateAwsTrainingCertificationEmailDomainOutput{}
 	proto := awsjson.New10(schemas.PartnerCentralAccount)
@@ -496,6 +733,28 @@ func TestUpdateResponseSnapshot_DisassociateAwsTrainingCertificationEmailDomain(
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DisassociateAwsTrainingCertificationEmailDomain.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisassociateBusinessPlan(t *testing.T) {
+	want := &DisassociateBusinessPlanOutput{}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.DisassociateBusinessPlan, schemas.DisassociateBusinessPlanResponse, schemas.DisassociateBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DisassociateBusinessPlan.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -528,6 +787,259 @@ func TestUpdateResponseSnapshot_GetAllianceLeadContact(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetAllianceLeadContact.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlan(t *testing.T) {
+	want := &GetBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlan, schemas.GetBusinessPlanResponse, schemas.GetBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanAttachment(t *testing.T) {
+	want := &GetBusinessPlanAttachmentOutput{
+		Id:      ptr.String("__Id__"),
+		Arn:     ptr.String("__Arn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Attachment: &types.AttachmentDetail{
+			FileName:    ptr.String("__FileName__"),
+			Source:      types.AttachmentSource("AWS"),
+			PlanItemId:  ptr.String("__PlanItemId__"),
+			SizeBytes:   ptr.Int64(1),
+			ContentType: ptr.String("__ContentType__"),
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		DownloadUrl: ptr.String("__DownloadUrl__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanAttachment, schemas.GetBusinessPlanAttachmentResponse, schemas.GetBusinessPlanAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanAttachmentImportTask(t *testing.T) {
+	want := &GetBusinessPlanAttachmentImportTaskOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Catalog:    ptr.String("__Catalog__"),
+		TaskId:     ptr.String("__TaskId__"),
+		Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+		FileName:   ptr.String("__FileName__"),
+		PlanItemId: ptr.String("__PlanItemId__"),
+		StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanAttachmentImportTask, schemas.GetBusinessPlanAttachmentImportTaskResponse, schemas.GetBusinessPlanAttachmentImportTaskResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanAttachmentImportTask.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanItem(t *testing.T) {
+	want := &GetBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanItem, schemas.GetBusinessPlanItemResponse, schemas.GetBusinessPlanItemResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanItem.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanItemSchema(t *testing.T) {
+	want := &GetBusinessPlanItemSchemaOutput{
+		PlanId:  ptr.String("__PlanId__"),
+		PlanArn: ptr.String("__PlanArn__"),
+		Catalog: ptr.String("__Catalog__"),
+		Schema:  document.NewLazyDocument("__Document__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanItemSchema, schemas.GetBusinessPlanItemSchemaResponse, schemas.GetBusinessPlanItemSchemaResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanItemSchema.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanSettings(t *testing.T) {
+	want := &GetBusinessPlanSettingsOutput{
+		AllowAwsEngagement: types.AwsEngagement("ENABLED"),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanSettings, schemas.GetBusinessPlanSettingsResponse, schemas.GetBusinessPlanSettingsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanSettings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetBusinessPlanSubmissionTask(t *testing.T) {
+	want := &GetBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.GetBusinessPlanSubmissionTask, schemas.GetBusinessPlanSubmissionTaskResponse, schemas.GetBusinessPlanSubmissionTaskResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetBusinessPlanSubmissionTask.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -968,6 +1480,412 @@ func TestUpdateResponseSnapshot_GetVerification(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListBusinessPlanAssociations(t *testing.T) {
+	want := &ListBusinessPlanAssociationsOutput{
+		Associations: []types.AssociationSummary{
+			{
+				Catalog:                ptr.String("__Catalog__"),
+				PlanId:                 ptr.String("__PlanId__"),
+				PlanItemId:             ptr.String("__PlanItemId__"),
+				AssociationResourceArn: ptr.String("__AssociationResourceArn__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Catalog:                ptr.String("__Catalog__"),
+				PlanId:                 ptr.String("__PlanId__"),
+				PlanItemId:             ptr.String("__PlanItemId__"),
+				AssociationResourceArn: ptr.String("__AssociationResourceArn__"),
+				AssociatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanAssociations, schemas.ListBusinessPlanAssociationsResponse, schemas.ListBusinessPlanAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanAssociations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlanAttachmentImportTasks(t *testing.T) {
+	want := &ListBusinessPlanAttachmentImportTasksOutput{
+		Tasks: []types.BusinessPlanAttachmentImportTask{
+			{
+				Id:         ptr.String("__Id__"),
+				Arn:        ptr.String("__Arn__"),
+				Catalog:    ptr.String("__Catalog__"),
+				TaskId:     ptr.String("__TaskId__"),
+				Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+				FileName:   ptr.String("__FileName__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Arn:        ptr.String("__Arn__"),
+				Catalog:    ptr.String("__Catalog__"),
+				TaskId:     ptr.String("__TaskId__"),
+				Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+				FileName:   ptr.String("__FileName__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanAttachmentImportTasks, schemas.ListBusinessPlanAttachmentImportTasksResponse, schemas.ListBusinessPlanAttachmentImportTasksResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanAttachmentImportTasks.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlanAttachments(t *testing.T) {
+	want := &ListBusinessPlanAttachmentsOutput{
+		AttachmentSummaryList: []types.AttachmentSummary{
+			{
+				PlanId:      ptr.String("__PlanId__"),
+				PlanArn:     ptr.String("__PlanArn__"),
+				Catalog:     ptr.String("__Catalog__"),
+				FileName:    ptr.String("__FileName__"),
+				Source:      types.AttachmentSource("AWS"),
+				PlanItemId:  ptr.String("__PlanItemId__"),
+				SizeBytes:   ptr.Int64(1),
+				ContentType: ptr.String("__ContentType__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PlanId:      ptr.String("__PlanId__"),
+				PlanArn:     ptr.String("__PlanArn__"),
+				Catalog:     ptr.String("__Catalog__"),
+				FileName:    ptr.String("__FileName__"),
+				Source:      types.AttachmentSource("AWS"),
+				PlanItemId:  ptr.String("__PlanItemId__"),
+				SizeBytes:   ptr.Int64(1),
+				ContentType: ptr.String("__ContentType__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanAttachments, schemas.ListBusinessPlanAttachmentsResponse, schemas.ListBusinessPlanAttachmentsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanAttachments.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlanHistory(t *testing.T) {
+	want := &ListBusinessPlanHistoryOutput{
+		Entries: []types.BusinessPlanHistoryEntry{
+			{
+				Id:         ptr.String("__Id__"),
+				Scope:      types.BusinessPlanHistoryScope("PLAN"),
+				Action:     types.BusinessPlanHistoryAction("CREATE"),
+				PlanId:     ptr.String("__PlanId__"),
+				PlanArn:    ptr.String("__PlanArn__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				Catalog:    ptr.String("__Catalog__"),
+				Type:       types.BusinessPlanItemType("GOAL"),
+				ChangedBy:  types.BusinessPlanHistoryChangeActor("PARTNER"),
+				ChangedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Changes: []types.BusinessPlanHistoryAttributeChange{
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+				},
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Scope:      types.BusinessPlanHistoryScope("PLAN"),
+				Action:     types.BusinessPlanHistoryAction("CREATE"),
+				PlanId:     ptr.String("__PlanId__"),
+				PlanArn:    ptr.String("__PlanArn__"),
+				PlanItemId: ptr.String("__PlanItemId__"),
+				Catalog:    ptr.String("__Catalog__"),
+				Type:       types.BusinessPlanItemType("GOAL"),
+				ChangedBy:  types.BusinessPlanHistoryChangeActor("PARTNER"),
+				ChangedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Changes: []types.BusinessPlanHistoryAttributeChange{
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+					{
+						AttributeName: ptr.String("__AttributeName__"),
+						OldValue:      document.NewLazyDocument("__Document__"),
+						NewValue:      document.NewLazyDocument("__Document__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanHistory, schemas.ListBusinessPlanHistoryResponse, schemas.ListBusinessPlanHistoryResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanHistory.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlanItems(t *testing.T) {
+	want := &ListBusinessPlanItemsOutput{
+		BusinessPlanItemSummaryList: []types.BusinessPlanItemSummary{
+			{
+				PlanItemId:   ptr.String("__PlanItemId__"),
+				PlanId:       ptr.String("__PlanId__"),
+				PlanArn:      ptr.String("__PlanArn__"),
+				Catalog:      ptr.String("__Catalog__"),
+				Type:         types.BusinessPlanItemType("GOAL"),
+				Name:         ptr.String("__Name__"),
+				DisplayName:  ptr.String("__DisplayName__"),
+				Owner:        ptr.String("__Owner__"),
+				Status:       types.BusinessPlanItemStatus("NOT_STARTED"),
+				Stage:        types.BusinessPlanItemStage("BUILD"),
+				Location:     types.BusinessPlanLocation("GLOBAL"),
+				ParentItemId: ptr.String("__ParentItemId__"),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				PlanItemId:   ptr.String("__PlanItemId__"),
+				PlanId:       ptr.String("__PlanId__"),
+				PlanArn:      ptr.String("__PlanArn__"),
+				Catalog:      ptr.String("__Catalog__"),
+				Type:         types.BusinessPlanItemType("GOAL"),
+				Name:         ptr.String("__Name__"),
+				DisplayName:  ptr.String("__DisplayName__"),
+				Owner:        ptr.String("__Owner__"),
+				Status:       types.BusinessPlanItemStatus("NOT_STARTED"),
+				Stage:        types.BusinessPlanItemStage("BUILD"),
+				Location:     types.BusinessPlanLocation("GLOBAL"),
+				ParentItemId: ptr.String("__ParentItemId__"),
+				UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanItems, schemas.ListBusinessPlanItemsResponse, schemas.ListBusinessPlanItemsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanItems.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlanSubmissionTasks(t *testing.T) {
+	want := &ListBusinessPlanSubmissionTasksOutput{
+		Tasks: []types.BusinessPlanSubmissionTask{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				TaskId:    ptr.String("__TaskId__"),
+				Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+				StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				TaskId:    ptr.String("__TaskId__"),
+				Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+				StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ErrorDetailList: []types.BusinessPlanErrorDetail{
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+					{
+						Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+						Name:    ptr.String("__Name__"),
+						Message: ptr.String("__Message__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlanSubmissionTasks, schemas.ListBusinessPlanSubmissionTasksResponse, schemas.ListBusinessPlanSubmissionTasksResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlanSubmissionTasks.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListBusinessPlans(t *testing.T) {
+	want := &ListBusinessPlansOutput{
+		BusinessPlanSummaryList: []types.BusinessPlanSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				Name:      ptr.String("__Name__"),
+				Status:    types.BusinessPlanStatus("DRAFT"),
+				Location:  types.BusinessPlanLocation("GLOBAL"),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Catalog:   ptr.String("__Catalog__"),
+				Name:      ptr.String("__Name__"),
+				Status:    types.BusinessPlanStatus("DRAFT"),
+				Location:  types.BusinessPlanLocation("GLOBAL"),
+				EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.ListBusinessPlans, schemas.ListBusinessPlansResponse, schemas.ListBusinessPlansResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListBusinessPlans.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListConnectionInvitations(t *testing.T) {
 	want := &ListConnectionInvitationsOutput{
 		ConnectionInvitationSummaries: []types.ConnectionInvitationSummary{
@@ -1188,6 +2106,31 @@ func TestUpdateResponseSnapshot_PutAllianceLeadContact(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutBusinessPlanSettings(t *testing.T) {
+	want := &PutBusinessPlanSettingsOutput{
+		AllowAwsEngagement: types.AwsEngagement("ENABLED"),
+		UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.PutBusinessPlanSettings, schemas.PutBusinessPlanSettingsResponse, schemas.PutBusinessPlanSettingsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutBusinessPlanSettings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutProfileVisibility(t *testing.T) {
 	want := &PutProfileVisibilityOutput{
 		Catalog:    ptr.String("__Catalog__"),
@@ -1271,6 +2214,92 @@ func TestUpdateResponseSnapshot_SendEmailVerificationCode(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("SendEmailVerificationCode.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartBusinessPlanAttachmentImportTask(t *testing.T) {
+	want := &StartBusinessPlanAttachmentImportTaskOutput{
+		Id:         ptr.String("__Id__"),
+		Arn:        ptr.String("__Arn__"),
+		Catalog:    ptr.String("__Catalog__"),
+		TaskId:     ptr.String("__TaskId__"),
+		Status:     types.BusinessPlanAttachmentImportTaskStatus("IN_PROGRESS"),
+		FileName:   ptr.String("__FileName__"),
+		PlanItemId: ptr.String("__PlanItemId__"),
+		StartedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.StartBusinessPlanAttachmentImportTask, schemas.StartBusinessPlanAttachmentImportTaskResponse, schemas.StartBusinessPlanAttachmentImportTaskResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartBusinessPlanAttachmentImportTask.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_StartBusinessPlanSubmissionTask(t *testing.T) {
+	want := &StartBusinessPlanSubmissionTaskOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		Catalog:   ptr.String("__Catalog__"),
+		TaskId:    ptr.String("__TaskId__"),
+		Status:    types.BusinessPlanSubmissionTaskStatus("IN_PROGRESS"),
+		StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ErrorDetailList: []types.BusinessPlanErrorDetail{
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+			{
+				Reason:  types.BusinessValidationCode("INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
+				Name:    ptr.String("__Name__"),
+				Message: ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.StartBusinessPlanSubmissionTask, schemas.StartBusinessPlanSubmissionTaskResponse, schemas.StartBusinessPlanSubmissionTaskResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("StartBusinessPlanSubmissionTask.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1495,6 +2524,86 @@ func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UntagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateBusinessPlan(t *testing.T) {
+	want := &UpdateBusinessPlanOutput{
+		Id:               ptr.String("__Id__"),
+		Arn:              ptr.String("__Arn__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Name:             ptr.String("__Name__"),
+		EndedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		AnalysisDocument: ptr.String("__AnalysisDocument__"),
+		Status:           types.BusinessPlanStatus("DRAFT"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateBusinessPlan, schemas.UpdateBusinessPlanResponse, schemas.UpdateBusinessPlanResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateBusinessPlan.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateBusinessPlanItem(t *testing.T) {
+	want := &UpdateBusinessPlanItemOutput{
+		PlanId:           ptr.String("__PlanId__"),
+		PlanArn:          ptr.String("__PlanArn__"),
+		PlanItemId:       ptr.String("__PlanItemId__"),
+		Catalog:          ptr.String("__Catalog__"),
+		Type:             types.BusinessPlanItemType("GOAL"),
+		Name:             ptr.String("__Name__"),
+		Owner:            ptr.String("__Owner__"),
+		Status:           types.BusinessPlanItemStatus("NOT_STARTED"),
+		CompletionStatus: types.CompletionStatus("COMPLETED"),
+		Stage:            types.BusinessPlanItemStage("BUILD"),
+		DueAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Location:         types.BusinessPlanLocation("GLOBAL"),
+		ParentItemId:     ptr.String("__ParentItemId__"),
+		ContributesToItemIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Keywords: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Detail:    document.NewLazyDocument("__Document__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := awsjson.New10(schemas.PartnerCentralAccount)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateBusinessPlanItem, schemas.UpdateBusinessPlanItemResponse, schemas.UpdateBusinessPlanItemResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateBusinessPlanItem.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

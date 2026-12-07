@@ -96,6 +96,14 @@ type DescribeTrainingPlanOutput struct {
 	// plan.
 	ReservedCapacitySummaries []types.ReservedCapacitySummary
 
+	// The target resources that the training plan is associated with by using [UpdateTrainingPlan], and
+	// the status of each association. The target resource that the plan was bought for
+	// isn't included. A target resource that can use the plan's capacity without an
+	// association appears only in TargetResources .
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
+	ResourceAssociations []types.ResourceAssociation
+
 	// The start time of the training plan.
 	StartTime *time.Time
 
@@ -106,19 +114,23 @@ type DescribeTrainingPlanOutput struct {
 	// The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod,
 	// SageMaker Endpoints, Studio apps) that can use this training plan.
 	//
-	// Training plans are specific to their target resource.
+	// You buy a training plan for one target resource. After you buy it, you can
+	// associate the plan with other target resources by using [UpdateTrainingPlan].
 	//
-	//   - A training plan designed for SageMaker training jobs can only be used to
-	//   schedule and run training jobs.
+	//   - SageMaker training jobs use the capacity to schedule and run training jobs.
 	//
-	//   - A training plan for HyperPod clusters can be used exclusively to provide
-	//   compute resources to a cluster's instance group.
+	//   - HyperPod clusters use the capacity to provide compute resources to a
+	//   cluster's instance group.
 	//
-	//   - A training plan for SageMaker endpoints can be used exclusively to provide
-	//   compute resources to SageMaker endpoints for model deployment.
+	//   - SageMaker endpoints use the capacity to provide compute resources for model
+	//   deployment.
 	//
-	//   - A training plan for Studio apps can be used to launch JupyterLab and Code
-	//   Editor apps on reserved training plan capacity.
+	//   - Studio apps use the capacity to launch JupyterLab and Code Editor apps.
+	//
+	// The first value is the target resource that the plan was bought for. The other
+	// values are the other target resources that can use the plan's capacity.
+	//
+	// [UpdateTrainingPlan]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html
 	TargetResources []types.SageMakerResourceName
 
 	// The total number of instances reserved in this training plan.
@@ -170,6 +182,9 @@ func (v *DescribeTrainingPlanOutput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.ReservedCapacitySummaries != nil {
 		serializeReservedCapacitySummaries(s, schemas.DescribeTrainingPlanResponse_ReservedCapacitySummaries, v.ReservedCapacitySummaries)
+	}
+	if v.ResourceAssociations != nil {
+		serializeResourceAssociations(s, schemas.DescribeTrainingPlanResponse_ResourceAssociations, v.ResourceAssociations)
 	}
 	if v.StartTime != nil {
 		s.WriteTime(schemas.DescribeTrainingPlanResponse_StartTime, *v.StartTime)
@@ -228,6 +243,8 @@ func (v *DescribeTrainingPlanOutput) Deserialize(d smithy.ShapeDeserializer) err
 			return d.ReadInt32(schemas.DescribeTrainingPlanResponse_InUseInstanceCount, v.InUseInstanceCount)
 		case schemas.DescribeTrainingPlanResponse_ReservedCapacitySummaries:
 			return deserializeReservedCapacitySummaries(d, schemas.DescribeTrainingPlanResponse_ReservedCapacitySummaries, &v.ReservedCapacitySummaries)
+		case schemas.DescribeTrainingPlanResponse_ResourceAssociations:
+			return deserializeResourceAssociations(d, schemas.DescribeTrainingPlanResponse_ResourceAssociations, &v.ResourceAssociations)
 		case schemas.DescribeTrainingPlanResponse_StartTime:
 			v.StartTime = new(time.Time)
 			return d.ReadTime(schemas.DescribeTrainingPlanResponse_StartTime, v.StartTime)
