@@ -56,6 +56,7 @@ type Field struct {
 	NameFromTag    bool
 }
 
+// ParseFile parses a Go source file and discovers its structs and imports.
 func ParseFile(path string) (*ParsedFile, error) {
 	fset := token.NewFileSet()
 	f, err := parser.ParseFile(fset, path, nil, parser.ParseComments)

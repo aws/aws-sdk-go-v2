@@ -3,7 +3,10 @@ package reflectionless
 import (
 	"bytes"
 	"fmt"
+	"go/ast"
 	"go/format"
+	"go/parser"
+	"go/token"
 	"os"
 	"path/filepath"
 	"strings"
@@ -63,6 +66,9 @@ func Generate(opts Options) error {
 	if pathsReferToSameFile(opts.Source, destination) {
 		return fmt.Errorf("output filename resolves to source file %q", opts.Source)
 	}
+	if err := validateTargetMethods(opts.Source, destination, sourcePackage, selected, targets); err != nil {
+		return err
+	}
 	stageDir, err := os.MkdirTemp(outputDir, "."+sourceName+"-reflectionless-*")
 	if err != nil {
 		return fmt.Errorf("create temporary generation directory: %w", err)
@@ -76,15 +82,12 @@ func Generate(opts Options) error {
 			generationSuffix += "_" + target + "_tmp"
 		}
 		generatedPath := filepath.Join(stageDir, sourceName+generationSuffix+".go")
-		if err := writeGeneratedFile(selected, parsed, generatedPath); err != nil {
+		if err := writeGeneratedFile(selected, parsed, generatedPath, target); err != nil {
 			return err
 		}
 		content, err := os.ReadFile(generatedPath)
 		if err != nil {
 			return err
-		}
-		if target == "streams" {
-			content = streamsVariant(content)
 		}
 		if i == 0 {
 			generated = content
@@ -109,6 +112,55 @@ func Generate(opts Options) error {
 	}
 	if err := os.Rename(stagedDestination, destination); err != nil {
 		return err
+	}
+	return nil
+}
+
+func validateTargetMethods(source, destination, packageName string, structs []Struct, targets []string) error {
+	methods := make(map[string]map[string]bool)
+	files, err := os.ReadDir(filepath.Dir(source))
+	if err != nil {
+		return fmt.Errorf("read source package directory: %w", err)
+	}
+	for _, entry := range files {
+		if entry.IsDir() || filepath.Ext(entry.Name()) != ".go" {
+			continue
+		}
+		path := filepath.Join(filepath.Dir(source), entry.Name())
+		if pathsReferToSameFile(path, destination) {
+			continue
+		}
+		file, err := parser.ParseFile(token.NewFileSet(), path, nil, parser.SkipObjectResolution)
+		if err != nil {
+			return fmt.Errorf("parse source package file %q: %w", path, err)
+		}
+		if file.Name == nil || file.Name.Name != packageName {
+			continue
+		}
+		for _, decl := range file.Decls {
+			method, ok := decl.(*ast.FuncDecl)
+			if !ok || method.Recv == nil || len(method.Recv.List) == 0 {
+				continue
+			}
+			receiver := receiverTypeName(method.Recv.List[0].Type)
+			if receiver == "" {
+				continue
+			}
+			if methods[receiver] == nil {
+				methods[receiver] = make(map[string]bool)
+			}
+			methods[receiver][method.Name.Name] = true
+		}
+	}
+	for _, item := range structs {
+		for _, targetName := range targets {
+			target := targetConfig(targetName)
+			for _, method := range []string{target.marshalMethod, target.unmarshalMethod} {
+				if methods[item.Name][method] {
+					return fmt.Errorf("%s already declares %s; remove the generation directive for this target or rename the existing method", item.Name, method)
+				}
+			}
+		}
 	}
 	return nil
 }

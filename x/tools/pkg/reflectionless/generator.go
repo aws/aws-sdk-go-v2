@@ -22,8 +22,9 @@ type generatedType struct {
 	fields       []resolvedField
 }
 
-func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string) (returnErr error) {
+func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination, targetName string) (returnErr error) {
 	file := parsed.AST
+	target := targetConfig(targetName)
 	importsByQualifier := mapImportsByQualifier(file)
 	hasDotImport := fileHasDotImport(file)
 	generated := make([]generatedType, 0, len(structs))
@@ -63,6 +64,7 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 					needsAttributeValue = true
 				} else if suffix, ok := attributeValueMemberFor(spec.ElemType); ok && suffix == "N" {
 					needsStrconv = true
+					needsAttributeValue = true
 				}
 				continue
 			}
@@ -70,6 +72,7 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 			memberSuffix, ok := attributeValueMemberFor(baseType)
 			if ok && memberSuffix == "N" {
 				needsStrconv = true
+				needsAttributeValue = true
 			} else if !ok {
 				needsAttributeValue = true
 			}
@@ -110,15 +113,23 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 				written["fmt"] = true
 			}
 		}
-		w.WriteString("import \"github.com/aws/aws-sdk-go-v2/service/dynamodb/types\"\n")
-		written[importRequirementKey(importRequirement{Path: "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"})] = true
+		typesImport := importRequirement{Path: target.typesImportPath}
+		if target.typesQualifier != "types" {
+			typesImport.Alias = target.typesQualifier
+		}
+		writeImport(w, typesImport)
+		written[importRequirementKey(typesImport)] = true
 		if needsStrconv {
 			w.WriteString("import \"strconv\"\n")
 			written[importRequirementKey(importRequirement{Path: "strconv"})] = true
 		}
 		if needsAttributeValue {
-			w.WriteString("import \"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue\"\n")
-			written[importRequirementKey(importRequirement{Path: "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"})] = true
+			attributeValueImport := importRequirement{Path: target.attributeValueImportPath}
+			if target.attributeValueQualifier != "attributevalue" {
+				attributeValueImport.Alias = target.attributeValueQualifier
+			}
+			writeImport(w, attributeValueImport)
+			written[importRequirementKey(attributeValueImport)] = true
 		}
 		importKeys := make([]string, 0, len(extraImports))
 		for key := range extraImports {
@@ -130,18 +141,14 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 			if written[importRequirementKey(req)] || written[req.Path] {
 				continue
 			}
-			if req.Alias != "" {
-				w.WriteString("import " + req.Alias + " \"" + req.Path + "\"\n")
-			} else {
-				w.WriteString("import \"" + req.Path + "\"\n")
-			}
+			writeImport(w, req)
 			written[importRequirementKey(req)] = true
 			written[req.Path] = true
 		}
 		w.WriteString("\n")
 	}
 
-	templates := &generatedTemplateWriter{dst: w}
+	templates := &generatedTemplateWriter{dst: w, target: target}
 
 	for i, g := range generated {
 		if g.fallback {
@@ -176,7 +183,7 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 						ReceiverName: g.receiverName, DynamoName: field.DynamoName,
 						FieldType:  strings.Repeat("*", field.PointerDepth) + field.BaseType,
 						Selector:   field.Selector,
-						DecodeExpr: decodeCollectionValueExpr(spec, "raw", fmtQualifier),
+						DecodeExpr: decodeCollectionValueExpr(spec, "raw", fmtQualifier, target.typesQualifier, target.attributeValueQualifier, valueExprForField(g.receiverName+"."+field.Selector, field.BaseType, field.PointerDepth)),
 						AssignExpr: pointerExpr("decoded", field.BaseType, field.PointerDepth),
 					})
 					continue
@@ -191,13 +198,21 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 				continue
 			}
 
+			valueExpr := pointerExpr(decodeMemberValue(field.BaseType, "mv.Value"), field.BaseType, field.PointerDepth)
+			if field.BaseType == "string" {
+				valueExpr = pointerExpr("value", field.BaseType, field.PointerDepth)
+			}
 			templates.Execute("unmarshalScalarField", generatedTemplateData{
 				ReceiverName: g.receiverName, ErrorQualifier: fmtQualifier,
 				DynamoName: field.DynamoName, Selector: field.Selector,
 				FieldType:    strings.Repeat("*", field.PointerDepth) + field.BaseType,
 				MemberSuffix: memberSuffix,
-				NumericCheck: numericParseCheck(field.BaseType, "mv.Value"),
-				ValueExpr:    pointerExpr(decodeMemberValue(field.BaseType, "mv.Value"), field.BaseType, field.PointerDepth),
+				NumericCheck: numericDecodeCheck(
+					field.BaseType, "mv.Value", "raw", g.receiverName+"."+field.Selector,
+					field.PointerDepth, target.typesQualifier, target.attributeValueQualifier, "err",
+				),
+				ValueExpr:      valueExpr,
+				NumberToString: field.BaseType == "string",
 			})
 		}
 
@@ -223,12 +238,13 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 			templates.Execute("marshalConditionsStart", data)
 			if isListOrMapType(field.BaseType) {
 				if spec, ok := collectionSpecForType(field.BaseType); ok {
-					encoded := encodeCollectionValueExpr(spec, valueExpr)
-					data.EncodedExpr = marshalNilableExpr(g.receiverName+"."+field.Selector, field.BaseType, field.PointerDepth, encoded)
+					encoded := encodeCollectionValueExpr(spec, valueExpr, target.typesQualifier)
+					data.EncodedExpr = marshalNilableExpr(g.receiverName+"."+field.Selector, field.BaseType, field.PointerDepth, encoded, target.typesQualifier)
 					templates.Execute("marshalEncodedField", data)
 					templates.Execute("marshalConditionsEnd", data)
 					continue
 				}
+				data.ValueExpr = fallbackMarshalExpr(g.receiverName+"."+field.Selector, field.PointerDepth, target.attributeValueQualifier)
 				templates.Execute("marshalFallbackField", data)
 				templates.Execute("marshalConditionsEnd", data)
 				continue
@@ -236,13 +252,14 @@ func writeGeneratedFile(structs []Struct, parsed *ParsedFile, destination string
 
 			memberSuffix, ok := attributeValueMemberFor(field.BaseType)
 			if !ok {
+				data.ValueExpr = fallbackMarshalExpr(g.receiverName+"."+field.Selector, field.PointerDepth, target.attributeValueQualifier)
 				templates.Execute("marshalFallbackField", data)
 				templates.Execute("marshalConditionsEnd", data)
 				continue
 			}
 
-			encoded := fmt.Sprintf("&types.AttributeValueMember%s{Value: %s}", memberSuffix, encodeMemberValue(field.BaseType, valueExpr))
-			data.EncodedExpr = marshalNilableExpr(g.receiverName+"."+field.Selector, field.BaseType, field.PointerDepth, encoded)
+			encoded := fmt.Sprintf("&%s.AttributeValueMember%s{Value: %s}", target.typesQualifier, memberSuffix, encodeMemberValue(field.BaseType, valueExpr))
+			data.EncodedExpr = marshalNilableExpr(g.receiverName+"."+field.Selector, field.BaseType, field.PointerDepth, encoded, target.typesQualifier)
 			templates.Execute("marshalEncodedField", data)
 			templates.Execute("marshalConditionsEnd", data)
 		}
@@ -361,6 +378,21 @@ func generatedFmtQualifier(imports map[string]importRequirement) string {
 		}
 	}
 	return "fmt"
+}
+
+func writeImport(w *bufio.Writer, req importRequirement) {
+	if req.Alias != "" {
+		w.WriteString("import " + req.Alias + " \"" + req.Path + "\"\n")
+		return
+	}
+	w.WriteString("import \"" + req.Path + "\"\n")
+}
+
+func fallbackMarshalExpr(fieldExpr string, pointerDepth int, attributeValueQualifier string) string {
+	if pointerDepth > 0 {
+		return fieldExpr
+	}
+	return fmt.Sprintf("func() any { value := &%s; if _, ok := any(value).(%s.Marshaler); ok { return value }; return %s }()", fieldExpr, attributeValueQualifier, fieldExpr)
 }
 
 func receiverForType(file *ast.File, typeSpec *ast.TypeSpec) (name, receiverType string) {

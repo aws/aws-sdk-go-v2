@@ -5,6 +5,7 @@ package example
 import "fmt"
 import "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 import "strconv"
+import "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 
 // UnmarshalDynamoDBAttributeValue unmarshals an attribute value into the receiver.
 func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) error {
@@ -34,11 +35,17 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 			pt.String = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field string")
 			}
-			pt.String = mv.Value
+			pt.String = value
+
 		}
 	}
 
@@ -68,7 +75,7 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field binary")
 			}
-			pt.Binary = mv.Value
+			pt.Binary = func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
 		}
 	}
 
@@ -84,9 +91,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero int
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Int = zero
+			} else {
+				pt.Int = func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
 			}
-			pt.Int = func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
 		}
 	}
 
@@ -102,9 +114,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int8")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 8); err != nil {
-				return err
+				var zero int8
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Int8 = zero
+			} else {
+				pt.Int8 = func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
 			}
-			pt.Int8 = func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
 		}
 	}
 
@@ -120,9 +137,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int16")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 16); err != nil {
-				return err
+				var zero int16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Int16 = zero
+			} else {
+				pt.Int16 = func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
 			}
-			pt.Int16 = func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
 		}
 	}
 
@@ -138,9 +160,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int32")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero int32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Int32 = zero
+			} else {
+				pt.Int32 = func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
 			}
-			pt.Int32 = func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
 		}
 	}
 
@@ -156,9 +183,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int64")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-				return err
+				var zero int64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Int64 = zero
+			} else {
+				pt.Int64 = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 			}
-			pt.Int64 = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 		}
 	}
 
@@ -174,9 +206,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field rune")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero rune
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Rune = zero
+			} else {
+				pt.Rune = func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
 			}
-			pt.Rune = func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
 		}
 	}
 
@@ -192,9 +229,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero uint
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Uint = zero
+			} else {
+				pt.Uint = func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
 			}
-			pt.Uint = func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
 		}
 	}
 
@@ -210,9 +252,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field byte")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 8); err != nil {
-				return err
+				var zero byte
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Byte = zero
+			} else {
+				pt.Byte = func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
 			}
-			pt.Byte = func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
 		}
 	}
 
@@ -228,9 +275,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint8")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 8); err != nil {
-				return err
+				var zero uint8
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Uint8 = zero
+			} else {
+				pt.Uint8 = func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
 			}
-			pt.Uint8 = func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
 		}
 	}
 
@@ -246,9 +298,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint16")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 16); err != nil {
-				return err
+				var zero uint16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Uint16 = zero
+			} else {
+				pt.Uint16 = func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
 			}
-			pt.Uint16 = func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
 		}
 	}
 
@@ -264,9 +321,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint32")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 32); err != nil {
-				return err
+				var zero uint32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Uint32 = zero
+			} else {
+				pt.Uint32 = func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
 			}
-			pt.Uint32 = func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
 		}
 	}
 
@@ -282,9 +344,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint64")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 64); err != nil {
-				return err
+				var zero uint64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Uint64 = zero
+			} else {
+				pt.Uint64 = func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
 			}
-			pt.Uint64 = func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
 		}
 	}
 
@@ -300,9 +367,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float32")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 32); err != nil {
-				return err
+				var zero float32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Float32 = zero
+			} else {
+				pt.Float32 = func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
 			}
-			pt.Float32 = func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
 		}
 	}
 
@@ -318,9 +390,14 @@ func (pt *PrimitiveTypes) UnmarshalDynamoDBAttributeValue(in types.AttributeValu
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float64")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 64); err != nil {
-				return err
+				var zero float64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pt.Float64 = zero
+			} else {
+				pt.Float64 = func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
 			}
-			pt.Float64 = func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
 		}
 	}
 
@@ -409,11 +486,17 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 			pp.String = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field string")
 			}
-			pp.String = func() *string { value := mv.Value; pointer0 := &value; return pointer0 }()
+			pp.String = func() *string { value := value; pointer0 := &value; return pointer0 }()
+
 		}
 	}
 
@@ -443,7 +526,11 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field binary")
 			}
-			pp.Binary = func() *[]byte { value := mv.Value; pointer0 := &value; return pointer0 }()
+			pp.Binary = func() *[]byte {
+				value := func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
+				pointer0 := &value
+				return pointer0
+			}()
 		}
 	}
 
@@ -459,13 +546,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero int
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Int = func() *int { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Int = func() *int {
+					value := func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Int = func() *int {
-				value := func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -481,13 +573,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int8")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 8); err != nil {
-				return err
+				var zero int8
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Int8 = func() *int8 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Int8 = func() *int8 {
+					value := func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Int8 = func() *int8 {
-				value := func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -503,13 +600,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int16")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 16); err != nil {
-				return err
+				var zero int16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Int16 = func() *int16 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Int16 = func() *int16 {
+					value := func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Int16 = func() *int16 {
-				value := func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -525,13 +627,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int32")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero int32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Int32 = func() *int32 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Int32 = func() *int32 {
+					value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Int32 = func() *int32 {
-				value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -547,13 +654,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int64")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-				return err
+				var zero int64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Int64 = func() *int64 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Int64 = func() *int64 {
+					value := func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Int64 = func() *int64 {
-				value := func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -569,13 +681,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field rune")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero rune
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Rune = func() *rune { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Rune = func() *rune {
+					value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Rune = func() *rune {
-				value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -591,13 +708,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero uint
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Uint = func() *uint { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Uint = func() *uint {
+					value := func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Uint = func() *uint {
-				value := func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -613,13 +735,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field byte")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 8); err != nil {
-				return err
+				var zero byte
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Byte = func() *byte { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Byte = func() *byte {
+					value := func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Byte = func() *byte {
-				value := func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -635,13 +762,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint16")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 16); err != nil {
-				return err
+				var zero uint16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Uint16 = func() *uint16 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Uint16 = func() *uint16 {
+					value := func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Uint16 = func() *uint16 {
-				value := func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -657,13 +789,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint32")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 32); err != nil {
-				return err
+				var zero uint32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Uint32 = func() *uint32 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Uint32 = func() *uint32 {
+					value := func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Uint32 = func() *uint32 {
-				value := func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -679,13 +816,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint64")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 64); err != nil {
-				return err
+				var zero uint64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Uint64 = func() *uint64 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Uint64 = func() *uint64 {
+					value := func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Uint64 = func() *uint64 {
-				value := func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -701,13 +843,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float32")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 32); err != nil {
-				return err
+				var zero float32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Float32 = func() *float32 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Float32 = func() *float32 {
+					value := func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Float32 = func() *float32 {
-				value := func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -723,13 +870,18 @@ func (pp *PrimitivePointers) UnmarshalDynamoDBAttributeValue(in types.AttributeV
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float64")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 64); err != nil {
-				return err
+				var zero float64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pp.Float64 = func() *float64 { value := zero; pointer0 := &value; return pointer0 }()
+			} else {
+				pp.Float64 = func() *float64 {
+					value := func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
+					pointer0 := &value
+					return pointer0
+				}()
 			}
-			pp.Float64 = func() *float64 {
-				value := func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
-				pointer0 := &value
-				return pointer0
-			}()
 		}
 	}
 
@@ -1010,11 +1162,17 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 			pdp.String = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field string")
 			}
-			pdp.String = func() **string { value := mv.Value; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			pdp.String = func() **string { value := value; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+
 		}
 	}
 
@@ -1044,7 +1202,12 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field binary")
 			}
-			pdp.Binary = func() **[]byte { value := mv.Value; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			pdp.Binary = func() **[]byte {
+				value := func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
+				pointer0 := &value
+				pointer1 := &pointer0
+				return pointer1
+			}()
 		}
 	}
 
@@ -1060,14 +1223,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero int
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Int = func() **int { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Int = func() **int {
+					value := func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Int = func() **int {
-				value := func() int { v, _ := strconv.ParseInt(mv.Value, 10, strconv.IntSize); return int(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1083,14 +1251,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int8")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 8); err != nil {
-				return err
+				var zero int8
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Int8 = func() **int8 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Int8 = func() **int8 {
+					value := func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Int8 = func() **int8 {
-				value := func() int8 { v, _ := strconv.ParseInt(mv.Value, 10, 8); return int8(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1106,14 +1279,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int16")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 16); err != nil {
-				return err
+				var zero int16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Int16 = func() **int16 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Int16 = func() **int16 {
+					value := func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Int16 = func() **int16 {
-				value := func() int16 { v, _ := strconv.ParseInt(mv.Value, 10, 16); return int16(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1129,14 +1307,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int32")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero int32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Int32 = func() **int32 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Int32 = func() **int32 {
+					value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Int32 = func() **int32 {
-				value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1152,14 +1335,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field int64")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-				return err
+				var zero int64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Int64 = func() **int64 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Int64 = func() **int64 {
+					value := func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Int64 = func() **int64 {
-				value := func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1175,14 +1363,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field rune")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 32); err != nil {
-				return err
+				var zero rune
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Rune = func() **rune { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Rune = func() **rune {
+					value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Rune = func() **rune {
-				value := func() int32 { v, _ := strconv.ParseInt(mv.Value, 10, 32); return int32(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1198,14 +1391,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, strconv.IntSize); err != nil {
-				return err
+				var zero uint
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Uint = func() **uint { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Uint = func() **uint {
+					value := func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Uint = func() **uint {
-				value := func() uint { v, _ := strconv.ParseUint(mv.Value, 10, strconv.IntSize); return uint(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1221,14 +1419,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field byte")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 8); err != nil {
-				return err
+				var zero byte
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Byte = func() **byte { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Byte = func() **byte {
+					value := func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Byte = func() **byte {
-				value := func() uint8 { v, _ := strconv.ParseUint(mv.Value, 10, 8); return uint8(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1244,14 +1447,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint16")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 16); err != nil {
-				return err
+				var zero uint16
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Uint16 = func() **uint16 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Uint16 = func() **uint16 {
+					value := func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Uint16 = func() **uint16 {
-				value := func() uint16 { v, _ := strconv.ParseUint(mv.Value, 10, 16); return uint16(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1267,14 +1475,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint32")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 32); err != nil {
-				return err
+				var zero uint32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Uint32 = func() **uint32 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Uint32 = func() **uint32 {
+					value := func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Uint32 = func() **uint32 {
-				value := func() uint32 { v, _ := strconv.ParseUint(mv.Value, 10, 32); return uint32(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1290,14 +1503,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field uint64")
 			}
 			if _, err := strconv.ParseUint(mv.Value, 10, 64); err != nil {
-				return err
+				var zero uint64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Uint64 = func() **uint64 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Uint64 = func() **uint64 {
+					value := func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Uint64 = func() **uint64 {
-				value := func() uint64 { v, _ := strconv.ParseUint(mv.Value, 10, 64); return v }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1313,14 +1531,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float32")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 32); err != nil {
-				return err
+				var zero float32
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Float32 = func() **float32 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Float32 = func() **float32 {
+					value := func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Float32 = func() **float32 {
-				value := func() float32 { v, _ := strconv.ParseFloat(mv.Value, 32); return float32(v) }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 
@@ -1336,14 +1559,19 @@ func (pdp *PrimitiveDoublePointers) UnmarshalDynamoDBAttributeValue(in types.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field float64")
 			}
 			if _, err := strconv.ParseFloat(mv.Value, 64); err != nil {
-				return err
+				var zero float64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				pdp.Float64 = func() **float64 { value := zero; pointer0 := &value; pointer1 := &pointer0; return pointer1 }()
+			} else {
+				pdp.Float64 = func() **float64 {
+					value := func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
+					pointer0 := &value
+					pointer1 := &pointer0
+					return pointer1
+				}()
 			}
-			pdp.Float64 = func() **float64 {
-				value := func() float64 { v, _ := strconv.ParseFloat(mv.Value, 64); return v }()
-				pointer0 := &value
-				pointer1 := &pointer0
-				return pointer1
-			}()
 		}
 	}
 

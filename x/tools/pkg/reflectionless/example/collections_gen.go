@@ -35,11 +35,17 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 			ii.ID = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field pk")
 			}
-			ii.ID = mv.Value
+			ii.ID = value
+
 		}
 	}
 
@@ -50,11 +56,17 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 			ii.Name = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field name")
 			}
-			ii.Name = mv.Value
+			ii.Name = value
+
 		}
 	}
 
@@ -66,25 +78,39 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 		} else {
 
 			decoded, err := func() ([]string, error) {
-				av, ok := raw.(*types.AttributeValueMemberL)
-				if !ok {
-					return nil, fmt.Errorf("expected list attribute value")
+				switch av := raw.(type) {
+				case *types.AttributeValueMemberL:
+					out := make([]string, len(av.Value))
+					for i, item := range av.Value {
+						if item == nil {
+							continue
+						}
+						if _, isNull := item.(*types.AttributeValueMemberNULL); isNull {
+							continue
+						}
+						var value string
+						switch mv := item.(type) {
+						case *types.AttributeValueMemberS:
+							value = mv.Value
+						case *types.AttributeValueMemberN:
+							value = mv.Value
+						default:
+							return out, fmt.Errorf("unexpected list element type")
+						}
+						out[i] = value
+					}
+					return out, nil
+				case *types.AttributeValueMemberSS:
+					out := make([]string, len(av.Value))
+					copy(out, av.Value)
+					return out, nil
+				case *types.AttributeValueMemberNS:
+					out := make([]string, len(av.Value))
+					copy(out, av.Value)
+					return out, nil
+				default:
+					return nil, fmt.Errorf("expected list or set attribute value")
 				}
-				out := make([]string, len(av.Value))
-				for i, item := range av.Value {
-					if item == nil {
-						continue
-					}
-					if _, isNull := item.(*types.AttributeValueMemberNULL); isNull {
-						continue
-					}
-					mv, ok := item.(*types.AttributeValueMemberS)
-					if !ok {
-						return out, fmt.Errorf("unexpected list element type")
-					}
-					out[i] = mv.Value
-				}
-				return out, nil
 			}()
 			ii.Tags = decoded
 			if err != nil {
@@ -105,7 +131,10 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 				if !ok {
 					return nil, fmt.Errorf("expected map attribute value")
 				}
-				out := make(map[string]int64, len(av.Value))
+				out := ii.StockBySite
+				if out == nil {
+					out = make(map[string]int64, len(av.Value))
+				}
 				for k, item := range av.Value {
 					if item == nil {
 						var zero int64
@@ -122,9 +151,14 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 						return out, fmt.Errorf("unexpected map element type")
 					}
 					if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-						return out, err
+						var zero int64
+						if decodeErr := attributevalue.Unmarshal(item, &zero); decodeErr != nil {
+							return out, decodeErr
+						}
+						out[k] = zero
+					} else {
+						out[k] = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 					}
-					out[k] = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 				}
 				return out, nil
 			}()
@@ -146,7 +180,7 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field checksum")
 			}
-			ii.Checksum = mv.Value
+			ii.Checksum = func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
 		}
 	}
 
@@ -157,11 +191,17 @@ func (ii *InventoryItem) UnmarshalDynamoDBAttributeValue(in types.AttributeValue
 			ii.Description = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field description")
 			}
-			ii.Description = mv.Value
+			ii.Description = value
+
 		}
 	}
 
