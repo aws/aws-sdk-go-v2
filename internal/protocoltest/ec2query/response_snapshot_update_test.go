@@ -14,8 +14,9 @@ import (
 	smithy "github.com/aws/smithy-go"
 	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	"github.com/aws/smithy-go/ptr"
+	smithytraits "github.com/aws/smithy-go/traits"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/ec2query"
+	"github.com/aws/smithy-go/transport/http/protocol/restxml"
 	"io"
 	"io/fs"
 	"net/http"
@@ -141,12 +142,41 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+
+func serdeRespQueryOpSchema(op, in, out *smithy.Schema) *smithy.OperationSchema {
+	withHTTP := smithy.NewSchema(op.ID(), smithy.ShapeTypeOperation, 0,
+		&smithytraits.HTTP{Method: "POST", URI: "/", Code: 200})
+	return smithy.NewOperationSchema(withHTTP, in, out)
+}
+
+// ec2Query wraps the output in <Op>Response> with no Result element
+func serdeRespEC2Envelope(body []byte, op string) []byte {
+	inner := ""
+	s := strings.TrimSpace(string(body))
+	if start := strings.Index(s, ">"); start >= 0 {
+		if end := strings.LastIndex(s, "<"); end > start {
+			inner = s[start+1 : end]
+		}
+	}
+	return []byte("<" + op + "Response>" + inner + "</" + op + "Response>")
+}
+
+func serdeRespEC2ErrorEnvelope(body []byte, code string) []byte {
+	inner := ""
+	s := strings.TrimSpace(string(body))
+	if start := strings.Index(s, ">"); start >= 0 {
+		if end := strings.LastIndex(s, "<"); end > start {
+			inner = s[start+1 : end]
+		}
+	}
+	return []byte("<Response><Errors><Error><Code>" + code + "</Code>" + inner + "</Error></Errors></Response>")
+}
 func TestUpdateResponseSnapshot_DatetimeOffsets(t *testing.T) {
 	want := &DatetimeOffsetsOutput{
 		Datetime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.DatetimeOffsets, schemas.DatetimeOffsetsOutput, schemas.DatetimeOffsetsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.DatetimeOffsets, schemas.DatetimeOffsetsOutput, schemas.DatetimeOffsetsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -160,6 +190,7 @@ func TestUpdateResponseSnapshot_DatetimeOffsets(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "DatetimeOffsets")
 	if err := serdeRespWriteSnapshot("DatetimeOffsets.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -167,8 +198,8 @@ func TestUpdateResponseSnapshot_DatetimeOffsets(t *testing.T) {
 
 func TestUpdateResponseSnapshot_EmptyInputAndEmptyOutput(t *testing.T) {
 	want := &EmptyInputAndEmptyOutputOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.EmptyInputAndEmptyOutput, schemas.EmptyInputAndEmptyOutputOutput, schemas.EmptyInputAndEmptyOutputOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.EmptyInputAndEmptyOutput, schemas.EmptyInputAndEmptyOutputOutput, schemas.EmptyInputAndEmptyOutputOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -182,6 +213,7 @@ func TestUpdateResponseSnapshot_EmptyInputAndEmptyOutput(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "EmptyInputAndEmptyOutput")
 	if err := serdeRespWriteSnapshot("EmptyInputAndEmptyOutput.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -189,8 +221,8 @@ func TestUpdateResponseSnapshot_EmptyInputAndEmptyOutput(t *testing.T) {
 
 func TestUpdateResponseSnapshot_EndpointOperation(t *testing.T) {
 	want := &EndpointOperationOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.EndpointOperation, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.EndpointOperation, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -204,6 +236,7 @@ func TestUpdateResponseSnapshot_EndpointOperation(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "EndpointOperation")
 	if err := serdeRespWriteSnapshot("EndpointOperation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -211,8 +244,8 @@ func TestUpdateResponseSnapshot_EndpointOperation(t *testing.T) {
 
 func TestUpdateResponseSnapshot_EndpointWithHostLabelOperation(t *testing.T) {
 	want := &EndpointWithHostLabelOperationOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.EndpointWithHostLabelOperation, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.EndpointWithHostLabelOperation, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -226,6 +259,7 @@ func TestUpdateResponseSnapshot_EndpointWithHostLabelOperation(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "EndpointWithHostLabelOperation")
 	if err := serdeRespWriteSnapshot("EndpointWithHostLabelOperation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -235,8 +269,8 @@ func TestUpdateResponseSnapshot_FractionalSeconds(t *testing.T) {
 	want := &FractionalSecondsOutput{
 		Datetime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.FractionalSeconds, schemas.FractionalSecondsOutput, schemas.FractionalSecondsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.FractionalSeconds, schemas.FractionalSecondsOutput, schemas.FractionalSecondsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -250,6 +284,7 @@ func TestUpdateResponseSnapshot_FractionalSeconds(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "FractionalSeconds")
 	if err := serdeRespWriteSnapshot("FractionalSeconds.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -259,8 +294,8 @@ func TestUpdateResponseSnapshot_GreetingWithErrors(t *testing.T) {
 	want := &GreetingWithErrorsOutput{
 		Greeting: ptr.String("__Greeting__"),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.GreetingWithErrors, schemas.GreetingWithErrorsOutput, schemas.GreetingWithErrorsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.GreetingWithErrors, schemas.GreetingWithErrorsOutput, schemas.GreetingWithErrorsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -274,6 +309,7 @@ func TestUpdateResponseSnapshot_GreetingWithErrors(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "GreetingWithErrors")
 	if err := serdeRespWriteSnapshot("GreetingWithErrors.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -281,8 +317,8 @@ func TestUpdateResponseSnapshot_GreetingWithErrors(t *testing.T) {
 
 func TestUpdateResponseSnapshot_HostWithPathOperation(t *testing.T) {
 	want := &HostWithPathOperationOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.HostWithPathOperation, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.HostWithPathOperation, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -296,6 +332,7 @@ func TestUpdateResponseSnapshot_HostWithPathOperation(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "HostWithPathOperation")
 	if err := serdeRespWriteSnapshot("HostWithPathOperation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -305,8 +342,8 @@ func TestUpdateResponseSnapshot_IgnoresWrappingXmlName(t *testing.T) {
 	want := &IgnoresWrappingXmlNameOutput{
 		Foo: ptr.String("__Foo__"),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.IgnoresWrappingXmlName, schemas.IgnoresWrappingXmlNameOutput, schemas.IgnoresWrappingXmlNameOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.IgnoresWrappingXmlName, schemas.IgnoresWrappingXmlNameOutput, schemas.IgnoresWrappingXmlNameOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -320,6 +357,7 @@ func TestUpdateResponseSnapshot_IgnoresWrappingXmlName(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "IgnoresWrappingXmlName")
 	if err := serdeRespWriteSnapshot("IgnoresWrappingXmlName.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -327,8 +365,8 @@ func TestUpdateResponseSnapshot_IgnoresWrappingXmlName(t *testing.T) {
 
 func TestUpdateResponseSnapshot_NestedStructures(t *testing.T) {
 	want := &NestedStructuresOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.NestedStructures, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.NestedStructures, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -342,6 +380,7 @@ func TestUpdateResponseSnapshot_NestedStructures(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "NestedStructures")
 	if err := serdeRespWriteSnapshot("NestedStructures.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -349,8 +388,8 @@ func TestUpdateResponseSnapshot_NestedStructures(t *testing.T) {
 
 func TestUpdateResponseSnapshot_NoInputAndOutput(t *testing.T) {
 	want := &NoInputAndOutputOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.NoInputAndOutput, schemas.NoInputAndOutputOutput, schemas.NoInputAndOutputOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.NoInputAndOutput, schemas.NoInputAndOutputOutput, schemas.NoInputAndOutputOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -364,6 +403,7 @@ func TestUpdateResponseSnapshot_NoInputAndOutput(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "NoInputAndOutput")
 	if err := serdeRespWriteSnapshot("NoInputAndOutput.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -371,8 +411,8 @@ func TestUpdateResponseSnapshot_NoInputAndOutput(t *testing.T) {
 
 func TestUpdateResponseSnapshot_PutWithContentEncoding(t *testing.T) {
 	want := &PutWithContentEncodingOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.PutWithContentEncoding, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.PutWithContentEncoding, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -386,6 +426,7 @@ func TestUpdateResponseSnapshot_PutWithContentEncoding(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "PutWithContentEncoding")
 	if err := serdeRespWriteSnapshot("PutWithContentEncoding.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -393,8 +434,8 @@ func TestUpdateResponseSnapshot_PutWithContentEncoding(t *testing.T) {
 
 func TestUpdateResponseSnapshot_QueryIdempotencyTokenAutoFill(t *testing.T) {
 	want := &QueryIdempotencyTokenAutoFillOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.QueryIdempotencyTokenAutoFill, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.QueryIdempotencyTokenAutoFill, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -408,6 +449,7 @@ func TestUpdateResponseSnapshot_QueryIdempotencyTokenAutoFill(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "QueryIdempotencyTokenAutoFill")
 	if err := serdeRespWriteSnapshot("QueryIdempotencyTokenAutoFill.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -415,8 +457,8 @@ func TestUpdateResponseSnapshot_QueryIdempotencyTokenAutoFill(t *testing.T) {
 
 func TestUpdateResponseSnapshot_QueryLists(t *testing.T) {
 	want := &QueryListsOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.QueryLists, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.QueryLists, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -430,6 +472,7 @@ func TestUpdateResponseSnapshot_QueryLists(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "QueryLists")
 	if err := serdeRespWriteSnapshot("QueryLists.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -437,8 +480,8 @@ func TestUpdateResponseSnapshot_QueryLists(t *testing.T) {
 
 func TestUpdateResponseSnapshot_QueryTimestamps(t *testing.T) {
 	want := &QueryTimestampsOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.QueryTimestamps, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.QueryTimestamps, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -452,6 +495,7 @@ func TestUpdateResponseSnapshot_QueryTimestamps(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "QueryTimestamps")
 	if err := serdeRespWriteSnapshot("QueryTimestamps.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -467,8 +511,8 @@ func TestUpdateResponseSnapshot_RecursiveXmlShapes(t *testing.T) {
 			},
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.RecursiveXmlShapes, schemas.RecursiveXmlShapesOutput, schemas.RecursiveXmlShapesOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.RecursiveXmlShapes, schemas.RecursiveXmlShapesOutput, schemas.RecursiveXmlShapesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -482,6 +526,7 @@ func TestUpdateResponseSnapshot_RecursiveXmlShapes(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "RecursiveXmlShapes")
 	if err := serdeRespWriteSnapshot("RecursiveXmlShapes.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -489,8 +534,8 @@ func TestUpdateResponseSnapshot_RecursiveXmlShapes(t *testing.T) {
 
 func TestUpdateResponseSnapshot_SimpleInputParams(t *testing.T) {
 	want := &SimpleInputParamsOutput{}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.SimpleInputParams, nil, nil)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.SimpleInputParams, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -504,6 +549,7 @@ func TestUpdateResponseSnapshot_SimpleInputParams(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "SimpleInputParams")
 	if err := serdeRespWriteSnapshot("SimpleInputParams.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -522,8 +568,8 @@ func TestUpdateResponseSnapshot_SimpleScalarXmlProperties(t *testing.T) {
 		FloatValue:        ptr.Float32(1.0),
 		DoubleValue:       ptr.Float64(1.0),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.SimpleScalarXmlProperties, schemas.SimpleScalarXmlPropertiesOutput, schemas.SimpleScalarXmlPropertiesOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.SimpleScalarXmlProperties, schemas.SimpleScalarXmlPropertiesOutput, schemas.SimpleScalarXmlPropertiesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -537,6 +583,7 @@ func TestUpdateResponseSnapshot_SimpleScalarXmlProperties(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "SimpleScalarXmlProperties")
 	if err := serdeRespWriteSnapshot("SimpleScalarXmlProperties.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -546,8 +593,8 @@ func TestUpdateResponseSnapshot_XmlBlobs(t *testing.T) {
 	want := &XmlBlobsOutput{
 		Data: []byte("blob"),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlBlobs, schemas.XmlBlobsOutput, schemas.XmlBlobsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlBlobs, schemas.XmlBlobsOutput, schemas.XmlBlobsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -561,6 +608,7 @@ func TestUpdateResponseSnapshot_XmlBlobs(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlBlobs")
 	if err := serdeRespWriteSnapshot("XmlBlobs.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -570,8 +618,8 @@ func TestUpdateResponseSnapshot_XmlEmptyBlobs(t *testing.T) {
 	want := &XmlEmptyBlobsOutput{
 		Data: []byte("blob"),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlEmptyBlobs, schemas.XmlBlobsOutput, schemas.XmlBlobsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlEmptyBlobs, schemas.XmlBlobsOutput, schemas.XmlBlobsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -585,6 +633,7 @@ func TestUpdateResponseSnapshot_XmlEmptyBlobs(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlEmptyBlobs")
 	if err := serdeRespWriteSnapshot("XmlEmptyBlobs.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -661,8 +710,8 @@ func TestUpdateResponseSnapshot_XmlEmptyLists(t *testing.T) {
 			},
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlEmptyLists, schemas.XmlListsOutput, schemas.XmlListsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlEmptyLists, schemas.XmlListsOutput, schemas.XmlListsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -676,6 +725,7 @@ func TestUpdateResponseSnapshot_XmlEmptyLists(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlEmptyLists")
 	if err := serdeRespWriteSnapshot("XmlEmptyLists.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -698,8 +748,8 @@ func TestUpdateResponseSnapshot_XmlEnums(t *testing.T) {
 			"key0": types.FooEnum("Foo"),
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlEnums, schemas.XmlEnumsOutput, schemas.XmlEnumsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlEnums, schemas.XmlEnumsOutput, schemas.XmlEnumsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -713,6 +763,7 @@ func TestUpdateResponseSnapshot_XmlEnums(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlEnums")
 	if err := serdeRespWriteSnapshot("XmlEnums.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -735,8 +786,8 @@ func TestUpdateResponseSnapshot_XmlIntEnums(t *testing.T) {
 			"key0": types.IntegerEnum(1),
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlIntEnums, schemas.XmlIntEnumsOutput, schemas.XmlIntEnumsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlIntEnums, schemas.XmlIntEnumsOutput, schemas.XmlIntEnumsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -750,6 +801,7 @@ func TestUpdateResponseSnapshot_XmlIntEnums(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlIntEnums")
 	if err := serdeRespWriteSnapshot("XmlIntEnums.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -826,8 +878,8 @@ func TestUpdateResponseSnapshot_XmlLists(t *testing.T) {
 			},
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlLists, schemas.XmlListsOutput, schemas.XmlListsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlLists, schemas.XmlListsOutput, schemas.XmlListsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -841,6 +893,7 @@ func TestUpdateResponseSnapshot_XmlLists(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlLists")
 	if err := serdeRespWriteSnapshot("XmlLists.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -856,8 +909,8 @@ func TestUpdateResponseSnapshot_XmlNamespaces(t *testing.T) {
 			},
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlNamespaces, schemas.XmlNamespacesOutput, schemas.XmlNamespacesOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlNamespaces, schemas.XmlNamespacesOutput, schemas.XmlNamespacesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -871,6 +924,7 @@ func TestUpdateResponseSnapshot_XmlNamespaces(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlNamespaces")
 	if err := serdeRespWriteSnapshot("XmlNamespaces.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -886,8 +940,8 @@ func TestUpdateResponseSnapshot_XmlTimestamps(t *testing.T) {
 		HttpDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		HttpDateOnTarget:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.XmlTimestamps, schemas.XmlTimestampsOutput, schemas.XmlTimestampsOutput)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.XmlTimestamps, schemas.XmlTimestampsOutput, schemas.XmlTimestampsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -901,6 +955,7 @@ func TestUpdateResponseSnapshot_XmlTimestamps(t *testing.T) {
 		}
 		body = b
 	}
+	body = serdeRespEC2Envelope(body, "XmlTimestamps")
 	if err := serdeRespWriteSnapshot("XmlTimestamps.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -913,8 +968,8 @@ func TestUpdateResponseSnapshot_Error_ComplexError(t *testing.T) {
 			Foo: ptr.String("__Foo__"),
 		},
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.GreetingWithErrors, schemas.ComplexError, schemas.ComplexError)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.GreetingWithErrors, schemas.ComplexError, schemas.ComplexError)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -928,7 +983,7 @@ func TestUpdateResponseSnapshot_Error_ComplexError(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	body = serdeRespEC2ErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("ComplexError.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
@@ -938,8 +993,8 @@ func TestUpdateResponseSnapshot_Error_InvalidGreeting(t *testing.T) {
 	want := &types.InvalidGreeting{
 		Message: ptr.String("__Message__"),
 	}
-	proto := ec2query.New(schemas.AwsEc2)
-	opSchema := smithy.NewOperationSchema(schemas.GreetingWithErrors, schemas.InvalidGreeting, schemas.InvalidGreeting)
+	proto := restxml.New(schemas.AwsEc2)
+	opSchema := serdeRespQueryOpSchema(schemas.GreetingWithErrors, schemas.InvalidGreeting, schemas.InvalidGreeting)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -953,7 +1008,7 @@ func TestUpdateResponseSnapshot_Error_InvalidGreeting(t *testing.T) {
 		}
 		body = b
 	}
-	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	body = serdeRespEC2ErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidGreeting.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
