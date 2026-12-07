@@ -2,6 +2,7 @@ package reflectionless
 
 import (
 	"bytes"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -10,7 +11,7 @@ import (
 
 	"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 	"github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
-	"tools/pkg/reflectionless/internal/testfixture"
+	"github.com/aws/aws-sdk-go-v2/x/tools/pkg/reflectionless/internal/testfixture"
 )
 
 func TestParityFixtureGeneratedSourceIsCurrent(t *testing.T) {
@@ -410,6 +411,137 @@ func TestGeneratedUnmarshalMatchesAttributevalue(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestGeneratedUnmarshalSetValuesMatchAttributevalue(t *testing.T) {
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"strings":             &types.AttributeValueMemberSS{Value: []string{"alpha", "beta"}},
+		"numbers":             &types.AttributeValueMemberNS{Value: []string{"1", "2"}},
+		"strings_from_number": &types.AttributeValueMemberNS{Value: []string{"3", "4"}},
+		"binary":              &types.AttributeValueMemberBS{Value: [][]byte{{1, 2}, {3, 4}}},
+	}}
+	ref := testfixture.RefSetCollections{}
+	got := testfixture.SetCollections{}
+	assertUnmarshalParity(t, "string and number sets", input, &ref, &got)
+	if !reflect.DeepEqual(got.StringsFromNumber, []string{"3", "4"}) {
+		t.Fatalf("generated string slice decoded from number set = %v", got.StringsFromNumber)
+	}
+	if !reflect.DeepEqual(got.Binary, [][]byte{{1, 2}, {3, 4}}) {
+		t.Fatalf("generated binary slice decoded from binary set = %v", got.Binary)
+	}
+}
+
+func TestGeneratedUnmarshalCopiesBinarySetInput(t *testing.T) {
+	inputBytes := [][]byte{{1, 2}, {3, 4}}
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"binary": &types.AttributeValueMemberBS{Value: inputBytes},
+	}}
+	var ref testfixture.RefSetCollections
+	var got testfixture.SetCollections
+	if err := attributevalue.Unmarshal(input, &ref); err != nil {
+		t.Fatal(err)
+	}
+	if err := attributevalue.Unmarshal(input, &got); err != nil {
+		t.Fatal(err)
+	}
+	inputBytes[0][0] = 9
+	if !reflect.DeepEqual(ref.Binary, [][]byte{{1, 2}, {3, 4}}) {
+		t.Fatalf("SDK reference aliases binary set input: %v", ref.Binary)
+	}
+	if !reflect.DeepEqual(got.Binary, [][]byte{{1, 2}, {3, 4}}) {
+		t.Fatalf("generated result aliases binary set input: %v", got.Binary)
+	}
+}
+
+func TestGeneratedUnmarshalNumberIntoStringMatchesAttributevalue(t *testing.T) {
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"string": &types.AttributeValueMemberN{Value: "42"},
+	}}
+	var ref testfixture.RefPrimitive
+	var got testfixture.Primitive
+	assertUnmarshalParity(t, "number into string", input, &ref, &got)
+	if got.String != "42" {
+		t.Fatalf("generated string field = %q, want %q", got.String, "42")
+	}
+}
+
+func TestGeneratedUnmarshalMergesExistingMap(t *testing.T) {
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"numbers": &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+			"b": &types.AttributeValueMemberN{Value: "2"},
+		}},
+	}}
+	refMap := map[string]int64{"a": 1}
+	gotMap := map[string]int64{"a": 1}
+	ref := testfixture.RefPointerCollections{Numbers: &refMap}
+	got := testfixture.PointerCollections{Numbers: &gotMap}
+	assertUnmarshalParity(t, "merge existing map", input, &ref, &got)
+	if len(gotMap) != 2 || gotMap["a"] != 1 || gotMap["b"] != 2 {
+		t.Fatalf("generated map after decode = %#v", gotMap)
+	}
+}
+
+func TestGeneratedUnmarshalCopiesBinaryInput(t *testing.T) {
+	inputBytes := []byte{1, 2, 3}
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"bytes": &types.AttributeValueMemberB{Value: inputBytes},
+	}}
+	var refBytes []byte
+	var gotBytes []byte
+	ref := testfixture.RefPointerCollections{Bytes: &refBytes}
+	got := testfixture.PointerCollections{Bytes: &gotBytes}
+	if err := attributevalue.Unmarshal(input, &ref); err != nil {
+		t.Fatal(err)
+	}
+	if err := attributevalue.Unmarshal(input, &got); err != nil {
+		t.Fatal(err)
+	}
+	inputBytes[0] = 9
+	if !bytes.Equal(*ref.Bytes, []byte{1, 2, 3}) {
+		t.Fatalf("SDK reference aliases input: %v", *ref.Bytes)
+	}
+	if !bytes.Equal(*got.Bytes, []byte{1, 2, 3}) {
+		t.Fatalf("generated result aliases input: %v", *got.Bytes)
+	}
+}
+
+func TestGeneratedUnmarshalOverflowMatchesAttributevalueError(t *testing.T) {
+	input := &types.AttributeValueMemberM{Value: map[string]types.AttributeValue{
+		"int8": &types.AttributeValueMemberN{Value: "128"},
+	}}
+	var ref testfixture.RefPrimitive
+	var got testfixture.Primitive
+	wantErr := attributevalue.Unmarshal(input, &ref)
+	gotErr := attributevalue.Unmarshal(input, &got)
+	var wantTypeErr *attributevalue.UnmarshalTypeError
+	var gotTypeErr *attributevalue.UnmarshalTypeError
+	if !errors.As(wantErr, &wantTypeErr) || !errors.As(gotErr, &gotTypeErr) {
+		t.Fatalf("want and generated errors must both be *attributevalue.UnmarshalTypeError: want=%T %v got=%T %v", wantErr, wantErr, gotErr, gotErr)
+	}
+	if wantTypeErr.Value != gotTypeErr.Value || wantTypeErr.Type != gotTypeErr.Type {
+		t.Fatalf("overflow errors differ: want=%#v got=%#v", wantTypeErr, gotTypeErr)
+	}
+}
+
+func TestGeneratedFallbackMarshalPreservesSDKBehavior(t *testing.T) {
+	when := time.Date(2025, 6, 7, 8, 9, 10, 0, time.UTC)
+	ref := &testfixture.RefFallbackItem{
+		Price:   testfixture.Money{Cents: 250},
+		Created: &when,
+		Child:   &testfixture.FallbackChild{Name: "child"},
+		Count:   3,
+	}
+	got := &testfixture.FallbackItem{
+		Price:   testfixture.Money{Cents: 250},
+		Created: &when,
+		Child:   &testfixture.FallbackChild{Name: "child"},
+		Count:   3,
+	}
+	assertMarshalParity(t, "fallback pointer-receiver custom marshaler", ref, got)
+
+	refNil := &testfixture.RefFallbackItem{Price: testfixture.Money{Cents: 250}}
+	gotNil := &testfixture.FallbackItem{Price: testfixture.Money{Cents: 250}}
+	assertMarshalParity(t, "fallback nil pointers", refNil, gotNil)
 }
 
 func TestGeneratedUnmarshalNullMatchesAttributevalueOnExistingValues(t *testing.T) {

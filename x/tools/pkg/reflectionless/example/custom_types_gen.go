@@ -98,25 +98,49 @@ func (ct *CustomTypes) MarshalDynamoDBAttributeValue() (types.AttributeValue, er
 	}
 	out := make(map[string]types.AttributeValue, 4)
 
-	if av, err := attributevalue.Marshal(ct.ID); err != nil {
+	if av, err := attributevalue.Marshal(func() any {
+		value := &ct.ID
+		if _, ok := any(value).(attributevalue.Marshaler); ok {
+			return value
+		}
+		return ct.ID
+	}()); err != nil {
 		return nil, err
 	} else if av != nil {
 		out["id"] = av
 	}
 
-	if av, err := attributevalue.Marshal(ct.State); err != nil {
+	if av, err := attributevalue.Marshal(func() any {
+		value := &ct.State
+		if _, ok := any(value).(attributevalue.Marshaler); ok {
+			return value
+		}
+		return ct.State
+	}()); err != nil {
 		return nil, err
 	} else if av != nil {
 		out["state"] = av
 	}
 
-	if av, err := attributevalue.Marshal(ct.Available); err != nil {
+	if av, err := attributevalue.Marshal(func() any {
+		value := &ct.Available
+		if _, ok := any(value).(attributevalue.Marshaler); ok {
+			return value
+		}
+		return ct.Available
+	}()); err != nil {
 		return nil, err
 	} else if av != nil {
 		out["available"] = av
 	}
 
-	if av, err := attributevalue.Marshal(ct.CreatedAt); err != nil {
+	if av, err := attributevalue.Marshal(func() any {
+		value := &ct.CreatedAt
+		if _, ok := any(value).(attributevalue.Marshaler); ok {
+			return value
+		}
+		return ct.CreatedAt
+	}()); err != nil {
 		return nil, err
 	} else if av != nil {
 		out["created_at"] = av

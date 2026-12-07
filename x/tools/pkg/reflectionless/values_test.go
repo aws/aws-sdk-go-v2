@@ -28,7 +28,7 @@ func TestValueHelpers(t *testing.T) {
 			t.Errorf("unexpected %s", typ)
 		}
 	}
-	if !strings.Contains(decodeCollectionValueExpr(collectionSpec{"list", "int"}, "raw"), "MemberL") || !strings.Contains(encodeCollectionValueExpr(collectionSpec{"map", "string"}, "v"), "MemberM") {
+	if !strings.Contains(decodeCollectionValueExpr(collectionSpec{"list", "int"}, "raw", "fmt", "types", "attributevalue", "nil"), "MemberL") || !strings.Contains(encodeCollectionValueExpr(collectionSpec{"map", "string"}, "v", "types"), "MemberM") {
 		t.Fatal("collection expressions")
 	}
 	if pointerExpr("x", "int", 0) != "x" || valueExprForField("x", "int", 0) != "x" || !strings.Contains(pointerExpr("x", "int", 2), "pointer1") || !strings.Contains(valueExprForField("x", "int", 2), "nil") {

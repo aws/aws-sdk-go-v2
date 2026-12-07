@@ -84,6 +84,88 @@ func TestGenerateStructMode(t *testing.T) {
 	}
 }
 
+func TestGenerateRejectsExistingTargetMethod(t *testing.T) {
+	dir := t.TempDir()
+	source := filepath.Join(dir, "custom.go")
+	contents := `package p
+import "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+type Custom struct { Value string }
+func (c *Custom) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) {
+	return &types.AttributeValueMemberS{Value: c.Value}, nil
+}
+`
+	if err := os.WriteFile(source, []byte(contents), 0600); err != nil {
+		t.Fatal(err)
+	}
+	err := Generate(Options{Source: source})
+	if err == nil || !strings.Contains(err.Error(), "Custom already declares MarshalDynamoDBAttributeValue") {
+		t.Fatalf("expected duplicate method error, got %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "custom_gen.go")); !os.IsNotExist(err) {
+		t.Fatalf("generated file should not be written: %v", err)
+	}
+}
+
+func TestGenerateRejectsExistingTargetMethodInSiblingFile(t *testing.T) {
+	dir := t.TempDir()
+	source := filepath.Join(dir, "model.go")
+	if err := os.WriteFile(source, []byte("package p\ntype Custom struct { Value string }\n"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	custom := `package p
+import "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
+func (c *Custom) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) {
+	return &types.AttributeValueMemberS{Value: c.Value}, nil
+}
+`
+	if err := os.WriteFile(filepath.Join(dir, "custom.go"), []byte(custom), 0600); err != nil {
+		t.Fatal(err)
+	}
+	err := Generate(Options{Source: source})
+	if err == nil || !strings.Contains(err.Error(), "Custom already declares MarshalDynamoDBAttributeValue") {
+		t.Fatalf("expected duplicate method error, got %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "model_gen.go")); !os.IsNotExist(err) {
+		t.Fatalf("generated file should not be written: %v", err)
+	}
+}
+
+func TestGenerateStreamsUsesTargetQualifiersWithoutRewritingNames(t *testing.T) {
+	dir := t.TempDir()
+	source := filepath.Join(dir, "event.go")
+	contents := `package p
+import mytypes "time"
+type Event struct {
+	At mytypes.Time ` + "`dynamodbav:\"types.kind\"`" + `
+}
+`
+	if err := os.WriteFile(source, []byte(contents), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := Generate(Options{Source: source, Target: "dynamodb,streams"}); err != nil {
+		t.Fatal(err)
+	}
+	generated, err := os.ReadFile(filepath.Join(dir, "event_gen.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{
+		`out["types.kind"]`,
+		"func (e *Event) MarshalDynamoDBAttributeValue() (types.AttributeValue, error)",
+		"func (e *Event) MarshalDynamoDBStreamsAttributeValue() (streamtypes.AttributeValue, error)",
+		`import mytypes "time"`,
+		`import streamtypes "github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/types"`,
+		`import streamsattributevalue "github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue"`,
+	} {
+		if !strings.Contains(string(generated), want) {
+			t.Errorf("generated output missing %q:\n%s", want, generated)
+		}
+	}
+	if strings.Contains(string(generated), "mystreamtypes") || strings.Contains(string(generated), `out["streamtypes.kind"]`) {
+		t.Fatalf("streams rendering rewrote source identifiers or attribute names:\n%s", generated)
+	}
+}
+
 func TestGenerateRejectsSourceAsOutput(t *testing.T) {
 	dir := t.TempDir()
 	source := filepath.Join(dir, "model.go")

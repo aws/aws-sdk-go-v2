@@ -5,10 +5,14 @@ import (
 	"testing"
 )
 
-func TestStreamsVariant(t *testing.T) {
-	got := string(streamsVariant([]byte("types.X attributevalue.Y MarshalDynamoDBAttributeValue UnmarshalDynamoDBAttributeValue")))
-	if !strings.Contains(got, "streamtypes.X") || !strings.Contains(got, "streamsattributevalue.Y") || !strings.Contains(got, "MarshalDynamoDBStreamsAttributeValue") || !strings.Contains(got, "UnmarshalDynamoDBStreamsAttributeValue") {
-		t.Fatal(got)
+func TestTargetConfig(t *testing.T) {
+	for name, want := range map[string]generationTarget{
+		"dynamodb": {name: "dynamodb", typesQualifier: "types", attributeValueQualifier: "attributevalue", typesImportPath: "github.com/aws/aws-sdk-go-v2/service/dynamodb/types", attributeValueImportPath: "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue", marshalMethod: "MarshalDynamoDBAttributeValue", unmarshalMethod: "UnmarshalDynamoDBAttributeValue"},
+		"streams":  {name: "streams", typesQualifier: "streamtypes", attributeValueQualifier: "streamsattributevalue", typesImportPath: "github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/types", attributeValueImportPath: "github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue", marshalMethod: "MarshalDynamoDBStreamsAttributeValue", unmarshalMethod: "UnmarshalDynamoDBStreamsAttributeValue"},
+	} {
+		if got := targetConfig(name); got != want {
+			t.Errorf("targetConfig(%q) = %#v, want %#v", name, got, want)
+		}
 	}
 }
 

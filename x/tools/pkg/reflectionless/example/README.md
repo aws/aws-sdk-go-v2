@@ -1,7 +1,7 @@
 # Reflectionless examples
 
 Install the published command with
-`go install github.com/aws/aws-sdk-go-v2/x/tools/reflectionless@latest`. Add a
+`go install github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest`. Add a
 directive to a model source file, then run `go generate ./...` from the module
 root. The default target generates DynamoDB methods:
 

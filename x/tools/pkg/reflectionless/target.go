@@ -5,19 +5,31 @@ import (
 	"strings"
 )
 
-func streamsVariant(source []byte) []byte {
-	replacements := [][2]string{
-		{"UnmarshalDynamoDBAttributeValue", "UnmarshalDynamoDBStreamsAttributeValue"},
-		{"MarshalDynamoDBAttributeValue", "MarshalDynamoDBStreamsAttributeValue"},
-		{"types.", "streamtypes."},
-		{"attributevalue.", "streamsattributevalue."},
-		{"\"github.com/aws/aws-sdk-go-v2/service/dynamodb/types\"", "streamtypes \"github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/types\""},
-		{"\"github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue\"", "streamsattributevalue \"github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue\""},
+type generationTarget struct {
+	name                           string
+	typesQualifier                 string
+	attributeValueQualifier        string
+	typesImportPath                string
+	attributeValueImportPath       string
+	marshalMethod, unmarshalMethod string
+}
+
+func targetConfig(target string) generationTarget {
+	if target == "streams" {
+		return generationTarget{
+			name: "streams", typesQualifier: "streamtypes",
+			attributeValueQualifier:  "streamsattributevalue",
+			typesImportPath:          "github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/types",
+			attributeValueImportPath: "github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue",
+			marshalMethod:            "MarshalDynamoDBStreamsAttributeValue", unmarshalMethod: "UnmarshalDynamoDBStreamsAttributeValue",
+		}
 	}
-	for _, pair := range replacements {
-		source = bytes.ReplaceAll(source, []byte(pair[0]), []byte(pair[1]))
+	return generationTarget{
+		name: "dynamodb", typesQualifier: "types", attributeValueQualifier: "attributevalue",
+		typesImportPath:          "github.com/aws/aws-sdk-go-v2/service/dynamodb/types",
+		attributeValueImportPath: "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue",
+		marshalMethod:            "MarshalDynamoDBAttributeValue", unmarshalMethod: "UnmarshalDynamoDBAttributeValue",
 	}
-	return source
 }
 
 func mergeGenerated(base, addition []byte) []byte {

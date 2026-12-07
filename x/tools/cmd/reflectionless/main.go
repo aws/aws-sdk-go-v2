@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"tools/pkg/reflectionless"
+	"github.com/aws/aws-sdk-go-v2/x/tools/pkg/reflectionless"
 )
 
 func main() {

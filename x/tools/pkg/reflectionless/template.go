@@ -8,21 +8,21 @@ import (
 )
 
 const generatedCodeTemplates = `{{define "fallbackMethods"}}
-// UnmarshalDynamoDBAttributeValue unmarshals an attribute value into the receiver.
-func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) error {
+// {{.UnmarshalMethod}} unmarshals an attribute value into the receiver.
+func ({{.ReceiverName}} {{.ReceiverType}}) {{.UnmarshalMethod}}(in {{.TypesQualifier}}.AttributeValue) error {
 	type {{.FallbackAlias}} {{.FallbackType}}
-	return attributevalue.Unmarshal(in, (*{{.FallbackAlias}})({{.ReceiverName}}))
+	return {{.AttributeValueQualifier}}.Unmarshal(in, (*{{.FallbackAlias}})({{.ReceiverName}}))
 }
 
-// MarshalDynamoDBAttributeValue marshals the receiver into an attribute value.
-func ({{.ReceiverName}} {{.ReceiverType}}) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) {
+// {{.MarshalMethod}} marshals the receiver into an attribute value.
+func ({{.ReceiverName}} {{.ReceiverType}}) {{.MarshalMethod}}() ({{.TypesQualifier}}.AttributeValue, error) {
 	type {{.FallbackAlias}} {{.FallbackType}}
-	return attributevalue.Marshal((*{{.FallbackAlias}})({{.ReceiverName}}))
+	return {{.AttributeValueQualifier}}.Marshal((*{{.FallbackAlias}})({{.ReceiverName}}))
 }
 {{end}}
 
-{{define "unmarshalMethodStart"}}// UnmarshalDynamoDBAttributeValue unmarshals an attribute value into the receiver.
-func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) error {
+{{define "unmarshalMethodStart"}}// {{.UnmarshalMethod}} unmarshals an attribute value into the receiver.
+func ({{.ReceiverName}} {{.ReceiverType}}) {{.UnmarshalMethod}}(in {{.TypesQualifier}}.AttributeValue) error {
 	if {{.ReceiverName}} == nil {
 		return {{.ErrorQualifier}}.Errorf("unmarshal failed: nil receiver")
 	}
@@ -31,12 +31,12 @@ func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in ty
 		*{{.ReceiverName}} = zero
 		return nil
 	}
-	if _, isNull := in.(*types.AttributeValueMemberNULL); isNull {
+	if _, isNull := in.(*{{.TypesQualifier}}.AttributeValueMemberNULL); isNull {
 		var zero {{.ValueType}}
 		*{{.ReceiverName}} = zero
 		return nil
 	}
-	root, ok := in.(*types.AttributeValueMemberM)
+	root, ok := in.(*{{.TypesQualifier}}.AttributeValueMemberM)
 	if !ok {
 		return {{.ErrorQualifier}}.Errorf("unmarshal failed: expected map attribute value")
 	}
@@ -54,7 +54,7 @@ func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in ty
 
 {{define "unmarshalNullField"}}
 	if raw, ok := attrs[{{printf "%q" .DynamoName}}]; ok {
-		_, isNull := raw.(*types.AttributeValueMemberNULL)
+		_, isNull := raw.(*{{.TypesQualifier}}.AttributeValueMemberNULL)
 		if raw == nil || isNull {
 			var zero {{.FieldType}}
 			{{.ReceiverName}}.{{.Selector}} = zero
@@ -72,18 +72,28 @@ func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in ty
 {{end}}
 
 {{define "unmarshalScalarField"}}{{template "unmarshalNullField" .}}
-			mv, ok := raw.(*types.AttributeValueMember{{.MemberSuffix}})
+			{{if .NumberToString}}var value string
+			switch mv := raw.(type) {
+			case *{{.TypesQualifier}}.AttributeValueMemberS:
+				value = mv.Value
+			case *{{.TypesQualifier}}.AttributeValueMemberN:
+				value = mv.Value
+			default:
+				return {{.ErrorQualifier}}.Errorf({{printf "%q" (printf "unmarshal failed: unexpected attribute value type for field %s" .DynamoName) }})
+			}
+			{{.ReceiverName}}.{{.Selector}} = {{.ValueExpr}}
+			{{else}}mv, ok := raw.(*{{.TypesQualifier}}.AttributeValueMember{{.MemberSuffix}})
 			if !ok {
 				return {{.ErrorQualifier}}.Errorf({{printf "%q" (printf "unmarshal failed: unexpected attribute value type for field %s" .DynamoName) }})
 			}
-{{.NumericCheck}}			{{.ReceiverName}}.{{.Selector}} = {{.ValueExpr}}
+{{if .NumericCheck}}{{.NumericCheck}}{{else}}			{{.ReceiverName}}.{{.Selector}} = {{.ValueExpr}}{{end}}{{end}}
 		}
 	}
 {{end}}
 
 {{define "unmarshalFallbackField"}}{{template "unmarshalNullField" .}}
 			var out {{.BaseType}}
-			if err := attributevalue.Unmarshal(raw, &out); err != nil {
+			if err := {{.AttributeValueQualifier}}.Unmarshal(raw, &out); err != nil {
 				return err
 			}
 			{{.ReceiverName}}.{{.Selector}} = {{.AssignExpr}}
@@ -96,12 +106,12 @@ func ({{.ReceiverName}} {{.ReceiverType}}) UnmarshalDynamoDBAttributeValue(in ty
 }
 {{end}}
 
-{{define "marshalMethodStart"}}// MarshalDynamoDBAttributeValue marshals the receiver into an attribute value.
-func ({{.ReceiverName}} {{.ReceiverType}}) MarshalDynamoDBAttributeValue() (types.AttributeValue, error) {
+{{define "marshalMethodStart"}}// {{.MarshalMethod}} marshals the receiver into an attribute value.
+func ({{.ReceiverName}} {{.ReceiverType}}) {{.MarshalMethod}}() ({{.TypesQualifier}}.AttributeValue, error) {
 	if {{.ReceiverName}} == nil {
-		return &types.AttributeValueMemberNULL{Value: true}, nil
+		return &{{.TypesQualifier}}.AttributeValueMemberNULL{Value: true}, nil
 	}
-	out := make(map[string]types.AttributeValue, {{.FieldCount}})
+out := make(map[string]{{.TypesQualifier}}.AttributeValue, {{.FieldCount}})
 {{end}}
 
 {{define "marshalConditionsStart"}}{{if .GuardCondition}}
@@ -116,7 +126,7 @@ func ({{.ReceiverName}} {{.ReceiverType}}) MarshalDynamoDBAttributeValue() (type
 {{end}}{{end}}
 
 {{define "marshalFallbackField"}}
-		if av, err := attributevalue.Marshal({{.ValueExpr}}); err != nil {
+		if av, err := {{.AttributeValueQualifier}}.Marshal({{.ValueExpr}}); err != nil {
 			return nil, err
 		} else if av != nil {
 			out[{{printf "%q" .DynamoName}}] = av
@@ -128,16 +138,17 @@ func ({{.ReceiverName}} {{.ReceiverType}}) MarshalDynamoDBAttributeValue() (type
 {{end}}
 
 {{define "marshalMethodEnd"}}
-	return &types.AttributeValueMemberM{Value: out}, nil
+	return &{{.TypesQualifier}}.AttributeValueMemberM{Value: out}, nil
 }
 {{end}}`
 
 var generatedCodeTemplate = template.Must(template.New("generated-code").Parse(generatedCodeTemplates))
 
 type generatedTemplateWriter struct {
-	dst  io.Writer
-	name string
-	err  error
+	dst    io.Writer
+	name   string
+	err    error
+	target generationTarget
 }
 
 func (w *generatedTemplateWriter) Execute(name string, data generatedTemplateData) {
@@ -145,6 +156,7 @@ func (w *generatedTemplateWriter) Execute(name string, data generatedTemplateDat
 		return
 	}
 	w.name = name
+	data.applyTarget(w.target)
 	w.err = executeGeneratedTemplate(w.dst, name, data)
 }
 
@@ -156,26 +168,38 @@ func (w *generatedTemplateWriter) Err() error {
 }
 
 type generatedTemplateData struct {
-	ReceiverName   string
-	ReceiverType   string
-	ValueType      string
-	ErrorQualifier string
-	FallbackType   string
-	FallbackAlias  string
-	FieldCount     int
-	DynamoName     string
-	FieldType      string
-	Selector       string
-	BaseType       string
-	MemberSuffix   string
-	DecodeExpr     string
-	AssignExpr     string
-	ValueExpr      string
-	EncodedExpr    string
-	NumericCheck   string
-	GuardCondition string
-	OmitCondition  string
-	NilGuards      []EmbeddedPointerGuard
+	TypesQualifier          string
+	AttributeValueQualifier string
+	MarshalMethod           string
+	UnmarshalMethod         string
+	ReceiverName            string
+	ReceiverType            string
+	ValueType               string
+	ErrorQualifier          string
+	FallbackType            string
+	FallbackAlias           string
+	FieldCount              int
+	DynamoName              string
+	FieldType               string
+	Selector                string
+	BaseType                string
+	MemberSuffix            string
+	DecodeExpr              string
+	AssignExpr              string
+	ValueExpr               string
+	EncodedExpr             string
+	NumericCheck            string
+	NumberToString          bool
+	GuardCondition          string
+	OmitCondition           string
+	NilGuards               []EmbeddedPointerGuard
+}
+
+func (d *generatedTemplateData) applyTarget(target generationTarget) {
+	d.TypesQualifier = target.typesQualifier
+	d.AttributeValueQualifier = target.attributeValueQualifier
+	d.MarshalMethod = target.marshalMethod
+	d.UnmarshalMethod = target.unmarshalMethod
 }
 
 func executeGeneratedTemplate(dst io.Writer, name string, data generatedTemplateData) error {

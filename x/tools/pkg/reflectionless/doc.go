@@ -9,7 +9,7 @@
 //
 // Install the command:
 //
-//	go install github.com/aws/aws-sdk-go-v2/x/tools/reflectionless@latest
+//	go install github.com/aws/aws-sdk-go-v2/x/tools/cmd/reflectionless@latest
 //
 // Add a go:generate directive to a Go file in the package with the model. The
 // command reads the source filename from go generate and writes the generated
@@ -50,6 +50,11 @@
 //	if err := attributevalue.Unmarshal(av, &decoded); err != nil {
 //	    return err
 //	}
+//
+// Encoder and decoder options passed to MarshalWithOptions or UnmarshalWithOptions
+// are not forwarded to generated methods. Generated fields use dynamodbav tags
+// and generated encoding rules; options such as TagKey, EncodeTime,
+// NullEmptySets, and UseNumber do not change their behavior.
 //
 // # Generation options
 //

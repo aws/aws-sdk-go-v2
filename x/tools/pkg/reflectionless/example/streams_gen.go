@@ -5,9 +5,11 @@ package example
 import "fmt"
 import "github.com/aws/aws-sdk-go-v2/service/dynamodb/types"
 import "strconv"
+import "github.com/aws/aws-sdk-go-v2/feature/dynamodb/attributevalue"
 
 // UnmarshalDynamoDBAttributeValue unmarshals an attribute value into the receiver.
 import streamtypes "github.com/aws/aws-sdk-go-v2/service/dynamodbstreams/types"
+import streamsattributevalue "github.com/aws/aws-sdk-go-v2/feature/dynamodbstreams/attributevalue"
 
 // UnmarshalDynamoDBStreamsAttributeValue unmarshals an attribute value into the receiver.
 func (ce *ChangeEvent) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) error {
@@ -37,11 +39,17 @@ func (ce *ChangeEvent) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) 
 			ce.PartitionKey = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field pk")
 			}
-			ce.PartitionKey = mv.Value
+			ce.PartitionKey = value
+
 		}
 	}
 
@@ -52,11 +60,17 @@ func (ce *ChangeEvent) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) 
 			ce.SortKey = zero
 		} else {
 
-			mv, ok := raw.(*types.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *types.AttributeValueMemberS:
+				value = mv.Value
+			case *types.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field sk")
 			}
-			ce.SortKey = mv.Value
+			ce.SortKey = value
+
 		}
 	}
 
@@ -72,9 +86,14 @@ func (ce *ChangeEvent) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) 
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field sequence")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-				return err
+				var zero int64
+				if decodeErr := attributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				ce.Sequence = zero
+			} else {
+				ce.Sequence = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 			}
-			ce.Sequence = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 		}
 	}
 
@@ -89,7 +108,7 @@ func (ce *ChangeEvent) UnmarshalDynamoDBAttributeValue(in types.AttributeValue) 
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field payload")
 			}
-			ce.Payload = mv.Value
+			ce.Payload = func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
 		}
 	}
 
@@ -151,11 +170,17 @@ func (ce *ChangeEvent) UnmarshalDynamoDBStreamsAttributeValue(in streamtypes.Att
 			ce.PartitionKey = zero
 		} else {
 
-			mv, ok := raw.(*streamtypes.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *streamtypes.AttributeValueMemberS:
+				value = mv.Value
+			case *streamtypes.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field pk")
 			}
-			ce.PartitionKey = mv.Value
+			ce.PartitionKey = value
+
 		}
 	}
 
@@ -166,11 +191,17 @@ func (ce *ChangeEvent) UnmarshalDynamoDBStreamsAttributeValue(in streamtypes.Att
 			ce.SortKey = zero
 		} else {
 
-			mv, ok := raw.(*streamtypes.AttributeValueMemberS)
-			if !ok {
+			var value string
+			switch mv := raw.(type) {
+			case *streamtypes.AttributeValueMemberS:
+				value = mv.Value
+			case *streamtypes.AttributeValueMemberN:
+				value = mv.Value
+			default:
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field sk")
 			}
-			ce.SortKey = mv.Value
+			ce.SortKey = value
+
 		}
 	}
 
@@ -186,9 +217,14 @@ func (ce *ChangeEvent) UnmarshalDynamoDBStreamsAttributeValue(in streamtypes.Att
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field sequence")
 			}
 			if _, err := strconv.ParseInt(mv.Value, 10, 64); err != nil {
-				return err
+				var zero int64
+				if decodeErr := streamsattributevalue.Unmarshal(raw, &zero); decodeErr != nil {
+					return decodeErr
+				}
+				ce.Sequence = zero
+			} else {
+				ce.Sequence = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 			}
-			ce.Sequence = func() int64 { v, _ := strconv.ParseInt(mv.Value, 10, 64); return v }()
 		}
 	}
 
@@ -203,7 +239,7 @@ func (ce *ChangeEvent) UnmarshalDynamoDBStreamsAttributeValue(in streamtypes.Att
 			if !ok {
 				return fmt.Errorf("unmarshal failed: unexpected attribute value type for field payload")
 			}
-			ce.Payload = mv.Value
+			ce.Payload = func() []byte { out := make([]byte, len(mv.Value)); copy(out, mv.Value); return out }()
 		}
 	}
 
