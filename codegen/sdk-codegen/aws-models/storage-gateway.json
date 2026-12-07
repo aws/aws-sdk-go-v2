@@ -1634,7 +1634,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
                     }
                 },
                 "Tags": {
@@ -1729,7 +1729,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
+                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
                     }
                 },
                 "Role": {
@@ -1906,7 +1906,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
+                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
                     }
                 },
                 "Role": {
@@ -2335,7 +2335,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
                     }
                 },
                 "Tags": {
@@ -2519,7 +2519,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
                     }
                 },
                 "PoolId": {
@@ -2649,7 +2649,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This\n         value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>"
                     }
                 },
                 "PoolId": {
@@ -4429,6 +4429,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A list of Active Directory users and groups that have special permissions for SMB file\n         shares on the gateway.</p>"
                     }
+                },
+                "SMBLdapsSettings": {
+                    "target": "com.amazonaws.storagegateway#SMBLdapsSettings",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The transport that is set for the gateway's communication with your Active\n         Directory domain controllers, and details of the certificates in the certificate\n         authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for\n            Amazon S3 File Gateways.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5807,6 +5813,24 @@
                         "smithy.api#enumValue": "JoinDomainInProgress"
                     }
                 },
+                "LdapsCertificateExpired": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LdapsCertificateExpired"
+                    }
+                },
+                "LdapsCertificateInvalid": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LdapsCertificateInvalid"
+                    }
+                },
+                "LdapsCertificateNotFound": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LdapsCertificateNotFound"
+                    }
+                },
                 "MaximumContentLengthExceeded": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -6793,7 +6817,7 @@
         "com.amazonaws.storagegateway#KMSKey": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>",
+                "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>",
                 "smithy.api#length": {
                     "min": 7,
                     "max": 2048
@@ -6808,6 +6832,33 @@
                     "min": 1,
                     "max": 25
                 }
+            }
+        },
+        "com.amazonaws.storagegateway#LdapTransport": {
+            "type": "enum",
+            "members": {
+                "LDAP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LDAP"
+                    }
+                },
+                "LDAPS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LDAPS"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.storagegateway#LdapsCaCertificateBundle": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 32768
+                },
+                "smithy.api#sensitive": {}
             }
         },
         "com.amazonaws.storagegateway#ListAutomaticTapeCreationPolicies": {
@@ -8836,6 +8887,79 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.storagegateway#SMBLdapsCertificateInfo": {
+            "type": "structure",
+            "members": {
+                "CommonName": {
+                    "target": "com.amazonaws.storagegateway#SMBLdapsCertificateName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The common name (CN) of the certificate subject, or the full subject distinguished name\n         if the subject has no CN.</p>"
+                    }
+                },
+                "Issuer": {
+                    "target": "com.amazonaws.storagegateway#SMBLdapsCertificateName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The common name (CN) of the certificate issuer, or the full issuer distinguished name if\n         the issuer has no CN.</p>"
+                    }
+                },
+                "ExpiresAt": {
+                    "target": "com.amazonaws.storagegateway#Time",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the certificate expires.</p>"
+                    }
+                },
+                "ImportedAt": {
+                    "target": "com.amazonaws.storagegateway#Time",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time when the gateway accepted the bundle that contains this certificate.\n         All certificates in one bundle have the same value.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the common name, issuer, and expiry of one certificate in the bundle that the\n         gateway stores for LDAPS, and when the gateway accepted that bundle.</p>"
+            }
+        },
+        "com.amazonaws.storagegateway#SMBLdapsCertificateInfoList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.storagegateway#SMBLdapsCertificateInfo"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.storagegateway#SMBLdapsCertificateName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.storagegateway#SMBLdapsSettings": {
+            "type": "structure",
+            "members": {
+                "Transport": {
+                    "target": "com.amazonaws.storagegateway#LdapTransport",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The transport set by your last successful <code>UpdateSMBLdapsSettings</code> call:\n            <code>LDAP</code> or <code>LDAPS</code>. It's <code>LDAP</code> if you have never\n         set the transport.</p>"
+                    }
+                },
+                "Certificates": {
+                    "target": "com.amazonaws.storagegateway#SMBLdapsCertificateInfoList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>One entry for each certificate in the bundle that the gateway stores. This field is\n         absent if the gateway has no stored bundle, or if <code>DescribeSMBSettings</code>\n         can't reach the gateway. The certificate contents are never returned.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes how an Amazon S3 file gateway communicates with your Active Directory\n         domain controllers, as configured by <code>UpdateSMBLdapsSettings</code>.</p>"
+            }
+        },
         "com.amazonaws.storagegateway#SMBLocalGroups": {
             "type": "structure",
             "members": {
@@ -9208,7 +9332,7 @@
                 "Role": {
                     "target": "com.amazonaws.storagegateway#Role",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>",
+                        "smithy.api#documentation": "<p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>\n         <note>\n            <p>The IAM role you specify must have the following permissions to write\n            objects and stop multipart uploads to the report bucket:</p>\n            <ul>\n               <li>\n                  <p>\n                     <code>s3:PutObject</code>\n                  </p>\n               </li>\n               <li>\n                  <p>\n                     <code>s3:AbortMultipartUpload</code>\n                  </p>\n               </li>\n            </ul>\n            <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to\n            assume the role using the <code>sts:AssumeRole</code> action.</p>\n         </note>",
                         "smithy.api#required": {}
                     }
                 },
@@ -9229,7 +9353,7 @@
                 "VPCEndpointDNSName": {
                     "target": "com.amazonaws.storagegateway#DNSHostName",
                     "traits": {
-                        "smithy.api#documentation": "<p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to\n         save the cache report. Optional.</p>"
+                        "smithy.api#documentation": "<p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you\n         want to save the cache report. Optional.</p>\n         <note>\n            <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal\n            operations, we recommend using the same VPC in your <code>StartCacheReport</code>\n            request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>\n         </note>"
                     }
                 },
                 "InclusionFilters": {
@@ -9644,6 +9768,9 @@
                 },
                 {
                     "target": "com.amazonaws.storagegateway#UpdateSMBFileShareVisibility"
+                },
+                {
+                    "target": "com.amazonaws.storagegateway#UpdateSMBLdapsSettings"
                 },
                 {
                     "target": "com.amazonaws.storagegateway#UpdateSMBLocalGroups"
@@ -11358,6 +11485,16 @@
                 "smithy.api#pattern": "^[-\\.;a-z0-9]+$"
             }
         },
+        "com.amazonaws.storagegateway#TargetSoftwareVersion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 5,
+                    "max": 32
+                },
+                "smithy.api#pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            }
+        },
         "com.amazonaws.storagegateway#Time": {
             "type": "timestamp"
         },
@@ -11815,7 +11952,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the\n         software update.</p>\n         <note>\n            <p>When you make this request, you get a <code>200 OK</code> success response\n            immediately. However, it might take some time for the update to complete. You can call\n               <a>DescribeGatewayInformation</a> to verify the gateway is in the\n               <code>STATE_RUNNING</code> state.</p>\n         </note>\n         <important>\n            <p>A software update forces a system restart of your gateway. You can minimize the\n            chance of any disruption to your applications by increasing your iSCSI Initiators'\n            timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and\n            Linux, see <a href=\"https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings\">Customizing your Windows iSCSI settings</a> and <a href=\"https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings\">Customizing your Linux iSCSI settings</a>, respectively.</p>\n         </important>",
+                "smithy.api#documentation": "<p>Updates the gateway virtual machine (VM) software. The request immediately triggers the\n         software update. By default, the gateway updates to the latest software version that is\n         available to it. To update the gateway to a specific software version that was already made available to it instead, specify\n            <code>TargetSoftwareVersion</code>. You can't specify\n            <code>TargetSoftwareVersion</code> for Amazon FSx File Gateway.</p>\n         <p>For information about the software versions for each gateway type, see the release\n            notes in the <a href=\"https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html\">Amazon S3 File Gateway User Guide</a>, the <a href=\"https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html\">Volume Gateway User Guide</a>,\n            or the <a href=\"https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html\">Tape\n               Gateway User Guide</a>.</p>\n         <note>\n            <p>When you make this request, you get a <code>200 OK</code> success response\n            immediately. However, it might take some time for the update to complete. You can call\n               <a>DescribeGatewayInformation</a> to verify the gateway is in the\n               <code>STATE_RUNNING</code> state.</p>\n         </note>\n         <important>\n            <p>A software update forces a system restart of your gateway. You can minimize the\n            chance of any disruption to your applications by increasing your iSCSI Initiators'\n            timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and\n            Linux, see <a href=\"https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings\">Customizing your Windows iSCSI settings</a> and <a href=\"https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings\">Customizing your Linux iSCSI settings</a>, respectively.</p>\n         </important>",
                 "smithy.api#examples": [
                     {
                         "title": "To update a gateway's VM software",
@@ -11838,6 +11975,12 @@
                     "traits": {
                         "smithy.api#required": {}
                     }
+                },
+                "TargetSoftwareVersion": {
+                    "target": "com.amazonaws.storagegateway#TargetSoftwareVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The available software version that you want to update the gateway to.</p>"
+                    }
                 }
             },
             "traits": {
@@ -11850,6 +11993,12 @@
             "members": {
                 "GatewayARN": {
                     "target": "com.amazonaws.storagegateway#GatewayARN"
+                },
+                "TargetSoftwareVersion": {
+                    "target": "com.amazonaws.storagegateway#TargetSoftwareVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The available software version that you want to update the gateway to.</p>"
+                    }
                 }
             },
             "traits": {
@@ -11997,7 +12146,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
+                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
                     }
                 },
                 "NFSFileShareDefaults": {
@@ -12141,7 +12290,7 @@
                 "KMSKey": {
                     "target": "com.amazonaws.storagegateway#KMSKey",
                     "traits": {
-                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
+                        "smithy.api#documentation": "<p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used\n         for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric\n         KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if\n            <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>"
                     }
                 },
                 "DefaultStorageClass": {
@@ -12307,6 +12456,93 @@
             "members": {
                 "GatewayARN": {
                     "target": "com.amazonaws.storagegateway#GatewayARN"
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.storagegateway#UpdateSMBLdapsSettings": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.storagegateway#UpdateSMBLdapsSettingsInput"
+            },
+            "output": {
+                "target": "com.amazonaws.storagegateway#UpdateSMBLdapsSettingsOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.storagegateway#InternalServerError"
+                },
+                {
+                    "target": "com.amazonaws.storagegateway#InvalidGatewayRequestException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Sets the transport that an Amazon S3 file gateway uses to communicate with your\n         Active Directory domain controllers, and optionally sets the certificate authority (CA)\n         certificates that the gateway trusts for LDAPS. With <code>LDAPS</code>, the gateway sends\n         LDAP traffic to the domain controller over TCP port 636 and no longer needs port 389. It\n         checks that each domain controller's certificate chains to a CA certificate in the\n         bundle and contains the domain controller's fully qualified domain name (FQDN). It\n         doesn't check whether a certificate has been revoked. To stop trusting a CA, replace\n         the bundle with one that doesn't contain it. This action is only supported for\n            Amazon S3 file gateways.</p>\n         <p>You can call this operation before or after the gateway joins the domain. If your\n         network blocks port 389, set <code>LDAPS</code> before you join the gateway to the domain.\n         A join over LDAP needs port 389. Applying a change doesn't require you to join the\n         gateway to the domain again.</p>\n         <p>On a joined gateway, setting <code>LDAPS</code> or switching from <code>LDAPS</code> to\n            <code>LDAP</code> briefly restarts the gateway service that looks up Active Directory\n         users and groups. Existing SMB connections stay open.</p>\n         <p>\n            <code>UpdateSMBLdapsSettings</code> doesn't test the connection to your domain\n         controllers. If the bundle doesn't contain the CA that issued their certificates, the\n         call succeeds, but the gateway can't look up Active Directory users and groups over\n         LDAPS, and a later <code>JoinDomain</code> fails.</p>\n         <p>The CA certificate bundle is replace-only. If you specify\n            <code>LdapsCaCertificateBundle</code>, it replaces the bundle that the gateway stores.\n         If you omit it, the gateway keeps the stored bundle. Switching the transport to\n            <code>LDAP</code> keeps the stored bundle, so you can switch back to <code>LDAPS</code>\n         later without supplying it again. The gateway reuses the stored bundle as it is and\n         doesn't check whether its certificates have expired. To rotate CA certificates, first\n         specify a bundle that contains both the old and the new CA certificates. After all your\n         domain controllers use certificates from the new CA, specify a bundle that contains only\n         the new CA certificates.</p>\n         <note>\n            <p>Supply the certificates of the root CA and of every intermediate CA that issued your\n            domain controllers' certificates, not a domain controller's own certificate.\n            If a domain controller uses a self-signed certificate, supply that certificate. If your\n            domain controller certificates were issued by AWS Private CA, use the\n               <code>Certificate</code> value and, if it is present, the\n               <code>CertificateChain</code> value that the\n               <code>GetCertificateAuthorityCertificate</code> operation returns. Don't use a\n            domain controller certificate that <code>GetCertificate</code> returns. LDAPS stops\n            working when that certificate is renewed.</p>\n         </note>\n         <p>This operation can return the following <code>errorCode</code> values in a\n            <a>StorageGatewayError</a>:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LdapsCertificateInvalid</code>: The bundle isn't in PEM format, contains\n               no certificate or more than 10 certificates, contains a certificate that can't be\n               parsed, or contains a private key or another block that isn't a certificate.\n               Nothing is changed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>LdapsCertificateExpired</code>: At least one certificate in the bundle has\n               expired. Nothing is changed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>LdapsCertificateNotFound</code>: You specified <code>LDAPS</code>, but the\n               request has no bundle and the gateway has none stored. Nothing is changed.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OutdatedGateway</code> or <code>NotSupported</code>: The gateway software\n               version doesn't support LDAPS. Update the gateway software. Nothing is\n               changed.</p>\n            </li>\n         </ul>\n         <p>If the call fails with an <code>InternalServerError</code>, the change might be partly\n         applied. Call <code>UpdateSMBLdapsSettings</code> again with the same parameters.</p>\n         <note>\n            <p>For information about the network ports that LDAPS requires, see <a href=\"https://docs.aws.amazon.com/filegateway/latest/files3/smb-ldaps.html\">Use LDAPS with\n               Active Directory</a> in the <i>Amazon S3 File Gateway User\n               Guide</i>.</p>\n         </note>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To switch a gateway back to LDAP",
+                        "documentation": "Sets an Amazon S3 File Gateway to use LDAP to communicate with Active Directory. The request omits LdapsCaCertificateBundle, so the gateway keeps its stored CA certificate bundle. You can switch the gateway back to LDAPS later without supplying the bundle again. When it switches back, the gateway reuses the stored bundle as it is and doesn't check whether its certificates have expired.",
+                        "input": {
+                            "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+                            "Transport": "LDAP"
+                        },
+                        "output": {
+                            "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+                        }
+                    },
+                    {
+                        "title": "To switch a gateway to LDAPS with a CA certificate bundle",
+                        "documentation": "Sets an Amazon S3 File Gateway to use LDAPS to communicate with Active Directory. The gateway stores the root CA and intermediate CA certificates as its CA certificate bundle and replaces any stored bundle. Each placeholder in the bundle value stands for one whole PEM-encoded certificate.",
+                        "input": {
+                            "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B",
+                            "Transport": "LDAPS",
+                            "LdapsCaCertificateBundle": "<PEM-encoded root CA certificate><PEM-encoded intermediate CA certificate>"
+                        },
+                        "output": {
+                            "GatewayARN": "arn:aws:storagegateway:us-east-1:111122223333:gateway/sgw-12A3456B"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.storagegateway#UpdateSMBLdapsSettingsInput": {
+            "type": "structure",
+            "members": {
+                "GatewayARN": {
+                    "target": "com.amazonaws.storagegateway#GatewayARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the gateway. Use the <a>ListGateways</a>\n         operation to return a list of gateways for your account and Amazon Web Services Region.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Transport": {
+                    "target": "com.amazonaws.storagegateway#LdapTransport",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The transport that the gateway uses to communicate with your Active Directory domain\n         controllers. This parameter has no default, so specify it in every call, including a call\n         that only replaces the bundle.</p>\n         <p>Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>LDAP</code>: The gateway uses LDAP on TCP and UDP port 389.</p>\n            </li>\n            <li>\n               <p>\n                  <code>LDAPS</code>: The gateway uses LDAP over TLS on TCP port 636 and validates\n               the domain controller certificate against the CA certificates in the stored bundle\n               and the domain controller's FQDN. A bundle must be included in the request or\n               already stored on the gateway.</p>\n            </li>\n         </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LdapsCaCertificateBundle": {
+                    "target": "com.amazonaws.storagegateway#LdapsCaCertificateBundle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The CA certificates that the gateway trusts when it connects to your domain controllers\n         over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores.\n         Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as\n         its own PEM certificate block starting on a new line. If the certificate bundle has more\n         than 10 certificates, the request fails with\n            <code>LdapsCertificateInvalid</code>.</p>\n         <p>If you specify this parameter, it replaces the stored bundle. If you specify it with\n            <code>LDAP</code>, the gateway validates and stores it for a later switch to\n            <code>LDAPS</code>. You can't delete a stored bundle. The gateway ignores it while\n         the transport is <code>LDAP</code>.</p>\n         <p>Specify CA certificates, not a domain controller's own certificate, unless the\n         domain controller uses a self-signed certificate. Don't include a private key.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.storagegateway#UpdateSMBLdapsSettingsOutput": {
+            "type": "structure",
+            "members": {
+                "GatewayARN": {
+                    "target": "com.amazonaws.storagegateway#GatewayARN",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the gateway that you updated.</p>"
+                    }
                 }
             },
             "traits": {

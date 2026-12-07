@@ -1772,6 +1772,12 @@
                         "smithy.api#enumValue": "ROLLBACK_IN_PROGRESS"
                     }
                 },
+                "PENDING_ROLLBACK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_ROLLBACK"
+                    }
+                },
                 "DELETE_IN_PROGRESS": {
                     "target": "smithy.api#Unit",
                     "traits": {

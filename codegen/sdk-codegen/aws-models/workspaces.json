@@ -1819,6 +1819,23 @@
                 }
             }
         },
+        "com.amazonaws.workspaces#AgenticManagementMode": {
+            "type": "enum",
+            "members": {
+                "SELF_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SELF_MANAGED"
+                    }
+                },
+                "AMAZON_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AMAZON_MANAGED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.workspaces#AgenticModelIdList": {
             "type": "list",
             "member": {
@@ -1897,6 +1914,12 @@
                     "target": "com.amazonaws.workspaces#AgentEnforcedPolicyId",
                     "traits": {
                         "smithy.api#documentation": "<p>The identifier of the agent-enforced policy.</p>"
+                    }
+                },
+                "AgenticManagementMode": {
+                    "target": "com.amazonaws.workspaces#AgenticManagementMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>"
                     }
                 }
             },
@@ -2029,6 +2052,12 @@
                     "target": "com.amazonaws.workspaces#AgenticPersonaConfigurationDescription",
                     "traits": {
                         "smithy.api#documentation": "<p>The description of the persona configuration.</p>"
+                    }
+                },
+                "AgenticManagementMode": {
+                    "target": "com.amazonaws.workspaces#AgenticManagementMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The management mode of the persona configuration.</p>"
                     }
                 }
             },
@@ -2277,6 +2306,12 @@
                     "target": "com.amazonaws.workspaces#AgenticRuntimeState",
                     "traits": {
                         "smithy.api#documentation": "<p>The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.</p>"
+                    }
+                },
+                "AgenticManagementMode": {
+                    "target": "com.amazonaws.workspaces#AgenticManagementMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The management mode of the persona configuration that the WorkSpace was created from.</p>"
                     }
                 }
             },
@@ -5336,6 +5371,12 @@
                     "target": "com.amazonaws.workspaces#AgentEnforcedPolicyId",
                     "traits": {
                         "smithy.api#documentation": "<p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>"
+                    }
+                },
+                "AgenticManagementMode": {
+                    "target": "com.amazonaws.workspaces#AgenticManagementMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p>\n            </li>\n         </ul>\n         <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p>\n         <p>You can't change the management mode after you create the configuration.</p>"
                     }
                 },
                 "Tags": {

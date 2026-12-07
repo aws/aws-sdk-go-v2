@@ -53548,6 +53548,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>A description of the replication status. Use this information to resolve any issues that are preventing the\n   successful replication of your Connect Customer instance to another Region.</p>"
                     }
+                },
+                "RegionalAccessUrl": {
+                    "target": "com.amazonaws.connect#Url",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only\n   when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>"
+                    }
                 }
             },
             "traits": {

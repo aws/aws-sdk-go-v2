@@ -10955,7 +10955,7 @@
                     }
                 },
                 "IdentityStoreArn": {
-                    "target": "com.amazonaws.iam#arnType",
+                    "target": "com.amazonaws.iam#identityStoreArnType",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the identity store that is resolved from the\n            associated IAM Identity Center instance.</p>\n         <p>For the format, see <a href=\"https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html\">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>\n         <p>This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.</p>"
                     }
@@ -11657,7 +11657,7 @@
                     }
                 },
                 "IdentityStoreArn": {
-                    "target": "com.amazonaws.iam#arnType",
+                    "target": "com.amazonaws.iam#identityStoreArnType",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the identity store that is resolved from the\n            associated IAM Identity Center instance.</p>\n         <p>For the format, see <a href=\"https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html\">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>\n         <p>This element is returned only when an IAM Identity Center instance is associated with the SAML provider.</p>"
                     }
@@ -23798,10 +23798,19 @@
         "com.amazonaws.iam#identityCenterInstanceArnType": {
             "type": "string",
             "traits": {
-                "smithy.api#documentation": "<p>Contains the Amazon Resource Name (ARN) of an IAM Identity Center instance. The value\n         can be from 1 to 1224 characters in length.</p>\n         <p>For the format, see <a href=\"https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html\">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>",
+                "smithy.api#documentation": "<p>Contains the Amazon Resource Name (ARN) of an IAM Identity Center instance. The value\n         can be from 10 to 1224 characters in length.</p>\n         <p>For the format, see <a href=\"https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html\">InstanceMetadata</a> in the <i>IAM Identity Center API Reference</i>.</p>",
                 "smithy.api#length": {
-                    "min": 1,
+                    "min": 10,
                     "max": 1224
+                }
+            }
+        },
+        "com.amazonaws.iam#identityStoreArnType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 62,
+                    "max": 93
                 }
             }
         },

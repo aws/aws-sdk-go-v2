@@ -192,6 +192,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -3135,6 +3138,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -3189,6 +3195,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -3305,6 +3314,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -3439,6 +3451,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -3495,6 +3510,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -3533,6 +3551,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -3736,6 +3757,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -8111,6 +8135,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -8274,6 +8301,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -8352,6 +8382,9 @@
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -8534,6 +8567,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -8614,6 +8650,9 @@
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
                 },
                 {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
+                },
+                {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
                 },
                 {
@@ -8652,6 +8691,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
@@ -10860,6 +10902,9 @@
             "errors": [
                 {
                     "target": "com.amazonaws.chimesdkvoice#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.chimesdkvoice#ConflictException"
                 },
                 {
                     "target": "com.amazonaws.chimesdkvoice#ForbiddenException"
