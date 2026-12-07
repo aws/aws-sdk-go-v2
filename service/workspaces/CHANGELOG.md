@@ -1,3 +1,7 @@
+# v1.88.0 (2026-12-07)
+
+* **Feature**: Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+
 # v1.87.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

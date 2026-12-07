@@ -1,8 +1,0 @@
-{
-    "id": "c3d74c55-4b9e-4280-8313-658efb74f841",
-    "type": "feature",
-    "description": "Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.",
-    "modules": [
-        "service/groundstation"
-    ]
-}

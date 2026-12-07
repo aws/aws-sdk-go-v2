@@ -1,3 +1,7 @@
+# v1.36.0 (2026-12-07)
+
+* **Feature**: Change API Reference Documentation for JobSubmitPlugin name
+
 # v1.35.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

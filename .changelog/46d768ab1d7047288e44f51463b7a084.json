@@ -1,8 +1,0 @@
-{
-    "id": "46d768ab-1d70-4728-8e44-f51463b7a084",
-    "type": "feature",
-    "description": "Add PENDING ROLLBACK as a possible CloudHSM Cluster state",
-    "modules": [
-        "service/cloudhsmv2"
-    ]
-}

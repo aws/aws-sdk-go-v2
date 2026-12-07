@@ -1,8 +1,0 @@
-{
-    "id": "6e00ab92-35a6-44f7-b986-7f4b4ef70824",
-    "type": "feature",
-    "description": "Minor formatting updates - no functional change",
-    "modules": [
-        "service/assurance"
-    ]
-}

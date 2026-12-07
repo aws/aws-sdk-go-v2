@@ -1,3 +1,7 @@
+# v1.221.0 (2026-12-07)
+
+* **Feature**: Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+
 # v1.220.2 (2026-12-04)
 
 * **Documentation**: Updating workspace visibility in docs for end customer workspace launch

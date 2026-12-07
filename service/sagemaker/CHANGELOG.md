@@ -1,3 +1,7 @@
+# v1.295.0 (2026-12-07)
+
+* **Feature**: SageMaker Training Plans can now be used with multiple SageMaker resource types
+
 # v1.294.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

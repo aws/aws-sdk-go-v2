@@ -1,3 +1,7 @@
+# v1.70.0 (2026-12-07)
+
+* **Feature**: Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+
 # v1.69.0 (2026-12-01.2)
 
 * **Feature**: Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.

@@ -1,8 +1,0 @@
-{
-    "id": "1189c55c-271e-49aa-b6f6-85353619c37d",
-    "type": "feature",
-    "description": "Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.",
-    "modules": [
-        "service/connect"
-    ]
-}

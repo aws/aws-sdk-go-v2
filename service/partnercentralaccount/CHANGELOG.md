@@ -1,3 +1,7 @@
+# v1.18.0 (2026-12-07)
+
+* **Feature**: Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+
 # v1.17.12 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

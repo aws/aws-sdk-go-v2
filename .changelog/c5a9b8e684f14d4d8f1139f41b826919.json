@@ -1,8 +1,0 @@
-{
-    "id": "c5a9b8e6-84f1-4d4d-8f11-39f41b826919",
-    "type": "feature",
-    "description": "This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.",
-    "modules": [
-        "service/organizations"
-    ]
-}

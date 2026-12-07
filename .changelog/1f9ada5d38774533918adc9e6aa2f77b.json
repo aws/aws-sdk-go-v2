@@ -1,8 +1,0 @@
-{
-    "id": "1f9ada5d-3877-4533-918a-dc9e6aa2f77b",
-    "type": "feature",
-    "description": "Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.",
-    "modules": [
-        "service/storagegateway"
-    ]
-}

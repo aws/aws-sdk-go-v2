@@ -1,3 +1,7 @@
+# v1.45.0 (2026-12-07)
+
+* **Feature**: Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+
 # v1.44.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

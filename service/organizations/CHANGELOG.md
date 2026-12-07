@@ -1,3 +1,7 @@
+# v1.64.0 (2026-12-07)
+
+* **Feature**: This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+
 # v1.63.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

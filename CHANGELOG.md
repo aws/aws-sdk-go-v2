@@ -1,3 +1,36 @@
+# Release (2026-12-07)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/chimesdkvoice`: [v1.39.0](service/chimesdkvoice/CHANGELOG.md#v1390-2026-12-07)
+  * **Feature**: Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict.
+* `github.com/aws/aws-sdk-go-v2/service/cloudhsmv2`: [v1.45.0](service/cloudhsmv2/CHANGELOG.md#v1450-2026-12-07)
+  * **Feature**: Add PENDING ROLLBACK as a possible CloudHSM Cluster state
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.221.0](service/connect/CHANGELOG.md#v12210-2026-12-07)
+  * **Feature**: Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances.
+* `github.com/aws/aws-sdk-go-v2/service/groundstation`: [v1.52.0](service/groundstation/CHANGELOG.md#v1520-2026-12-07)
+  * **Feature**: Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls.
+* `github.com/aws/aws-sdk-go-v2/service/iam`: [v1.70.0](service/iam/CHANGELOG.md#v1700-2026-12-07)
+  * **Feature**: Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity.
+* `github.com/aws/aws-sdk-go-v2/service/organizations`: [v1.64.0](service/organizations/CHANGELOG.md#v1640-2026-12-07)
+  * **Feature**: This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake.
+* `github.com/aws/aws-sdk-go-v2/service/partnercentralaccount`: [v1.18.0](service/partnercentralaccount/CHANGELOG.md#v1180-2026-12-07)
+  * **Feature**: Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans.
+* `github.com/aws/aws-sdk-go-v2/service/pcs`: [v1.36.0](service/pcs/CHANGELOG.md#v1360-2026-12-07)
+  * **Feature**: Change API Reference Documentation for JobSubmitPlugin name
+* `github.com/aws/aws-sdk-go-v2/service/redshiftdata`: [v1.52.10](service/redshiftdata/CHANGELOG.md#v15210-2026-12-07)
+  * **Documentation**: Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.295.0](service/sagemaker/CHANGELOG.md#v12950-2026-12-07)
+  * **Feature**: SageMaker Training Plans can now be used with multiple SageMaker resource types
+* `github.com/aws/aws-sdk-go-v2/service/storagegateway`: [v1.53.0](service/storagegateway/CHANGELOG.md#v1530-2026-12-07)
+  * **Feature**: Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry.
+* `github.com/aws/aws-sdk-go-v2/service/sts`: [v1.55.0](service/sts/CHANGELOG.md#v1550-2026-12-07)
+  * **Feature**: AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues.
+* `github.com/aws/aws-sdk-go-v2/service/workspaces`: [v1.88.0](service/workspaces/CHANGELOG.md#v1880-2026-12-07)
+  * **Feature**: Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed.
+
 # Release (2026-12-04)
 
 ## Module Highlights

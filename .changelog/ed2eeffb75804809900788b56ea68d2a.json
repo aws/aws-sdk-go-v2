@@ -1,8 +1,0 @@
-{
-    "id": "ed2eeffb-7580-4809-9007-88b56ea68d2a",
-    "type": "feature",
-    "description": "Change API Reference Documentation for JobSubmitPlugin name",
-    "modules": [
-        "service/pcs"
-    ]
-}

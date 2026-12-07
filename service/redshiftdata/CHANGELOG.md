@@ -1,3 +1,7 @@
+# v1.52.10 (2026-12-07)
+
+* **Documentation**: Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration
+
 # v1.52.9 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions
