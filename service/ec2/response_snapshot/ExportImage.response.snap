@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ExportImageResponse><description>__Description__</description><diskImageFormat>VMDK</diskImageFormat><exportImageTaskId>__ExportImageTaskId__</exportImageTaskId><imageId>__ImageId__</imageId><progress>__Progress__</progress><roleName>__RoleName__</roleName><s3ExportLocation><s3Bucket>__S3Bucket__</s3Bucket><s3Prefix>__S3Prefix__</s3Prefix></s3ExportLocation><status>__Status__</status><statusMessage>__StatusMessage__</statusMessage><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ExportImageResponse>

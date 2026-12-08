@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ApplySecurityGroupsToClientVpnTargetNetworkResponse><securityGroupIds><item>__Member__</item><item>__Member__</item></securityGroupIds></ApplySecurityGroupsToClientVpnTargetNetworkResponse>

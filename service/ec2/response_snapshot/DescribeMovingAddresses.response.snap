@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeMovingAddressesResponse><movingAddressStatusSet><item><moveStatus>movingToVpc</moveStatus><publicIp>__PublicIp__</publicIp></item><item><moveStatus>movingToVpc</moveStatus><publicIp>__PublicIp__</publicIp></item></movingAddressStatusSet><nextToken>__NextToken__</nextToken></DescribeMovingAddressesResponse>

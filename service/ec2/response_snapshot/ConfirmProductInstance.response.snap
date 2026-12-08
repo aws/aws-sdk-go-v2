@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ConfirmProductInstanceResponse><ownerId>__OwnerId__</ownerId><return>true</return></ConfirmProductInstanceResponse>

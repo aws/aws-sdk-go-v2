@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceEventStartTimeResponse><event><code>instance-reboot</code><description>__Description__</description><instanceEventId>__InstanceEventId__</instanceEventId><notAfter>2000-01-01T00:00:00Z</notAfter><notBefore>2000-01-01T00:00:00Z</notBefore><notBeforeDeadline>2000-01-01T00:00:00Z</notBeforeDeadline></event></ModifyInstanceEventStartTimeResponse>

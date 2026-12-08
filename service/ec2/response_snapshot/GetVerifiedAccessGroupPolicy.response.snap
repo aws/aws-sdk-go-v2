@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetVerifiedAccessGroupPolicyResponse><policyDocument>__PolicyDocument__</policyDocument><policyEnabled>true</policyEnabled></GetVerifiedAccessGroupPolicyResponse>

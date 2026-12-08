@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AttachNetworkInterfaceResponse><attachmentId>__AttachmentId__</attachmentId><networkCardIndex>1</networkCardIndex></AttachNetworkInterfaceResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyVpcEndpointServicePermissionsResponse><addedPrincipalSet><item><permissionType>vpc-endpoint</permissionType><principal>__Principal__</principal><principalType>All</principalType><serviceId>__ServiceId__</serviceId><servicePermissionId>__ServicePermissionId__</servicePermissionId></item><item><permissionType>vpc-endpoint</permissionType><principal>__Principal__</principal><principalType>All</principalType><serviceId>__ServiceId__</serviceId><servicePermissionId>__ServicePermissionId__</servicePermissionId></item></addedPrincipalSet><return>true</return></ModifyVpcEndpointServicePermissionsResponse>

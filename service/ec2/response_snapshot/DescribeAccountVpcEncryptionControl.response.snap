@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeAccountVpcEncryptionControlResponse><accountVpcEncryptionControl><exclusions><apiGatewayV2>enabling</apiGatewayV2><egressOnlyInternetGateway>enabling</egressOnlyInternetGateway><elasticFileSystem>enabling</elasticFileSystem><globalAccelerator>enabling</globalAccelerator><internetGateway>enabling</internetGateway><lambda>enabling</lambda><natGateway>enabling</natGateway><virtualPrivateGateway>enabling</virtualPrivateGateway><vpcLattice>enabling</vpcLattice><vpcPeering>enabling</vpcPeering></exclusions><lastUpdateTimestamp>2000-01-01T00:00:00Z</lastUpdateTimestamp><managedBy>account</managedBy><mode>unmanaged</mode><state>default-state</state></accountVpcEncryptionControl></DescribeAccountVpcEncryptionControlResponse>

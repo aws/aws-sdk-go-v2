@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetTransitGatewayAttachmentPropagationsResponse><nextToken>__NextToken__</nextToken><transitGatewayAttachmentPropagations><item><state>enabling</state><transitGatewayRouteTableId>__TransitGatewayRouteTableId__</transitGatewayRouteTableId></item><item><state>enabling</state><transitGatewayRouteTableId>__TransitGatewayRouteTableId__</transitGatewayRouteTableId></item></transitGatewayAttachmentPropagations></GetTransitGatewayAttachmentPropagationsResponse>

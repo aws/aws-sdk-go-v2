@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateIpamExternalResourceVerificationTokenResponse><ipamExternalResourceVerificationToken><ipamArn>__IpamArn__</ipamArn><ipamExternalResourceVerificationTokenArn>__IpamExternalResourceVerificationTokenArn__</ipamExternalResourceVerificationTokenArn><ipamExternalResourceVerificationTokenId>__IpamExternalResourceVerificationTokenId__</ipamExternalResourceVerificationTokenId><ipamId>__IpamId__</ipamId><ipamRegion>__IpamRegion__</ipamRegion><notAfter>2000-01-01T00:00:00Z</notAfter><state>create-in-progress</state><status>valid</status><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet><tokenName>__TokenName__</tokenName><tokenValue>__TokenValue__</tokenValue></ipamExternalResourceVerificationToken></CreateIpamExternalResourceVerificationTokenResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeApplicationStatusCheckAssociationsResponse><associationSet><item><applicationStatusCheckId>__ApplicationStatusCheckId__</applicationStatusCheckId><associationType>tag</associationType><key>__Key__</key><value>__Value__</value></item><item><applicationStatusCheckId>__ApplicationStatusCheckId__</applicationStatusCheckId><associationType>tag</associationType><key>__Key__</key><value>__Value__</value></item></associationSet><nextToken>__NextToken__</nextToken><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></DescribeApplicationStatusCheckAssociationsResponse>

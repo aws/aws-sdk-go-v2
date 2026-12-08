@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeRegionsResponse><regionInfo><item><regionEndpoint>__Endpoint__</regionEndpoint><geographySet><item><name>__Name__</name></item><item><name>__Name__</name></item></geographySet><optInStatus>__OptInStatus__</optInStatus><regionName>__RegionName__</regionName></item><item><regionEndpoint>__Endpoint__</regionEndpoint><geographySet><item><name>__Name__</name></item><item><name>__Name__</name></item></geographySet><optInStatus>__OptInStatus__</optInStatus><regionName>__RegionName__</regionName></item></regionInfo></DescribeRegionsResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeregisterImageResponse><deleteSnapshotResultSet><item><returnCode>success</returnCode><snapshotId>__SnapshotId__</snapshotId></item><item><returnCode>success</returnCode><snapshotId>__SnapshotId__</snapshotId></item></deleteSnapshotResultSet><return>true</return></DeregisterImageResponse>

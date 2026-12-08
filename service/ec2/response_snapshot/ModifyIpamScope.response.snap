@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyIpamScopeResponse><ipamScope><description>__Description__</description><externalAuthorityConfiguration><externalResourceIdentifier>__ExternalResourceIdentifier__</externalResourceIdentifier><type>infoblox</type></externalAuthorityConfiguration><ipamArn>__IpamArn__</ipamArn><ipamRegion>__IpamRegion__</ipamRegion><ipamScopeArn>__IpamScopeArn__</ipamScopeArn><ipamScopeId>__IpamScopeId__</ipamScopeId><ipamScopeType>public</ipamScopeType><isDefault>true</isDefault><ownerId>__OwnerId__</ownerId><poolCount>1</poolCount><state>create-in-progress</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ipamScope></ModifyIpamScopeResponse>

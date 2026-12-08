@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RejectVpcEndpointConnectionsResponse><unsuccessful><item><error><code>__Code__</code><message>__Message__</message></error><resourceId>__ResourceId__</resourceId></item><item><error><code>__Code__</code><message>__Message__</message></error><resourceId>__ResourceId__</resourceId></item></unsuccessful></RejectVpcEndpointConnectionsResponse>

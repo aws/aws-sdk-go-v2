@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetRouteServerPropagationsResponse><routeServerPropagationSet><item><routeServerId>__RouteServerId__</routeServerId><routeTableId>__RouteTableId__</routeTableId><state>pending</state></item><item><routeServerId>__RouteServerId__</routeServerId><routeTableId>__RouteTableId__</routeTableId><state>pending</state></item></routeServerPropagationSet></GetRouteServerPropagationsResponse>

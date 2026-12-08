@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetInstanceMetadataDefaultsResponse><accountLevel><httpEndpoint>disabled</httpEndpoint><httpPutResponseHopLimit>1</httpPutResponseHopLimit><httpTokens>optional</httpTokens><httpTokensEnforced>disabled</httpTokensEnforced><instanceMetadataTags>disabled</instanceMetadataTags><managedBy>account</managedBy><managedExceptionMessage>__ManagedExceptionMessage__</managedExceptionMessage></accountLevel></GetInstanceMetadataDefaultsResponse>

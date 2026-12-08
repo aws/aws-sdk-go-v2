@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AttachVpnGatewayResponse><attachment><state>attaching</state><vpcId>__VpcId__</vpcId></attachment></AttachVpnGatewayResponse>

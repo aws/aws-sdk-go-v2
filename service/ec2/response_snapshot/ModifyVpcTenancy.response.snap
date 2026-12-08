@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyVpcTenancyResponse><return>true</return></ModifyVpcTenancyResponse>

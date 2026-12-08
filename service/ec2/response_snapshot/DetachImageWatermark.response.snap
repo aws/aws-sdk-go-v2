@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DetachImageWatermarkResponse><return>true</return></DetachImageWatermarkResponse>

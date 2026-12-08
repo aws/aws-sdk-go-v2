@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeSnapshotAttributeResponse><createVolumePermission><item><group>all</group><userId>__UserId__</userId></item><item><group>all</group><userId>__UserId__</userId></item></createVolumePermission><productCodes><item><productCode>__ProductCodeId__</productCode><type>devpay</type></item><item><productCode>__ProductCodeId__</productCode><type>devpay</type></item></productCodes><snapshotId>__SnapshotId__</snapshotId></DescribeSnapshotAttributeResponse>

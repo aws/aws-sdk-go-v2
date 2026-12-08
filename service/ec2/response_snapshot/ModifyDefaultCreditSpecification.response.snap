@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyDefaultCreditSpecificationResponse><instanceFamilyCreditSpecification><cpuCredits>__CpuCredits__</cpuCredits><instanceFamily>t2</instanceFamily></instanceFamilyCreditSpecification></ModifyDefaultCreditSpecificationResponse>

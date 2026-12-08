@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AssignPrivateIpAddressesResponse><assignedIpv4PrefixSet><item><ipv4Prefix>__Ipv4Prefix__</ipv4Prefix></item><item><ipv4Prefix>__Ipv4Prefix__</ipv4Prefix></item></assignedIpv4PrefixSet><assignedPrivateIpAddressesSet><item><privateIpAddress>__PrivateIpAddress__</privateIpAddress></item><item><privateIpAddress>__PrivateIpAddress__</privateIpAddress></item></assignedPrivateIpAddressesSet><networkInterfaceId>__NetworkInterfaceId__</networkInterfaceId></AssignPrivateIpAddressesResponse>

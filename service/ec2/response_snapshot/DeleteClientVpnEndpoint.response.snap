@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteClientVpnEndpointResponse><status><code>pending-associate</code><message>__Message__</message></status></DeleteClientVpnEndpointResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeregisterTransitGatewayMulticastGroupSourcesResponse><deregisteredMulticastGroupSources><deregisteredNetworkInterfaceIds><item>__Member__</item><item>__Member__</item></deregisteredNetworkInterfaceIds><groupIpAddress>__GroupIpAddress__</groupIpAddress><transitGatewayMulticastDomainId>__TransitGatewayMulticastDomainId__</transitGatewayMulticastDomainId></deregisteredMulticastGroupSources></DeregisterTransitGatewayMulticastGroupSourcesResponse>

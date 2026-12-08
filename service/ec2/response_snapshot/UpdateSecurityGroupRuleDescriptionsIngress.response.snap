@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<UpdateSecurityGroupRuleDescriptionsIngressResponse><return>true</return></UpdateSecurityGroupRuleDescriptionsIngressResponse>

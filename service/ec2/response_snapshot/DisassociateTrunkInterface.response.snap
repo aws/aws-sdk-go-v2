@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisassociateTrunkInterfaceResponse><clientToken>__ClientToken__</clientToken><return>true</return></DisassociateTrunkInterfaceResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<CreateSecondaryNetworkAclAssociationResponse><clientToken>__ClientToken__</clientToken><secondaryNetworkAclAssociation><availabilityZone>__AvailabilityZone__</availabilityZone><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><ownerId>__OwnerId__</ownerId><secondaryNetworkAclAssociationArn>__SecondaryNetworkAclAssociationArn__</secondaryNetworkAclAssociationArn><secondaryNetworkAclAssociationId>__SecondaryNetworkAclAssociationId__</secondaryNetworkAclAssociationId><secondaryNetworkAclId>__SecondaryNetworkAclId__</secondaryNetworkAclId><secondarySubnetId>__SecondarySubnetId__</secondarySubnetId><state>create-in-progress</state><stateReason>__StateReason__</stateReason><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></secondaryNetworkAclAssociation></CreateSecondaryNetworkAclAssociationResponse>

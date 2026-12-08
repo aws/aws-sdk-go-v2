@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamRoutingPolicyRegistrationsResponse><ipamRoutingPolicyRegistrationSet><item><asnSet><item>__Member__</item><item>__Member__</item></asnSet><cidr>__Cidr__</cidr><description>__Description__</description><latestDeltaId>__LatestDeltaId__</latestDeltaId><maxLength>1</maxLength><permitMoreSpecificAnnouncements>true</permitMoreSpecificAnnouncements><state>pending-activate</state></item><item><asnSet><item>__Member__</item><item>__Member__</item></asnSet><cidr>__Cidr__</cidr><description>__Description__</description><latestDeltaId>__LatestDeltaId__</latestDeltaId><maxLength>1</maxLength><permitMoreSpecificAnnouncements>true</permitMoreSpecificAnnouncements><state>pending-activate</state></item></ipamRoutingPolicyRegistrationSet><nextToken>__NextToken__</nextToken></GetIpamRoutingPolicyRegistrationsResponse>

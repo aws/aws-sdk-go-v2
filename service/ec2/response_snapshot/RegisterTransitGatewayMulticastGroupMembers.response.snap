@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<RegisterTransitGatewayMulticastGroupMembersResponse><registeredMulticastGroupMembers><groupIpAddress>__GroupIpAddress__</groupIpAddress><registeredNetworkInterfaceIds><item>__Member__</item><item>__Member__</item></registeredNetworkInterfaceIds><transitGatewayMulticastDomainId>__TransitGatewayMulticastDomainId__</transitGatewayMulticastDomainId></registeredMulticastGroupMembers></RegisterTransitGatewayMulticastGroupMembersResponse>

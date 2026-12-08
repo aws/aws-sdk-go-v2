@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeInstanceTopologyResponse><instanceSet><item><availabilityZone>__AvailabilityZone__</availabilityZone><capacityBlockId>__CapacityBlockId__</capacityBlockId><groupName>__GroupName__</groupName><instanceId>__InstanceId__</instanceId><instanceType>__InstanceType__</instanceType><networkNodeSet><item>__Member__</item><item>__Member__</item></networkNodeSet><zoneId>__ZoneId__</zoneId></item><item><availabilityZone>__AvailabilityZone__</availabilityZone><capacityBlockId>__CapacityBlockId__</capacityBlockId><groupName>__GroupName__</groupName><instanceId>__InstanceId__</instanceId><instanceType>__InstanceType__</instanceType><networkNodeSet><item>__Member__</item><item>__Member__</item></networkNodeSet><zoneId>__ZoneId__</zoneId></item></instanceSet><nextToken>__NextToken__</nextToken></DescribeInstanceTopologyResponse>

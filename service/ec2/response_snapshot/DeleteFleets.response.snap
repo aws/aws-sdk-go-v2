@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteFleetsResponse><successfulFleetDeletionSet><item><currentFleetState>submitted</currentFleetState><fleetId>__FleetId__</fleetId><previousFleetState>submitted</previousFleetState></item><item><currentFleetState>submitted</currentFleetState><fleetId>__FleetId__</fleetId><previousFleetState>submitted</previousFleetState></item></successfulFleetDeletionSet><unsuccessfulFleetDeletionSet><item><error><code>fleetIdDoesNotExist</code><message>__Message__</message></error><fleetId>__FleetId__</fleetId></item><item><error><code>fleetIdDoesNotExist</code><message>__Message__</message></error><fleetId>__FleetId__</fleetId></item></unsuccessfulFleetDeletionSet></DeleteFleetsResponse>

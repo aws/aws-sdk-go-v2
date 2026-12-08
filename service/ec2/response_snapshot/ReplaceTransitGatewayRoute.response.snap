@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ReplaceTransitGatewayRouteResponse><route><destinationCidrBlock>__DestinationCidrBlock__</destinationCidrBlock><prefixListId>__PrefixListId__</prefixListId><state>pending</state><transitGatewayAttachments><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId></item><item><resourceId>__ResourceId__</resourceId><resourceType>vpc</resourceType><transitGatewayAttachmentId>__TransitGatewayAttachmentId__</transitGatewayAttachmentId></item></transitGatewayAttachments><transitGatewayRouteTableAnnouncementId>__TransitGatewayRouteTableAnnouncementId__</transitGatewayRouteTableAnnouncementId><type>static</type></route></ReplaceTransitGatewayRouteResponse>

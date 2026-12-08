@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<AttachImageWatermarkResponse><watermarkKey>__WatermarkKey__</watermarkKey></AttachImageWatermarkResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteVpcPeeringConnectionResponse><return>true</return></DeleteVpcPeeringConnectionResponse>

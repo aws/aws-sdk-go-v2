@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ProvisionIpamPoolCidrResponse><ipamPoolCidr><cidr>__Cidr__</cidr><failureReason><code>cidr-not-available</code><message>__Message__</message></failureReason><ipamPoolCidrId>__IpamPoolCidrId__</ipamPoolCidrId><netmaskLength>1</netmaskLength><state>pending-provision</state></ipamPoolCidr></ProvisionIpamPoolCidrResponse>

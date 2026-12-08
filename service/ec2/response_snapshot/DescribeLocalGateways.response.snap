@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeLocalGatewaysResponse><localGatewaySet><item><localGatewayId>__LocalGatewayId__</localGatewayId><outpostArn>__OutpostArn__</outpostArn><ownerId>__OwnerId__</ownerId><state>__State__</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item><item><localGatewayId>__LocalGatewayId__</localGatewayId><outpostArn>__OutpostArn__</outpostArn><ownerId>__OwnerId__</ownerId><state>__State__</state><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></item></localGatewaySet><nextToken>__NextToken__</nextToken></DescribeLocalGatewaysResponse>

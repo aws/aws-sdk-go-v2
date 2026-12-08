@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ImportKeyPairResponse><keyFingerprint>__KeyFingerprint__</keyFingerprint><keyName>__KeyName__</keyName><keyPairId>__KeyPairId__</keyPairId><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></ImportKeyPairResponse>

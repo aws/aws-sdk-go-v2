@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeFleetHistoryResponse><fleetId>__FleetId__</fleetId><historyRecordSet><item><eventInformation><eventDescription>__EventDescription__</eventDescription><eventSubType>__EventSubType__</eventSubType><instanceId>__InstanceId__</instanceId></eventInformation><eventType>instance-change</eventType><timestamp>2000-01-01T00:00:00Z</timestamp></item><item><eventInformation><eventDescription>__EventDescription__</eventDescription><eventSubType>__EventSubType__</eventSubType><instanceId>__InstanceId__</instanceId></eventInformation><eventType>instance-change</eventType><timestamp>2000-01-01T00:00:00Z</timestamp></item></historyRecordSet><lastEvaluatedTime>2000-01-01T00:00:00Z</lastEvaluatedTime><nextToken>__NextToken__</nextToken><startTime>2000-01-01T00:00:00Z</startTime></DescribeFleetHistoryResponse>

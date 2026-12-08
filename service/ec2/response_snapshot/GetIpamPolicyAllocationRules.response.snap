@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetIpamPolicyAllocationRulesResponse><ipamPolicyDocumentSet><item><allocationRuleSet><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item></allocationRuleSet><ipamPolicyId>__IpamPolicyId__</ipamPolicyId><locale>__Locale__</locale><resourceType>alb</resourceType></item><item><allocationRuleSet><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item><item><sourceIpamPoolId>__SourceIpamPoolId__</sourceIpamPoolId></item></allocationRuleSet><ipamPolicyId>__IpamPolicyId__</ipamPolicyId><locale>__Locale__</locale><resourceType>alb</resourceType></item></ipamPolicyDocumentSet><nextToken>__NextToken__</nextToken></GetIpamPolicyAllocationRulesResponse>

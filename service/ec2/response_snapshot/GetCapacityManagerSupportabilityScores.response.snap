@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCapacityManagerSupportabilityScoresResponse><aggregateScore>high</aggregateScore><capacityManagerSupportabilityScoreSet><item><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><instanceType>__InstanceType__</instanceType><score>high</score></item><item><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><instanceType>__InstanceType__</instanceType><score>high</score></item></capacityManagerSupportabilityScoreSet></GetCapacityManagerSupportabilityScoresResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyTransitGatewayPolicyTableEntryResponse><transitGatewayPolicyTableEntry><policyRule><destinationCidrBlock>__DestinationCidrBlock__</destinationCidrBlock><destinationPortRange>__DestinationPortRange__</destinationPortRange><metaData><metaDataKey>__MetaDataKey__</metaDataKey><metaDataValue>__MetaDataValue__</metaDataValue></metaData><protocol>__Protocol__</protocol><sourceCidrBlock>__SourceCidrBlock__</sourceCidrBlock><sourcePortRange>__SourcePortRange__</sourcePortRange></policyRule><policyRuleNumber>__PolicyRuleNumber__</policyRuleNumber><state>active</state><targetRouteTableId>__TargetRouteTableId__</targetRouteTableId></transitGatewayPolicyTableEntry></ModifyTransitGatewayPolicyTableEntryResponse>

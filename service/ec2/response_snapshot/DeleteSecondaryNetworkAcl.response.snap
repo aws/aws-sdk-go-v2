@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteSecondaryNetworkAclResponse><clientToken>__ClientToken__</clientToken><secondaryNetworkAcl><addressType>ipv4</addressType><availabilityZone>__AvailabilityZone__</availabilityZone><availabilityZoneId>__AvailabilityZoneId__</availabilityZoneId><ownerId>__OwnerId__</ownerId><secondaryNetworkAclArn>__SecondaryNetworkAclArn__</secondaryNetworkAclArn><secondaryNetworkAclId>__SecondaryNetworkAclId__</secondaryNetworkAclId><secondaryNetworkId>__SecondaryNetworkId__</secondaryNetworkId><state>create-in-progress</state><stateReason>__StateReason__</stateReason><tagSet><item><key>__Key__</key><value>__Value__</value></item><item><key>__Key__</key><value>__Value__</value></item></tagSet></secondaryNetworkAcl></DeleteSecondaryNetworkAclResponse>

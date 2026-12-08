@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyManagedResourceVisibilityResponse><visibility><defaultVisibility>hidden</defaultVisibility></visibility></ModifyManagedResourceVisibilityResponse>

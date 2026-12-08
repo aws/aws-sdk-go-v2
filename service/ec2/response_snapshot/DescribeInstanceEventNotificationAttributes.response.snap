@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeInstanceEventNotificationAttributesResponse><instanceTagAttribute><includeAllTagsOfInstance>true</includeAllTagsOfInstance><instanceTagKeySet><item>__Member__</item><item>__Member__</item></instanceTagKeySet></instanceTagAttribute></DescribeInstanceEventNotificationAttributesResponse>

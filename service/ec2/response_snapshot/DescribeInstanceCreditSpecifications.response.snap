@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DescribeInstanceCreditSpecificationsResponse><instanceCreditSpecificationSet><item><cpuCredits>__CpuCredits__</cpuCredits><instanceId>__InstanceId__</instanceId></item><item><cpuCredits>__CpuCredits__</cpuCredits><instanceId>__InstanceId__</instanceId></item></instanceCreditSpecificationSet><nextToken>__NextToken__</nextToken></DescribeInstanceCreditSpecificationsResponse>

@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DisableFastLaunchResponse><imageId>__ImageId__</imageId><launchTemplate><launchTemplateId>__LaunchTemplateId__</launchTemplateId><launchTemplateName>__LaunchTemplateName__</launchTemplateName><version>__Version__</version></launchTemplate><maxParallelLaunches>1</maxParallelLaunches><ownerId>__OwnerId__</ownerId><resourceType>snapshot</resourceType><snapshotConfiguration><targetResourceCount>1</targetResourceCount></snapshotConfiguration><state>enabling</state><stateTransitionReason>__StateTransitionReason__</stateTransitionReason><stateTransitionTime>2000-01-01T00:00:00Z</stateTransitionTime></DisableFastLaunchResponse>

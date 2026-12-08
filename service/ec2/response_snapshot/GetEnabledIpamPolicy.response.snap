@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetEnabledIpamPolicyResponse><ipamPolicyEnabled>true</ipamPolicyEnabled><ipamPolicyId>__IpamPolicyId__</ipamPolicyId><managedBy>account</managedBy></GetEnabledIpamPolicyResponse>

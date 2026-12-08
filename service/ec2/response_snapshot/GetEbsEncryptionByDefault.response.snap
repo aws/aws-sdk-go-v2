@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetEbsEncryptionByDefaultResponse><ebsEncryptionByDefault>true</ebsEncryptionByDefault><sseType>sse-ebs</sseType></GetEbsEncryptionByDefaultResponse>

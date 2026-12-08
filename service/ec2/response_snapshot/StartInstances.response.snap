@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<StartInstancesResponse><instancesSet><item><currentState><code>1</code><name>pending</name></currentState><instanceId>__InstanceId__</instanceId><previousState><code>1</code><name>pending</name></previousState></item><item><currentState><code>1</code><name>pending</name></currentState><instanceId>__InstanceId__</instanceId><previousState><code>1</code><name>pending</name></previousState></item></instancesSet></StartInstancesResponse>

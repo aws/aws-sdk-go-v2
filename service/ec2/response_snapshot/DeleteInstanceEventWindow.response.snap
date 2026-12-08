@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteInstanceEventWindowResponse><instanceEventWindowState><instanceEventWindowId>__InstanceEventWindowId__</instanceEventWindowId><state>creating</state></instanceEventWindowState></DeleteInstanceEventWindowResponse>

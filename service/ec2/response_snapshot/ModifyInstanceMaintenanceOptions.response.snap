@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<ModifyInstanceMaintenanceOptionsResponse><autoRecovery>disabled</autoRecovery><instanceId>__InstanceId__</instanceId><rebootMigration>disabled</rebootMigration></ModifyInstanceMaintenanceOptionsResponse>
