@@ -3574,6 +3574,26 @@
                 "smithy.api#documentation": "<p>Defines an Amazon EKS cluster and its namespaces as an input source for resource discovery.</p>"
             }
         },
+        "com.amazonaws.resiliencehubv2#EnablementStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The enablement status of scoring or of a signal.</p>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#EntityDescription": {
             "type": "string",
             "traits": {
@@ -3736,6 +3756,168 @@
                         "smithy.api#enumValue": "SINGLE_POINT_OF_FAILURE"
                     }
                 }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeAssessmentRecencySignal": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of the signal.</p>"
+                    }
+                },
+                "weight": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalWeight",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>"
+                    }
+                },
+                "stalenessThresholdDays": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalDays",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of days after which the latest assessment counts as stale, from 1 to 90.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the settings of the failure mode assessment recency signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeAssessmentSignals": {
+            "type": "structure",
+            "members": {
+                "failureModeFindingSeverity": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeFindingSeveritySignal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the failure mode finding severity signal.</p>"
+                    }
+                },
+                "failureModeFindingResolutionRate": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeFindingResolutionRateSignal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the failure mode finding resolution rate signal.</p>"
+                    }
+                },
+                "policyAchievability": {
+                    "target": "com.amazonaws.resiliencehubv2#PolicyAchievabilitySignal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the policy achievability signal.</p>"
+                    }
+                },
+                "failureModeAssessmentRecency": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeAssessmentRecencySignal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the failure mode assessment recency signal.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the settings of the signals that use failure mode assessment results.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeFindingResolutionRateDetails": {
+            "type": "structure",
+            "members": {
+                "resolvedFindingCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of resolved findings that the signal counted.</p>"
+                    }
+                },
+                "totalResolutionDays": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of days that your team took to resolve those findings.</p>"
+                    }
+                },
+                "openFindingCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of open findings that the signal counted.</p>"
+                    }
+                },
+                "totalOpenDays": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The total number of days that those findings have been open, counted when the score was calculated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the data behind the failure mode finding resolution rate signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeFindingResolutionRateSignal": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of the signal.</p>"
+                    }
+                },
+                "weight": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalWeight",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>"
+                    }
+                },
+                "resolutionTargetDays": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalDays",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target average number of days to resolve a finding, from 1 to 90.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the settings of the failure mode finding resolution rate signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeFindingSeverityDetails": {
+            "type": "structure",
+            "members": {
+                "openHighFindingCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of open high severity findings.</p>"
+                    }
+                },
+                "openMediumFindingCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of open medium severity findings.</p>"
+                    }
+                },
+                "openLowFindingCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of open low severity findings.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the data behind the failure mode finding severity signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#FailureModeFindingSeveritySignal": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of the signal.</p>"
+                    }
+                },
+                "weight": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalWeight",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the settings of the failure mode finding severity signal.</p>"
             }
         },
         "com.amazonaws.resiliencehubv2#Finding": {
@@ -4238,6 +4420,166 @@
                     "target": "com.amazonaws.resiliencehubv2#Policy",
                     "traits": {
                         "smithy.api#documentation": "<p>The requested resilience policy.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetResilienceScore": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#GetResilienceScoreRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#GetResilienceScoreResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the resilience score of a service, or its score under a proposed scoring configuration",
+                    "resources": {
+                        "required": {
+                            "service": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/get-resilience-score"
+                },
+                "smithy.api#readonly": {},
+                "smithy.api#suppress": [
+                    "HttpMethodSemantics.UnnecessaryReadonlyTrait"
+                ]
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetResilienceScoreRequest": {
+            "type": "structure",
+            "members": {
+                "serviceArn": {
+                    "target": "com.amazonaws.resiliencehubv2#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the service to retrieve the score for.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "signals": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringSignals",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The signal settings of a proposed scoring configuration to preview.</p>"
+                    }
+                },
+                "scoreThresholds": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreThresholds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The score thresholds of a proposed scoring configuration to preview.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.resiliencehubv2#IamServiceResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetResilienceScoreResponse": {
+            "type": "structure",
+            "members": {
+                "serviceArn": {
+                    "target": "com.amazonaws.resiliencehubv2#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the service.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "resilienceScore": {
+                    "target": "com.amazonaws.resiliencehubv2#ResilienceScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resilience score of the service.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.resiliencehubv2#IamServiceResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetScoringConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#GetScoringConfigurationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#GetScoringConfigurationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to get the active resilience scoring configuration for the account"
+                },
+                "smithy.api#documentation": "<p>Retrieves the active resilience scoring configuration for your account.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/v2/get-scoring-configuration"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetScoringConfigurationRequest": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#GetScoringConfigurationResponse": {
+            "type": "structure",
+            "members": {
+                "scoringConfiguration": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The active scoring configuration for your account.</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -6809,6 +7151,126 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.resiliencehubv2#ListServiceScoreEvents": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#ListServiceScoreEventsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#ListServiceScoreEventsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to list the resilience score events of a service",
+                    "resources": {
+                        "required": {
+                            "service": {
+                                "conditionKeys": [
+                                    "aws:ResourceTag/${TagKey}"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "smithy.api#documentation": "<p>Lists score events for a service.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/v2/list-service-score-events"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "events"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ListServiceScoreEventsRequest": {
+            "type": "structure",
+            "members": {
+                "serviceArn": {
+                    "target": "com.amazonaws.resiliencehubv2#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the service to list score events for.</p>",
+                        "smithy.api#httpQuery": "serviceArn",
+                        "smithy.api#required": {}
+                    }
+                },
+                "startTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The start time for filtering events.</p>",
+                        "smithy.api#httpQuery": "startTime"
+                    }
+                },
+                "endTime": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The end time for filtering events.</p>",
+                        "smithy.api#httpQuery": "endTime"
+                    }
+                },
+                "maxResults": {
+                    "target": "com.amazonaws.resiliencehubv2#MaxResults",
+                    "traits": {
+                        "smithy.api#default": 100,
+                        "smithy.api#documentation": "<p>The maximum number of events to return, from 1 to 100. The default is 100.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.resiliencehubv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.resiliencehubv2#IamServiceResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ListServiceScoreEventsResponse": {
+            "type": "structure",
+            "members": {
+                "events": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceScoreEventList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The list of score events.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.resiliencehubv2#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.resiliencehubv2#ListServiceTopologyEdges": {
             "type": "operation",
             "input": {
@@ -8509,6 +8971,12 @@
                     "target": "com.amazonaws.resiliencehubv2#GetPolicy"
                 },
                 {
+                    "target": "com.amazonaws.resiliencehubv2#GetResilienceScore"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#GetScoringConfiguration"
+                },
+                {
                     "target": "com.amazonaws.resiliencehubv2#GetService"
                 },
                 {
@@ -8572,6 +9040,9 @@
                     "target": "com.amazonaws.resiliencehubv2#ListServices"
                 },
                 {
+                    "target": "com.amazonaws.resiliencehubv2#ListServiceScoreEvents"
+                },
+                {
                     "target": "com.amazonaws.resiliencehubv2#ListServiceTopologyEdges"
                 },
                 {
@@ -8609,6 +9080,9 @@
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#ListUserJourneys"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#PutScoringConfiguration"
                 },
                 {
                     "target": "com.amazonaws.resiliencehubv2#PutTestSources"
@@ -9795,6 +10269,26 @@
                 ]
             }
         },
+        "com.amazonaws.resiliencehubv2#PolicyAchievabilitySignal": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of the signal.</p>"
+                    }
+                },
+                "weight": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalWeight",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the settings of the policy achievability signal.</p>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#PolicyAttachedToServiceMetadata": {
             "type": "structure",
             "members": {
@@ -10180,6 +10674,86 @@
                 }
             }
         },
+        "com.amazonaws.resiliencehubv2#PutScoringConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.resiliencehubv2#PutScoringConfigurationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.resiliencehubv2#PutScoringConfigurationResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.resiliencehubv2#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.resiliencehubv2#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to set the resilience scoring configuration for the account"
+                },
+                "smithy.api#documentation": "<p>Sets the resilience scoring configuration for your account.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/v2/put-scoring-configuration"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#PutScoringConfigurationRequest": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of scoring for your account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "scope": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringConfigurationScope",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scope of the scoring configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "signals": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringSignals",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the signals that contribute to the resilience score.</p>"
+                    }
+                },
+                "scoreThresholds": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreThresholds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The score thresholds that define the score bands.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.resiliencehubv2#PutScoringConfigurationResponse": {
+            "type": "structure",
+            "members": {
+                "scoringConfiguration": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The saved scoring configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.resiliencehubv2#PutTestSources": {
             "type": "operation",
             "input": {
@@ -10548,6 +11122,66 @@
                         "smithy.api#enumValue": "TESTING"
                     }
                 }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ResilienceScore": {
+            "type": "structure",
+            "members": {
+                "score": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resilience score of the service, from 0 to 100.</p>"
+                    }
+                },
+                "band": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreBand",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The band that the resilience score falls into.</p>"
+                    }
+                },
+                "signals": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreSignalList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The signals that make up the resilience score.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the resilience score of a service and the signals behind it.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ResilienceScoreSummary": {
+            "type": "structure",
+            "members": {
+                "score": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resilience score of the service, from 0 to 100.</p>"
+                    }
+                },
+                "band": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreBand",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The band that the resilience score falls into.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the resilience score of a service, without its signals.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ResilienceTestingSignals": {
+            "type": "structure",
+            "members": {
+                "testRunSuccessRate": {
+                    "target": "com.amazonaws.resiliencehubv2#TestRunSuccessRateSignal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the test run success rate signal.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the settings of the signals that use resilience test results.</p>"
             }
         },
         "com.amazonaws.resiliencehubv2#ResolvedTargetInformation": {
@@ -10994,6 +11628,296 @@
                 "smithy.api#pattern": "^((https://([^/]+)\\.s3[^/]*\\.[^/]+)|(s3://([^/]+)))/\\S{1,2000}$"
             }
         },
+        "com.amazonaws.resiliencehubv2#ScoreBand": {
+            "type": "enum",
+            "members": {
+                "GOOD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GOOD"
+                    }
+                },
+                "FAIR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAIR"
+                    }
+                },
+                "NEEDS_ATTENTION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NEEDS_ATTENTION"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The band that a resilience score falls into.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreSignal": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreSignalName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the signal.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "weight": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreSignalStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the signal.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "subScore": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sub-score of the signal, from 0 to 100.</p>"
+                    }
+                },
+                "details": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreSignalDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data behind the sub-score of the signal.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains one signal that contributes to the resilience score.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreSignalDetails": {
+            "type": "union",
+            "members": {
+                "failureModeFindingSeverity": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeFindingSeverityDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data behind the failure mode finding severity signal.</p>"
+                    }
+                },
+                "failureModeFindingResolutionRate": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeFindingResolutionRateDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data behind the failure mode finding resolution rate signal.</p>"
+                    }
+                },
+                "testRunSuccessRate": {
+                    "target": "com.amazonaws.resiliencehubv2#TestRunSuccessRateDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data behind the test run success rate signal.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the data behind the sub-score of a signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreSignalList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.resiliencehubv2#ScoreSignal"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreSignalName": {
+            "type": "enum",
+            "members": {
+                "FAILURE_MODE_FINDING_SEVERITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_FINDING_SEVERITY"
+                    }
+                },
+                "FAILURE_MODE_FINDING_RESOLUTION_RATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_FINDING_RESOLUTION_RATE"
+                    }
+                },
+                "POLICY_ACHIEVABILITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POLICY_ACHIEVABILITY"
+                    }
+                },
+                "FAILURE_MODE_ASSESSMENT_RECENCY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_ASSESSMENT_RECENCY"
+                    }
+                },
+                "TEST_RUN_SUCCESS_RATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TEST_RUN_SUCCESS_RATE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The name of a signal that contributes to the resilience score.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreSignalStatus": {
+            "type": "enum",
+            "members": {
+                "SCORED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SCORED"
+                    }
+                },
+                "INSUFFICIENT_DATA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_DATA"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a signal, based on whether the service has data for it.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoreThresholds": {
+            "type": "structure",
+            "members": {
+                "good": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The lowest score, from 0 to 100, in the GOOD band.</p>",
+                        "smithy.api#range": {
+                            "min": 0,
+                            "max": 100
+                        }
+                    }
+                },
+                "fair": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The lowest score, from 0 to 100, in the FAIR band.</p>",
+                        "smithy.api#range": {
+                            "min": 0,
+                            "max": 100
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the score thresholds that map a resilience score to a band.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoringConfiguration": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of scoring for the account.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "scope": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringConfigurationScope",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The scope of the scoring configuration.</p>"
+                    }
+                },
+                "source": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringConfigurationSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source of the active scoring configuration.</p>"
+                    }
+                },
+                "signals": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoringSignals",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the signals that contribute to the resilience score.</p>"
+                    }
+                },
+                "scoreThresholds": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreThresholds",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The score thresholds that define the score bands.</p>"
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the configuration was last updated.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the resilience scoring configuration of an account.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoringConfigurationScope": {
+            "type": "enum",
+            "members": {
+                "ACCOUNT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACCOUNT"
+                    }
+                },
+                "ORG_STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ORG_STANDARD"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The scope of a scoring configuration.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoringConfigurationSource": {
+            "type": "enum",
+            "members": {
+                "SELF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SELF"
+                    }
+                },
+                "ORG": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ORG"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source of the active scoring configuration of an account.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ScoringSignals": {
+            "type": "structure",
+            "members": {
+                "failureModeAssessment": {
+                    "target": "com.amazonaws.resiliencehubv2#FailureModeAssessmentSignals",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the signals that use failure mode assessment results.</p>"
+                    }
+                },
+                "resilienceTesting": {
+                    "target": "com.amazonaws.resiliencehubv2#ResilienceTestingSignals",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The settings of the signals that use resilience test results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the settings of the signals that contribute to the resilience score.</p>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#Service": {
             "type": "structure",
             "members": {
@@ -11120,6 +12044,12 @@
                         "smithy.api#documentation": "<p>The current DevOps Agent integration state for the service.</p>"
                     }
                 },
+                "resilienceScore": {
+                    "target": "com.amazonaws.resiliencehubv2#ResilienceScore",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resilience score of the service.</p>"
+                    }
+                },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
                     "traits": {
@@ -11170,6 +12100,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The updated achievability status of the multi-Region RTO and RPO targets.</p>"
+                    }
+                },
+                "dataRecoveryTimeBetweenBackups": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the updated achievability status of the data recovery time between backups.</p>"
                     }
                 }
             },
@@ -11995,6 +12931,136 @@
                 "smithy.api#documentation": "<p>Metadata for a service resources disassociated event.</p>"
             }
         },
+        "com.amazonaws.resiliencehubv2#ServiceScoreEvent": {
+            "type": "structure",
+            "members": {
+                "eventId": {
+                    "target": "com.amazonaws.resiliencehubv2#Uuid",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "timestamp": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "serviceArn": {
+                    "target": "com.amazonaws.resiliencehubv2#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the service the event belongs to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "eventType": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceScoreEventType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "oldScore": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The score of the service before the change.</p>"
+                    }
+                },
+                "newScore": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The score of the service after the change.</p>"
+                    }
+                },
+                "band": {
+                    "target": "com.amazonaws.resiliencehubv2#ScoreBand",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The band of the score after the change.</p>"
+                    }
+                },
+                "eventDetails": {
+                    "target": "com.amazonaws.resiliencehubv2#ServiceScoreEventDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The title and description of the event.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains a change in the resilience score of a service and its cause.</p>",
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.resiliencehubv2#IamServiceResource"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ServiceScoreEventDetails": {
+            "type": "structure",
+            "members": {
+                "title": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The title of the event.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the event.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the title and description of a score event.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ServiceScoreEventList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.resiliencehubv2#ServiceScoreEvent"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#ServiceScoreEventType": {
+            "type": "enum",
+            "members": {
+                "FAILURE_MODE_ASSESSMENT_COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_ASSESSMENT_COMPLETED"
+                    }
+                },
+                "FAILURE_MODE_FINDING_CHANGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_FINDING_CHANGED"
+                    }
+                },
+                "TEST_RUN_COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TEST_RUN_COMPLETED"
+                    }
+                },
+                "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED"
+                    }
+                },
+                "SCORING_CONFIGURATION_CHANGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SCORING_CONFIGURATION_CHANGED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a score event, which is the cause of the change in the score.</p>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#ServiceSummary": {
             "type": "structure",
             "members": {
@@ -12083,6 +13149,12 @@
                     "target": "com.amazonaws.resiliencehubv2#AccountId",
                     "traits": {
                         "smithy.api#documentation": "<p>Displayed only if caller has access.</p>"
+                    }
+                },
+                "resilienceScore": {
+                    "target": "com.amazonaws.resiliencehubv2#ResilienceScoreSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The resilience score of the service, without its signals.</p>"
                     }
                 },
                 "createdAt": {
@@ -12242,6 +13314,26 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Metadata for a service workflow updated event.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#SignalDays": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "<p>The number of days that a signal uses as its target or threshold, from 1 to 90.</p>",
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 90
+                }
+            }
+        },
+        "com.amazonaws.resiliencehubv2#SignalWeight": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "<p>The weight of a signal in the resilience score, from 0 to 100.</p>",
+                "smithy.api#range": {
+                    "min": 0,
+                    "max": 100
+                }
             }
         },
         "com.amazonaws.resiliencehubv2#SloSource": {
@@ -13747,6 +14839,12 @@
                         "smithy.api#documentation": "<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>"
                     }
                 },
+                "reasonCode": {
+                    "target": "com.amazonaws.resiliencehubv2#TestRunReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>"
+                    }
+                },
                 "stopConditions": {
                     "target": "com.amazonaws.resiliencehubv2#StopConditionList",
                     "traits": {
@@ -14187,6 +15285,71 @@
                 "smithy.api#documentation": "<p>A snapshot of the resilience policy captured onto a test run from the service when the run was started.</p>"
             }
         },
+        "com.amazonaws.resiliencehubv2#TestRunReasonCode": {
+            "type": "enum",
+            "members": {
+                "SUCCESS_CRITERIA_NOT_MET": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUCCESS_CRITERIA_NOT_MET"
+                    }
+                },
+                "PERMISSION_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PERMISSION_DENIED"
+                    }
+                },
+                "INVALID_CONFIGURATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_CONFIGURATION"
+                    }
+                },
+                "STOP_CONDITION_NOT_OK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STOP_CONDITION_NOT_OK"
+                    }
+                },
+                "TARGET_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TARGET_NOT_FOUND"
+                    }
+                },
+                "QUOTA_EXCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUOTA_EXCEEDED"
+                    }
+                },
+                "POLICY_NOT_CONFIGURED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POLICY_NOT_CONFIGURED"
+                    }
+                },
+                "POLICY_RTO_MISMATCH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "POLICY_RTO_MISMATCH"
+                    }
+                },
+                "TIMEOUT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TIMEOUT"
+                    }
+                },
+                "INTERNAL_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTERNAL_ERROR"
+                    }
+                }
+            }
+        },
         "com.amazonaws.resiliencehubv2#TestRunReportConfiguration": {
             "type": "structure",
             "members": {
@@ -14434,6 +15597,12 @@
                     "traits": {
                         "smithy.api#enumValue": "ERROR"
                     }
+                },
+                "FAILED_TO_COMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED_TO_COMPLETE"
+                    }
                 }
             },
             "traits": {
@@ -14488,6 +15657,46 @@
                 "smithy.api#documentation": "<p>Summary information about a success criteria alarm snapshot captured for a test run.</p>"
             }
         },
+        "com.amazonaws.resiliencehubv2#TestRunSuccessRateDetails": {
+            "type": "structure",
+            "members": {
+                "totalTestRunCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of recommended test templates whose latest run passed or failed.</p>"
+                    }
+                },
+                "passedTestRunCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of recommended test templates whose latest run passed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the data behind the test run success rate signal.</p>"
+            }
+        },
+        "com.amazonaws.resiliencehubv2#TestRunSuccessRateSignal": {
+            "type": "structure",
+            "members": {
+                "status": {
+                    "target": "com.amazonaws.resiliencehubv2#EnablementStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The enablement status of the signal.</p>"
+                    }
+                },
+                "weight": {
+                    "target": "com.amazonaws.resiliencehubv2#SignalWeight",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The weight of the signal in the resilience score.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the settings of the test run success rate signal.</p>"
+            }
+        },
         "com.amazonaws.resiliencehubv2#TestRunSummary": {
             "type": "structure",
             "members": {
@@ -14535,6 +15744,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>"
+                    }
+                },
+                "reasonCode": {
+                    "target": "com.amazonaws.resiliencehubv2#TestRunReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>"
                     }
                 },
                 "accountTargeting": {

@@ -46522,6 +46522,18 @@
                 }
             }
         },
+        "com.amazonaws.sagemaker#HiddenSpaceFeaturesList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#SpaceFeature"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 3
+                }
+            }
+        },
         "com.amazonaws.sagemaker#HolidayConfig": {
             "type": "list",
             "member": {
@@ -89339,6 +89351,29 @@
                 }
             }
         },
+        "com.amazonaws.sagemaker#SpaceFeature": {
+            "type": "enum",
+            "members": {
+                "REMOTE_ACCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "RemoteAccess"
+                    }
+                },
+                "QUICK_START_TEMPLATES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QuickStartTemplates"
+                    }
+                },
+                "SHARED_SPACE_CREATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SharedSpaceCreation"
+                    }
+                }
+            }
+        },
         "com.amazonaws.sagemaker#SpaceIdleSettings": {
             "type": "structure",
             "members": {
@@ -91416,6 +91451,12 @@
                     "target": "com.amazonaws.sagemaker#ExecutionRoleSessionNameMode",
                     "traits": {
                         "smithy.api#documentation": "<p>The execution role session name mode. If this value is set to <code>USER_IDENTITY</code>, the session name of the execution role corresponds to the user's identity. For IAM domains, the session name is the IAM session name used to generate the presigned URL. For IAM Identity Center domains, the session name is the username of the associated IAM Identity Center user. If this value is set to <code>STATIC</code> or is not set, the session name defaults to <code>SageMaker</code>.</p>"
+                    }
+                },
+                "HiddenSpaceFeatures": {
+                    "target": "com.amazonaws.sagemaker#HiddenSpaceFeaturesList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The space features that are hidden from the Studio user interface. Valid values:</p> <ul> <li> <p> <code>RemoteAccess</code> - Hides the remote access option for a space.</p> </li> <li> <p> <code>QuickStartTemplates</code> - Hides the space templates.</p> </li> <li> <p> <code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p> </li> </ul> <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>"
                     }
                 }
             },

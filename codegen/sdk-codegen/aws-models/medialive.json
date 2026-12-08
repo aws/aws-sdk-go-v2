@@ -336,7 +336,7 @@
                 "InitialOffset": {
                     "target": "com.amazonaws.medialive#__integerMinNegative1",
                     "traits": {
-                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences.",
+                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences.",
                         "smithy.api#jsonName": "initialOffset"
                     }
                 }
@@ -481,7 +481,7 @@
                 "InitialOffset": {
                     "target": "com.amazonaws.medialive#__integerMinNegative1",
                     "traits": {
-                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this paramter to -1 if there are no particular preferences.",
+                        "smithy.api#documentation": "The initial offset for the first embedded watermark (in frames).\nThis parameter is used for periodic watermarking only when frequencyMode is either \"periodical\" or \"frames\".\nThe offset value cannot exceed the value of the embeddingFrequency parameter.\nSet this parameter to -1 if there are no particular preferences.",
                         "smithy.api#jsonName": "initialOffset"
                     }
                 },
@@ -28933,6 +28933,13 @@
                         "smithy.api#documentation": "Documentation update needed",
                         "smithy.api#jsonName": "username"
                     }
+                },
+                "Overlays": {
+                    "target": "com.amazonaws.medialive#__listOfMotionGraphicsOverlayActivateSettings",
+                    "traits": {
+                        "smithy.api#documentation": "Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.",
+                        "smithy.api#jsonName": "overlays"
+                    }
                 }
             },
             "traits": {
@@ -28955,6 +28962,13 @@
                         "smithy.api#documentation": "Motion Graphics Settings",
                         "smithy.api#jsonName": "motionGraphicsSettings",
                         "smithy.api#required": {}
+                    }
+                },
+                "MotionGraphicsOverlays": {
+                    "target": "com.amazonaws.medialive#__listOfMotionGraphicsOverlay",
+                    "traits": {
+                        "smithy.api#documentation": "Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each\noverlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame\noverlay.",
+                        "smithy.api#jsonName": "motionGraphicsOverlays"
                     }
                 }
             },
@@ -28987,6 +29001,72 @@
             },
             "traits": {
                 "smithy.api#documentation": "Motion Graphics Insertion"
+            }
+        },
+        "com.amazonaws.medialive#MotionGraphicsOverlay": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.medialive#__stringMin1Max64",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "A name for this overlay, unique within motionGraphicsOverlays. Schedule action overlays reference it by name.",
+                        "smithy.api#jsonName": "name",
+                        "smithy.api#required": {}
+                    }
+                },
+                "VideoDescriptionNames": {
+                    "target": "com.amazonaws.medialive#__listOf__string",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The names of the video descriptions this overlay is composited onto.",
+                        "smithy.api#jsonName": "videoDescriptionNames",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A named motion graphics overlay composited onto one or more named video descriptions (for example a Starfish\nsmart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a\ndeactivate action clears every overlay."
+            }
+        },
+        "com.amazonaws.medialive#MotionGraphicsOverlayActivateSettings": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.medialive#__stringMin1Max64",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel.",
+                        "smithy.api#jsonName": "name",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PasswordParam": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "Key used to extract the password from EC2 Parameter store",
+                        "smithy.api#jsonName": "passwordParam"
+                    }
+                },
+                "Url": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "URI of the HTML5 content to be rendered into this overlay.",
+                        "smithy.api#jsonName": "url",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Username": {
+                    "target": "com.amazonaws.medialive#__string",
+                    "traits": {
+                        "smithy.api#documentation": "Documentation update needed",
+                        "smithy.api#jsonName": "username"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Settings to specify the content to render into one named motion graphics overlay."
             }
         },
         "com.amazonaws.medialive#MotionGraphicsSettings": {
@@ -42539,6 +42619,24 @@
                 "smithy.api#documentation": "Placeholder documentation for __listOfMediaResourceNeighbor"
             }
         },
+        "com.amazonaws.medialive#__listOfMotionGraphicsOverlay": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.medialive#MotionGraphicsOverlay"
+            },
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __listOfMotionGraphicsOverlay"
+            }
+        },
+        "com.amazonaws.medialive#__listOfMotionGraphicsOverlayActivateSettings": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.medialive#MotionGraphicsOverlayActivateSettings"
+            },
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __listOfMotionGraphicsOverlayActivateSettings"
+            }
+        },
         "com.amazonaws.medialive#__listOfMulticastSource": {
             "type": "list",
             "member": {
@@ -43056,6 +43154,12 @@
             "type": "string",
             "traits": {
                 "smithy.api#documentation": "Placeholder documentation for __stringMin1Max35"
+            }
+        },
+        "com.amazonaws.medialive#__stringMin1Max64": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "Placeholder documentation for __stringMin1Max64"
             }
         },
         "com.amazonaws.medialive#__stringMin1Max7": {

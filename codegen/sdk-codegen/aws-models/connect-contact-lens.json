@@ -933,6 +933,101 @@
                 }
             }
         },
+        "com.amazonaws.connectcontactlens#AutomatedInteractionSummary": {
+            "type": "structure",
+            "members": {
+                "Content": {
+                    "target": "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryContent",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The content of the summary.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Whether the summary was successfully COMPLETED or FAILED to be generated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailureCode": {
+                    "target": "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryFailureCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the summary failed to be generated, one of the following failure codes\n            occurs:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>QUOTA_EXCEEDED</code>: The number of concurrent analytics jobs reached\n                    your service quota.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INSUFFICIENT_CONVERSATION_CONTENT</code>: The automated interaction did\n                    not have enough content to generate a summary.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED_SAFETY_GUIDELINES</code>: The generated summary cannot be\n                    provided because it failed to meet system safety guidelines.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for\n                    example, you're using a <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens\">language</a> that isn't supported by generative AI-powered\n                    summaries. </p>\n            </li>\n            <li>\n               <p>\n                  <code>INTERNAL_ERROR</code>: Internal system error.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region\n                    inference, which is not enabled for your instance.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Information about the automated interaction summary. This summary describes the\n            self-service part of the contact, such as the customer's interaction with an\n            interactive voice response (IVR) system, before the contact reaches an agent.</p>"
+            }
+        },
+        "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryContent": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1762
+                }
+            }
+        },
+        "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryFailureCode": {
+            "type": "enum",
+            "members": {
+                "QUOTA_EXCEEDED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "QUOTA_EXCEEDED"
+                    }
+                },
+                "INSUFFICIENT_CONVERSATION_CONTENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_CONVERSATION_CONTENT"
+                    }
+                },
+                "FAILED_SAFETY_GUIDELINES": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED_SAFETY_GUIDELINES"
+                    }
+                },
+                "INVALID_ANALYSIS_CONFIGURATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INVALID_ANALYSIS_CONFIGURATION"
+                    }
+                },
+                "INTERNAL_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTERNAL_ERROR"
+                    }
+                },
+                "CRIS_ONLY_FEATURE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRIS_ONLY_FEATURE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connectcontactlens#AutomatedInteractionSummaryStatus": {
+            "type": "enum",
+            "members": {
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.connectcontactlens#Categories": {
             "type": "structure",
             "members": {
@@ -950,6 +1045,12 @@
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The category rule that was matched and when it occurred in the transcript.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "InteractionStage": {
+                    "target": "com.amazonaws.connectcontactlens#InteractionStage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The stage of the contact in which the categories matched. The value is one of\n            the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AGENT_INTERACTION</code>: The part of the contact after an agent\n                    joins and before the contact disconnects or the agent starts after\n                    contact work (ACW).</p>\n            </li>\n            <li>\n               <p>\n                  <code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the\n                    conversation with the agent ends.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -1119,6 +1220,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>If the information failed to be extracted, one of the following failure codes\n            occurs:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>QUOTA_EXCEEDED</code>: The number of concurrent analytics jobs reached\n                    your service quota.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INSUFFICIENT_CONVERSATION_CONTENT</code>: Information extraction requires a\n                    conversation with at least one turn from each participant.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED_SAFETY_GUIDELINES</code>: The extracted information cannot be\n                    provided because it failed to meet system safety guidelines.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INTERNAL_ERROR</code>: Internal system error.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MAX_PACKAGE_FEATURE_ONLY</code>: Information extraction is only available\n                    in Amazon Connect Customer instances.</p>\n            </li>\n         </ul>"
                     }
+                },
+                "InteractionStage": {
+                    "target": "com.amazonaws.connectcontactlens#InteractionStage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The stage of the contact from which the information was extracted. For\n            extracted information, the value is <code>AGENT_INTERACTION</code>: the part of\n            the contact after an agent joins and before the contact disconnects or the agent\n            starts after contact work (ACW).</p>"
+                    }
                 }
             },
             "traits": {
@@ -1228,6 +1335,23 @@
                 "smithy.api#pattern": "\\S"
             }
         },
+        "com.amazonaws.connectcontactlens#InputType": {
+            "type": "enum",
+            "members": {
+                "DTMF": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DTMF"
+                    }
+                },
+                "VOICE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VOICE"
+                    }
+                }
+            }
+        },
         "com.amazonaws.connectcontactlens#InstanceId": {
             "type": "string",
             "traits": {
@@ -1236,6 +1360,29 @@
                     "max": 256
                 },
                 "smithy.api#pattern": "\\S"
+            }
+        },
+        "com.amazonaws.connectcontactlens#InteractionStage": {
+            "type": "enum",
+            "members": {
+                "AUTOMATED_INTERACTION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AUTOMATED_INTERACTION"
+                    }
+                },
+                "AGENT_INTERACTION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AGENT_INTERACTION"
+                    }
+                },
+                "AFTER_CONTACT_WORK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AFTER_CONTACT_WORK"
+                    }
+                }
             }
         },
         "com.amazonaws.connectcontactlens#InternalServiceException": {
@@ -1538,7 +1685,7 @@
                 "FailureCode": {
                     "target": "com.amazonaws.connectcontactlens#PostContactSummaryFailureCode",
                     "traits": {
-                        "smithy.api#documentation": "<p>If the summary failed to be generated, one of the following failure codes\n            occurs:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>QUOTA_EXCEEDED</code>: The number of concurrent analytics jobs reached\n                    your service quota.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INSUFFICIENT_CONVERSATION_CONTENT</code>: The conversation needs to have\n                    at least one turn from both the participants in order to generate the\n                    summary.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED_SAFETY_GUIDELINES</code>: The generated summary cannot be\n                    provided because it failed to meet system safety guidelines.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for\n                    example, you're using a <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens\">language</a> that isn't supported by generative AI-powered post-contact\n                    summaries. </p>\n            </li>\n            <li>\n               <p>\n                  <code>INTERNAL_ERROR</code>: Internal system error.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>If the summary failed to be generated, one of the following failure codes\n            occurs:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>QUOTA_EXCEEDED</code>: The number of concurrent analytics jobs reached\n                    your service quota.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INSUFFICIENT_CONVERSATION_CONTENT</code>: The conversation needs to have\n                    at least one turn from both the participants in order to generate the\n                    summary.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED_SAFETY_GUIDELINES</code>: The generated summary cannot be\n                    provided because it failed to meet system safety guidelines.</p>\n            </li>\n            <li>\n               <p>\n                  <code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for\n                    example, you're using a <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens\">language</a> that isn't supported by generative AI-powered post-contact\n                    summaries. </p>\n            </li>\n            <li>\n               <p>\n                  <code>INTERNAL_ERROR</code>: Internal system error.</p>\n            </li>\n            <li>\n               <p>\n                  <code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region\n                    inference, which is not enabled for your instance.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -1586,6 +1733,12 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "INTERNAL_ERROR"
+                    }
+                },
+                "CRIS_ONLY_FEATURE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CRIS_ONLY_FEATURE"
                     }
                 }
             }
@@ -1646,6 +1799,12 @@
                     "target": "com.amazonaws.connectcontactlens#ExtractedInformation",
                     "traits": {
                         "smithy.api#documentation": "<p>The extracted information from the conversation.</p>"
+                    }
+                },
+                "AutomatedInteractionSummary": {
+                    "target": "com.amazonaws.connectcontactlens#AutomatedInteractionSummary",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the automated interaction summary. This summary describes the\n            self-service part of the contact, before the contact reaches an agent.</p>"
                     }
                 }
             },
@@ -1868,6 +2027,18 @@
                     "target": "com.amazonaws.connectcontactlens#LanguageCode",
                     "traits": {
                         "smithy.api#documentation": "<p>The language code detected for this piece of transcript, for example, <code>en-US</code>.</p>"
+                    }
+                },
+                "InteractionStage": {
+                    "target": "com.amazonaws.connectcontactlens#InteractionStage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The stage of the contact in which this piece of transcript occurred. For\n            transcripts, the value is one of the following:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>AUTOMATED_INTERACTION</code>: The self-service part of the contact,\n                    such as an interactive voice response (IVR) system, before an agent\n                    joins.</p>\n            </li>\n            <li>\n               <p>\n                  <code>AGENT_INTERACTION</code>: The part of the contact after an agent\n                    joins and before the contact disconnects or the agent starts after\n                    contact work (ACW).</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "InputType": {
+                    "target": "com.amazonaws.connectcontactlens#InputType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the customer provided this input. Valid values are <code>VOICE</code> and\n            <code>DTMF</code> (keypad entry).</p>"
                     }
                 }
             },

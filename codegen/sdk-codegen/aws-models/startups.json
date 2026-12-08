@@ -1,0 +1,945 @@
+{
+    "smithy": "2.0",
+    "shapes": {
+        "com.amazonaws.startups#AccessDeniedException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable explanation of the issue",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The calling identity has insufficient permission to perform this action.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 403
+            }
+        },
+        "com.amazonaws.startups#CurrencyAmount": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A numeric value representing a localized currency's amount.\nPrecision of the value is dependent on the associated currency unit.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[0-9]+(\\.[0-9]+)?$"
+            }
+        },
+        "com.amazonaws.startups#CurrencyUnit": {
+            "type": "enum",
+            "members": {
+                "USD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "United States dollar",
+                        "smithy.api#enumValue": "USD"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Three-character ISO-4217 codes representing which currency a given value is expressed as"
+            }
+        },
+        "com.amazonaws.startups#GetSpendSummary": {
+            "type": "operation",
+            "input": {
+                "target": "smithy.api#Unit"
+            },
+            "output": {
+                "target": "com.amazonaws.startups#GetSpendSummaryOutput"
+            },
+            "traits": {
+                "aws.iam#iamAction": {
+                    "documentation": "Grants permission to summarize billing, cost, and cost forecast information for which you have permissions",
+                    "relativeDocumentation": "#",
+                    "requiredActions": [
+                        "aws-portal:ViewBilling",
+                        "billing:GetCredits",
+                        "ce:GetCostAndUsage",
+                        "ce:GetCostForecast"
+                    ]
+                },
+                "smithy.api#documentation": "A startup-centric summary of the key spend metrics for your account",
+                "smithy.api#examples": [
+                    {
+                        "title": "Successful usage and output",
+                        "input": {},
+                        "output": {
+                            "currencyUnit": "USD",
+                            "asOfDate": "2026-01-15",
+                            "credits": {
+                                "result": {
+                                    "balance": "5000"
+                                }
+                            },
+                            "cost": {
+                                "result": {
+                                    "lastMonth": "100.00",
+                                    "lastThirtyDayAverage": "3.22580645",
+                                    "lastThirtyDayServiceBreakdown": {
+                                        "Amazon Elastic Compute Cloud - Compute": "96.77419355"
+                                    },
+                                    "monthToDate": "48.38709677",
+                                    "weeklyBreakdown": [
+                                        {
+                                            "start": "2025-12-18",
+                                            "end": "2025-12-24",
+                                            "services": {
+                                                "Amazon Elastic Compute Cloud - Compute": "22.58064516",
+                                                "Others": "0"
+                                            }
+                                        },
+                                        {
+                                            "start": "2025-12-25",
+                                            "end": "2025-12-31",
+                                            "services": {
+                                                "Amazon Elastic Compute Cloud - Compute": "22.58064516",
+                                                "Others": "0"
+                                            }
+                                        },
+                                        {
+                                            "start": "2026-01-01",
+                                            "end": "2026-01-07",
+                                            "services": {
+                                                "Amazon Elastic Compute Cloud - Compute": "22.58064516",
+                                                "Others": "0"
+                                            }
+                                        },
+                                        {
+                                            "start": "2026-01-08",
+                                            "end": "2026-01-14",
+                                            "services": {
+                                                "Amazon Elastic Compute Cloud - Compute": "22.58064516",
+                                                "Others": "0"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            "forecast": {
+                                "result": {
+                                    "currentMonth": "100.00",
+                                    "nextMonth": "90.32258065"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "title": "Partial failure",
+                        "documentation": "Each section is resolved independently, so a failure in one section is reported in place of its result while the others still succeed",
+                        "input": {},
+                        "output": {
+                            "currencyUnit": "USD",
+                            "asOfDate": "2026-01-15",
+                            "credits": {
+                                "result": {
+                                    "balance": "5000"
+                                }
+                            },
+                            "cost": {
+                                "error": {
+                                    "code": "ACCESS_DENIED",
+                                    "message": "User: arn:aws:sts::123456789012:assumed-role/ExampleRole/ExampleSession is not authorized to perform: ce:GetCostAndUsage on resource: arn:aws:ce:us-east-1:123456789012:/GetCostAndUsage (Service: CostExplorer, Status Code: 400, Request ID: 11111111-2222-3333-4444-555555555555)"
+                                }
+                            },
+                            "forecast": {
+                                "error": {
+                                    "code": "DATA_UNAVAILABLE",
+                                    "message": "Insufficient amount of historical data to generate forecast. (Service: CostExplorer, Status Code: 400, Request ID: 66666666-7777-8888-9999-000000000000)"
+                                }
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "GetSpendSummaryNoParams",
+                        "params": {},
+                        "expect": {
+                            "success": {}
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-east-1"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.startups#GetSpendSummaryOutput": {
+            "type": "structure",
+            "members": {
+                "currencyUnit": {
+                    "target": "com.amazonaws.startups#CurrencyUnit",
+                    "traits": {
+                        "smithy.api#documentation": "The unit that all currency values are expressed in",
+                        "smithy.api#required": {}
+                    }
+                },
+                "asOfDate": {
+                    "target": "com.amazonaws.startups#Iso8601Date",
+                    "traits": {
+                        "smithy.api#documentation": "The UTC date all relative periods in this summary are calculated from.\n\nMonth-relative values refer to the calendar month containing this date, while day-relative values cover the\ndays before this date.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "credits": {
+                    "target": "com.amazonaws.startups#SpendSummaryCredits",
+                    "traits": {
+                        "smithy.api#documentation": "Summary of credits for your account",
+                        "smithy.api#required": {}
+                    }
+                },
+                "cost": {
+                    "target": "com.amazonaws.startups#SpendSummaryCost",
+                    "traits": {
+                        "smithy.api#documentation": "Summary of costs incurred for your account",
+                        "smithy.api#required": {}
+                    }
+                },
+                "forecast": {
+                    "target": "com.amazonaws.startups#SpendSummaryForecast",
+                    "traits": {
+                        "smithy.api#documentation": "Summary of forecasted costs for your account",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.startups#InternalServerException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable explanation of the issue",
+                        "smithy.api#required": {}
+                    }
+                },
+                "retryAfterSeconds": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The recommended number of seconds to wait before retrying"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "An internal service error occurred.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 500,
+                "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.startups#Iso8601Date": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A date value formatted `yyyy-MM-dd`",
+                "smithy.api#length": {
+                    "min": 10,
+                    "max": 10
+                },
+                "smithy.api#pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCost": {
+            "type": "union",
+            "members": {
+                "result": {
+                    "target": "com.amazonaws.startups#SpendSummaryCostResult"
+                },
+                "error": {
+                    "target": "com.amazonaws.startups#SpendSummaryError"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Either the summary of costs incurred for your account or the error that prevented its generation"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCostBreakdown": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.startups#SpendSummaryCostBreakdownEntry"
+            },
+            "traits": {
+                "smithy.api#documentation": "A listing of which services contributed costs over ranges of dates"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCostBreakdownEntry": {
+            "type": "structure",
+            "members": {
+                "start": {
+                    "target": "com.amazonaws.startups#Iso8601Date",
+                    "traits": {
+                        "smithy.api#documentation": "The first day this entry represents, inclusive",
+                        "smithy.api#required": {}
+                    }
+                },
+                "end": {
+                    "target": "com.amazonaws.startups#Iso8601Date",
+                    "traits": {
+                        "smithy.api#documentation": "The last day this entry represents, inclusive",
+                        "smithy.api#required": {}
+                    }
+                },
+                "services": {
+                    "target": "com.amazonaws.startups#SpendSummaryCostBreakdownServices",
+                    "traits": {
+                        "smithy.api#documentation": "The per-service contribution",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 6
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Which services contributed costs over a range of dates"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCostBreakdownServices": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.startups#SpendSummaryServiceName"
+            },
+            "value": {
+                "target": "com.amazonaws.startups#CurrencyAmount"
+            },
+            "traits": {
+                "smithy.api#documentation": "A mapping of service name to amounts"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCostResult": {
+            "type": "structure",
+            "members": {
+                "lastMonth": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "The total amount spent last month",
+                        "smithy.api#required": {}
+                    }
+                },
+                "lastThirtyDayAverage": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "Average daily amount for the last 30 days",
+                        "smithy.api#required": {}
+                    }
+                },
+                "lastThirtyDayServiceBreakdown": {
+                    "target": "com.amazonaws.startups#SpendSummaryCostBreakdownServices",
+                    "traits": {
+                        "smithy.api#documentation": "Breakdown of the last 30 days of cost by service",
+                        "smithy.api#length": {
+                            "min": 0,
+                            "max": 51
+                        },
+                        "smithy.api#required": {}
+                    }
+                },
+                "monthToDate": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "The total amount spent so far this month",
+                        "smithy.api#required": {}
+                    }
+                },
+                "weeklyBreakdown": {
+                    "target": "com.amazonaws.startups#SpendSummaryCostBreakdown",
+                    "traits": {
+                        "smithy.api#documentation": "Breakdown of the last 4 weeks of cost",
+                        "smithy.api#length": {
+                            "min": 4,
+                            "max": 4
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The successfully generated summary of costs incurred for your account"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCredits": {
+            "type": "union",
+            "members": {
+                "result": {
+                    "target": "com.amazonaws.startups#SpendSummaryCreditsResult"
+                },
+                "error": {
+                    "target": "com.amazonaws.startups#SpendSummaryError"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Either the summary of credits for your account or the error that prevented its generation"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryCreditsResult": {
+            "type": "structure",
+            "members": {
+                "balance": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "Total credit balance",
+                        "smithy.api#required": {}
+                    }
+                },
+                "estimatedExhaustionDate": {
+                    "target": "com.amazonaws.startups#Iso8601Date",
+                    "traits": {
+                        "smithy.api#documentation": "Projected exhaustion date based on current balance and forecasted costs"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The successfully generated summary of credits for your account"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryError": {
+            "type": "structure",
+            "members": {
+                "code": {
+                    "target": "com.amazonaws.startups#SpendSummaryErrorCode",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                },
+                "message": {
+                    "target": "com.amazonaws.startups#SpendSummaryErrorMessage",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The error that occurred when attempting to generate a summary section"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryErrorCode": {
+            "type": "enum",
+            "members": {
+                "ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The caller does not have sufficient permission",
+                        "smithy.api#enumValue": "ACCESS_DENIED"
+                    }
+                },
+                "DATA_UNAVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The account's data is not available at this time, opt-in may be required",
+                        "smithy.api#enumValue": "DATA_UNAVAILABLE"
+                    }
+                },
+                "INTERNAL_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "An unexpected issue occurred",
+                        "smithy.api#enumValue": "INTERNAL_ERROR"
+                    }
+                },
+                "THROTTLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The call was throttled by another service",
+                        "smithy.api#enumValue": "THROTTLED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A logical representation of the type of issue that occurred when attempting to access the underlying data"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryErrorMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The human-readable explanation of the issue encountered and any diagnostic information needed to address it",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 4096
+                }
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryForecast": {
+            "type": "union",
+            "members": {
+                "result": {
+                    "target": "com.amazonaws.startups#SpendSummaryForecastResult"
+                },
+                "error": {
+                    "target": "com.amazonaws.startups#SpendSummaryError"
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Either the summary of forecasted costs for your account or the error that prevented its generation"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryForecastResult": {
+            "type": "structure",
+            "members": {
+                "currentMonth": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "The total amount expected to be spent through the end of the current month",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextMonth": {
+                    "target": "com.amazonaws.startups#CurrencyAmount",
+                    "traits": {
+                        "smithy.api#documentation": "The total amount expected to be spent next month",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The successfully generated summary of forecasted costs for your account"
+            }
+        },
+        "com.amazonaws.startups#SpendSummaryServiceName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The human-readable name of the service, or \"Others\"",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.startups#Startups": {
+            "type": "service",
+            "version": "2026-05-15",
+            "operations": [
+                {
+                    "target": "com.amazonaws.startups#GetSpendSummary"
+                }
+            ],
+            "errors": [
+                {
+                    "target": "com.amazonaws.startups#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.startups#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.startups#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "sdkId": "Startups",
+                    "arnNamespace": "startups"
+                },
+                "aws.auth#sigv4": {
+                    "name": "startups"
+                },
+                "aws.endpoints#dualStackOnlyEndpoints": {},
+                "aws.endpoints#standardRegionalEndpoints": {},
+                "aws.iam#supportedPrincipalTypes": [
+                    "Root",
+                    "IAMUser",
+                    "IAMRole",
+                    "FederatedUser"
+                ],
+                "smithy.api#auth": [
+                    "aws.auth#sigv4"
+                ],
+                "smithy.api#cors": {},
+                "smithy.api#documentation": "AWS Startups",
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults"
+                },
+                "smithy.api#title": "Startups",
+                "smithy.protocols#rpcv2Cbor": {
+                    "http": [
+                        "h2",
+                        "http/1.1"
+                    ]
+                },
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://startups-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://startups.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 6,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAAYAAAADAAAAAQAAAAQF9eEFAAAAAgAAAAUF9eEFAAAAAwX14QMF9eEEAAAAAwX14QEF9eEC"
+                },
+                "smithy.rules#endpointRuleSet": {
+                    "version": "1.0",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "rules": [
+                        {
+                            "conditions": [
+                                {
+                                    "fn": "isSet",
+                                    "argv": [
+                                        {
+                                            "ref": "Endpoint"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "booleanEquals",
+                                            "argv": [
+                                                {
+                                                    "ref": "UseFIPS"
+                                                },
+                                                true
+                                            ]
+                                        }
+                                    ],
+                                    "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                                    "type": "error"
+                                },
+                                {
+                                    "conditions": [],
+                                    "endpoint": {
+                                        "url": {
+                                            "ref": "Endpoint"
+                                        },
+                                        "properties": {},
+                                        "headers": {}
+                                    },
+                                    "type": "endpoint"
+                                }
+                            ],
+                            "type": "tree"
+                        },
+                        {
+                            "conditions": [],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "isSet",
+                                            "argv": [
+                                                {
+                                                    "ref": "Region"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "rules": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "fn": "aws.partition",
+                                                    "argv": [
+                                                        {
+                                                            "ref": "Region"
+                                                        }
+                                                    ],
+                                                    "assign": "PartitionResult"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "conditions": [
+                                                        {
+                                                            "fn": "booleanEquals",
+                                                            "argv": [
+                                                                {
+                                                                    "ref": "UseFIPS"
+                                                                },
+                                                                true
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "endpoint": {
+                                                        "url": "https://startups-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                },
+                                                {
+                                                    "conditions": [],
+                                                    "endpoint": {
+                                                        "url": "https://startups.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                }
+                                            ],
+                                            "type": "tree"
+                                        }
+                                    ],
+                                    "type": "tree"
+                                },
+                                {
+                                    "conditions": [],
+                                    "error": "Invalid Configuration: Missing Region",
+                                    "type": "error"
+                                }
+                            ],
+                            "type": "tree"
+                        }
+                    ]
+                },
+                "smithy.rules#endpointTests": {
+                    "testCases": [
+                        {
+                            "documentation": "For custom endpoint with region not set and fips disabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://example.com"
+                                }
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For custom endpoint with fips enabled",
+                            "expect": {
+                                "error": "Invalid Configuration: FIPS and custom endpoint are not supported"
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups-fips.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups-fips.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups-fips.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://startups.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "Missing region",
+                            "expect": {
+                                "error": "Invalid Configuration: Missing Region"
+                            }
+                        }
+                    ],
+                    "version": "1.0"
+                }
+            }
+        },
+        "com.amazonaws.startups#ThrottlingException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable explanation of the issue",
+                        "smithy.api#required": {}
+                    }
+                },
+                "retryAfterSeconds": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The recommended number of seconds to wait before retrying"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request was throttled and should be retried.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 429,
+                "smithy.api#retryable": {
+                    "throttling": true
+                }
+            }
+        }
+    }
+}

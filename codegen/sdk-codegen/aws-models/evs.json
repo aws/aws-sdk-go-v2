@@ -3144,6 +3144,12 @@
                     "traits": {
                         "smithy.api#enumValue": "r7i.metal-48xl"
                     }
+                },
+                "I7IE_METAL_24XL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "i7ie.metal-24xl"
+                    }
                 }
             }
         },
