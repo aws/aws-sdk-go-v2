@@ -4,391 +4,394 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var SearchPublicRecords = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "SearchPublicRecords",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eSearchPublicRecords                    smithy.SchemaExtensions
+	e_BelfryGlobalDP                        smithy.SchemaExtensions
+	eArdErrorCode                           smithy.SchemaExtensions
+	eArdErrorCode_INVALID_ARGUMENT          smithy.SchemaExtensions
+	eArdErrorCode_UNAUTHENTICATED           smithy.SchemaExtensions
+	eArdErrorCode_NOT_FOUND                 smithy.SchemaExtensions
+	eArdErrorCode_RATE_LIMIT_EXCEEDED       smithy.SchemaExtensions
+	eArdErrorCode_INTERNAL_ERROR            smithy.SchemaExtensions
+	e_description                           smithy.SchemaExtensions
+	e_descriptorData                        smithy.SchemaExtensions
+	eDescriptorEntry                        smithy.SchemaExtensions
+	eDescriptorEntry_data                   smithy.SchemaExtensions
+	eDescriptorEntry_version                smithy.SchemaExtensions
+	eDescriptorEntry_source                 smithy.SchemaExtensions
+	eDescriptorEntry_additionalData         smithy.SchemaExtensions
+	e_DescriptorMap                         smithy.SchemaExtensions
+	e_DescriptorMap_key                     smithy.SchemaExtensions
+	e_DescriptorMap_value                   smithy.SchemaExtensions
+	e_descriptorSlotKey                     smithy.SchemaExtensions
+	eDescriptorSource                       smithy.SchemaExtensions
+	eDescriptorSource_fromUrl               smithy.SchemaExtensions
+	eDescriptorSourceUrl                    smithy.SchemaExtensions
+	eDescriptorSourceUrl_url                smithy.SchemaExtensions
+	e_descriptorTypeVersion                 smithy.SchemaExtensions
+	e_displayName                           smithy.SchemaExtensions
+	e_DomainName                            smithy.SchemaExtensions
+	e_errorMessage                          smithy.SchemaExtensions
+	eIdentifier                             smithy.SchemaExtensions
+	eIdentifier_domain                      smithy.SchemaExtensions
+	eIdentifier_uri                         smithy.SchemaExtensions
+	e_identifierUri                         smithy.SchemaExtensions
+	eInternalServerException                smithy.SchemaExtensions
+	eInternalServerException_message        smithy.SchemaExtensions
+	eInternalServerException_errorCode      smithy.SchemaExtensions
+	e_maxResults                            smithy.SchemaExtensions
+	e_nextToken                             smithy.SchemaExtensions
+	eProvenanceLink                         smithy.SchemaExtensions
+	eProvenanceLink_relation                smithy.SchemaExtensions
+	eProvenanceLink_sourceId                smithy.SchemaExtensions
+	e_ProvenanceLinkList                    smithy.SchemaExtensions
+	e_ProvenanceLinkList_member             smithy.SchemaExtensions
+	eProvenanceRelation                     smithy.SchemaExtensions
+	eProvenanceRelation_PUBLISHED_FROM      smithy.SchemaExtensions
+	eProvenanceRelation_DISCOVERED_FROM     smithy.SchemaExtensions
+	eProvenanceRelation_FEDERATED_FROM      smithy.SchemaExtensions
+	ePublicRecord                           smithy.SchemaExtensions
+	ePublicRecord_identifier                smithy.SchemaExtensions
+	ePublicRecord_displayName               smithy.SchemaExtensions
+	ePublicRecord_description               smithy.SchemaExtensions
+	ePublicRecord_recordType                smithy.SchemaExtensions
+	ePublicRecord_domain                    smithy.SchemaExtensions
+	ePublicRecord_descriptors               smithy.SchemaExtensions
+	ePublicRecord_trustManifests            smithy.SchemaExtensions
+	ePublicRecord_recordVersion             smithy.SchemaExtensions
+	ePublicRecord_createdAt                 smithy.SchemaExtensions
+	ePublicRecord_updatedAt                 smithy.SchemaExtensions
+	e_PublicRecordList                      smithy.SchemaExtensions
+	e_PublicRecordList_member               smithy.SchemaExtensions
+	eRecordType                             smithy.SchemaExtensions
+	eRecordType_AGENT                       smithy.SchemaExtensions
+	eRecordType_TOOL                        smithy.SchemaExtensions
+	eRecordType_SKILL                       smithy.SchemaExtensions
+	eRecordType_CUSTOM                      smithy.SchemaExtensions
+	eRecordType_GATEWAY                     smithy.SchemaExtensions
+	eRecordType_WEB_BOT                     smithy.SchemaExtensions
+	e_recordVersion                         smithy.SchemaExtensions
+	e_SearchFilterExpression                smithy.SchemaExtensions
+	e_searchQuery                           smithy.SchemaExtensions
+	eThrottlingException                    smithy.SchemaExtensions
+	eThrottlingException_message            smithy.SchemaExtensions
+	eThrottlingException_errorCode          smithy.SchemaExtensions
+	eTrustManifest                          smithy.SchemaExtensions
+	eTrustManifest_contributor              smithy.SchemaExtensions
+	eTrustManifest_provenance               smithy.SchemaExtensions
+	e_TrustManifestList                     smithy.SchemaExtensions
+	e_TrustManifestList_member              smithy.SchemaExtensions
+	e_trustUri                              smithy.SchemaExtensions
+	e_url                                   smithy.SchemaExtensions
+	eValidationException                    smithy.SchemaExtensions
+	eValidationException_message            smithy.SchemaExtensions
+	eValidationException_errorCode          smithy.SchemaExtensions
+	eSearchPublicRecordsRequest             smithy.SchemaExtensions
+	eSearchPublicRecordsRequest_searchQuery smithy.SchemaExtensions
+	eSearchPublicRecordsRequest_filters     smithy.SchemaExtensions
+	eSearchPublicRecordsRequest_maxResults  smithy.SchemaExtensions
+	eSearchPublicRecordsRequest_nextToken   smithy.SchemaExtensions
+	eSearchPublicRecordsResponse            smithy.SchemaExtensions
+	eSearchPublicRecordsResponse_records    smithy.SchemaExtensions
+	eSearchPublicRecordsResponse_nextToken  smithy.SchemaExtensions
+)
+
+var (
+	iSearchPublicRecords         = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "SearchPublicRecords"}
+	i_BelfryGlobalDP             = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "BelfryGlobalDP"}
+	iArdErrorCode                = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ArdErrorCode"}
+	i_description                = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "description"}
+	i_descriptorData             = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "descriptorData"}
+	iDescriptorEntry             = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "DescriptorEntry"}
+	i_DescriptorMap              = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "DescriptorMap"}
+	i_descriptorSlotKey          = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "descriptorSlotKey"}
+	iDescriptorSource            = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "DescriptorSource"}
+	iDescriptorSourceUrl         = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "DescriptorSourceUrl"}
+	i_descriptorTypeVersion      = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "descriptorTypeVersion"}
+	i_displayName                = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "displayName"}
+	i_DomainName                 = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "DomainName"}
+	i_errorMessage               = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "errorMessage"}
+	iIdentifier                  = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "Identifier"}
+	i_identifierUri              = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "identifierUri"}
+	iInternalServerException     = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "InternalServerException"}
+	i_maxResults                 = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "maxResults"}
+	i_nextToken                  = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "nextToken"}
+	iProvenanceLink              = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ProvenanceLink"}
+	i_ProvenanceLinkList         = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ProvenanceLinkList"}
+	iProvenanceRelation          = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ProvenanceRelation"}
+	iPublicRecord                = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "PublicRecord"}
+	i_PublicRecordList           = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "PublicRecordList"}
+	iRecordType                  = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "RecordType"}
+	i_recordVersion              = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "recordVersion"}
+	i_SearchFilterExpression     = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "SearchFilterExpression"}
+	i_searchQuery                = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "searchQuery"}
+	iThrottlingException         = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ThrottlingException"}
+	iTrustManifest               = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "TrustManifest"}
+	i_TrustManifestList          = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "TrustManifestList"}
+	i_trustUri                   = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "trustUri"}
+	i_url                        = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "url"}
+	iValidationException         = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "ValidationException"}
+	iSearchPublicRecordsRequest  = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "SearchPublicRecordsRequest"}
+	iSearchPublicRecordsResponse = smithy.ShapeName{Namespace: "com.amazonaws.agentdiscovery", Name: "SearchPublicRecordsResponse"}
+	pUnit                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pTimestamp                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/records/search",
-	Code: 200})
-
-var _BelfryGlobalDP = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "BelfryGlobalDP",
-}, smithy.ShapeTypeService, 0)
-
-var BelfryGlobalDP = smithy.NewServiceSchema(_BelfryGlobalDP, "2022-07-26")
-
-var ArdErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ArdErrorCode",
-}, smithy.ShapeTypeEnum, 5)
-var ArdErrorCode_INVALID_ARGUMENT *smithy.Schema
-
-var ArdErrorCode_UNAUTHENTICATED *smithy.Schema
-
-var ArdErrorCode_NOT_FOUND *smithy.Schema
-
-var ArdErrorCode_RATE_LIMIT_EXCEEDED *smithy.Schema
-
-var ArdErrorCode_INTERNAL_ERROR *smithy.Schema
-
-var _description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "description",
-}, smithy.ShapeTypeString, 0)
-
-var _descriptorData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "descriptorData",
-}, smithy.ShapeTypeString, 0)
-
-var DescriptorEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "DescriptorEntry",
-}, smithy.ShapeTypeStructure, 4)
-var DescriptorEntry_data *smithy.Schema
-
-var DescriptorEntry_version *smithy.Schema
-
-var DescriptorEntry_source *smithy.Schema
-
-var DescriptorEntry_additionalData *smithy.Schema
-
-var _DescriptorMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "DescriptorMap",
-}, smithy.ShapeTypeMap, 2)
-var _DescriptorMap_key *smithy.Schema
-
-var _DescriptorMap_value *smithy.Schema
-
-var _descriptorSlotKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "descriptorSlotKey",
-}, smithy.ShapeTypeString, 0)
-
-var DescriptorSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "DescriptorSource",
-}, smithy.ShapeTypeStructure, 1)
-var DescriptorSource_fromUrl *smithy.Schema
-
-var DescriptorSourceUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "DescriptorSourceUrl",
-}, smithy.ShapeTypeStructure, 1)
-var DescriptorSourceUrl_url *smithy.Schema
-
-var _descriptorTypeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "descriptorTypeVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _displayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "displayName",
-}, smithy.ShapeTypeString, 0)
-
-var _DomainName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "DomainName",
-}, smithy.ShapeTypeString, 0)
-
-var _errorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "errorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "Identifier",
-}, smithy.ShapeTypeUnion, 2)
-var Identifier_domain *smithy.Schema
-
-var Identifier_uri *smithy.Schema
-
-var _identifierUri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "identifierUri",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_errorCode *smithy.Schema
-
-var _maxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "maxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _nextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "nextToken",
-}, smithy.ShapeTypeString, 0)
-
-var ProvenanceLink = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ProvenanceLink",
-}, smithy.ShapeTypeStructure, 2)
-var ProvenanceLink_relation *smithy.Schema
-
-var ProvenanceLink_sourceId *smithy.Schema
-
-var _ProvenanceLinkList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ProvenanceLinkList",
-}, smithy.ShapeTypeList, 1)
-var _ProvenanceLinkList_member *smithy.Schema
-
-var ProvenanceRelation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ProvenanceRelation",
-}, smithy.ShapeTypeEnum, 3)
-var ProvenanceRelation_PUBLISHED_FROM *smithy.Schema
-
-var ProvenanceRelation_DISCOVERED_FROM *smithy.Schema
-
-var ProvenanceRelation_FEDERATED_FROM *smithy.Schema
-
-var PublicRecord = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "PublicRecord",
-}, smithy.ShapeTypeStructure, 10)
-var PublicRecord_identifier *smithy.Schema
-
-var PublicRecord_displayName *smithy.Schema
-
-var PublicRecord_description *smithy.Schema
-
-var PublicRecord_recordType *smithy.Schema
-
-var PublicRecord_domain *smithy.Schema
-
-var PublicRecord_descriptors *smithy.Schema
-
-var PublicRecord_trustManifests *smithy.Schema
-
-var PublicRecord_recordVersion *smithy.Schema
-
-var PublicRecord_createdAt *smithy.Schema
-
-var PublicRecord_updatedAt *smithy.Schema
-
-var _PublicRecordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "PublicRecordList",
-}, smithy.ShapeTypeList, 1)
-var _PublicRecordList_member *smithy.Schema
-
-var RecordType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "RecordType",
-}, smithy.ShapeTypeEnum, 6)
-var RecordType_AGENT *smithy.Schema
-
-var RecordType_TOOL *smithy.Schema
-
-var RecordType_SKILL *smithy.Schema
-
-var RecordType_CUSTOM *smithy.Schema
-
-var RecordType_GATEWAY *smithy.Schema
-
-var RecordType_WEB_BOT *smithy.Schema
-
-var _recordVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "recordVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _SearchFilterExpression = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "SearchFilterExpression",
-}, smithy.ShapeTypeDocument, 0)
-
-var _searchQuery = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "searchQuery",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_errorCode *smithy.Schema
-
-var TrustManifest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "TrustManifest",
-}, smithy.ShapeTypeStructure, 2)
-var TrustManifest_contributor *smithy.Schema
-
-var TrustManifest_provenance *smithy.Schema
-
-var _TrustManifestList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "TrustManifestList",
-}, smithy.ShapeTypeList, 1)
-var _TrustManifestList_member *smithy.Schema
-
-var _trustUri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "trustUri",
-}, smithy.ShapeTypeString, 0)
-
-var _url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "url",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_errorCode *smithy.Schema
-
-var SearchPublicRecordsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "SearchPublicRecordsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var SearchPublicRecordsRequest_searchQuery *smithy.Schema
-
-var SearchPublicRecordsRequest_filters *smithy.Schema
-
-var SearchPublicRecordsRequest_maxResults *smithy.Schema
-
-var SearchPublicRecordsRequest_nextToken *smithy.Schema
-
-var SearchPublicRecordsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.agentdiscovery",
-	Name:      "SearchPublicRecordsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var SearchPublicRecordsResponse_records *smithy.Schema
-
-var SearchPublicRecordsResponse_nextToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{&smithytraits.JSONName{Name: "query"}}, DirectMask: 0x1}
+
+var mArdErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sArdErrorCode_INVALID_ARGUMENT, &sArdErrorCode_UNAUTHENTICATED, &sArdErrorCode_NOT_FOUND, &sArdErrorCode_RATE_LIMIT_EXCEEDED, &sArdErrorCode_INTERNAL_ERROR}}
+var mDescriptorEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptorEntry_data, &sDescriptorEntry_version, &sDescriptorEntry_source, &sDescriptorEntry_additionalData}}
+var m_DescriptorMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_DescriptorMap_key, &s_DescriptorMap_value}}
+var mDescriptorSource = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptorSource_fromUrl}}
+var mDescriptorSourceUrl = smithy.SchemaMembers{List: []*smithy.Schema{&sDescriptorSourceUrl_url}}
+var mIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentifier_domain, &sIdentifier_uri}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_errorCode}}
+var mProvenanceLink = smithy.SchemaMembers{List: []*smithy.Schema{&sProvenanceLink_relation, &sProvenanceLink_sourceId}}
+var m_ProvenanceLinkList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProvenanceLinkList_member}}
+var mProvenanceRelation = smithy.SchemaMembers{List: []*smithy.Schema{&sProvenanceRelation_PUBLISHED_FROM, &sProvenanceRelation_DISCOVERED_FROM, &sProvenanceRelation_FEDERATED_FROM}}
+var mPublicRecord = smithy.SchemaMembers{List: []*smithy.Schema{&sPublicRecord_identifier, &sPublicRecord_displayName, &sPublicRecord_description, &sPublicRecord_recordType, &sPublicRecord_domain, &sPublicRecord_descriptors, &sPublicRecord_trustManifests, &sPublicRecord_recordVersion, &sPublicRecord_createdAt, &sPublicRecord_updatedAt}, Hash: &hPublicRecord}
+var m_PublicRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PublicRecordList_member}}
+var mRecordType = smithy.SchemaMembers{List: []*smithy.Schema{&sRecordType_AGENT, &sRecordType_TOOL, &sRecordType_SKILL, &sRecordType_CUSTOM, &sRecordType_GATEWAY, &sRecordType_WEB_BOT}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_errorCode}}
+var mTrustManifest = smithy.SchemaMembers{List: []*smithy.Schema{&sTrustManifest_contributor, &sTrustManifest_provenance}}
+var m_TrustManifestList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TrustManifestList_member}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_errorCode}}
+var mSearchPublicRecordsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPublicRecordsRequest_searchQuery, &sSearchPublicRecordsRequest_filters, &sSearchPublicRecordsRequest_maxResults, &sSearchPublicRecordsRequest_nextToken}}
+var mSearchPublicRecordsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchPublicRecordsResponse_records, &sSearchPublicRecordsResponse_nextToken}}
+
+var hPublicRecord = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 5, 10, 0, 0, 0, 0, 7, 3, 0, 0, 9, 0, 2, 0, 0, 6, 0, 0, 8, 4, 0,
+	0, 0, 1, 0, 0, 0, 0, 0,
+}}
+
+var sSearchPublicRecords = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPublicRecords, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eSearchPublicRecords})
+var s_BelfryGlobalDP = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BelfryGlobalDP, Type: smithy.ShapeTypeService, Ext: &e_BelfryGlobalDP})
+var sArdErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArdErrorCode, Members: &mArdErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eArdErrorCode})
+var sArdErrorCode_INVALID_ARGUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_ARGUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArdErrorCode_INVALID_ARGUMENT})
+var sArdErrorCode_UNAUTHENTICATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAUTHENTICATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArdErrorCode_UNAUTHENTICATED})
+var sArdErrorCode_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArdErrorCode_NOT_FOUND})
+var sArdErrorCode_RATE_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RATE_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArdErrorCode_RATE_LIMIT_EXCEEDED})
+var sArdErrorCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eArdErrorCode_INTERNAL_ERROR})
+var s_description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_description, Type: smithy.ShapeTypeString, Ext: &e_description})
+var s_descriptorData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_descriptorData, Type: smithy.ShapeTypeString, Ext: &e_descriptorData})
+var sDescriptorEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptorEntry, Members: &mDescriptorEntry, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorEntry})
+var sDescriptorEntry_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_descriptorData, Type: smithy.ShapeTypeString, Ext: &eDescriptorEntry_data})
+var sDescriptorEntry_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &i_descriptorTypeVersion, Type: smithy.ShapeTypeString, Ext: &eDescriptorEntry_version})
+var sDescriptorEntry_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorEntry_source})
+var sDescriptorEntry_additionalData = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalData", ID: &i_DescriptorMap, Members: &m_DescriptorMap, Type: smithy.ShapeTypeMap, Ext: &eDescriptorEntry_additionalData})
+var s_DescriptorMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DescriptorMap, Members: &m_DescriptorMap, Type: smithy.ShapeTypeMap, Ext: &e_DescriptorMap})
+var s_DescriptorMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_descriptorSlotKey, Type: smithy.ShapeTypeString, Ext: &e_DescriptorMap_key})
+var s_DescriptorMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDescriptorEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DescriptorMap_value})
+var s_descriptorSlotKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_descriptorSlotKey, Type: smithy.ShapeTypeString, Ext: &e_descriptorSlotKey})
+var sDescriptorSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptorSource, Members: &mDescriptorSource, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSource})
+var sDescriptorSource_fromUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fromUrl", ID: &iDescriptorSourceUrl, Members: &mDescriptorSourceUrl, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSource_fromUrl})
+var sDescriptorSourceUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDescriptorSourceUrl, Members: &mDescriptorSourceUrl, Type: smithy.ShapeTypeStructure, Ext: &eDescriptorSourceUrl})
+var sDescriptorSourceUrl_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_url, Type: smithy.ShapeTypeString, Ext: &eDescriptorSourceUrl_url})
+var s_descriptorTypeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_descriptorTypeVersion, Type: smithy.ShapeTypeString, Ext: &e_descriptorTypeVersion})
+var s_displayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_displayName, Type: smithy.ShapeTypeString, Ext: &e_displayName})
+var s_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &e_DomainName})
+var s_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &e_errorMessage})
+var sIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentifier, Members: &mIdentifier, Type: smithy.ShapeTypeUnion, Ext: &eIdentifier})
+var sIdentifier_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &eIdentifier_domain})
+var sIdentifier_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &i_identifierUri, Type: smithy.ShapeTypeString, Ext: &eIdentifier_uri})
+var s_identifierUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_identifierUri, Type: smithy.ShapeTypeString, Ext: &e_identifierUri})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var sInternalServerException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iArdErrorCode, Members: &mArdErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eInternalServerException_errorCode})
+var s_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &e_maxResults})
+var s_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &e_nextToken})
+var sProvenanceLink = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvenanceLink, Members: &mProvenanceLink, Type: smithy.ShapeTypeStructure, Ext: &eProvenanceLink})
+var sProvenanceLink_relation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relation", ID: &iProvenanceRelation, Members: &mProvenanceRelation, Type: smithy.ShapeTypeEnum, Ext: &eProvenanceLink_relation})
+var sProvenanceLink_sourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceId", ID: &i_trustUri, Type: smithy.ShapeTypeString, Ext: &eProvenanceLink_sourceId})
+var s_ProvenanceLinkList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProvenanceLinkList, Members: &m_ProvenanceLinkList, Type: smithy.ShapeTypeList, Ext: &e_ProvenanceLinkList})
+var s_ProvenanceLinkList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProvenanceLink, Members: &mProvenanceLink, Type: smithy.ShapeTypeStructure, Ext: &e_ProvenanceLinkList_member})
+var sProvenanceRelation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvenanceRelation, Members: &mProvenanceRelation, Type: smithy.ShapeTypeEnum, Ext: &eProvenanceRelation})
+var sProvenanceRelation_PUBLISHED_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvenanceRelation_PUBLISHED_FROM})
+var sProvenanceRelation_DISCOVERED_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCOVERED_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvenanceRelation_DISCOVERED_FROM})
+var sProvenanceRelation_FEDERATED_FROM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FEDERATED_FROM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProvenanceRelation_FEDERATED_FROM})
+var sPublicRecord = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublicRecord, Members: &mPublicRecord, Type: smithy.ShapeTypeStructure, Ext: &ePublicRecord})
+var sPublicRecord_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &iIdentifier, Members: &mIdentifier, Type: smithy.ShapeTypeUnion, Ext: &ePublicRecord_identifier})
+var sPublicRecord_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_displayName, Type: smithy.ShapeTypeString, Ext: &ePublicRecord_displayName})
+var sPublicRecord_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_description, Type: smithy.ShapeTypeString, Ext: &ePublicRecord_description})
+var sPublicRecord_recordType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordType", ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &ePublicRecord_recordType})
+var sPublicRecord_domain = smithy.NewStaticSchema(smithy.StaticSchema{Member: "domain", ID: &i_DomainName, Type: smithy.ShapeTypeString, Ext: &ePublicRecord_domain})
+var sPublicRecord_descriptors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "descriptors", ID: &i_DescriptorMap, Members: &m_DescriptorMap, Type: smithy.ShapeTypeMap, Ext: &ePublicRecord_descriptors})
+var sPublicRecord_trustManifests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trustManifests", ID: &i_TrustManifestList, Members: &m_TrustManifestList, Type: smithy.ShapeTypeList, Ext: &ePublicRecord_trustManifests})
+var sPublicRecord_recordVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recordVersion", ID: &i_recordVersion, Type: smithy.ShapeTypeString, Ext: &ePublicRecord_recordVersion})
+var sPublicRecord_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePublicRecord_createdAt})
+var sPublicRecord_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePublicRecord_updatedAt})
+var s_PublicRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicRecordList, Members: &m_PublicRecordList, Type: smithy.ShapeTypeList, Ext: &e_PublicRecordList})
+var s_PublicRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPublicRecord, Members: &mPublicRecord, Type: smithy.ShapeTypeStructure, Ext: &e_PublicRecordList_member})
+var sRecordType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecordType, Members: &mRecordType, Type: smithy.ShapeTypeEnum, Ext: &eRecordType})
+var sRecordType_AGENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_AGENT})
+var sRecordType_TOOL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOOL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_TOOL})
+var sRecordType_SKILL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SKILL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_SKILL})
+var sRecordType_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_CUSTOM})
+var sRecordType_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_GATEWAY})
+var sRecordType_WEB_BOT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEB_BOT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecordType_WEB_BOT})
+var s_recordVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_recordVersion, Type: smithy.ShapeTypeString, Ext: &e_recordVersion})
+var s_SearchFilterExpression = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SearchFilterExpression, Type: smithy.ShapeTypeDocument, Ext: &e_SearchFilterExpression})
+var s_searchQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_searchQuery, Type: smithy.ShapeTypeString, Ext: &e_searchQuery})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
+var sThrottlingException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iArdErrorCode, Members: &mArdErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eThrottlingException_errorCode})
+var sTrustManifest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTrustManifest, Members: &mTrustManifest, Type: smithy.ShapeTypeStructure, Ext: &eTrustManifest})
+var sTrustManifest_contributor = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contributor", ID: &i_trustUri, Type: smithy.ShapeTypeString, Ext: &eTrustManifest_contributor})
+var sTrustManifest_provenance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "provenance", ID: &i_ProvenanceLinkList, Members: &m_ProvenanceLinkList, Type: smithy.ShapeTypeList, Ext: &eTrustManifest_provenance})
+var s_TrustManifestList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrustManifestList, Members: &m_TrustManifestList, Type: smithy.ShapeTypeList, Ext: &e_TrustManifestList})
+var s_TrustManifestList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTrustManifest, Members: &mTrustManifest, Type: smithy.ShapeTypeStructure, Ext: &e_TrustManifestList_member})
+var s_trustUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_trustUri, Type: smithy.ShapeTypeString, Ext: &e_trustUri})
+var s_url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_url, Type: smithy.ShapeTypeString, Ext: &e_url})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_errorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var sValidationException_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iArdErrorCode, Members: &mArdErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_errorCode})
+var sSearchPublicRecordsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPublicRecordsRequest, Members: &mSearchPublicRecordsRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchPublicRecordsRequest})
+var sSearchPublicRecordsRequest_searchQuery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "searchQuery", ID: &i_searchQuery, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &eSearchPublicRecordsRequest_searchQuery})
+var sSearchPublicRecordsRequest_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_SearchFilterExpression, Type: smithy.ShapeTypeDocument, Ext: &eSearchPublicRecordsRequest_filters})
+var sSearchPublicRecordsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_maxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchPublicRecordsRequest_maxResults})
+var sSearchPublicRecordsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eSearchPublicRecordsRequest_nextToken})
+var sSearchPublicRecordsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchPublicRecordsResponse, Members: &mSearchPublicRecordsResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchPublicRecordsResponse})
+var sSearchPublicRecordsResponse_records = smithy.NewStaticSchema(smithy.StaticSchema{Member: "records", ID: &i_PublicRecordList, Members: &m_PublicRecordList, Type: smithy.ShapeTypeList, Ext: &eSearchPublicRecordsResponse_records})
+var sSearchPublicRecordsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_nextToken, Type: smithy.ShapeTypeString, Ext: &eSearchPublicRecordsResponse_nextToken})
+
+// Members of recursive shapes would make the variables' initializers refer to
+// each other in a cycle, which Go rejects, so they are completed here.
 func init() {
-	ArdErrorCode_INVALID_ARGUMENT = ArdErrorCode.AddMember("INVALID_ARGUMENT", smithyprelude.Unit)
-
-	ArdErrorCode_UNAUTHENTICATED = ArdErrorCode.AddMember("UNAUTHENTICATED", smithyprelude.Unit)
-
-	ArdErrorCode_NOT_FOUND = ArdErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
-
-	ArdErrorCode_RATE_LIMIT_EXCEEDED = ArdErrorCode.AddMember("RATE_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	ArdErrorCode_INTERNAL_ERROR = ArdErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	DescriptorSourceUrl_url = DescriptorSourceUrl.AddMember("url", _url)
-
-	DescriptorSource_fromUrl = DescriptorSource.AddMember("fromUrl", DescriptorSourceUrl)
-
-	_DescriptorMap_key = _DescriptorMap.AddMember("key", _descriptorSlotKey)
-
-	_DescriptorMap_value = _DescriptorMap.AddMember("value", DescriptorEntry)
-
-	DescriptorEntry_data = DescriptorEntry.AddMember("data", _descriptorData)
-
-	DescriptorEntry_version = DescriptorEntry.AddMember("version", _descriptorTypeVersion)
-
-	DescriptorEntry_source = DescriptorEntry.AddMember("source", DescriptorSource)
-
-	DescriptorEntry_additionalData = DescriptorEntry.AddMember("additionalData", _DescriptorMap)
-
-	Identifier_domain = Identifier.AddMember("domain", _DomainName)
-
-	Identifier_uri = Identifier.AddMember("uri", _identifierUri)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _errorMessage)
-
-	InternalServerException_errorCode = InternalServerException.AddMember("errorCode", ArdErrorCode)
-
-	ProvenanceRelation_PUBLISHED_FROM = ProvenanceRelation.AddMember("PUBLISHED_FROM", smithyprelude.Unit)
-
-	ProvenanceRelation_DISCOVERED_FROM = ProvenanceRelation.AddMember("DISCOVERED_FROM", smithyprelude.Unit)
-
-	ProvenanceRelation_FEDERATED_FROM = ProvenanceRelation.AddMember("FEDERATED_FROM", smithyprelude.Unit)
-
-	ProvenanceLink_relation = ProvenanceLink.AddMember("relation", ProvenanceRelation)
-
-	ProvenanceLink_sourceId = ProvenanceLink.AddMember("sourceId", _trustUri)
-
-	_ProvenanceLinkList_member = _ProvenanceLinkList.AddMember("member", ProvenanceLink)
-
-	RecordType_AGENT = RecordType.AddMember("AGENT", smithyprelude.Unit)
-
-	RecordType_TOOL = RecordType.AddMember("TOOL", smithyprelude.Unit)
-
-	RecordType_SKILL = RecordType.AddMember("SKILL", smithyprelude.Unit)
-
-	RecordType_CUSTOM = RecordType.AddMember("CUSTOM", smithyprelude.Unit)
-
-	RecordType_GATEWAY = RecordType.AddMember("GATEWAY", smithyprelude.Unit)
-
-	RecordType_WEB_BOT = RecordType.AddMember("WEB_BOT", smithyprelude.Unit)
-
-	TrustManifest_contributor = TrustManifest.AddMember("contributor", _trustUri)
-
-	TrustManifest_provenance = TrustManifest.AddMember("provenance", _ProvenanceLinkList)
-
-	_TrustManifestList_member = _TrustManifestList.AddMember("member", TrustManifest)
-
-	PublicRecord_identifier = PublicRecord.AddMember("identifier", Identifier)
-
-	PublicRecord_displayName = PublicRecord.AddMember("displayName", _displayName)
-
-	PublicRecord_description = PublicRecord.AddMember("description", _description)
-
-	PublicRecord_recordType = PublicRecord.AddMember("recordType", RecordType)
-
-	PublicRecord_domain = PublicRecord.AddMember("domain", _DomainName)
-
-	PublicRecord_descriptors = PublicRecord.AddMember("descriptors", _DescriptorMap)
-
-	PublicRecord_trustManifests = PublicRecord.AddMember("trustManifests", _TrustManifestList)
-
-	PublicRecord_recordVersion = PublicRecord.AddMember("recordVersion", _recordVersion)
-
-	PublicRecord_createdAt = PublicRecord.AddMember("createdAt", smithyprelude.Timestamp)
-
-	PublicRecord_updatedAt = PublicRecord.AddMember("updatedAt", smithyprelude.Timestamp)
-
-	_PublicRecordList_member = _PublicRecordList.AddMember("member", PublicRecord)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _errorMessage)
-
-	ThrottlingException_errorCode = ThrottlingException.AddMember("errorCode", ArdErrorCode)
-
-	ValidationException_message = ValidationException.AddMember("message", _errorMessage)
-
-	ValidationException_errorCode = ValidationException.AddMember("errorCode", ArdErrorCode)
-
-	SearchPublicRecordsRequest_searchQuery = SearchPublicRecordsRequest.AddMember("searchQuery", _searchQuery, &smithytraits.JSONName{Name: "query"})
-
-	SearchPublicRecordsRequest_filters = SearchPublicRecordsRequest.AddMember("filters", _SearchFilterExpression)
-
-	SearchPublicRecordsRequest_maxResults = SearchPublicRecordsRequest.AddMember("maxResults", _maxResults)
-
-	SearchPublicRecordsRequest_nextToken = SearchPublicRecordsRequest.AddMember("nextToken", _nextToken)
-
-	SearchPublicRecordsResponse_records = SearchPublicRecordsResponse.AddMember("records", _PublicRecordList)
-
-	SearchPublicRecordsResponse_nextToken = SearchPublicRecordsResponse.AddMember("nextToken", _nextToken)
-
+	s_DescriptorMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iDescriptorEntry, Members: &mDescriptorEntry, Type: smithy.ShapeTypeStructure, Ext: &e_DescriptorMap_value})
 }
+
+var SearchPublicRecords = &sSearchPublicRecords
+
+var _BelfryGlobalDP = &s_BelfryGlobalDP
+
+var ArdErrorCode = &sArdErrorCode
+var ArdErrorCode_INVALID_ARGUMENT = &sArdErrorCode_INVALID_ARGUMENT
+var ArdErrorCode_UNAUTHENTICATED = &sArdErrorCode_UNAUTHENTICATED
+var ArdErrorCode_NOT_FOUND = &sArdErrorCode_NOT_FOUND
+var ArdErrorCode_RATE_LIMIT_EXCEEDED = &sArdErrorCode_RATE_LIMIT_EXCEEDED
+var ArdErrorCode_INTERNAL_ERROR = &sArdErrorCode_INTERNAL_ERROR
+
+var _description = &s_description
+
+var _descriptorData = &s_descriptorData
+
+var DescriptorEntry = &sDescriptorEntry
+var DescriptorEntry_data = &sDescriptorEntry_data
+var DescriptorEntry_version = &sDescriptorEntry_version
+var DescriptorEntry_source = &sDescriptorEntry_source
+var DescriptorEntry_additionalData = &sDescriptorEntry_additionalData
+
+var _DescriptorMap = &s_DescriptorMap
+var _DescriptorMap_key = &s_DescriptorMap_key
+var _DescriptorMap_value = &s_DescriptorMap_value
+
+var _descriptorSlotKey = &s_descriptorSlotKey
+
+var DescriptorSource = &sDescriptorSource
+var DescriptorSource_fromUrl = &sDescriptorSource_fromUrl
+
+var DescriptorSourceUrl = &sDescriptorSourceUrl
+var DescriptorSourceUrl_url = &sDescriptorSourceUrl_url
+
+var _descriptorTypeVersion = &s_descriptorTypeVersion
+
+var _displayName = &s_displayName
+
+var _DomainName = &s_DomainName
+
+var _errorMessage = &s_errorMessage
+
+var Identifier = &sIdentifier
+var Identifier_domain = &sIdentifier_domain
+var Identifier_uri = &sIdentifier_uri
+
+var _identifierUri = &s_identifierUri
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+var InternalServerException_errorCode = &sInternalServerException_errorCode
+
+var _maxResults = &s_maxResults
+
+var _nextToken = &s_nextToken
+
+var ProvenanceLink = &sProvenanceLink
+var ProvenanceLink_relation = &sProvenanceLink_relation
+var ProvenanceLink_sourceId = &sProvenanceLink_sourceId
+
+var _ProvenanceLinkList = &s_ProvenanceLinkList
+var _ProvenanceLinkList_member = &s_ProvenanceLinkList_member
+
+var ProvenanceRelation = &sProvenanceRelation
+var ProvenanceRelation_PUBLISHED_FROM = &sProvenanceRelation_PUBLISHED_FROM
+var ProvenanceRelation_DISCOVERED_FROM = &sProvenanceRelation_DISCOVERED_FROM
+var ProvenanceRelation_FEDERATED_FROM = &sProvenanceRelation_FEDERATED_FROM
+
+var PublicRecord = &sPublicRecord
+var PublicRecord_identifier = &sPublicRecord_identifier
+var PublicRecord_displayName = &sPublicRecord_displayName
+var PublicRecord_description = &sPublicRecord_description
+var PublicRecord_recordType = &sPublicRecord_recordType
+var PublicRecord_domain = &sPublicRecord_domain
+var PublicRecord_descriptors = &sPublicRecord_descriptors
+var PublicRecord_trustManifests = &sPublicRecord_trustManifests
+var PublicRecord_recordVersion = &sPublicRecord_recordVersion
+var PublicRecord_createdAt = &sPublicRecord_createdAt
+var PublicRecord_updatedAt = &sPublicRecord_updatedAt
+
+var _PublicRecordList = &s_PublicRecordList
+var _PublicRecordList_member = &s_PublicRecordList_member
+
+var RecordType = &sRecordType
+var RecordType_AGENT = &sRecordType_AGENT
+var RecordType_TOOL = &sRecordType_TOOL
+var RecordType_SKILL = &sRecordType_SKILL
+var RecordType_CUSTOM = &sRecordType_CUSTOM
+var RecordType_GATEWAY = &sRecordType_GATEWAY
+var RecordType_WEB_BOT = &sRecordType_WEB_BOT
+
+var _recordVersion = &s_recordVersion
+
+var _SearchFilterExpression = &s_SearchFilterExpression
+
+var _searchQuery = &s_searchQuery
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException_errorCode = &sThrottlingException_errorCode
+
+var TrustManifest = &sTrustManifest
+var TrustManifest_contributor = &sTrustManifest_contributor
+var TrustManifest_provenance = &sTrustManifest_provenance
+
+var _TrustManifestList = &s_TrustManifestList
+var _TrustManifestList_member = &s_TrustManifestList_member
+
+var _trustUri = &s_trustUri
+
+var _url = &s_url
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+var ValidationException_errorCode = &sValidationException_errorCode
+
+var SearchPublicRecordsRequest = &sSearchPublicRecordsRequest
+var SearchPublicRecordsRequest_searchQuery = &sSearchPublicRecordsRequest_searchQuery
+var SearchPublicRecordsRequest_filters = &sSearchPublicRecordsRequest_filters
+var SearchPublicRecordsRequest_maxResults = &sSearchPublicRecordsRequest_maxResults
+var SearchPublicRecordsRequest_nextToken = &sSearchPublicRecordsRequest_nextToken
+
+var SearchPublicRecordsResponse = &sSearchPublicRecordsResponse
+var SearchPublicRecordsResponse_records = &sSearchPublicRecordsResponse_records
+var SearchPublicRecordsResponse_nextToken = &sSearchPublicRecordsResponse_nextToken
+
+var BelfryGlobalDP = &smithy.ServiceSchema{Schema: &s_BelfryGlobalDP, Version: "2022-07-26"}

@@ -4,370 +4,378 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateAbuseReport = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "CreateAbuseReport",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eCreateAbuseReport                                smithy.SchemaExtensions
+	eGetAbuseReportStatus                             smithy.SchemaExtensions
+	eListAbuseReportStatuses                          smithy.SchemaExtensions
+	e_AbuseReportApi                                  smithy.SchemaExtensions
+	eAccessDeniedException                            smithy.SchemaExtensions
+	eAccessDeniedException_message                    smithy.SchemaExtensions
+	e_ClientToken                                     smithy.SchemaExtensions
+	eConflictException                                smithy.SchemaExtensions
+	eConflictException_message                        smithy.SchemaExtensions
+	e_CorrelationId                                   smithy.SchemaExtensions
+	eInternalServerException                          smithy.SchemaExtensions
+	eInternalServerException_message                  smithy.SchemaExtensions
+	eInternalServerException_retryAfterSeconds        smithy.SchemaExtensions
+	e_NextToken                                       smithy.SchemaExtensions
+	eReasonCode                                       smithy.SchemaExtensions
+	eReasonCode_ACTIONED                              smithy.SchemaExtensions
+	eReasonCode_NOT_RESOLVABLE_TO_AWS                 smithy.SchemaExtensions
+	eReasonCode_REVIEWED_NO_AWS_ACTION                smithy.SchemaExtensions
+	eReasonCode_CONTENT_DOWN_OR_INACCESSIBLE          smithy.SchemaExtensions
+	eReasonCode_NEED_MORE_INFORMATION                 smithy.SchemaExtensions
+	eReportData                                       smithy.SchemaExtensions
+	eReportData_xarf                                  smithy.SchemaExtensions
+	e_ReportId                                        smithy.SchemaExtensions
+	e_ReportStatusList                                smithy.SchemaExtensions
+	e_ReportStatusList_member                         smithy.SchemaExtensions
+	eReportStatusListItem                             smithy.SchemaExtensions
+	eReportStatusListItem_reportId                    smithy.SchemaExtensions
+	eReportStatusListItem_correlationId               smithy.SchemaExtensions
+	eReportStatusListItem_status                      smithy.SchemaExtensions
+	eReportStatusListItem_description                 smithy.SchemaExtensions
+	eReportStatusListItem_reasonCode                  smithy.SchemaExtensions
+	eReportSubmissionStatus                           smithy.SchemaExtensions
+	eReportSubmissionStatus_QUEUED                    smithy.SchemaExtensions
+	eReportSubmissionStatus_PROCESSING                smithy.SchemaExtensions
+	eReportSubmissionStatus_COMPLETED                 smithy.SchemaExtensions
+	eResourceNotFoundException                        smithy.SchemaExtensions
+	eResourceNotFoundException_message                smithy.SchemaExtensions
+	eResourceNotFoundException_resourceId             smithy.SchemaExtensions
+	eSubmissionRequirement                            smithy.SchemaExtensions
+	eSubmissionRequirement_code                       smithy.SchemaExtensions
+	eSubmissionRequirement_path                       smithy.SchemaExtensions
+	eSubmissionRequirement_message                    smithy.SchemaExtensions
+	eSubmissionRequirementException                   smithy.SchemaExtensions
+	eSubmissionRequirementException_message           smithy.SchemaExtensions
+	eSubmissionRequirementException_unmetRequirements smithy.SchemaExtensions
+	e_SubmissionRequirementList                       smithy.SchemaExtensions
+	e_SubmissionRequirementList_member                smithy.SchemaExtensions
+	eThrottlingException                              smithy.SchemaExtensions
+	eThrottlingException_message                      smithy.SchemaExtensions
+	eThrottlingException_serviceCode                  smithy.SchemaExtensions
+	eThrottlingException_quotaCode                    smithy.SchemaExtensions
+	eThrottlingException_retryAfterSeconds            smithy.SchemaExtensions
+	eValidationException                              smithy.SchemaExtensions
+	eValidationException_message                      smithy.SchemaExtensions
+	eValidationException_fieldList                    smithy.SchemaExtensions
+	eValidationExceptionField                         smithy.SchemaExtensions
+	eValidationExceptionField_path                    smithy.SchemaExtensions
+	eValidationExceptionField_message                 smithy.SchemaExtensions
+	e_ValidationExceptionFieldList                    smithy.SchemaExtensions
+	e_ValidationExceptionFieldList_member             smithy.SchemaExtensions
+	eCreateAbuseReportRequest                         smithy.SchemaExtensions
+	eCreateAbuseReportRequest_report                  smithy.SchemaExtensions
+	eCreateAbuseReportRequest_correlationId           smithy.SchemaExtensions
+	eCreateAbuseReportRequest_clientToken             smithy.SchemaExtensions
+	eCreateAbuseReportResponse                        smithy.SchemaExtensions
+	eCreateAbuseReportResponse_reportId               smithy.SchemaExtensions
+	eCreateAbuseReportResponse_correlationId          smithy.SchemaExtensions
+	eGetAbuseReportStatusRequest                      smithy.SchemaExtensions
+	eGetAbuseReportStatusRequest_reportId             smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse                     smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_reportId            smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_correlationId       smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_status              smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_description         smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_reasonCode          smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_submittedAt         smithy.SchemaExtensions
+	eGetAbuseReportStatusResponse_lastUpdatedAt       smithy.SchemaExtensions
+	eListAbuseReportStatusesRequest                   smithy.SchemaExtensions
+	eListAbuseReportStatusesRequest_correlationId     smithy.SchemaExtensions
+	eListAbuseReportStatusesRequest_nextToken         smithy.SchemaExtensions
+	eListAbuseReportStatusesRequest_maxResults        smithy.SchemaExtensions
+	eListAbuseReportStatusesResponse                  smithy.SchemaExtensions
+	eListAbuseReportStatusesResponse_reports          smithy.SchemaExtensions
+	eListAbuseReportStatusesResponse_nextToken        smithy.SchemaExtensions
+)
+
+var (
+	iCreateAbuseReport               = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "CreateAbuseReport"}
+	iGetAbuseReportStatus            = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "GetAbuseReportStatus"}
+	iListAbuseReportStatuses         = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ListAbuseReportStatuses"}
+	i_AbuseReportApi                 = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "AbuseReportApi"}
+	iAccessDeniedException           = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "AccessDeniedException"}
+	i_ClientToken                    = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ClientToken"}
+	iConflictException               = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ConflictException"}
+	i_CorrelationId                  = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "CorrelationId"}
+	iInternalServerException         = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "InternalServerException"}
+	i_NextToken                      = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "NextToken"}
+	iReasonCode                      = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReasonCode"}
+	iReportData                      = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReportData"}
+	i_ReportId                       = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReportId"}
+	i_ReportStatusList               = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReportStatusList"}
+	iReportStatusListItem            = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReportStatusListItem"}
+	iReportSubmissionStatus          = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ReportSubmissionStatus"}
+	iResourceNotFoundException       = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ResourceNotFoundException"}
+	iSubmissionRequirement           = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "SubmissionRequirement"}
+	iSubmissionRequirementException  = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "SubmissionRequirementException"}
+	i_SubmissionRequirementList      = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "SubmissionRequirementList"}
+	iThrottlingException             = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ThrottlingException"}
+	iValidationException             = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ValidationException"}
+	iValidationExceptionField        = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ValidationExceptionField"}
+	i_ValidationExceptionFieldList   = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ValidationExceptionFieldList"}
+	iCreateAbuseReportRequest        = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "CreateAbuseReportRequest"}
+	iCreateAbuseReportResponse       = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "CreateAbuseReportResponse"}
+	iGetAbuseReportStatusRequest     = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "GetAbuseReportStatusRequest"}
+	iGetAbuseReportStatusResponse    = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "GetAbuseReportStatusResponse"}
+	iListAbuseReportStatusesRequest  = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ListAbuseReportStatusesRequest"}
+	iListAbuseReportStatusesResponse = smithy.ShapeName{Namespace: "com.amazonaws.abusesignal", Name: "ListAbuseReportStatusesResponse"}
+	pString                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pInteger                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pUnit                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pDocument                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
+	pTimestamp                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v1/abuse",
-	Code: 202})
-
-var GetAbuseReportStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "GetAbuseReportStatus",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 202}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/abuse/{reportId}",
-	Code: 200})
-
-var ListAbuseReportStatuses = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ListAbuseReportStatuses",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v1/abusestatuses",
-	Code: 200})
-
-var _AbuseReportApi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "AbuseReportApi",
-}, smithy.ShapeTypeService, 0)
-
-var AbuseReportApi = smithy.NewServiceSchema(_AbuseReportApi, "2026-01-12")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var _CorrelationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "CorrelationId",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var ReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReasonCode",
-}, smithy.ShapeTypeEnum, 5)
-var ReasonCode_ACTIONED *smithy.Schema
-
-var ReasonCode_NOT_RESOLVABLE_TO_AWS *smithy.Schema
-
-var ReasonCode_REVIEWED_NO_AWS_ACTION *smithy.Schema
-
-var ReasonCode_CONTENT_DOWN_OR_INACCESSIBLE *smithy.Schema
-
-var ReasonCode_NEED_MORE_INFORMATION *smithy.Schema
-
-var ReportData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReportData",
-}, smithy.ShapeTypeUnion, 1, &smithytraits.Sensitive{})
-var ReportData_xarf *smithy.Schema
-
-var _ReportId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReportId",
-}, smithy.ShapeTypeString, 0)
-
-var _ReportStatusList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReportStatusList",
-}, smithy.ShapeTypeList, 1)
-var _ReportStatusList_member *smithy.Schema
-
-var ReportStatusListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReportStatusListItem",
-}, smithy.ShapeTypeStructure, 5)
-var ReportStatusListItem_reportId *smithy.Schema
-
-var ReportStatusListItem_correlationId *smithy.Schema
-
-var ReportStatusListItem_status *smithy.Schema
-
-var ReportStatusListItem_description *smithy.Schema
-
-var ReportStatusListItem_reasonCode *smithy.Schema
-
-var ReportSubmissionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ReportSubmissionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ReportSubmissionStatus_QUEUED *smithy.Schema
-
-var ReportSubmissionStatus_PROCESSING *smithy.Schema
-
-var ReportSubmissionStatus_COMPLETED *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var SubmissionRequirement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "SubmissionRequirement",
-}, smithy.ShapeTypeStructure, 3)
-var SubmissionRequirement_code *smithy.Schema
-
-var SubmissionRequirement_path *smithy.Schema
-
-var SubmissionRequirement_message *smithy.Schema
-
-var SubmissionRequirementException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "SubmissionRequirementException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 422})
-var SubmissionRequirementException_message *smithy.Schema
-
-var SubmissionRequirementException_unmetRequirements *smithy.Schema
-
-var _SubmissionRequirementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "SubmissionRequirementList",
-}, smithy.ShapeTypeList, 1)
-var _SubmissionRequirementList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_path *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var CreateAbuseReportRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "CreateAbuseReportRequest",
-}, smithy.ShapeTypeStructure, 3)
-var CreateAbuseReportRequest_report *smithy.Schema
-
-var CreateAbuseReportRequest_correlationId *smithy.Schema
-
-var CreateAbuseReportRequest_clientToken *smithy.Schema
-
-var CreateAbuseReportResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "CreateAbuseReportResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAbuseReportResponse_reportId *smithy.Schema
-
-var CreateAbuseReportResponse_correlationId *smithy.Schema
-
-var GetAbuseReportStatusRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "GetAbuseReportStatusRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAbuseReportStatusRequest_reportId *smithy.Schema
-
-var GetAbuseReportStatusResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "GetAbuseReportStatusResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetAbuseReportStatusResponse_reportId *smithy.Schema
-
-var GetAbuseReportStatusResponse_correlationId *smithy.Schema
-
-var GetAbuseReportStatusResponse_status *smithy.Schema
-
-var GetAbuseReportStatusResponse_description *smithy.Schema
-
-var GetAbuseReportStatusResponse_reasonCode *smithy.Schema
-
-var GetAbuseReportStatusResponse_submittedAt *smithy.Schema
-
-var GetAbuseReportStatusResponse_lastUpdatedAt *smithy.Schema
-
-var ListAbuseReportStatusesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ListAbuseReportStatusesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListAbuseReportStatusesRequest_correlationId *smithy.Schema
-
-var ListAbuseReportStatusesRequest_nextToken *smithy.Schema
-
-var ListAbuseReportStatusesRequest_maxResults *smithy.Schema
-
-var ListAbuseReportStatusesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.abusesignal",
-	Name:      "ListAbuseReportStatusesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAbuseReportStatusesResponse_reports *smithy.Schema
-
-var ListAbuseReportStatusesResponse_nextToken *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ReasonCode_ACTIONED = ReasonCode.AddMember("ACTIONED", smithyprelude.Unit)
-
-	ReasonCode_NOT_RESOLVABLE_TO_AWS = ReasonCode.AddMember("NOT_RESOLVABLE_TO_AWS", smithyprelude.Unit)
-
-	ReasonCode_REVIEWED_NO_AWS_ACTION = ReasonCode.AddMember("REVIEWED_NO_AWS_ACTION", smithyprelude.Unit)
-
-	ReasonCode_CONTENT_DOWN_OR_INACCESSIBLE = ReasonCode.AddMember("CONTENT_DOWN_OR_INACCESSIBLE", smithyprelude.Unit)
-
-	ReasonCode_NEED_MORE_INFORMATION = ReasonCode.AddMember("NEED_MORE_INFORMATION", smithyprelude.Unit)
-
-	ReportData_xarf = ReportData.AddMember("xarf", smithyprelude.Document)
-
-	ReportSubmissionStatus_QUEUED = ReportSubmissionStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	ReportSubmissionStatus_PROCESSING = ReportSubmissionStatus.AddMember("PROCESSING", smithyprelude.Unit)
-
-	ReportSubmissionStatus_COMPLETED = ReportSubmissionStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ReportStatusListItem_reportId = ReportStatusListItem.AddMember("reportId", _ReportId)
-
-	ReportStatusListItem_correlationId = ReportStatusListItem.AddMember("correlationId", _CorrelationId)
-
-	ReportStatusListItem_status = ReportStatusListItem.AddMember("status", ReportSubmissionStatus)
-
-	ReportStatusListItem_description = ReportStatusListItem.AddMember("description", smithyprelude.String)
-
-	ReportStatusListItem_reasonCode = ReportStatusListItem.AddMember("reasonCode", ReasonCode)
-
-	_ReportStatusList_member = _ReportStatusList.AddMember("member", ReportStatusListItem)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	SubmissionRequirement_code = SubmissionRequirement.AddMember("code", smithyprelude.String)
-
-	SubmissionRequirement_path = SubmissionRequirement.AddMember("path", smithyprelude.String)
-
-	SubmissionRequirement_message = SubmissionRequirement.AddMember("message", smithyprelude.String)
-
-	_SubmissionRequirementList_member = _SubmissionRequirementList.AddMember("member", SubmissionRequirement)
-
-	SubmissionRequirementException_message = SubmissionRequirementException.AddMember("message", smithyprelude.String)
-
-	SubmissionRequirementException_unmetRequirements = SubmissionRequirementException.AddMember("unmetRequirements", _SubmissionRequirementList)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", smithyprelude.String)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ValidationExceptionField_path = ValidationExceptionField.AddMember("path", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	CreateAbuseReportRequest_report = CreateAbuseReportRequest.AddMember("report", ReportData)
-
-	CreateAbuseReportRequest_correlationId = CreateAbuseReportRequest.AddMember("correlationId", _CorrelationId)
-
-	CreateAbuseReportRequest_clientToken = CreateAbuseReportRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAbuseReportResponse_reportId = CreateAbuseReportResponse.AddMember("reportId", _ReportId)
-
-	CreateAbuseReportResponse_correlationId = CreateAbuseReportResponse.AddMember("correlationId", _CorrelationId)
-
-	GetAbuseReportStatusRequest_reportId = GetAbuseReportStatusRequest.AddMember("reportId", _ReportId, &smithytraits.HTTPLabel{})
-
-	GetAbuseReportStatusResponse_reportId = GetAbuseReportStatusResponse.AddMember("reportId", _ReportId)
-
-	GetAbuseReportStatusResponse_correlationId = GetAbuseReportStatusResponse.AddMember("correlationId", _CorrelationId)
-
-	GetAbuseReportStatusResponse_status = GetAbuseReportStatusResponse.AddMember("status", ReportSubmissionStatus)
-
-	GetAbuseReportStatusResponse_description = GetAbuseReportStatusResponse.AddMember("description", smithyprelude.String)
-
-	GetAbuseReportStatusResponse_reasonCode = GetAbuseReportStatusResponse.AddMember("reasonCode", ReasonCode)
-
-	GetAbuseReportStatusResponse_submittedAt = GetAbuseReportStatusResponse.AddMember("submittedAt", smithyprelude.Timestamp)
-
-	GetAbuseReportStatusResponse_lastUpdatedAt = GetAbuseReportStatusResponse.AddMember("lastUpdatedAt", smithyprelude.Timestamp)
-
-	ListAbuseReportStatusesRequest_correlationId = ListAbuseReportStatusesRequest.AddMember("correlationId", _CorrelationId, &smithytraits.HTTPQuery{Name: "correlationId"})
-
-	ListAbuseReportStatusesRequest_nextToken = ListAbuseReportStatusesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAbuseReportStatusesRequest_maxResults = ListAbuseReportStatusesRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAbuseReportStatusesResponse_reports = ListAbuseReportStatusesResponse.AddMember("reports", _ReportStatusList)
-
-	ListAbuseReportStatusesResponse_nextToken = ListAbuseReportStatusesResponse.AddMember("nextToken", _NextToken)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "correlationId"}}, DirectMask: 0x10}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
+var mReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sReasonCode_ACTIONED, &sReasonCode_NOT_RESOLVABLE_TO_AWS, &sReasonCode_REVIEWED_NO_AWS_ACTION, &sReasonCode_CONTENT_DOWN_OR_INACCESSIBLE, &sReasonCode_NEED_MORE_INFORMATION}}
+var mReportData = smithy.SchemaMembers{List: []*smithy.Schema{&sReportData_xarf}}
+var m_ReportStatusList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportStatusList_member}}
+var mReportStatusListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sReportStatusListItem_reportId, &sReportStatusListItem_correlationId, &sReportStatusListItem_status, &sReportStatusListItem_description, &sReportStatusListItem_reasonCode}}
+var mReportSubmissionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReportSubmissionStatus_QUEUED, &sReportSubmissionStatus_PROCESSING, &sReportSubmissionStatus_COMPLETED}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId}}
+var mSubmissionRequirement = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmissionRequirement_code, &sSubmissionRequirement_path, &sSubmissionRequirement_message}}
+var mSubmissionRequirementException = smithy.SchemaMembers{List: []*smithy.Schema{&sSubmissionRequirementException_message, &sSubmissionRequirementException_unmetRequirements}}
+var m_SubmissionRequirementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubmissionRequirementList_member}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_fieldList}}
+var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_path, &sValidationExceptionField_message}}
+var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
+var mCreateAbuseReportRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAbuseReportRequest_report, &sCreateAbuseReportRequest_correlationId, &sCreateAbuseReportRequest_clientToken}}
+var mCreateAbuseReportResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAbuseReportResponse_reportId, &sCreateAbuseReportResponse_correlationId}}
+var mGetAbuseReportStatusRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAbuseReportStatusRequest_reportId}}
+var mGetAbuseReportStatusResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAbuseReportStatusResponse_reportId, &sGetAbuseReportStatusResponse_correlationId, &sGetAbuseReportStatusResponse_status, &sGetAbuseReportStatusResponse_description, &sGetAbuseReportStatusResponse_reasonCode, &sGetAbuseReportStatusResponse_submittedAt, &sGetAbuseReportStatusResponse_lastUpdatedAt}}
+var mListAbuseReportStatusesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAbuseReportStatusesRequest_correlationId, &sListAbuseReportStatusesRequest_nextToken, &sListAbuseReportStatusesRequest_maxResults}}
+var mListAbuseReportStatusesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAbuseReportStatusesResponse_reports, &sListAbuseReportStatusesResponse_nextToken}}
+
+var sCreateAbuseReport = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAbuseReport, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateAbuseReport})
+var sGetAbuseReportStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAbuseReportStatus, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetAbuseReportStatus})
+var sListAbuseReportStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAbuseReportStatuses, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eListAbuseReportStatuses})
+var s_AbuseReportApi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AbuseReportApi, Type: smithy.ShapeTypeService, Ext: &e_AbuseReportApi})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
+var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
+var s_CorrelationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CorrelationId, Type: smithy.ShapeTypeString, Ext: &e_CorrelationId})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t6, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
+var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
+var sReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReasonCode, Members: &mReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eReasonCode})
+var sReasonCode_ACTIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReasonCode_ACTIONED})
+var sReasonCode_NOT_RESOLVABLE_TO_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_RESOLVABLE_TO_AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReasonCode_NOT_RESOLVABLE_TO_AWS})
+var sReasonCode_REVIEWED_NO_AWS_ACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REVIEWED_NO_AWS_ACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReasonCode_REVIEWED_NO_AWS_ACTION})
+var sReasonCode_CONTENT_DOWN_OR_INACCESSIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_DOWN_OR_INACCESSIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReasonCode_CONTENT_DOWN_OR_INACCESSIBLE})
+var sReasonCode_NEED_MORE_INFORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEED_MORE_INFORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReasonCode_NEED_MORE_INFORMATION})
+var sReportData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportData, Members: &mReportData, Traits: &t7, Type: smithy.ShapeTypeUnion, Ext: &eReportData})
+var sReportData_xarf = smithy.NewStaticSchema(smithy.StaticSchema{Member: "xarf", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eReportData_xarf})
+var s_ReportId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &e_ReportId})
+var s_ReportStatusList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReportStatusList, Members: &m_ReportStatusList, Type: smithy.ShapeTypeList, Ext: &e_ReportStatusList})
+var s_ReportStatusList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReportStatusListItem, Members: &mReportStatusListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ReportStatusList_member})
+var sReportStatusListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportStatusListItem, Members: &mReportStatusListItem, Type: smithy.ShapeTypeStructure, Ext: &eReportStatusListItem})
+var sReportStatusListItem_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eReportStatusListItem_reportId})
+var sReportStatusListItem_correlationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationId", ID: &i_CorrelationId, Type: smithy.ShapeTypeString, Ext: &eReportStatusListItem_correlationId})
+var sReportStatusListItem_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReportSubmissionStatus, Members: &mReportSubmissionStatus, Type: smithy.ShapeTypeEnum, Ext: &eReportStatusListItem_status})
+var sReportStatusListItem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReportStatusListItem_description})
+var sReportStatusListItem_reasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasonCode", ID: &iReasonCode, Members: &mReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eReportStatusListItem_reasonCode})
+var sReportSubmissionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportSubmissionStatus, Members: &mReportSubmissionStatus, Type: smithy.ShapeTypeEnum, Ext: &eReportSubmissionStatus})
+var sReportSubmissionStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportSubmissionStatus_QUEUED})
+var sReportSubmissionStatus_PROCESSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROCESSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportSubmissionStatus_PROCESSING})
+var sReportSubmissionStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportSubmissionStatus_COMPLETED})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
+var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
+var sSubmissionRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmissionRequirement, Members: &mSubmissionRequirement, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionRequirement})
+var sSubmissionRequirement_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubmissionRequirement_code})
+var sSubmissionRequirement_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubmissionRequirement_path})
+var sSubmissionRequirement_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubmissionRequirement_message})
+var sSubmissionRequirementException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubmissionRequirementException, Members: &mSubmissionRequirementException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eSubmissionRequirementException})
+var sSubmissionRequirementException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSubmissionRequirementException_message})
+var sSubmissionRequirementException_unmetRequirements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unmetRequirements", ID: &i_SubmissionRequirementList, Members: &m_SubmissionRequirementList, Type: smithy.ShapeTypeList, Ext: &eSubmissionRequirementException_unmetRequirements})
+var s_SubmissionRequirementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubmissionRequirementList, Members: &m_SubmissionRequirementList, Type: smithy.ShapeTypeList, Ext: &e_SubmissionRequirementList})
+var s_SubmissionRequirementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubmissionRequirement, Members: &mSubmissionRequirement, Type: smithy.ShapeTypeStructure, Ext: &e_SubmissionRequirementList_member})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
+var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
+var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
+var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t6, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
+var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
+var sValidationExceptionField_path = smithy.NewStaticSchema(smithy.StaticSchema{Member: "path", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_path})
+var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
+var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
+var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
+var sCreateAbuseReportRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAbuseReportRequest, Members: &mCreateAbuseReportRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAbuseReportRequest})
+var sCreateAbuseReportRequest_report = smithy.NewStaticSchema(smithy.StaticSchema{Member: "report", ID: &iReportData, Members: &mReportData, Traits: &t12, Type: smithy.ShapeTypeUnion, Ext: &eCreateAbuseReportRequest_report})
+var sCreateAbuseReportRequest_correlationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationId", ID: &i_CorrelationId, Type: smithy.ShapeTypeString, Ext: &eCreateAbuseReportRequest_correlationId})
+var sCreateAbuseReportRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAbuseReportRequest_clientToken})
+var sCreateAbuseReportResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAbuseReportResponse, Members: &mCreateAbuseReportResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAbuseReportResponse})
+var sCreateAbuseReportResponse_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eCreateAbuseReportResponse_reportId})
+var sCreateAbuseReportResponse_correlationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationId", ID: &i_CorrelationId, Type: smithy.ShapeTypeString, Ext: &eCreateAbuseReportResponse_correlationId})
+var sGetAbuseReportStatusRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAbuseReportStatusRequest, Members: &mGetAbuseReportStatusRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAbuseReportStatusRequest})
+var sGetAbuseReportStatusRequest_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eGetAbuseReportStatusRequest_reportId})
+var sGetAbuseReportStatusResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAbuseReportStatusResponse, Members: &mGetAbuseReportStatusResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAbuseReportStatusResponse})
+var sGetAbuseReportStatusResponse_reportId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportId", ID: &i_ReportId, Type: smithy.ShapeTypeString, Ext: &eGetAbuseReportStatusResponse_reportId})
+var sGetAbuseReportStatusResponse_correlationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationId", ID: &i_CorrelationId, Type: smithy.ShapeTypeString, Ext: &eGetAbuseReportStatusResponse_correlationId})
+var sGetAbuseReportStatusResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReportSubmissionStatus, Members: &mReportSubmissionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAbuseReportStatusResponse_status})
+var sGetAbuseReportStatusResponse_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetAbuseReportStatusResponse_description})
+var sGetAbuseReportStatusResponse_reasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasonCode", ID: &iReasonCode, Members: &mReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eGetAbuseReportStatusResponse_reasonCode})
+var sGetAbuseReportStatusResponse_submittedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "submittedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAbuseReportStatusResponse_submittedAt})
+var sGetAbuseReportStatusResponse_lastUpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAbuseReportStatusResponse_lastUpdatedAt})
+var sListAbuseReportStatusesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAbuseReportStatusesRequest, Members: &mListAbuseReportStatusesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAbuseReportStatusesRequest})
+var sListAbuseReportStatusesRequest_correlationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "correlationId", ID: &i_CorrelationId, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eListAbuseReportStatusesRequest_correlationId})
+var sListAbuseReportStatusesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eListAbuseReportStatusesRequest_nextToken})
+var sListAbuseReportStatusesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t16, Type: smithy.ShapeTypeInteger, Ext: &eListAbuseReportStatusesRequest_maxResults})
+var sListAbuseReportStatusesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAbuseReportStatusesResponse, Members: &mListAbuseReportStatusesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAbuseReportStatusesResponse})
+var sListAbuseReportStatusesResponse_reports = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reports", ID: &i_ReportStatusList, Members: &m_ReportStatusList, Type: smithy.ShapeTypeList, Ext: &eListAbuseReportStatusesResponse_reports})
+var sListAbuseReportStatusesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAbuseReportStatusesResponse_nextToken})
+
+var CreateAbuseReport = &sCreateAbuseReport
+
+var GetAbuseReportStatus = &sGetAbuseReportStatus
+
+var ListAbuseReportStatuses = &sListAbuseReportStatuses
+
+var _AbuseReportApi = &s_AbuseReportApi
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_message = &sAccessDeniedException_message
+
+var _ClientToken = &s_ClientToken
+
+var ConflictException = &sConflictException
+var ConflictException_message = &sConflictException_message
+
+var _CorrelationId = &s_CorrelationId
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
+
+var _NextToken = &s_NextToken
+
+var ReasonCode = &sReasonCode
+var ReasonCode_ACTIONED = &sReasonCode_ACTIONED
+var ReasonCode_NOT_RESOLVABLE_TO_AWS = &sReasonCode_NOT_RESOLVABLE_TO_AWS
+var ReasonCode_REVIEWED_NO_AWS_ACTION = &sReasonCode_REVIEWED_NO_AWS_ACTION
+var ReasonCode_CONTENT_DOWN_OR_INACCESSIBLE = &sReasonCode_CONTENT_DOWN_OR_INACCESSIBLE
+var ReasonCode_NEED_MORE_INFORMATION = &sReasonCode_NEED_MORE_INFORMATION
+
+var ReportData = &sReportData
+var ReportData_xarf = &sReportData_xarf
+
+var _ReportId = &s_ReportId
+
+var _ReportStatusList = &s_ReportStatusList
+var _ReportStatusList_member = &s_ReportStatusList_member
+
+var ReportStatusListItem = &sReportStatusListItem
+var ReportStatusListItem_reportId = &sReportStatusListItem_reportId
+var ReportStatusListItem_correlationId = &sReportStatusListItem_correlationId
+var ReportStatusListItem_status = &sReportStatusListItem_status
+var ReportStatusListItem_description = &sReportStatusListItem_description
+var ReportStatusListItem_reasonCode = &sReportStatusListItem_reasonCode
+
+var ReportSubmissionStatus = &sReportSubmissionStatus
+var ReportSubmissionStatus_QUEUED = &sReportSubmissionStatus_QUEUED
+var ReportSubmissionStatus_PROCESSING = &sReportSubmissionStatus_PROCESSING
+var ReportSubmissionStatus_COMPLETED = &sReportSubmissionStatus_COMPLETED
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
+
+var SubmissionRequirement = &sSubmissionRequirement
+var SubmissionRequirement_code = &sSubmissionRequirement_code
+var SubmissionRequirement_path = &sSubmissionRequirement_path
+var SubmissionRequirement_message = &sSubmissionRequirement_message
+
+var SubmissionRequirementException = &sSubmissionRequirementException
+var SubmissionRequirementException_message = &sSubmissionRequirementException_message
+var SubmissionRequirementException_unmetRequirements = &sSubmissionRequirementException_unmetRequirements
+
+var _SubmissionRequirementList = &s_SubmissionRequirementList
+var _SubmissionRequirementList_member = &s_SubmissionRequirementList_member
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
+var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
+var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+var ValidationException_fieldList = &sValidationException_fieldList
+
+var ValidationExceptionField = &sValidationExceptionField
+var ValidationExceptionField_path = &sValidationExceptionField_path
+var ValidationExceptionField_message = &sValidationExceptionField_message
+
+var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
+var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+
+var CreateAbuseReportRequest = &sCreateAbuseReportRequest
+var CreateAbuseReportRequest_report = &sCreateAbuseReportRequest_report
+var CreateAbuseReportRequest_correlationId = &sCreateAbuseReportRequest_correlationId
+var CreateAbuseReportRequest_clientToken = &sCreateAbuseReportRequest_clientToken
+
+var CreateAbuseReportResponse = &sCreateAbuseReportResponse
+var CreateAbuseReportResponse_reportId = &sCreateAbuseReportResponse_reportId
+var CreateAbuseReportResponse_correlationId = &sCreateAbuseReportResponse_correlationId
+
+var GetAbuseReportStatusRequest = &sGetAbuseReportStatusRequest
+var GetAbuseReportStatusRequest_reportId = &sGetAbuseReportStatusRequest_reportId
+
+var GetAbuseReportStatusResponse = &sGetAbuseReportStatusResponse
+var GetAbuseReportStatusResponse_reportId = &sGetAbuseReportStatusResponse_reportId
+var GetAbuseReportStatusResponse_correlationId = &sGetAbuseReportStatusResponse_correlationId
+var GetAbuseReportStatusResponse_status = &sGetAbuseReportStatusResponse_status
+var GetAbuseReportStatusResponse_description = &sGetAbuseReportStatusResponse_description
+var GetAbuseReportStatusResponse_reasonCode = &sGetAbuseReportStatusResponse_reasonCode
+var GetAbuseReportStatusResponse_submittedAt = &sGetAbuseReportStatusResponse_submittedAt
+var GetAbuseReportStatusResponse_lastUpdatedAt = &sGetAbuseReportStatusResponse_lastUpdatedAt
+
+var ListAbuseReportStatusesRequest = &sListAbuseReportStatusesRequest
+var ListAbuseReportStatusesRequest_correlationId = &sListAbuseReportStatusesRequest_correlationId
+var ListAbuseReportStatusesRequest_nextToken = &sListAbuseReportStatusesRequest_nextToken
+var ListAbuseReportStatusesRequest_maxResults = &sListAbuseReportStatusesRequest_maxResults
+
+var ListAbuseReportStatusesResponse = &sListAbuseReportStatusesResponse
+var ListAbuseReportStatusesResponse_reports = &sListAbuseReportStatusesResponse_reports
+var ListAbuseReportStatusesResponse_nextToken = &sListAbuseReportStatusesResponse_nextToken
+
+var AbuseReportApi = &smithy.ServiceSchema{Schema: &s_AbuseReportApi, Version: "2026-01-12"}

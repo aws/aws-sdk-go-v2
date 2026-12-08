@@ -9,7 +9,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8
 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8
 	github.com/aws/aws-sdk-go-v2/service/sts v1.55.0
-	github.com/aws/smithy-go v1.28.11
+	github.com/aws/smithy-go v1.29.0
 )
 
 require (

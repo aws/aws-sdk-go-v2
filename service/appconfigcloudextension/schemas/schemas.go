@@ -4,632 +4,612 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetConfiguration",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetFlag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetFlag",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AppConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "AppConfig",
-}, smithy.ShapeTypeService, 0)
-
-var AppConfig = smithy.NewServiceSchema(_AppConfig, "2024-10-09")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AccessDeniedException_reason *smithy.Schema
-
-var AccessDeniedReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "AccessDeniedReason",
-}, smithy.ShapeTypeEnum, 6)
-var AccessDeniedReason_MISSING_AUTHENTICATION *smithy.Schema
-
-var AccessDeniedReason_SIGNATURE_EXPIRED *smithy.Schema
-
-var AccessDeniedReason_UNKNOWN_ACCESS_KEY *smithy.Schema
-
-var AccessDeniedReason_IAM_CREDENTIAL_USED *smithy.Schema
-
-var AccessDeniedReason_SIGNATURE_MISMATCH *smithy.Schema
-
-var AccessDeniedReason_ACCESS_DENIED_BY_REMOTE *smithy.Schema
-
-var _AllowedValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "AllowedValues",
-}, smithy.ShapeTypeList, 1)
-var _AllowedValues_member *smithy.Schema
-
-var BadGatewayException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "BadGatewayException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 502})
-var BadGatewayException_message *smithy.Schema
-
-var BadGatewayException_reason *smithy.Schema
-
-var BadGatewayException_extension *smithy.Schema
-
-var BadGatewayException_version *smithy.Schema
-
-var BadGatewayReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "BadGatewayReason",
-}, smithy.ShapeTypeEnum, 11)
-var BadGatewayReason_PROFILE_NOT_FOUND *smithy.Schema
-
-var BadGatewayReason_PROFILE_ACCESS_DENIED *smithy.Schema
-
-var BadGatewayReason_PROFILE_RETRIEVAL_THROTTLED *smithy.Schema
-
-var BadGatewayReason_PROFILE_RETRIEVAL_FAILED *smithy.Schema
-
-var BadGatewayReason_PROFILE_UNREADABLE *smithy.Schema
-
-var BadGatewayReason_EXTENSION_INVALID_RESPONSE *smithy.Schema
-
-var BadGatewayReason_EXTENSION_CRASHED *smithy.Schema
-
-var BadGatewayReason_EXTENSION_INITIALIZE_FAILED *smithy.Schema
-
-var BadGatewayReason_EXTENSION_UNREADABLE *smithy.Schema
-
-var BadGatewayReason_EXTENSION_LOAD_FAILED *smithy.Schema
-
-var BadGatewayReason_REMOTE_UNREACHABLE *smithy.Schema
-
-var _ConfigurationContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ConfigurationContent",
-}, smithy.ShapeTypeBlob, 0)
-
-var _ConfigurationIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ConfigurationIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var Constraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "Constraint",
-}, smithy.ShapeTypeUnion, 7)
-var Constraint_required *smithy.Schema
-
-var Constraint_type *smithy.Schema
-
-var Constraint_length *smithy.Schema
-
-var Constraint_range *smithy.Schema
-
-var Constraint_pattern *smithy.Schema
-
-var Constraint_enum *smithy.Schema
-
-var Constraint_union *smithy.Schema
-
-var EnumConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "EnumConstraint",
-}, smithy.ShapeTypeStructure, 1)
-var EnumConstraint_allowed *smithy.Schema
-
-var FieldConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FieldConstraint",
-}, smithy.ShapeTypeStructure, 3)
-var FieldConstraint_field *smithy.Schema
-
-var FieldConstraint_value *smithy.Schema
-
-var FieldConstraint_constraint *smithy.Schema
-
-var _FlagAttributeKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagAttributeKey",
-}, smithy.ShapeTypeString, 0)
-
-var _FlagAttributeNumberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagAttributeNumberList",
-}, smithy.ShapeTypeList, 1)
-var _FlagAttributeNumberList_member *smithy.Schema
-
-var _FlagAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagAttributes",
-}, smithy.ShapeTypeMap, 2)
-var _FlagAttributes_key *smithy.Schema
-
-var _FlagAttributes_value *smithy.Schema
-
-var _FlagAttributeStringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagAttributeStringList",
-}, smithy.ShapeTypeList, 1)
-var _FlagAttributeStringList_member *smithy.Schema
-
-var FlagAttributeValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagAttributeValue",
-}, smithy.ShapeTypeUnion, 5)
-var FlagAttributeValue_string *smithy.Schema
-
-var FlagAttributeValue_number *smithy.Schema
-
-var FlagAttributeValue_boolean *smithy.Schema
-
-var FlagAttributeValue_stringList *smithy.Schema
-
-var FlagAttributeValue_numberList *smithy.Schema
-
-var _FlagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "FlagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var LengthConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "LengthConstraint",
-}, smithy.ShapeTypeStructure, 3)
-var LengthConstraint_min *smithy.Schema
-
-var LengthConstraint_max *smithy.Schema
-
-var LengthConstraint_tested *smithy.Schema
-
-var LoopDetectedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "LoopDetectedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 508})
-var LoopDetectedException_message *smithy.Schema
-
-var PatternConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "PatternConstraint",
-}, smithy.ShapeTypeStructure, 1)
-var PatternConstraint_pattern *smithy.Schema
-
-var RangeConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "RangeConstraint",
-}, smithy.ShapeTypeStructure, 2)
-var RangeConstraint_min *smithy.Schema
-
-var RangeConstraint_max *smithy.Schema
-
-var _RequestContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "RequestContext",
-}, smithy.ShapeTypeMap, 2)
-var _RequestContext_key *smithy.Schema
-
-var _RequestContext_value *smithy.Schema
-
-var _RequestContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "RequestContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "RequestContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var RequestEntityTooLargeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "RequestEntityTooLargeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 413})
-var RequestEntityTooLargeException_message *smithy.Schema
-
-var SemanticError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "SemanticError",
-}, smithy.ShapeTypeStructure, 3)
-var SemanticError_problem *smithy.Schema
-
-var SemanticError_item *smithy.Schema
-
-var SemanticError_value *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var ServiceUnavailableException_reason *smithy.Schema
-
-var ServiceUnavailableException_extension *smithy.Schema
-
-var ServiceUnavailableReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ServiceUnavailableReason",
-}, smithy.ShapeTypeEnum, 7)
-var ServiceUnavailableReason_PROFILE_LOADING *smithy.Schema
-
-var ServiceUnavailableReason_EXTENSION_LOADING *smithy.Schema
-
-var ServiceUnavailableReason_EXTENSION_REMOVED *smithy.Schema
-
-var ServiceUnavailableReason_EXTENSION_RELOADED *smithy.Schema
-
-var ServiceUnavailableReason_EXTENSION_EXITED *smithy.Schema
-
-var ServiceUnavailableReason_RUNTIME_SHUTTING_DOWN *smithy.Schema
-
-var ServiceUnavailableReason_SECRET_KEY_UNAVAILABLE *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_reason *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var ThrottlingException_extension *smithy.Schema
-
-var ThrottlingReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ThrottlingReason",
-}, smithy.ShapeTypeEnum, 2)
-var ThrottlingReason_THROTTLED_BY_RUNTIME *smithy.Schema
-
-var ThrottlingReason_THROTTLED_BY_REMOTE *smithy.Schema
-
-var TypeConstraint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "TypeConstraint",
-}, smithy.ShapeTypeStructure, 1)
-var TypeConstraint_expected *smithy.Schema
-
-var UpgradeRequiredException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "UpgradeRequiredException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 426})
-var UpgradeRequiredException_message *smithy.Schema
-
-var UpgradeRequiredException_reason *smithy.Schema
-
-var UpgradeRequiredException_extension *smithy.Schema
-
-var UpgradeRequiredException_version *smithy.Schema
-
-var UpgradeRequiredReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "UpgradeRequiredReason",
-}, smithy.ShapeTypeEnum, 2)
-var UpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE *smithy.Schema
-
-var UpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE *smithy.Schema
-
-var ValidationError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ValidationError",
-}, smithy.ShapeTypeUnion, 2)
-var ValidationError_fieldConstraint *smithy.Schema
-
-var ValidationError_semanticError *smithy.Schema
-
-var _ValidationErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ValidationErrors",
-}, smithy.ShapeTypeList, 1)
-var _ValidationErrors_member *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_errors *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 3)
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var GetConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetConfigurationRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetConfigurationRequest_application *smithy.Schema
-
-var GetConfigurationRequest_environment *smithy.Schema
-
-var GetConfigurationRequest_configuration *smithy.Schema
-
-var GetConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetConfigurationResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetConfigurationResponse_content *smithy.Schema
-
-var GetConfigurationResponse_contentType *smithy.Schema
-
-var GetConfigurationResponse_revision *smithy.Schema
-
-var GetConfigurationResponse_versionLabel *smithy.Schema
-
-var GetFlagRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetFlagRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetFlagRequest_application *smithy.Schema
-
-var GetFlagRequest_environment *smithy.Schema
-
-var GetFlagRequest_configuration *smithy.Schema
-
-var GetFlagRequest_flag *smithy.Schema
-
-var GetFlagRequest_context *smithy.Schema
-
-var GetFlagResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appconfigcloudextension",
-	Name:      "GetFlagResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetFlagResponse_enabled *smithy.Schema
-
-var GetFlagResponse_variant *smithy.Schema
-
-var GetFlagResponse_attributes *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedReason_MISSING_AUTHENTICATION = AccessDeniedReason.AddMember("MISSING_AUTHENTICATION", smithyprelude.Unit)
-
-	AccessDeniedReason_SIGNATURE_EXPIRED = AccessDeniedReason.AddMember("SIGNATURE_EXPIRED", smithyprelude.Unit)
-
-	AccessDeniedReason_UNKNOWN_ACCESS_KEY = AccessDeniedReason.AddMember("UNKNOWN_ACCESS_KEY", smithyprelude.Unit)
-
-	AccessDeniedReason_IAM_CREDENTIAL_USED = AccessDeniedReason.AddMember("IAM_CREDENTIAL_USED", smithyprelude.Unit)
-
-	AccessDeniedReason_SIGNATURE_MISMATCH = AccessDeniedReason.AddMember("SIGNATURE_MISMATCH", smithyprelude.Unit)
-
-	AccessDeniedReason_ACCESS_DENIED_BY_REMOTE = AccessDeniedReason.AddMember("ACCESS_DENIED_BY_REMOTE", smithyprelude.Unit)
-
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AccessDeniedException_reason = AccessDeniedException.AddMember("reason", AccessDeniedReason)
-
-	_AllowedValues_member = _AllowedValues.AddMember("member", smithyprelude.String)
-
-	BadGatewayReason_PROFILE_NOT_FOUND = BadGatewayReason.AddMember("PROFILE_NOT_FOUND", smithyprelude.Unit)
-
-	BadGatewayReason_PROFILE_ACCESS_DENIED = BadGatewayReason.AddMember("PROFILE_ACCESS_DENIED", smithyprelude.Unit)
-
-	BadGatewayReason_PROFILE_RETRIEVAL_THROTTLED = BadGatewayReason.AddMember("PROFILE_RETRIEVAL_THROTTLED", smithyprelude.Unit)
-
-	BadGatewayReason_PROFILE_RETRIEVAL_FAILED = BadGatewayReason.AddMember("PROFILE_RETRIEVAL_FAILED", smithyprelude.Unit)
-
-	BadGatewayReason_PROFILE_UNREADABLE = BadGatewayReason.AddMember("PROFILE_UNREADABLE", smithyprelude.Unit)
-
-	BadGatewayReason_EXTENSION_INVALID_RESPONSE = BadGatewayReason.AddMember("EXTENSION_INVALID_RESPONSE", smithyprelude.Unit)
-
-	BadGatewayReason_EXTENSION_CRASHED = BadGatewayReason.AddMember("EXTENSION_CRASHED", smithyprelude.Unit)
-
-	BadGatewayReason_EXTENSION_INITIALIZE_FAILED = BadGatewayReason.AddMember("EXTENSION_INITIALIZE_FAILED", smithyprelude.Unit)
-
-	BadGatewayReason_EXTENSION_UNREADABLE = BadGatewayReason.AddMember("EXTENSION_UNREADABLE", smithyprelude.Unit)
-
-	BadGatewayReason_EXTENSION_LOAD_FAILED = BadGatewayReason.AddMember("EXTENSION_LOAD_FAILED", smithyprelude.Unit)
-
-	BadGatewayReason_REMOTE_UNREACHABLE = BadGatewayReason.AddMember("REMOTE_UNREACHABLE", smithyprelude.Unit)
-
-	BadGatewayException_message = BadGatewayException.AddMember("message", smithyprelude.String)
-
-	BadGatewayException_reason = BadGatewayException.AddMember("reason", BadGatewayReason)
-
-	BadGatewayException_extension = BadGatewayException.AddMember("extension", smithyprelude.String)
-
-	BadGatewayException_version = BadGatewayException.AddMember("version", smithyprelude.String)
-
-	TypeConstraint_expected = TypeConstraint.AddMember("expected", smithyprelude.String)
-
-	LengthConstraint_min = LengthConstraint.AddMember("min", smithyprelude.Long)
-
-	LengthConstraint_max = LengthConstraint.AddMember("max", smithyprelude.Long)
-
-	LengthConstraint_tested = LengthConstraint.AddMember("tested", smithyprelude.Long)
-
-	RangeConstraint_min = RangeConstraint.AddMember("min", smithyprelude.Double)
-
-	RangeConstraint_max = RangeConstraint.AddMember("max", smithyprelude.Double)
-
-	PatternConstraint_pattern = PatternConstraint.AddMember("pattern", smithyprelude.String)
-
-	EnumConstraint_allowed = EnumConstraint.AddMember("allowed", _AllowedValues)
-
-	Constraint_required = Constraint.AddMember("required", smithyprelude.Boolean)
-
-	Constraint_type = Constraint.AddMember("type", TypeConstraint)
-
-	Constraint_length = Constraint.AddMember("length", LengthConstraint)
-
-	Constraint_range = Constraint.AddMember("range", RangeConstraint)
-
-	Constraint_pattern = Constraint.AddMember("pattern", PatternConstraint)
-
-	Constraint_enum = Constraint.AddMember("enum", EnumConstraint)
-
-	Constraint_union = Constraint.AddMember("union", smithyprelude.Boolean)
-
-	FieldConstraint_field = FieldConstraint.AddMember("field", smithyprelude.String)
-
-	FieldConstraint_value = FieldConstraint.AddMember("value", smithyprelude.String)
-
-	FieldConstraint_constraint = FieldConstraint.AddMember("constraint", Constraint)
-
-	_FlagAttributeNumberList_member = _FlagAttributeNumberList.AddMember("member", smithyprelude.Double)
-
-	_FlagAttributeStringList_member = _FlagAttributeStringList.AddMember("member", smithyprelude.String)
-
-	FlagAttributeValue_string = FlagAttributeValue.AddMember("string", smithyprelude.String)
-
-	FlagAttributeValue_number = FlagAttributeValue.AddMember("number", smithyprelude.Double)
-
-	FlagAttributeValue_boolean = FlagAttributeValue.AddMember("boolean", smithyprelude.Boolean)
-
-	FlagAttributeValue_stringList = FlagAttributeValue.AddMember("stringList", _FlagAttributeStringList)
-
-	FlagAttributeValue_numberList = FlagAttributeValue.AddMember("numberList", _FlagAttributeNumberList)
-
-	_FlagAttributes_key = _FlagAttributes.AddMember("key", _FlagAttributeKey)
-
-	_FlagAttributes_value = _FlagAttributes.AddMember("value", FlagAttributeValue)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	LoopDetectedException_message = LoopDetectedException.AddMember("message", smithyprelude.String)
-
-	_RequestContext_key = _RequestContext.AddMember("key", _RequestContextKey)
-
-	_RequestContext_value = _RequestContext.AddMember("value", _RequestContextValue)
-
-	RequestEntityTooLargeException_message = RequestEntityTooLargeException.AddMember("message", smithyprelude.String)
-
-	SemanticError_problem = SemanticError.AddMember("problem", smithyprelude.String)
-
-	SemanticError_item = SemanticError.AddMember("item", smithyprelude.String)
-
-	SemanticError_value = SemanticError.AddMember("value", smithyprelude.String)
-
-	ServiceUnavailableReason_PROFILE_LOADING = ServiceUnavailableReason.AddMember("PROFILE_LOADING", smithyprelude.Unit)
-
-	ServiceUnavailableReason_EXTENSION_LOADING = ServiceUnavailableReason.AddMember("EXTENSION_LOADING", smithyprelude.Unit)
-
-	ServiceUnavailableReason_EXTENSION_REMOVED = ServiceUnavailableReason.AddMember("EXTENSION_REMOVED", smithyprelude.Unit)
-
-	ServiceUnavailableReason_EXTENSION_RELOADED = ServiceUnavailableReason.AddMember("EXTENSION_RELOADED", smithyprelude.Unit)
-
-	ServiceUnavailableReason_EXTENSION_EXITED = ServiceUnavailableReason.AddMember("EXTENSION_EXITED", smithyprelude.Unit)
-
-	ServiceUnavailableReason_RUNTIME_SHUTTING_DOWN = ServiceUnavailableReason.AddMember("RUNTIME_SHUTTING_DOWN", smithyprelude.Unit)
-
-	ServiceUnavailableReason_SECRET_KEY_UNAVAILABLE = ServiceUnavailableReason.AddMember("SECRET_KEY_UNAVAILABLE", smithyprelude.Unit)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", smithyprelude.String)
-
-	ServiceUnavailableException_reason = ServiceUnavailableException.AddMember("reason", ServiceUnavailableReason)
-
-	ServiceUnavailableException_extension = ServiceUnavailableException.AddMember("extension", smithyprelude.String)
-
-	ThrottlingReason_THROTTLED_BY_RUNTIME = ThrottlingReason.AddMember("THROTTLED_BY_RUNTIME", smithyprelude.Unit)
-
-	ThrottlingReason_THROTTLED_BY_REMOTE = ThrottlingReason.AddMember("THROTTLED_BY_REMOTE", smithyprelude.Unit)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ThrottlingException_reason = ThrottlingException.AddMember("reason", ThrottlingReason)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ThrottlingException_extension = ThrottlingException.AddMember("extension", smithyprelude.String)
-
-	UpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE = UpgradeRequiredReason.AddMember("EXTENSION_REQUIRES_RUNTIME_UPGRADE", smithyprelude.Unit)
-
-	UpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE = UpgradeRequiredReason.AddMember("AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE", smithyprelude.Unit)
-
-	UpgradeRequiredException_message = UpgradeRequiredException.AddMember("message", smithyprelude.String)
-
-	UpgradeRequiredException_reason = UpgradeRequiredException.AddMember("reason", UpgradeRequiredReason)
-
-	UpgradeRequiredException_extension = UpgradeRequiredException.AddMember("extension", smithyprelude.String)
-
-	UpgradeRequiredException_version = UpgradeRequiredException.AddMember("version", smithyprelude.String)
-
-	ValidationError_fieldConstraint = ValidationError.AddMember("fieldConstraint", FieldConstraint)
-
-	ValidationError_semanticError = ValidationError.AddMember("semanticError", SemanticError)
-
-	_ValidationErrors_member = _ValidationErrors.AddMember("member", ValidationError)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_errors = ValidationException.AddMember("errors", _ValidationErrors)
-
-	GetConfigurationRequest_application = GetConfigurationRequest.AddMember("application", _Identifier)
-
-	GetConfigurationRequest_environment = GetConfigurationRequest.AddMember("environment", _Identifier)
-
-	GetConfigurationRequest_configuration = GetConfigurationRequest.AddMember("configuration", _ConfigurationIdentifier)
-
-	GetConfigurationResponse_content = GetConfigurationResponse.AddMember("content", _ConfigurationContent)
-
-	GetConfigurationResponse_contentType = GetConfigurationResponse.AddMember("contentType", smithyprelude.String)
-
-	GetConfigurationResponse_revision = GetConfigurationResponse.AddMember("revision", smithyprelude.String)
-
-	GetConfigurationResponse_versionLabel = GetConfigurationResponse.AddMember("versionLabel", smithyprelude.String)
-
-	GetFlagRequest_application = GetFlagRequest.AddMember("application", _Identifier)
-
-	GetFlagRequest_environment = GetFlagRequest.AddMember("environment", _Identifier)
-
-	GetFlagRequest_configuration = GetFlagRequest.AddMember("configuration", _ConfigurationIdentifier)
-
-	GetFlagRequest_flag = GetFlagRequest.AddMember("flag", _FlagKey)
-
-	GetFlagRequest_context = GetFlagRequest.AddMember("context", _RequestContext)
-
-	GetFlagResponse_enabled = GetFlagResponse.AddMember("enabled", smithyprelude.Boolean)
-
-	GetFlagResponse_variant = GetFlagResponse.AddMember("variant", smithyprelude.String)
-
-	GetFlagResponse_attributes = GetFlagResponse.AddMember("attributes", _FlagAttributes)
-
-}
+var (
+	eGetConfiguration                                              smithy.SchemaExtensions
+	eGetFlag                                                       smithy.SchemaExtensions
+	e_AppConfig                                                    smithy.SchemaExtensions
+	eAccessDeniedException                                         smithy.SchemaExtensions
+	eAccessDeniedException_message                                 smithy.SchemaExtensions
+	eAccessDeniedException_reason                                  smithy.SchemaExtensions
+	eAccessDeniedReason                                            smithy.SchemaExtensions
+	eAccessDeniedReason_MISSING_AUTHENTICATION                     smithy.SchemaExtensions
+	eAccessDeniedReason_SIGNATURE_EXPIRED                          smithy.SchemaExtensions
+	eAccessDeniedReason_UNKNOWN_ACCESS_KEY                         smithy.SchemaExtensions
+	eAccessDeniedReason_IAM_CREDENTIAL_USED                        smithy.SchemaExtensions
+	eAccessDeniedReason_SIGNATURE_MISMATCH                         smithy.SchemaExtensions
+	eAccessDeniedReason_ACCESS_DENIED_BY_REMOTE                    smithy.SchemaExtensions
+	e_AllowedValues                                                smithy.SchemaExtensions
+	e_AllowedValues_member                                         smithy.SchemaExtensions
+	eBadGatewayException                                           smithy.SchemaExtensions
+	eBadGatewayException_message                                   smithy.SchemaExtensions
+	eBadGatewayException_reason                                    smithy.SchemaExtensions
+	eBadGatewayException_extension                                 smithy.SchemaExtensions
+	eBadGatewayException_version                                   smithy.SchemaExtensions
+	eBadGatewayReason                                              smithy.SchemaExtensions
+	eBadGatewayReason_PROFILE_NOT_FOUND                            smithy.SchemaExtensions
+	eBadGatewayReason_PROFILE_ACCESS_DENIED                        smithy.SchemaExtensions
+	eBadGatewayReason_PROFILE_RETRIEVAL_THROTTLED                  smithy.SchemaExtensions
+	eBadGatewayReason_PROFILE_RETRIEVAL_FAILED                     smithy.SchemaExtensions
+	eBadGatewayReason_PROFILE_UNREADABLE                           smithy.SchemaExtensions
+	eBadGatewayReason_EXTENSION_INVALID_RESPONSE                   smithy.SchemaExtensions
+	eBadGatewayReason_EXTENSION_CRASHED                            smithy.SchemaExtensions
+	eBadGatewayReason_EXTENSION_INITIALIZE_FAILED                  smithy.SchemaExtensions
+	eBadGatewayReason_EXTENSION_UNREADABLE                         smithy.SchemaExtensions
+	eBadGatewayReason_EXTENSION_LOAD_FAILED                        smithy.SchemaExtensions
+	eBadGatewayReason_REMOTE_UNREACHABLE                           smithy.SchemaExtensions
+	e_ConfigurationContent                                         smithy.SchemaExtensions
+	e_ConfigurationIdentifier                                      smithy.SchemaExtensions
+	eConstraint                                                    smithy.SchemaExtensions
+	eConstraint_required                                           smithy.SchemaExtensions
+	eConstraint_type                                               smithy.SchemaExtensions
+	eConstraint_length                                             smithy.SchemaExtensions
+	eConstraint_range                                              smithy.SchemaExtensions
+	eConstraint_pattern                                            smithy.SchemaExtensions
+	eConstraint_enum                                               smithy.SchemaExtensions
+	eConstraint_union                                              smithy.SchemaExtensions
+	eEnumConstraint                                                smithy.SchemaExtensions
+	eEnumConstraint_allowed                                        smithy.SchemaExtensions
+	eFieldConstraint                                               smithy.SchemaExtensions
+	eFieldConstraint_field                                         smithy.SchemaExtensions
+	eFieldConstraint_value                                         smithy.SchemaExtensions
+	eFieldConstraint_constraint                                    smithy.SchemaExtensions
+	e_FlagAttributeKey                                             smithy.SchemaExtensions
+	e_FlagAttributeNumberList                                      smithy.SchemaExtensions
+	e_FlagAttributeNumberList_member                               smithy.SchemaExtensions
+	e_FlagAttributes                                               smithy.SchemaExtensions
+	e_FlagAttributes_key                                           smithy.SchemaExtensions
+	e_FlagAttributes_value                                         smithy.SchemaExtensions
+	e_FlagAttributeStringList                                      smithy.SchemaExtensions
+	e_FlagAttributeStringList_member                               smithy.SchemaExtensions
+	eFlagAttributeValue                                            smithy.SchemaExtensions
+	eFlagAttributeValue_string                                     smithy.SchemaExtensions
+	eFlagAttributeValue_number                                     smithy.SchemaExtensions
+	eFlagAttributeValue_boolean                                    smithy.SchemaExtensions
+	eFlagAttributeValue_stringList                                 smithy.SchemaExtensions
+	eFlagAttributeValue_numberList                                 smithy.SchemaExtensions
+	e_FlagKey                                                      smithy.SchemaExtensions
+	e_Identifier                                                   smithy.SchemaExtensions
+	eInternalServerException                                       smithy.SchemaExtensions
+	eInternalServerException_message                               smithy.SchemaExtensions
+	eLengthConstraint                                              smithy.SchemaExtensions
+	eLengthConstraint_min                                          smithy.SchemaExtensions
+	eLengthConstraint_max                                          smithy.SchemaExtensions
+	eLengthConstraint_tested                                       smithy.SchemaExtensions
+	eLoopDetectedException                                         smithy.SchemaExtensions
+	eLoopDetectedException_message                                 smithy.SchemaExtensions
+	ePatternConstraint                                             smithy.SchemaExtensions
+	ePatternConstraint_pattern                                     smithy.SchemaExtensions
+	eRangeConstraint                                               smithy.SchemaExtensions
+	eRangeConstraint_min                                           smithy.SchemaExtensions
+	eRangeConstraint_max                                           smithy.SchemaExtensions
+	e_RequestContext                                               smithy.SchemaExtensions
+	e_RequestContext_key                                           smithy.SchemaExtensions
+	e_RequestContext_value                                         smithy.SchemaExtensions
+	e_RequestContextKey                                            smithy.SchemaExtensions
+	e_RequestContextValue                                          smithy.SchemaExtensions
+	eRequestEntityTooLargeException                                smithy.SchemaExtensions
+	eRequestEntityTooLargeException_message                        smithy.SchemaExtensions
+	eSemanticError                                                 smithy.SchemaExtensions
+	eSemanticError_problem                                         smithy.SchemaExtensions
+	eSemanticError_item                                            smithy.SchemaExtensions
+	eSemanticError_value                                           smithy.SchemaExtensions
+	eServiceUnavailableException                                   smithy.SchemaExtensions
+	eServiceUnavailableException_message                           smithy.SchemaExtensions
+	eServiceUnavailableException_reason                            smithy.SchemaExtensions
+	eServiceUnavailableException_extension                         smithy.SchemaExtensions
+	eServiceUnavailableReason                                      smithy.SchemaExtensions
+	eServiceUnavailableReason_PROFILE_LOADING                      smithy.SchemaExtensions
+	eServiceUnavailableReason_EXTENSION_LOADING                    smithy.SchemaExtensions
+	eServiceUnavailableReason_EXTENSION_REMOVED                    smithy.SchemaExtensions
+	eServiceUnavailableReason_EXTENSION_RELOADED                   smithy.SchemaExtensions
+	eServiceUnavailableReason_EXTENSION_EXITED                     smithy.SchemaExtensions
+	eServiceUnavailableReason_RUNTIME_SHUTTING_DOWN                smithy.SchemaExtensions
+	eServiceUnavailableReason_SECRET_KEY_UNAVAILABLE               smithy.SchemaExtensions
+	eThrottlingException                                           smithy.SchemaExtensions
+	eThrottlingException_message                                   smithy.SchemaExtensions
+	eThrottlingException_reason                                    smithy.SchemaExtensions
+	eThrottlingException_retryAfterSeconds                         smithy.SchemaExtensions
+	eThrottlingException_extension                                 smithy.SchemaExtensions
+	eThrottlingReason                                              smithy.SchemaExtensions
+	eThrottlingReason_THROTTLED_BY_RUNTIME                         smithy.SchemaExtensions
+	eThrottlingReason_THROTTLED_BY_REMOTE                          smithy.SchemaExtensions
+	eTypeConstraint                                                smithy.SchemaExtensions
+	eTypeConstraint_expected                                       smithy.SchemaExtensions
+	eUpgradeRequiredException                                      smithy.SchemaExtensions
+	eUpgradeRequiredException_message                              smithy.SchemaExtensions
+	eUpgradeRequiredException_reason                               smithy.SchemaExtensions
+	eUpgradeRequiredException_extension                            smithy.SchemaExtensions
+	eUpgradeRequiredException_version                              smithy.SchemaExtensions
+	eUpgradeRequiredReason                                         smithy.SchemaExtensions
+	eUpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE      smithy.SchemaExtensions
+	eUpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE smithy.SchemaExtensions
+	eValidationError                                               smithy.SchemaExtensions
+	eValidationError_fieldConstraint                               smithy.SchemaExtensions
+	eValidationError_semanticError                                 smithy.SchemaExtensions
+	e_ValidationErrors                                             smithy.SchemaExtensions
+	e_ValidationErrors_member                                      smithy.SchemaExtensions
+	eValidationException                                           smithy.SchemaExtensions
+	eValidationException_message                                   smithy.SchemaExtensions
+	eValidationException_reason                                    smithy.SchemaExtensions
+	eValidationException_errors                                    smithy.SchemaExtensions
+	eValidationExceptionReason                                     smithy.SchemaExtensions
+	eValidationExceptionReason_FIELD_VALIDATION_FAILED             smithy.SchemaExtensions
+	eValidationExceptionReason_CANNOT_PARSE                        smithy.SchemaExtensions
+	eValidationExceptionReason_UNKNOWN_OPERATION                   smithy.SchemaExtensions
+	eGetConfigurationRequest                                       smithy.SchemaExtensions
+	eGetConfigurationRequest_application                           smithy.SchemaExtensions
+	eGetConfigurationRequest_environment                           smithy.SchemaExtensions
+	eGetConfigurationRequest_configuration                         smithy.SchemaExtensions
+	eGetConfigurationResponse                                      smithy.SchemaExtensions
+	eGetConfigurationResponse_content                              smithy.SchemaExtensions
+	eGetConfigurationResponse_contentType                          smithy.SchemaExtensions
+	eGetConfigurationResponse_revision                             smithy.SchemaExtensions
+	eGetConfigurationResponse_versionLabel                         smithy.SchemaExtensions
+	eGetFlagRequest                                                smithy.SchemaExtensions
+	eGetFlagRequest_application                                    smithy.SchemaExtensions
+	eGetFlagRequest_environment                                    smithy.SchemaExtensions
+	eGetFlagRequest_configuration                                  smithy.SchemaExtensions
+	eGetFlagRequest_flag                                           smithy.SchemaExtensions
+	eGetFlagRequest_context                                        smithy.SchemaExtensions
+	eGetFlagResponse                                               smithy.SchemaExtensions
+	eGetFlagResponse_enabled                                       smithy.SchemaExtensions
+	eGetFlagResponse_variant                                       smithy.SchemaExtensions
+	eGetFlagResponse_attributes                                    smithy.SchemaExtensions
+)
+
+var (
+	iGetConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetConfiguration"}
+	iGetFlag                        = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetFlag"}
+	i_AppConfig                     = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "AppConfig"}
+	iAccessDeniedException          = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "AccessDeniedException"}
+	iAccessDeniedReason             = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "AccessDeniedReason"}
+	i_AllowedValues                 = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "AllowedValues"}
+	iBadGatewayException            = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "BadGatewayException"}
+	iBadGatewayReason               = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "BadGatewayReason"}
+	i_ConfigurationContent          = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ConfigurationContent"}
+	i_ConfigurationIdentifier       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ConfigurationIdentifier"}
+	iConstraint                     = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "Constraint"}
+	iEnumConstraint                 = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "EnumConstraint"}
+	iFieldConstraint                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FieldConstraint"}
+	i_FlagAttributeKey              = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagAttributeKey"}
+	i_FlagAttributeNumberList       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagAttributeNumberList"}
+	i_FlagAttributes                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagAttributes"}
+	i_FlagAttributeStringList       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagAttributeStringList"}
+	iFlagAttributeValue             = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagAttributeValue"}
+	i_FlagKey                       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "FlagKey"}
+	i_Identifier                    = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "Identifier"}
+	iInternalServerException        = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "InternalServerException"}
+	iLengthConstraint               = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "LengthConstraint"}
+	iLoopDetectedException          = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "LoopDetectedException"}
+	iPatternConstraint              = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "PatternConstraint"}
+	iRangeConstraint                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "RangeConstraint"}
+	i_RequestContext                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "RequestContext"}
+	i_RequestContextKey             = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "RequestContextKey"}
+	i_RequestContextValue           = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "RequestContextValue"}
+	iRequestEntityTooLargeException = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "RequestEntityTooLargeException"}
+	iSemanticError                  = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "SemanticError"}
+	iServiceUnavailableException    = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ServiceUnavailableException"}
+	iServiceUnavailableReason       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ServiceUnavailableReason"}
+	iThrottlingException            = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ThrottlingException"}
+	iThrottlingReason               = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ThrottlingReason"}
+	iTypeConstraint                 = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "TypeConstraint"}
+	iUpgradeRequiredException       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "UpgradeRequiredException"}
+	iUpgradeRequiredReason          = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "UpgradeRequiredReason"}
+	iValidationError                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ValidationError"}
+	i_ValidationErrors              = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ValidationErrors"}
+	iValidationException            = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ValidationException"}
+	iValidationExceptionReason      = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "ValidationExceptionReason"}
+	iGetConfigurationRequest        = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetConfigurationRequest"}
+	iGetConfigurationResponse       = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetConfigurationResponse"}
+	iGetFlagRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetFlagRequest"}
+	iGetFlagResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appconfigcloudextension", Name: "GetFlagResponse"}
+	pString                         = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pUnit                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pBoolean                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
+	pDouble                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
+	pLong                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
+	pInteger                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 508}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 426}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message, &sAccessDeniedException_reason}}
+var mAccessDeniedReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedReason_MISSING_AUTHENTICATION, &sAccessDeniedReason_SIGNATURE_EXPIRED, &sAccessDeniedReason_UNKNOWN_ACCESS_KEY, &sAccessDeniedReason_IAM_CREDENTIAL_USED, &sAccessDeniedReason_SIGNATURE_MISMATCH, &sAccessDeniedReason_ACCESS_DENIED_BY_REMOTE}}
+var m_AllowedValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedValues_member}}
+var mBadGatewayException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadGatewayException_message, &sBadGatewayException_reason, &sBadGatewayException_extension, &sBadGatewayException_version}}
+var mBadGatewayReason = smithy.SchemaMembers{List: []*smithy.Schema{&sBadGatewayReason_PROFILE_NOT_FOUND, &sBadGatewayReason_PROFILE_ACCESS_DENIED, &sBadGatewayReason_PROFILE_RETRIEVAL_THROTTLED, &sBadGatewayReason_PROFILE_RETRIEVAL_FAILED, &sBadGatewayReason_PROFILE_UNREADABLE, &sBadGatewayReason_EXTENSION_INVALID_RESPONSE, &sBadGatewayReason_EXTENSION_CRASHED, &sBadGatewayReason_EXTENSION_INITIALIZE_FAILED, &sBadGatewayReason_EXTENSION_UNREADABLE, &sBadGatewayReason_EXTENSION_LOAD_FAILED, &sBadGatewayReason_REMOTE_UNREACHABLE}, Hash: &hBadGatewayReason}
+var mConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sConstraint_required, &sConstraint_type, &sConstraint_length, &sConstraint_range, &sConstraint_pattern, &sConstraint_enum, &sConstraint_union}}
+var mEnumConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sEnumConstraint_allowed}}
+var mFieldConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldConstraint_field, &sFieldConstraint_value, &sFieldConstraint_constraint}}
+var m_FlagAttributeNumberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlagAttributeNumberList_member}}
+var m_FlagAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlagAttributes_key, &s_FlagAttributes_value}}
+var m_FlagAttributeStringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FlagAttributeStringList_member}}
+var mFlagAttributeValue = smithy.SchemaMembers{List: []*smithy.Schema{&sFlagAttributeValue_string, &sFlagAttributeValue_number, &sFlagAttributeValue_boolean, &sFlagAttributeValue_stringList, &sFlagAttributeValue_numberList}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
+var mLengthConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sLengthConstraint_min, &sLengthConstraint_max, &sLengthConstraint_tested}}
+var mLoopDetectedException = smithy.SchemaMembers{List: []*smithy.Schema{&sLoopDetectedException_message}}
+var mPatternConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sPatternConstraint_pattern}}
+var mRangeConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sRangeConstraint_min, &sRangeConstraint_max}}
+var m_RequestContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_RequestContext_key, &s_RequestContext_value}}
+var mRequestEntityTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestEntityTooLargeException_message}}
+var mSemanticError = smithy.SchemaMembers{List: []*smithy.Schema{&sSemanticError_problem, &sSemanticError_item, &sSemanticError_value}}
+var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message, &sServiceUnavailableException_reason, &sServiceUnavailableException_extension}}
+var mServiceUnavailableReason = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableReason_PROFILE_LOADING, &sServiceUnavailableReason_EXTENSION_LOADING, &sServiceUnavailableReason_EXTENSION_REMOVED, &sServiceUnavailableReason_EXTENSION_RELOADED, &sServiceUnavailableReason_EXTENSION_EXITED, &sServiceUnavailableReason_RUNTIME_SHUTTING_DOWN, &sServiceUnavailableReason_SECRET_KEY_UNAVAILABLE}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_reason, &sThrottlingException_retryAfterSeconds, &sThrottlingException_extension}}
+var mThrottlingReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingReason_THROTTLED_BY_RUNTIME, &sThrottlingReason_THROTTLED_BY_REMOTE}}
+var mTypeConstraint = smithy.SchemaMembers{List: []*smithy.Schema{&sTypeConstraint_expected}}
+var mUpgradeRequiredException = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradeRequiredException_message, &sUpgradeRequiredException_reason, &sUpgradeRequiredException_extension, &sUpgradeRequiredException_version}}
+var mUpgradeRequiredReason = smithy.SchemaMembers{List: []*smithy.Schema{&sUpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE, &sUpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE}}
+var mValidationError = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationError_fieldConstraint, &sValidationError_semanticError}}
+var m_ValidationErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationErrors_member}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_errors}}
+var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_UNKNOWN_OPERATION}}
+var mGetConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationRequest_application, &sGetConfigurationRequest_environment, &sGetConfigurationRequest_configuration}}
+var mGetConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetConfigurationResponse_content, &sGetConfigurationResponse_contentType, &sGetConfigurationResponse_revision, &sGetConfigurationResponse_versionLabel}}
+var mGetFlagRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlagRequest_application, &sGetFlagRequest_environment, &sGetFlagRequest_configuration, &sGetFlagRequest_flag, &sGetFlagRequest_context}}
+var mGetFlagResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFlagResponse_enabled, &sGetFlagResponse_variant, &sGetFlagResponse_attributes}}
+
+var hBadGatewayReason = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	10, 0, 0, 8, 0, 0, 5, 7, 0, 0, 6, 0, 0, 1, 11, 0, 4, 0, 0, 9, 0, 0, 0, 0,
+	0, 0, 0, 2, 0, 3, 0, 0,
+}}
+
+var sGetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfiguration, Type: smithy.ShapeTypeOperation, Ext: &eGetConfiguration})
+var sGetFlag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlag, Type: smithy.ShapeTypeOperation, Ext: &eGetFlag})
+var s_AppConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppConfig, Type: smithy.ShapeTypeService, Ext: &e_AppConfig})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
+var sAccessDeniedException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_reason})
+var sAccessDeniedReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedReason, Members: &mAccessDeniedReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedReason})
+var sAccessDeniedReason_MISSING_AUTHENTICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISSING_AUTHENTICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_MISSING_AUTHENTICATION})
+var sAccessDeniedReason_SIGNATURE_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGNATURE_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_SIGNATURE_EXPIRED})
+var sAccessDeniedReason_UNKNOWN_ACCESS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_ACCESS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_UNKNOWN_ACCESS_KEY})
+var sAccessDeniedReason_IAM_CREDENTIAL_USED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IAM_CREDENTIAL_USED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_IAM_CREDENTIAL_USED})
+var sAccessDeniedReason_SIGNATURE_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGNATURE_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_SIGNATURE_MISMATCH})
+var sAccessDeniedReason_ACCESS_DENIED_BY_REMOTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCESS_DENIED_BY_REMOTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedReason_ACCESS_DENIED_BY_REMOTE})
+var s_AllowedValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedValues, Members: &m_AllowedValues, Type: smithy.ShapeTypeList, Ext: &e_AllowedValues})
+var s_AllowedValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AllowedValues_member})
+var sBadGatewayException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadGatewayException, Members: &mBadGatewayException, Traits: &t1, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayException})
+var sBadGatewayException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadGatewayException_message})
+var sBadGatewayException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iBadGatewayReason, Members: &mBadGatewayReason, Type: smithy.ShapeTypeEnum, Ext: &eBadGatewayException_reason})
+var sBadGatewayException_extension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extension", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadGatewayException_extension})
+var sBadGatewayException_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadGatewayException_version})
+var sBadGatewayReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadGatewayReason, Members: &mBadGatewayReason, Type: smithy.ShapeTypeEnum, Ext: &eBadGatewayReason})
+var sBadGatewayReason_PROFILE_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_PROFILE_NOT_FOUND})
+var sBadGatewayReason_PROFILE_ACCESS_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_ACCESS_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_PROFILE_ACCESS_DENIED})
+var sBadGatewayReason_PROFILE_RETRIEVAL_THROTTLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_RETRIEVAL_THROTTLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_PROFILE_RETRIEVAL_THROTTLED})
+var sBadGatewayReason_PROFILE_RETRIEVAL_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_RETRIEVAL_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_PROFILE_RETRIEVAL_FAILED})
+var sBadGatewayReason_PROFILE_UNREADABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_UNREADABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_PROFILE_UNREADABLE})
+var sBadGatewayReason_EXTENSION_INVALID_RESPONSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_INVALID_RESPONSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_EXTENSION_INVALID_RESPONSE})
+var sBadGatewayReason_EXTENSION_CRASHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_CRASHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_EXTENSION_CRASHED})
+var sBadGatewayReason_EXTENSION_INITIALIZE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_INITIALIZE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_EXTENSION_INITIALIZE_FAILED})
+var sBadGatewayReason_EXTENSION_UNREADABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_UNREADABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_EXTENSION_UNREADABLE})
+var sBadGatewayReason_EXTENSION_LOAD_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_LOAD_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_EXTENSION_LOAD_FAILED})
+var sBadGatewayReason_REMOTE_UNREACHABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOTE_UNREACHABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayReason_REMOTE_UNREACHABLE})
+var s_ConfigurationContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationContent, Type: smithy.ShapeTypeBlob, Ext: &e_ConfigurationContent})
+var s_ConfigurationIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &e_ConfigurationIdentifier})
+var sConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConstraint, Members: &mConstraint, Type: smithy.ShapeTypeUnion, Ext: &eConstraint})
+var sConstraint_required = smithy.NewStaticSchema(smithy.StaticSchema{Member: "required", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eConstraint_required})
+var sConstraint_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTypeConstraint, Members: &mTypeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eConstraint_type})
+var sConstraint_length = smithy.NewStaticSchema(smithy.StaticSchema{Member: "length", ID: &iLengthConstraint, Members: &mLengthConstraint, Type: smithy.ShapeTypeStructure, Ext: &eConstraint_length})
+var sConstraint_range = smithy.NewStaticSchema(smithy.StaticSchema{Member: "range", ID: &iRangeConstraint, Members: &mRangeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eConstraint_range})
+var sConstraint_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &iPatternConstraint, Members: &mPatternConstraint, Type: smithy.ShapeTypeStructure, Ext: &eConstraint_pattern})
+var sConstraint_enum = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enum", ID: &iEnumConstraint, Members: &mEnumConstraint, Type: smithy.ShapeTypeStructure, Ext: &eConstraint_enum})
+var sConstraint_union = smithy.NewStaticSchema(smithy.StaticSchema{Member: "union", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eConstraint_union})
+var sEnumConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnumConstraint, Members: &mEnumConstraint, Type: smithy.ShapeTypeStructure, Ext: &eEnumConstraint})
+var sEnumConstraint_allowed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "allowed", ID: &i_AllowedValues, Members: &m_AllowedValues, Type: smithy.ShapeTypeList, Ext: &eEnumConstraint_allowed})
+var sFieldConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldConstraint, Members: &mFieldConstraint, Type: smithy.ShapeTypeStructure, Ext: &eFieldConstraint})
+var sFieldConstraint_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldConstraint_field})
+var sFieldConstraint_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFieldConstraint_value})
+var sFieldConstraint_constraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "constraint", ID: &iConstraint, Members: &mConstraint, Type: smithy.ShapeTypeUnion, Ext: &eFieldConstraint_constraint})
+var s_FlagAttributeKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlagAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_FlagAttributeKey})
+var s_FlagAttributeNumberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlagAttributeNumberList, Members: &m_FlagAttributeNumberList, Type: smithy.ShapeTypeList, Ext: &e_FlagAttributeNumberList})
+var s_FlagAttributeNumberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_FlagAttributeNumberList_member})
+var s_FlagAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlagAttributes, Members: &m_FlagAttributes, Type: smithy.ShapeTypeMap, Ext: &e_FlagAttributes})
+var s_FlagAttributes_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FlagAttributeKey, Type: smithy.ShapeTypeString, Ext: &e_FlagAttributes_key})
+var s_FlagAttributes_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iFlagAttributeValue, Members: &mFlagAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &e_FlagAttributes_value})
+var s_FlagAttributeStringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlagAttributeStringList, Members: &m_FlagAttributeStringList, Type: smithy.ShapeTypeList, Ext: &e_FlagAttributeStringList})
+var s_FlagAttributeStringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FlagAttributeStringList_member})
+var sFlagAttributeValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFlagAttributeValue, Members: &mFlagAttributeValue, Type: smithy.ShapeTypeUnion, Ext: &eFlagAttributeValue})
+var sFlagAttributeValue_string = smithy.NewStaticSchema(smithy.StaticSchema{Member: "string", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFlagAttributeValue_string})
+var sFlagAttributeValue_number = smithy.NewStaticSchema(smithy.StaticSchema{Member: "number", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eFlagAttributeValue_number})
+var sFlagAttributeValue_boolean = smithy.NewStaticSchema(smithy.StaticSchema{Member: "boolean", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eFlagAttributeValue_boolean})
+var sFlagAttributeValue_stringList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stringList", ID: &i_FlagAttributeStringList, Members: &m_FlagAttributeStringList, Type: smithy.ShapeTypeList, Ext: &eFlagAttributeValue_stringList})
+var sFlagAttributeValue_numberList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "numberList", ID: &i_FlagAttributeNumberList, Members: &m_FlagAttributeNumberList, Type: smithy.ShapeTypeList, Ext: &eFlagAttributeValue_numberList})
+var s_FlagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlagKey, Type: smithy.ShapeTypeString, Ext: &e_FlagKey})
+var s_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifier})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var sLengthConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLengthConstraint, Members: &mLengthConstraint, Type: smithy.ShapeTypeStructure, Ext: &eLengthConstraint})
+var sLengthConstraint_min = smithy.NewStaticSchema(smithy.StaticSchema{Member: "min", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLengthConstraint_min})
+var sLengthConstraint_max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "max", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLengthConstraint_max})
+var sLengthConstraint_tested = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tested", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eLengthConstraint_tested})
+var sLoopDetectedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoopDetectedException, Members: &mLoopDetectedException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eLoopDetectedException})
+var sLoopDetectedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eLoopDetectedException_message})
+var sPatternConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPatternConstraint, Members: &mPatternConstraint, Type: smithy.ShapeTypeStructure, Ext: &ePatternConstraint})
+var sPatternConstraint_pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pattern", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePatternConstraint_pattern})
+var sRangeConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRangeConstraint, Members: &mRangeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eRangeConstraint})
+var sRangeConstraint_min = smithy.NewStaticSchema(smithy.StaticSchema{Member: "min", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRangeConstraint_min})
+var sRangeConstraint_max = smithy.NewStaticSchema(smithy.StaticSchema{Member: "max", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eRangeConstraint_max})
+var s_RequestContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestContext, Members: &m_RequestContext, Type: smithy.ShapeTypeMap, Ext: &e_RequestContext})
+var s_RequestContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_RequestContextKey, Type: smithy.ShapeTypeString, Ext: &e_RequestContext_key})
+var s_RequestContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_RequestContextValue, Type: smithy.ShapeTypeString, Ext: &e_RequestContext_value})
+var s_RequestContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestContextKey, Type: smithy.ShapeTypeString, Ext: &e_RequestContextKey})
+var s_RequestContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestContextValue, Type: smithy.ShapeTypeString, Ext: &e_RequestContextValue})
+var sRequestEntityTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestEntityTooLargeException, Members: &mRequestEntityTooLargeException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eRequestEntityTooLargeException})
+var sRequestEntityTooLargeException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRequestEntityTooLargeException_message})
+var sSemanticError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSemanticError, Members: &mSemanticError, Type: smithy.ShapeTypeStructure, Ext: &eSemanticError})
+var sSemanticError_problem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "problem", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSemanticError_problem})
+var sSemanticError_item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "item", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSemanticError_item})
+var sSemanticError_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSemanticError_value})
+var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
+var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
+var sServiceUnavailableException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iServiceUnavailableReason, Members: &mServiceUnavailableReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceUnavailableException_reason})
+var sServiceUnavailableException_extension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extension", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_extension})
+var sServiceUnavailableReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableReason, Members: &mServiceUnavailableReason, Type: smithy.ShapeTypeEnum, Ext: &eServiceUnavailableReason})
+var sServiceUnavailableReason_PROFILE_LOADING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROFILE_LOADING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_PROFILE_LOADING})
+var sServiceUnavailableReason_EXTENSION_LOADING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_LOADING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_EXTENSION_LOADING})
+var sServiceUnavailableReason_EXTENSION_REMOVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_REMOVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_EXTENSION_REMOVED})
+var sServiceUnavailableReason_EXTENSION_RELOADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_RELOADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_EXTENSION_RELOADED})
+var sServiceUnavailableReason_EXTENSION_EXITED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_EXITED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_EXTENSION_EXITED})
+var sServiceUnavailableReason_RUNTIME_SHUTTING_DOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNTIME_SHUTTING_DOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_RUNTIME_SHUTTING_DOWN})
+var sServiceUnavailableReason_SECRET_KEY_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECRET_KEY_UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableReason_SECRET_KEY_UNAVAILABLE})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
+var sThrottlingException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottlingException_reason})
+var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t7, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
+var sThrottlingException_extension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extension", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_extension})
+var sThrottlingReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingReason, Members: &mThrottlingReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottlingReason})
+var sThrottlingReason_THROTTLED_BY_RUNTIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLED_BY_RUNTIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingReason_THROTTLED_BY_RUNTIME})
+var sThrottlingReason_THROTTLED_BY_REMOTE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THROTTLED_BY_REMOTE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingReason_THROTTLED_BY_REMOTE})
+var sTypeConstraint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTypeConstraint, Members: &mTypeConstraint, Type: smithy.ShapeTypeStructure, Ext: &eTypeConstraint})
+var sTypeConstraint_expected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expected", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTypeConstraint_expected})
+var sUpgradeRequiredException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradeRequiredException, Members: &mUpgradeRequiredException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eUpgradeRequiredException})
+var sUpgradeRequiredException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpgradeRequiredException_message})
+var sUpgradeRequiredException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iUpgradeRequiredReason, Members: &mUpgradeRequiredReason, Type: smithy.ShapeTypeEnum, Ext: &eUpgradeRequiredException_reason})
+var sUpgradeRequiredException_extension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "extension", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpgradeRequiredException_extension})
+var sUpgradeRequiredException_version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "version", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpgradeRequiredException_version})
+var sUpgradeRequiredReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpgradeRequiredReason, Members: &mUpgradeRequiredReason, Type: smithy.ShapeTypeEnum, Ext: &eUpgradeRequiredReason})
+var sUpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTENSION_REQUIRES_RUNTIME_UPGRADE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE})
+var sUpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE})
+var sValidationError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationError, Members: &mValidationError, Type: smithy.ShapeTypeUnion, Ext: &eValidationError})
+var sValidationError_fieldConstraint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldConstraint", ID: &iFieldConstraint, Members: &mFieldConstraint, Type: smithy.ShapeTypeStructure, Ext: &eValidationError_fieldConstraint})
+var sValidationError_semanticError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "semanticError", ID: &iSemanticError, Members: &mSemanticError, Type: smithy.ShapeTypeStructure, Ext: &eValidationError_semanticError})
+var s_ValidationErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationErrors, Members: &m_ValidationErrors, Type: smithy.ShapeTypeList, Ext: &e_ValidationErrors})
+var s_ValidationErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationError, Members: &mValidationError, Type: smithy.ShapeTypeUnion, Ext: &e_ValidationErrors_member})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
+var sValidationException_errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errors", ID: &i_ValidationErrors, Members: &m_ValidationErrors, Type: smithy.ShapeTypeList, Ext: &eValidationException_errors})
+var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
+var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
+var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
+var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
+var sGetConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationRequest, Members: &mGetConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationRequest})
+var sGetConfigurationRequest_application = smithy.NewStaticSchema(smithy.StaticSchema{Member: "application", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationRequest_application})
+var sGetConfigurationRequest_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationRequest_environment})
+var sGetConfigurationRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_ConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationRequest_configuration})
+var sGetConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetConfigurationResponse, Members: &mGetConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetConfigurationResponse})
+var sGetConfigurationResponse_content = smithy.NewStaticSchema(smithy.StaticSchema{Member: "content", ID: &i_ConfigurationContent, Type: smithy.ShapeTypeBlob, Ext: &eGetConfigurationResponse_content})
+var sGetConfigurationResponse_contentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "contentType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationResponse_contentType})
+var sGetConfigurationResponse_revision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "revision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationResponse_revision})
+var sGetConfigurationResponse_versionLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "versionLabel", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetConfigurationResponse_versionLabel})
+var sGetFlagRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlagRequest, Members: &mGetFlagRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFlagRequest})
+var sGetFlagRequest_application = smithy.NewStaticSchema(smithy.StaticSchema{Member: "application", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetFlagRequest_application})
+var sGetFlagRequest_environment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "environment", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eGetFlagRequest_environment})
+var sGetFlagRequest_configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "configuration", ID: &i_ConfigurationIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetFlagRequest_configuration})
+var sGetFlagRequest_flag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flag", ID: &i_FlagKey, Type: smithy.ShapeTypeString, Ext: &eGetFlagRequest_flag})
+var sGetFlagRequest_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_RequestContext, Members: &m_RequestContext, Type: smithy.ShapeTypeMap, Ext: &eGetFlagRequest_context})
+var sGetFlagResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFlagResponse, Members: &mGetFlagResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFlagResponse})
+var sGetFlagResponse_enabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "enabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetFlagResponse_enabled})
+var sGetFlagResponse_variant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "variant", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetFlagResponse_variant})
+var sGetFlagResponse_attributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attributes", ID: &i_FlagAttributes, Members: &m_FlagAttributes, Type: smithy.ShapeTypeMap, Ext: &eGetFlagResponse_attributes})
+
+var GetConfiguration = &sGetConfiguration
+
+var GetFlag = &sGetFlag
+
+var _AppConfig = &s_AppConfig
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_message = &sAccessDeniedException_message
+var AccessDeniedException_reason = &sAccessDeniedException_reason
+
+var AccessDeniedReason = &sAccessDeniedReason
+var AccessDeniedReason_MISSING_AUTHENTICATION = &sAccessDeniedReason_MISSING_AUTHENTICATION
+var AccessDeniedReason_SIGNATURE_EXPIRED = &sAccessDeniedReason_SIGNATURE_EXPIRED
+var AccessDeniedReason_UNKNOWN_ACCESS_KEY = &sAccessDeniedReason_UNKNOWN_ACCESS_KEY
+var AccessDeniedReason_IAM_CREDENTIAL_USED = &sAccessDeniedReason_IAM_CREDENTIAL_USED
+var AccessDeniedReason_SIGNATURE_MISMATCH = &sAccessDeniedReason_SIGNATURE_MISMATCH
+var AccessDeniedReason_ACCESS_DENIED_BY_REMOTE = &sAccessDeniedReason_ACCESS_DENIED_BY_REMOTE
+
+var _AllowedValues = &s_AllowedValues
+var _AllowedValues_member = &s_AllowedValues_member
+
+var BadGatewayException = &sBadGatewayException
+var BadGatewayException_message = &sBadGatewayException_message
+var BadGatewayException_reason = &sBadGatewayException_reason
+var BadGatewayException_extension = &sBadGatewayException_extension
+var BadGatewayException_version = &sBadGatewayException_version
+
+var BadGatewayReason = &sBadGatewayReason
+var BadGatewayReason_PROFILE_NOT_FOUND = &sBadGatewayReason_PROFILE_NOT_FOUND
+var BadGatewayReason_PROFILE_ACCESS_DENIED = &sBadGatewayReason_PROFILE_ACCESS_DENIED
+var BadGatewayReason_PROFILE_RETRIEVAL_THROTTLED = &sBadGatewayReason_PROFILE_RETRIEVAL_THROTTLED
+var BadGatewayReason_PROFILE_RETRIEVAL_FAILED = &sBadGatewayReason_PROFILE_RETRIEVAL_FAILED
+var BadGatewayReason_PROFILE_UNREADABLE = &sBadGatewayReason_PROFILE_UNREADABLE
+var BadGatewayReason_EXTENSION_INVALID_RESPONSE = &sBadGatewayReason_EXTENSION_INVALID_RESPONSE
+var BadGatewayReason_EXTENSION_CRASHED = &sBadGatewayReason_EXTENSION_CRASHED
+var BadGatewayReason_EXTENSION_INITIALIZE_FAILED = &sBadGatewayReason_EXTENSION_INITIALIZE_FAILED
+var BadGatewayReason_EXTENSION_UNREADABLE = &sBadGatewayReason_EXTENSION_UNREADABLE
+var BadGatewayReason_EXTENSION_LOAD_FAILED = &sBadGatewayReason_EXTENSION_LOAD_FAILED
+var BadGatewayReason_REMOTE_UNREACHABLE = &sBadGatewayReason_REMOTE_UNREACHABLE
+
+var _ConfigurationContent = &s_ConfigurationContent
+
+var _ConfigurationIdentifier = &s_ConfigurationIdentifier
+
+var Constraint = &sConstraint
+var Constraint_required = &sConstraint_required
+var Constraint_type = &sConstraint_type
+var Constraint_length = &sConstraint_length
+var Constraint_range = &sConstraint_range
+var Constraint_pattern = &sConstraint_pattern
+var Constraint_enum = &sConstraint_enum
+var Constraint_union = &sConstraint_union
+
+var EnumConstraint = &sEnumConstraint
+var EnumConstraint_allowed = &sEnumConstraint_allowed
+
+var FieldConstraint = &sFieldConstraint
+var FieldConstraint_field = &sFieldConstraint_field
+var FieldConstraint_value = &sFieldConstraint_value
+var FieldConstraint_constraint = &sFieldConstraint_constraint
+
+var _FlagAttributeKey = &s_FlagAttributeKey
+
+var _FlagAttributeNumberList = &s_FlagAttributeNumberList
+var _FlagAttributeNumberList_member = &s_FlagAttributeNumberList_member
+
+var _FlagAttributes = &s_FlagAttributes
+var _FlagAttributes_key = &s_FlagAttributes_key
+var _FlagAttributes_value = &s_FlagAttributes_value
+
+var _FlagAttributeStringList = &s_FlagAttributeStringList
+var _FlagAttributeStringList_member = &s_FlagAttributeStringList_member
+
+var FlagAttributeValue = &sFlagAttributeValue
+var FlagAttributeValue_string = &sFlagAttributeValue_string
+var FlagAttributeValue_number = &sFlagAttributeValue_number
+var FlagAttributeValue_boolean = &sFlagAttributeValue_boolean
+var FlagAttributeValue_stringList = &sFlagAttributeValue_stringList
+var FlagAttributeValue_numberList = &sFlagAttributeValue_numberList
+
+var _FlagKey = &s_FlagKey
+
+var _Identifier = &s_Identifier
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+
+var LengthConstraint = &sLengthConstraint
+var LengthConstraint_min = &sLengthConstraint_min
+var LengthConstraint_max = &sLengthConstraint_max
+var LengthConstraint_tested = &sLengthConstraint_tested
+
+var LoopDetectedException = &sLoopDetectedException
+var LoopDetectedException_message = &sLoopDetectedException_message
+
+var PatternConstraint = &sPatternConstraint
+var PatternConstraint_pattern = &sPatternConstraint_pattern
+
+var RangeConstraint = &sRangeConstraint
+var RangeConstraint_min = &sRangeConstraint_min
+var RangeConstraint_max = &sRangeConstraint_max
+
+var _RequestContext = &s_RequestContext
+var _RequestContext_key = &s_RequestContext_key
+var _RequestContext_value = &s_RequestContext_value
+
+var _RequestContextKey = &s_RequestContextKey
+
+var _RequestContextValue = &s_RequestContextValue
+
+var RequestEntityTooLargeException = &sRequestEntityTooLargeException
+var RequestEntityTooLargeException_message = &sRequestEntityTooLargeException_message
+
+var SemanticError = &sSemanticError
+var SemanticError_problem = &sSemanticError_problem
+var SemanticError_item = &sSemanticError_item
+var SemanticError_value = &sSemanticError_value
+
+var ServiceUnavailableException = &sServiceUnavailableException
+var ServiceUnavailableException_message = &sServiceUnavailableException_message
+var ServiceUnavailableException_reason = &sServiceUnavailableException_reason
+var ServiceUnavailableException_extension = &sServiceUnavailableException_extension
+
+var ServiceUnavailableReason = &sServiceUnavailableReason
+var ServiceUnavailableReason_PROFILE_LOADING = &sServiceUnavailableReason_PROFILE_LOADING
+var ServiceUnavailableReason_EXTENSION_LOADING = &sServiceUnavailableReason_EXTENSION_LOADING
+var ServiceUnavailableReason_EXTENSION_REMOVED = &sServiceUnavailableReason_EXTENSION_REMOVED
+var ServiceUnavailableReason_EXTENSION_RELOADED = &sServiceUnavailableReason_EXTENSION_RELOADED
+var ServiceUnavailableReason_EXTENSION_EXITED = &sServiceUnavailableReason_EXTENSION_EXITED
+var ServiceUnavailableReason_RUNTIME_SHUTTING_DOWN = &sServiceUnavailableReason_RUNTIME_SHUTTING_DOWN
+var ServiceUnavailableReason_SECRET_KEY_UNAVAILABLE = &sServiceUnavailableReason_SECRET_KEY_UNAVAILABLE
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException_reason = &sThrottlingException_reason
+var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+var ThrottlingException_extension = &sThrottlingException_extension
+
+var ThrottlingReason = &sThrottlingReason
+var ThrottlingReason_THROTTLED_BY_RUNTIME = &sThrottlingReason_THROTTLED_BY_RUNTIME
+var ThrottlingReason_THROTTLED_BY_REMOTE = &sThrottlingReason_THROTTLED_BY_REMOTE
+
+var TypeConstraint = &sTypeConstraint
+var TypeConstraint_expected = &sTypeConstraint_expected
+
+var UpgradeRequiredException = &sUpgradeRequiredException
+var UpgradeRequiredException_message = &sUpgradeRequiredException_message
+var UpgradeRequiredException_reason = &sUpgradeRequiredException_reason
+var UpgradeRequiredException_extension = &sUpgradeRequiredException_extension
+var UpgradeRequiredException_version = &sUpgradeRequiredException_version
+
+var UpgradeRequiredReason = &sUpgradeRequiredReason
+var UpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE = &sUpgradeRequiredReason_EXTENSION_REQUIRES_RUNTIME_UPGRADE
+var UpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE = &sUpgradeRequiredReason_AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE
+
+var ValidationError = &sValidationError
+var ValidationError_fieldConstraint = &sValidationError_fieldConstraint
+var ValidationError_semanticError = &sValidationError_semanticError
+
+var _ValidationErrors = &s_ValidationErrors
+var _ValidationErrors_member = &s_ValidationErrors_member
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+var ValidationException_reason = &sValidationException_reason
+var ValidationException_errors = &sValidationException_errors
+
+var ValidationExceptionReason = &sValidationExceptionReason
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
+var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
+
+var GetConfigurationRequest = &sGetConfigurationRequest
+var GetConfigurationRequest_application = &sGetConfigurationRequest_application
+var GetConfigurationRequest_environment = &sGetConfigurationRequest_environment
+var GetConfigurationRequest_configuration = &sGetConfigurationRequest_configuration
+
+var GetConfigurationResponse = &sGetConfigurationResponse
+var GetConfigurationResponse_content = &sGetConfigurationResponse_content
+var GetConfigurationResponse_contentType = &sGetConfigurationResponse_contentType
+var GetConfigurationResponse_revision = &sGetConfigurationResponse_revision
+var GetConfigurationResponse_versionLabel = &sGetConfigurationResponse_versionLabel
+
+var GetFlagRequest = &sGetFlagRequest
+var GetFlagRequest_application = &sGetFlagRequest_application
+var GetFlagRequest_environment = &sGetFlagRequest_environment
+var GetFlagRequest_configuration = &sGetFlagRequest_configuration
+var GetFlagRequest_flag = &sGetFlagRequest_flag
+var GetFlagRequest_context = &sGetFlagRequest_context
+
+var GetFlagResponse = &sGetFlagResponse
+var GetFlagResponse_enabled = &sGetFlagResponse_enabled
+var GetFlagResponse_variant = &sGetFlagResponse_variant
+var GetFlagResponse_attributes = &sGetFlagResponse_attributes
+
+var AppConfig = &smithy.ServiceSchema{Schema: &s_AppConfig, Version: "2024-10-09"}
