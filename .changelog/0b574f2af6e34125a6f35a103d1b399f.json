@@ -1,0 +1,8 @@
+{
+    "id": "0b574f2a-f6e3-4125-a6f3-5a103d1b399f",
+    "type": "feature",
+    "description": "Enable schema-based (de)serialization for this service.",
+    "modules": [
+        "service/ec2"
+    ]
+}
