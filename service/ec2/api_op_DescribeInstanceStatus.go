@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/aws/aws-sdk-go-v2/service/ec2/schemas"
 	"github.com/aws/aws-sdk-go-v2/service/ec2/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
@@ -165,6 +166,36 @@ type DescribeInstanceStatusInput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeInstanceStatusInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstanceStatusRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstanceStatusInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DryRun != nil {
+		s.WriteBool(schemas.DescribeInstanceStatusRequest_DryRun, *v.DryRun)
+	}
+	if v.Filters != nil {
+		serializeFilterList(s, schemas.DescribeInstanceStatusRequest_Filters, v.Filters)
+	}
+	if v.IncludeAllInstances != nil {
+		s.WriteBool(schemas.DescribeInstanceStatusRequest_IncludeAllInstances, *v.IncludeAllInstances)
+	}
+	if v.IncludeManagedResources != nil {
+		s.WriteBool(schemas.DescribeInstanceStatusRequest_IncludeManagedResources, *v.IncludeManagedResources)
+	}
+	if v.InstanceIds != nil {
+		serializeInstanceIdStringList(s, schemas.DescribeInstanceStatusRequest_InstanceIds, v.InstanceIds)
+	}
+	if v.MaxResults != nil {
+		s.WriteInt32(schemas.DescribeInstanceStatusRequest_MaxResults, *v.MaxResults)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstanceStatusRequest_NextToken, *v.NextToken)
+	}
+}
+
 type DescribeInstanceStatusOutput struct {
 
 	// Information about the status of the instances.
@@ -180,13 +211,37 @@ type DescribeInstanceStatusOutput struct {
 	noSmithyDocumentSerde
 }
 
+func (v *DescribeInstanceStatusOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DescribeInstanceStatusResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DescribeInstanceStatusOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InstanceStatuses != nil {
+		serializeInstanceStatusList(s, schemas.DescribeInstanceStatusResult_InstanceStatuses, v.InstanceStatuses)
+	}
+	if v.NextToken != nil {
+		s.WriteString(schemas.DescribeInstanceStatusResult_NextToken, *v.NextToken)
+	}
+}
+func (v *DescribeInstanceStatusOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DescribeInstanceStatusResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DescribeInstanceStatusResult_InstanceStatuses:
+			return deserializeInstanceStatusList(d, schemas.DescribeInstanceStatusResult_InstanceStatuses, &v.InstanceStatuses)
+		case schemas.DescribeInstanceStatusResult_NextToken:
+			v.NextToken = new(string)
+			return d.ReadString(schemas.DescribeInstanceStatusResult_NextToken, v.NextToken)
+		}
+		return nil
+	})
+}
 func (c *Client) addOperationDescribeInstanceStatusMiddlewares(stack *middleware.Stack, options Options) (err error) {
-	err = stack.Serialize.Add(&awsEc2query_serializeOpDescribeInstanceStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Serialize.Add(&serializeRequestMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstanceStatus, schemas.DescribeInstanceStatusRequest, schemas.DescribeInstanceStatusResult)}, middleware.After); err != nil {
 		return err
 	}
-	err = stack.Deserialize.Add(&awsEc2query_deserializeOpDescribeInstanceStatus{}, middleware.After)
-	if err != nil {
+	if err := stack.Deserialize.Add(&deserializeResponseMiddleware{options: &options, operationSchema: smithy.NewOperationSchema(schemas.DescribeInstanceStatus, schemas.DescribeInstanceStatusRequest, schemas.DescribeInstanceStatusResult), output: &DescribeInstanceStatusOutput{}}, middleware.After); err != nil {
 		return err
 	}
 
