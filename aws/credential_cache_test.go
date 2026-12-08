@@ -524,7 +524,7 @@ func TestCredentialsCache_cacheStrategies(t *testing.T) {
 
 			if c.initialCreds.HasKeys() {
 				creds := c.initialCreds
-				provider.refresher.(*outOfScopeRefresher).creds.Store(&creds)
+				provider.refresher.(*legacyRefresher).creds.Store(&creds)
 			}
 
 			creds, err := provider.Retrieve(context.Background())

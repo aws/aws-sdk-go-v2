@@ -127,7 +127,10 @@ func (p SSOTokenProvider) refreshToken(ctx context.Context, cachedToken token) (
 		GrantType:    aws.String("refresh_token"),
 	}, p.options.ClientOptions...)
 	if err != nil {
-		return token{}, fmt.Errorf("unable to refresh SSO token, %w", err)
+		// The cached token is expired and the refresh attempt failed, so it cannot be refreshed. Mark it
+		// expired so the credentials cache keeps serving still-valid role credentials under a backoff and
+		// raises once they expire, rather than treating this as an ordinary failure.
+		return token{}, &TokenExpiredError{Err: err}
 	}
 
 	expiresAt := sdk.NowTime().Add(time.Duration(createResult.ExpiresIn) * time.Second)

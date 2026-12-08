@@ -101,7 +101,9 @@ func (p *fakeRefreshProvider) Retrieve(ctx context.Context) (Credentials, error)
 	}
 }
 
-// ProviderSources returns IMDS so the cache uses the refresh-lifecycle path, not the legacy one.
+// UsesRefreshLifecycle makes the cache use the refresh-lifecycle path, not the legacy one.
+func (p *fakeRefreshProvider) UsesRefreshLifecycle() bool { return true }
+
 func (p *fakeRefreshProvider) ProviderSources() []CredentialSource {
 	return []CredentialSource{CredentialSourceIMDS}
 }
@@ -143,7 +145,7 @@ func runRefreshCase(t *testing.T, tc refreshCase) {
 		})
 	}
 	cache := NewCredentialsCache(provider, optFns...)
-	p := cache.refresher.(*staticStableRefresher)
+	p := cache.refresher.(*lifecycleRefresher)
 
 	// Seed every state except "none" by fetching once, then advancing the clock into the state.
 	// cachedBefore tracks the access key currently cached so steps can tell new from cached creds.
@@ -311,6 +313,8 @@ func (b *blockingProvider) Retrieve(context.Context) (Credentials, error) {
 	return b.creds, nil
 }
 
+func (b *blockingProvider) UsesRefreshLifecycle() bool { return true }
+
 func (b *blockingProvider) ProviderSources() []CredentialSource {
 	return []CredentialSource{CredentialSourceIMDS}
 }
@@ -325,7 +329,7 @@ func newBlockingCache(t *testing.T, now time.Time, expiresIn time.Duration) (*Cr
 	}
 	cache := NewCredentialsCache(provider)
 	old := Credentials{AccessKeyID: "AKID-OLD", SecretAccessKey: "S", CanExpire: true, Expires: now.Add(expiresIn)}
-	cache.refresher.(*staticStableRefresher).creds.Store(&cacheEntry{creds: old, advisoryWindow: 5 * time.Minute})
+	cache.refresher.(*lifecycleRefresher).creds.Store(&cacheEntry{creds: old, advisoryWindow: 5 * time.Minute})
 	return cache, provider, old
 }
 
@@ -416,6 +420,8 @@ func (p *gatedResultProvider) Retrieve(context.Context) (Credentials, error) {
 	return p.creds, p.err
 }
 
+func (p *gatedResultProvider) UsesRefreshLifecycle() bool { return true }
+
 func (p *gatedResultProvider) ProviderSources() []CredentialSource {
 	return []CredentialSource{CredentialSourceIMDS}
 }
@@ -467,7 +473,7 @@ func TestCredentialsCache_InvalidateDuringInFlightRefresh(t *testing.T) {
 				err:     tc.releaseErr,
 			}
 			cache := NewCredentialsCache(provider)
-			p := cache.refresher.(*staticStableRefresher)
+			p := cache.refresher.(*lifecycleRefresher)
 			// Seed expired AKID-1 so the next Retrieve triggers a mandatory refresh that blocks.
 			p.creds.Store(&cacheEntry{
 				creds:          Credentials{AccessKeyID: "AKID-1", SecretAccessKey: "S", CanExpire: true, Expires: now.Add(-time.Second)},
@@ -515,6 +521,8 @@ func (p *recoverableProvider) Retrieve(context.Context) (Credentials, error) {
 	return Credentials{}, p.err
 }
 
+func (p *recoverableProvider) UsesRefreshLifecycle() bool { return true }
+
 func (p *recoverableProvider) ProviderSources() []CredentialSource {
 	return []CredentialSource{CredentialSourceSSO}
 }
@@ -528,12 +536,12 @@ func TestCredentialsCache_RecoverableWhileValid(t *testing.T) {
 	defer func() { sdk.NowTime = origNow }()
 	sdk.NowTime = func() time.Time { return now }
 
-	newCache := func() (*CredentialsCache, *staticStableRefresher) {
+	newCache := func() (*CredentialsCache, *lifecycleRefresher) {
 		provider := &recoverableProvider{
 			err: &nonrecoverable.RecoverableWhileValid{ActionableMessage: "run `aws sso login`"},
 		}
 		cache := NewCredentialsCache(provider)
-		return cache, cache.refresher.(*staticStableRefresher)
+		return cache, cache.refresher.(*lifecycleRefresher)
 	}
 
 	t.Run("valid cached credentials are served under a backoff", func(t *testing.T) {
