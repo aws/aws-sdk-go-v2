@@ -7,7 +7,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15
 	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15
 	github.com/aws/aws-sdk-go-v2/service/internal/checksum v1.11.16
-	github.com/aws/smithy-go v1.28.11
+	github.com/aws/smithy-go v1.29.0
 )
 
 require github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
