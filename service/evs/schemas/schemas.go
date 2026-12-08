@@ -222,6 +222,7 @@ var (
 	eInstanceType_I7I_METAL_48XL                           smithy.SchemaExtensions
 	eInstanceType_R7I_METAL_24XL                           smithy.SchemaExtensions
 	eInstanceType_R7I_METAL_48XL                           smithy.SchemaExtensions
+	eInstanceType_I7IE_METAL_24XL                          smithy.SchemaExtensions
 	eInstanceTypeEsxVersionsInfo                           smithy.SchemaExtensions
 	eInstanceTypeEsxVersionsInfo_instanceType              smithy.SchemaExtensions
 	eInstanceTypeEsxVersionsInfo_esxVersions               smithy.SchemaExtensions
@@ -753,7 +754,7 @@ var m_HostList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HostList_member}
 var mHostState = smithy.SchemaMembers{List: []*smithy.Schema{&sHostState_CREATING, &sHostState_CREATED, &sHostState_UPDATING, &sHostState_DELETING, &sHostState_DELETED, &sHostState_CREATE_FAILED, &sHostState_UPDATE_FAILED}}
 var mInitialVlanInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sInitialVlanInfo_cidr}}
 var mInitialVlans = smithy.SchemaMembers{List: []*smithy.Schema{&sInitialVlans_vmkManagement, &sInitialVlans_vmManagement, &sInitialVlans_vMotion, &sInitialVlans_vSan, &sInitialVlans_vTep, &sInitialVlans_edgeVTep, &sInitialVlans_nsxUplink, &sInitialVlans_hcx, &sInitialVlans_expansionVlan1, &sInitialVlans_expansionVlan2, &sInitialVlans_isHcxPublic, &sInitialVlans_hcxNetworkAclId}, Hash: &hInitialVlans}
-var mInstanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceType_I4I_METAL, &sInstanceType_I7I_METAL_24XL, &sInstanceType_I7I_METAL_48XL, &sInstanceType_R7I_METAL_24XL, &sInstanceType_R7I_METAL_48XL}}
+var mInstanceType = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceType_I4I_METAL, &sInstanceType_I7I_METAL_24XL, &sInstanceType_I7I_METAL_48XL, &sInstanceType_R7I_METAL_24XL, &sInstanceType_R7I_METAL_48XL, &sInstanceType_I7IE_METAL_24XL}}
 var mInstanceTypeEsxVersionsInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sInstanceTypeEsxVersionsInfo_instanceType, &sInstanceTypeEsxVersionsInfo_esxVersions}}
 var m_InstanceTypeEsxVersionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceTypeEsxVersionsList_member}}
 var m_InstanceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_InstanceTypeList_member}}
@@ -1086,6 +1087,7 @@ var sInstanceType_I7I_METAL_24XL = smithy.NewStaticSchema(smithy.StaticSchema{Me
 var sInstanceType_I7I_METAL_48XL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "I7I_METAL_48XL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceType_I7I_METAL_48XL})
 var sInstanceType_R7I_METAL_24XL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "R7I_METAL_24XL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceType_R7I_METAL_24XL})
 var sInstanceType_R7I_METAL_48XL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "R7I_METAL_48XL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceType_R7I_METAL_48XL})
+var sInstanceType_I7IE_METAL_24XL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "I7IE_METAL_24XL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInstanceType_I7IE_METAL_24XL})
 var sInstanceTypeEsxVersionsInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInstanceTypeEsxVersionsInfo, Members: &mInstanceTypeEsxVersionsInfo, Type: smithy.ShapeTypeStructure, Ext: &eInstanceTypeEsxVersionsInfo})
 var sInstanceTypeEsxVersionsInfo_instanceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "instanceType", ID: &iInstanceType, Members: &mInstanceType, Type: smithy.ShapeTypeEnum, Ext: &eInstanceTypeEsxVersionsInfo_instanceType})
 var sInstanceTypeEsxVersionsInfo_esxVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "esxVersions", ID: &i_EsxVersionList, Members: &m_EsxVersionList, Type: smithy.ShapeTypeList, Ext: &eInstanceTypeEsxVersionsInfo_esxVersions})
@@ -1672,6 +1674,7 @@ var InstanceType_I7I_METAL_24XL = &sInstanceType_I7I_METAL_24XL
 var InstanceType_I7I_METAL_48XL = &sInstanceType_I7I_METAL_48XL
 var InstanceType_R7I_METAL_24XL = &sInstanceType_R7I_METAL_24XL
 var InstanceType_R7I_METAL_48XL = &sInstanceType_R7I_METAL_48XL
+var InstanceType_I7IE_METAL_24XL = &sInstanceType_I7IE_METAL_24XL
 
 var InstanceTypeEsxVersionsInfo = &sInstanceTypeEsxVersionsInfo
 var InstanceTypeEsxVersionsInfo_instanceType = &sInstanceTypeEsxVersionsInfo_instanceType

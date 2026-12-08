@@ -2044,6 +2044,11 @@ type ReplicationDestination struct {
 	// This member is required.
 	DestinationTableBucketARN *string
 
+	// The replication metrics configuration for a destination. If you don't specify
+	// metrics , Amazon S3 Tables doesn't publish replication metrics for the
+	// destination.
+	Metrics *ReplicationMetrics
+
 	noSmithyDocumentSerde
 }
 
@@ -2057,6 +2062,11 @@ func (v *ReplicationDestination) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DestinationTableBucketARN != nil {
 		s.WriteString(schemas.ReplicationDestination_destinationTableBucketARN, *v.DestinationTableBucketARN)
 	}
+	if v.Metrics != nil {
+		s.WriteStruct(schemas.ReplicationDestination_metrics)
+		v.Metrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *ReplicationDestination) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ReplicationDestination, func(s *smithy.Schema) error {
@@ -2064,6 +2074,9 @@ func (v *ReplicationDestination) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ReplicationDestination_destinationTableBucketARN:
 			v.DestinationTableBucketARN = new(string)
 			return d.ReadString(schemas.ReplicationDestination_destinationTableBucketARN, v.DestinationTableBucketARN)
+		case schemas.ReplicationDestination_metrics:
+			v.Metrics = &ReplicationMetrics{}
+			return v.Metrics.Deserialize(d)
 		}
 		return nil
 	})
@@ -2178,6 +2191,50 @@ func (v *ReplicationInformation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ReplicationInformation_sourceTableARN:
 			v.SourceTableARN = new(string)
 			return d.ReadString(schemas.ReplicationInformation_sourceTableARN, v.SourceTableARN)
+		}
+		return nil
+	})
+}
+
+// Specifies the replication metrics configuration for a destination. For more
+// information, see [Using S3 Tables replication metrics]in the Amazon Simple Storage Service User Guide.
+//
+// [Using S3 Tables replication metrics]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html
+type ReplicationMetrics struct {
+
+	// The status of the replication metrics configuration. Valid values:
+	//
+	//   - enabled – S3 Tables publishes replication metrics for the destination.
+	//
+	//   - disabled – S3 Tables doesn't publish replication metrics for the destination.
+	//
+	// This member is required.
+	Status ReplicationMetricsStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReplicationMetrics) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReplicationMetrics)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReplicationMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.ReplicationMetrics_status, string(v.Status))
+	}
+}
+func (v *ReplicationMetrics) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReplicationMetrics, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReplicationMetrics_status:
+			var ev string
+			if err := d.ReadString(schemas.ReplicationMetrics_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ReplicationMetricsStatus(ev)
+			return nil
 		}
 		return nil
 	})

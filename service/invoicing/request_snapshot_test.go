@@ -446,6 +446,34 @@ func TestCheckRequestSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetEinvoiceDocument(t *testing.T) {
+	input := &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEinvoiceDocument(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEinvoiceDocument"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetInvoicePDF(t *testing.T) {
 	input := &GetInvoicePDFInput{
 		InvoiceId: ptr.String("__InvoiceId__"),
@@ -1251,6 +1279,34 @@ func TestUpdateRequestSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteProcurementPortalPreference"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetEinvoiceDocument(t *testing.T) {
+	input := &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetEinvoiceDocument(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEinvoiceDocument"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -2389,6 +2389,14 @@ func serializeHiddenSageMakerImageVersionAliasesList(s smithy.ShapeSerializer, s
 	s.CloseList()
 }
 
+func serializeHiddenSpaceFeaturesList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SpaceFeature) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeHolidayConfig(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.HolidayConfigAttributes) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -8272,6 +8280,27 @@ func deserializeHiddenSageMakerImageVersionAliasesList(d smithy.ShapeDeserialize
 		}
 
 		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeHiddenSpaceFeaturesList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SpaceFeature) error {
+	*v = make([]types.SpaceFeature, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SpaceFeature
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.SpaceFeature(vv))
 		return nil
 	})
 }

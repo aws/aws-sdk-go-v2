@@ -1,0 +1,8 @@
+{
+    "id": "7483b0c9-7388-4b0b-8899-c574274bbd9f",
+    "type": "feature",
+    "description": "Initial release of the AWS Startups service",
+    "modules": [
+        "service/startups"
+    ]
+}

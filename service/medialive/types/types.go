@@ -193,7 +193,7 @@ type AbWatermarkingCustomProfile struct {
 	// The initial offset for the first embedded watermark (in frames). This parameter
 	// is used for periodic watermarking only when frequencyMode is either "periodical"
 	// or "frames". The offset value cannot exceed the value of the embeddingFrequency
-	// parameter. Set this paramter to -1 if there are no particular preferences.
+	// parameter. Set this parameter to -1 if there are no particular preferences.
 	InitialOffset *int32
 
 	noSmithyDocumentSerde
@@ -292,7 +292,7 @@ type AbWatermarkingVmaskProfile struct {
 	// The initial offset for the first embedded watermark (in frames). This parameter
 	// is used for periodic watermarking only when frequencyMode is either "periodical"
 	// or "frames". The offset value cannot exceed the value of the embeddingFrequency
-	// parameter. Set this paramter to -1 if there are no particular preferences.
+	// parameter. Set this parameter to -1 if there are no particular preferences.
 	InitialOffset *int32
 
 	// The base PSNR value for high-frequency embedding. Controls watermark strength
@@ -17377,6 +17377,13 @@ type MotionGraphicsActivateScheduleActionSettings struct {
 	// continuing until a deactivate action is processed.
 	Duration *int64
 
+	// Content to render into each named motion graphics overlay configured on the
+	// channel. Each entry applies only to the overlay it names. The url, username and
+	// passwordParam properties of this action apply only to the main motion graphic of
+	// the channel. The url property is optional only when this list contains at least
+	// one entry.
+	Overlays []MotionGraphicsOverlayActivateSettings
+
 	// Key used to extract the password from EC2 Parameter store
 	PasswordParam *string
 
@@ -17399,6 +17406,9 @@ func (v *MotionGraphicsActivateScheduleActionSettings) SerializeMembers(s smithy
 	if v.Duration != nil {
 		s.WriteInt64(schemas.MotionGraphicsActivateScheduleActionSettings_Duration, *v.Duration)
 	}
+	if v.Overlays != nil {
+		serialize__listOfMotionGraphicsOverlayActivateSettings(s, schemas.MotionGraphicsActivateScheduleActionSettings_Overlays, v.Overlays)
+	}
 	if v.PasswordParam != nil {
 		s.WriteString(schemas.MotionGraphicsActivateScheduleActionSettings_PasswordParam, *v.PasswordParam)
 	}
@@ -17415,6 +17425,8 @@ func (v *MotionGraphicsActivateScheduleActionSettings) Deserialize(d smithy.Shap
 		case schemas.MotionGraphicsActivateScheduleActionSettings_Duration:
 			v.Duration = new(int64)
 			return d.ReadInt64(schemas.MotionGraphicsActivateScheduleActionSettings_Duration, v.Duration)
+		case schemas.MotionGraphicsActivateScheduleActionSettings_Overlays:
+			return deserialize__listOfMotionGraphicsOverlayActivateSettings(d, schemas.MotionGraphicsActivateScheduleActionSettings_Overlays, &v.Overlays)
 		case schemas.MotionGraphicsActivateScheduleActionSettings_PasswordParam:
 			v.PasswordParam = new(string)
 			return d.ReadString(schemas.MotionGraphicsActivateScheduleActionSettings_PasswordParam, v.PasswordParam)
@@ -17440,6 +17452,12 @@ type MotionGraphicsConfiguration struct {
 	// Motion Graphics Insertion
 	MotionGraphicsInsertion MotionGraphicsInsertion
 
+	// Named overlays composited onto specific video descriptions (for example
+	// Starfish smart-crop renditions). Each overlay is driven independently by
+	// schedule actions that reference it by name, alongside the regular full-frame
+	// overlay.
+	MotionGraphicsOverlays []MotionGraphicsOverlay
+
 	noSmithyDocumentSerde
 }
 
@@ -17452,6 +17470,9 @@ func (v *MotionGraphicsConfiguration) Serialize(s smithy.ShapeSerializer) {
 func (v *MotionGraphicsConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.MotionGraphicsInsertion != "" {
 		s.WriteString(schemas.MotionGraphicsConfiguration_MotionGraphicsInsertion, string(v.MotionGraphicsInsertion))
+	}
+	if v.MotionGraphicsOverlays != nil {
+		serialize__listOfMotionGraphicsOverlay(s, schemas.MotionGraphicsConfiguration_MotionGraphicsOverlays, v.MotionGraphicsOverlays)
 	}
 	if v.MotionGraphicsSettings != nil {
 		s.WriteStruct(schemas.MotionGraphicsConfiguration_MotionGraphicsSettings)
@@ -17469,6 +17490,8 @@ func (v *MotionGraphicsConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 			}
 			v.MotionGraphicsInsertion = MotionGraphicsInsertion(ev)
 			return nil
+		case schemas.MotionGraphicsConfiguration_MotionGraphicsOverlays:
+			return deserialize__listOfMotionGraphicsOverlay(d, schemas.MotionGraphicsConfiguration_MotionGraphicsOverlays, &v.MotionGraphicsOverlays)
 		case schemas.MotionGraphicsConfiguration_MotionGraphicsSettings:
 			v.MotionGraphicsSettings = &MotionGraphicsSettings{}
 			return v.MotionGraphicsSettings.Deserialize(d)
@@ -17494,6 +17517,118 @@ func (v *MotionGraphicsDeactivateScheduleActionSettings) SerializeMembers(s smit
 func (v *MotionGraphicsDeactivateScheduleActionSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.MotionGraphicsDeactivateScheduleActionSettings, func(s *smithy.Schema) error {
 		switch s {
+		}
+		return nil
+	})
+}
+
+// A named motion graphics overlay composited onto one or more named video
+// descriptions (for example a Starfish smart-crop rendition). An activate action
+// references an overlay by name to give it its own HTML content; a deactivate
+// action clears every overlay.
+type MotionGraphicsOverlay struct {
+
+	// A name for this overlay, unique within motionGraphicsOverlays. Schedule action
+	// overlays reference it by name.
+	//
+	// This member is required.
+	Name *string
+
+	// The names of the video descriptions this overlay is composited onto.
+	//
+	// This member is required.
+	VideoDescriptionNames []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MotionGraphicsOverlay) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MotionGraphicsOverlay)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MotionGraphicsOverlay) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.MotionGraphicsOverlay_Name, *v.Name)
+	}
+	if v.VideoDescriptionNames != nil {
+		serialize__listOf__string(s, schemas.MotionGraphicsOverlay_VideoDescriptionNames, v.VideoDescriptionNames)
+	}
+}
+func (v *MotionGraphicsOverlay) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MotionGraphicsOverlay, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MotionGraphicsOverlay_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.MotionGraphicsOverlay_Name, v.Name)
+		case schemas.MotionGraphicsOverlay_VideoDescriptionNames:
+			return deserialize__listOf__string(d, schemas.MotionGraphicsOverlay_VideoDescriptionNames, &v.VideoDescriptionNames)
+		}
+		return nil
+	})
+}
+
+// Settings to specify the content to render into one named motion graphics
+// overlay.
+type MotionGraphicsOverlayActivateSettings struct {
+
+	// The name of a motion graphics overlay configured in
+	// encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the
+	// channel.
+	//
+	// This member is required.
+	Name *string
+
+	// URI of the HTML5 content to be rendered into this overlay.
+	//
+	// This member is required.
+	Url *string
+
+	// Key used to extract the password from EC2 Parameter store
+	PasswordParam *string
+
+	// Documentation update needed
+	Username *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MotionGraphicsOverlayActivateSettings) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MotionGraphicsOverlayActivateSettings)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MotionGraphicsOverlayActivateSettings) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.MotionGraphicsOverlayActivateSettings_Name, *v.Name)
+	}
+	if v.PasswordParam != nil {
+		s.WriteString(schemas.MotionGraphicsOverlayActivateSettings_PasswordParam, *v.PasswordParam)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.MotionGraphicsOverlayActivateSettings_Url, *v.Url)
+	}
+	if v.Username != nil {
+		s.WriteString(schemas.MotionGraphicsOverlayActivateSettings_Username, *v.Username)
+	}
+}
+func (v *MotionGraphicsOverlayActivateSettings) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MotionGraphicsOverlayActivateSettings, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MotionGraphicsOverlayActivateSettings_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.MotionGraphicsOverlayActivateSettings_Name, v.Name)
+		case schemas.MotionGraphicsOverlayActivateSettings_PasswordParam:
+			v.PasswordParam = new(string)
+			return d.ReadString(schemas.MotionGraphicsOverlayActivateSettings_PasswordParam, v.PasswordParam)
+		case schemas.MotionGraphicsOverlayActivateSettings_Url:
+			v.Url = new(string)
+			return d.ReadString(schemas.MotionGraphicsOverlayActivateSettings_Url, v.Url)
+		case schemas.MotionGraphicsOverlayActivateSettings_Username:
+			v.Username = new(string)
+			return d.ReadString(schemas.MotionGraphicsOverlayActivateSettings_Username, v.Username)
 		}
 		return nil
 	})

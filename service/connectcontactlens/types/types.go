@@ -8,6 +8,87 @@ import (
 	smithydocument "github.com/aws/smithy-go/document"
 )
 
+// Information about the automated interaction summary. This summary describes the
+// self-service part of the contact, such as the customer's interaction with an
+// interactive voice response (IVR) system, before the contact reaches an agent.
+type AutomatedInteractionSummary struct {
+
+	// Whether the summary was successfully COMPLETED or FAILED to be generated.
+	//
+	// This member is required.
+	Status AutomatedInteractionSummaryStatus
+
+	// The content of the summary.
+	Content *string
+
+	// If the summary failed to be generated, one of the following failure codes
+	// occurs:
+	//
+	//   - QUOTA_EXCEEDED : The number of concurrent analytics jobs reached your
+	//   service quota.
+	//
+	//   - INSUFFICIENT_CONVERSATION_CONTENT : The automated interaction did not have
+	//   enough content to generate a summary.
+	//
+	//   - FAILED_SAFETY_GUIDELINES : The generated summary cannot be provided because
+	//   it failed to meet system safety guidelines.
+	//
+	//   - INVALID_ANALYSIS_CONFIGURATION : This code occurs when, for example, you're
+	//   using a [language]that isn't supported by generative AI-powered summaries.
+	//
+	//   - INTERNAL_ERROR : Internal system error.
+	//
+	//   - CRIS_ONLY_FEATURE : The summary requires cross-Region inference, which is
+	//   not enabled for your instance.
+	//
+	// [language]: https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens
+	FailureCode AutomatedInteractionSummaryFailureCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *AutomatedInteractionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutomatedInteractionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutomatedInteractionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.AutomatedInteractionSummary_Content, *v.Content)
+	}
+	if v.FailureCode != "" {
+		s.WriteString(schemas.AutomatedInteractionSummary_FailureCode, string(v.FailureCode))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AutomatedInteractionSummary_Status, string(v.Status))
+	}
+}
+func (v *AutomatedInteractionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutomatedInteractionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutomatedInteractionSummary_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.AutomatedInteractionSummary_Content, v.Content)
+		case schemas.AutomatedInteractionSummary_FailureCode:
+			var ev string
+			if err := d.ReadString(schemas.AutomatedInteractionSummary_FailureCode, &ev); err != nil {
+				return err
+			}
+			v.FailureCode = AutomatedInteractionSummaryFailureCode(ev)
+			return nil
+		case schemas.AutomatedInteractionSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.AutomatedInteractionSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AutomatedInteractionSummaryStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Provides the category rules that are used to automatically categorize contacts
 // based on uttered keywords and phrases.
 type Categories struct {
@@ -22,6 +103,16 @@ type Categories struct {
 	// This member is required.
 	MatchedDetails map[string]CategoryDetails
 
+	// The stage of the contact in which the categories matched. The value is one of
+	// the following:
+	//
+	//   - AGENT_INTERACTION : The part of the contact after an agent joins and before
+	//   the contact disconnects or the agent starts after contact work (ACW).
+	//
+	//   - AFTER_CONTACT_WORK : After contact work (ACW), after the conversation with
+	//   the agent ends.
+	InteractionStage InteractionStage
+
 	noSmithyDocumentSerde
 }
 
@@ -32,6 +123,9 @@ func (v *Categories) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *Categories) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InteractionStage != "" {
+		s.WriteString(schemas.Categories_InteractionStage, string(v.InteractionStage))
+	}
 	if v.MatchedCategories != nil {
 		serializeMatchedCategories(s, schemas.Categories_MatchedCategories, v.MatchedCategories)
 	}
@@ -42,6 +136,13 @@ func (v *Categories) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *Categories) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.Categories, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.Categories_InteractionStage:
+			var ev string
+			if err := d.ReadString(schemas.Categories_InteractionStage, &ev); err != nil {
+				return err
+			}
+			v.InteractionStage = InteractionStage(ev)
+			return nil
 		case schemas.Categories_MatchedCategories:
 			return deserializeMatchedCategories(d, schemas.Categories_MatchedCategories, &v.MatchedCategories)
 		case schemas.Categories_MatchedDetails:
@@ -265,6 +366,12 @@ type ExtractedInformation struct {
 	//   Amazon Connect Customer instances.
 	FailureCode ExtractedInformationFailureCode
 
+	// The stage of the contact from which the information was extracted. For
+	// extracted information, the value is AGENT_INTERACTION : the part of the contact
+	// after an agent joins and before the contact disconnects or the agent starts
+	// after contact work (ACW).
+	InteractionStage InteractionStage
+
 	noSmithyDocumentSerde
 }
 
@@ -290,6 +397,9 @@ func (v *ExtractedInformation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureCode != "" {
 		s.WriteString(schemas.ExtractedInformation_FailureCode, string(v.FailureCode))
 	}
+	if v.InteractionStage != "" {
+		s.WriteString(schemas.ExtractedInformation_InteractionStage, string(v.InteractionStage))
+	}
 }
 func (v *ExtractedInformation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ExtractedInformation, func(s *smithy.Schema) error {
@@ -311,6 +421,13 @@ func (v *ExtractedInformation) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.FailureCode = ExtractedInformationFailureCode(ev)
+			return nil
+		case schemas.ExtractedInformation_InteractionStage:
+			var ev string
+			if err := d.ReadString(schemas.ExtractedInformation_InteractionStage, &ev); err != nil {
+				return err
+			}
+			v.InteractionStage = InteractionStage(ev)
 			return nil
 		}
 		return nil
@@ -470,6 +587,9 @@ type PostContactSummary struct {
 	//
 	//   - INTERNAL_ERROR : Internal system error.
 	//
+	//   - CRIS_ONLY_FEATURE : The summary requires cross-Region inference, which is
+	//   not enabled for your instance.
+	//
 	// [language]: https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens
 	FailureCode PostContactSummaryFailureCode
 
@@ -521,6 +641,10 @@ func (v *PostContactSummary) Deserialize(d smithy.ShapeDeserializer) error {
 // An analyzed segment for a real-time analysis session.
 type RealtimeContactAnalysisSegment struct {
 
+	// Information about the automated interaction summary. This summary describes the
+	// self-service part of the contact, before the contact reaches an agent.
+	AutomatedInteractionSummary *AutomatedInteractionSummary
+
 	// The matched category rules.
 	Categories *Categories
 
@@ -543,6 +667,11 @@ func (v *RealtimeContactAnalysisSegment) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *RealtimeContactAnalysisSegment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomatedInteractionSummary != nil {
+		s.WriteStruct(schemas.RealtimeContactAnalysisSegment_AutomatedInteractionSummary)
+		v.AutomatedInteractionSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Categories != nil {
 		s.WriteStruct(schemas.RealtimeContactAnalysisSegment_Categories)
 		v.Categories.SerializeMembers(s)
@@ -567,6 +696,9 @@ func (v *RealtimeContactAnalysisSegment) SerializeMembers(s smithy.ShapeSerializ
 func (v *RealtimeContactAnalysisSegment) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.RealtimeContactAnalysisSegment, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.RealtimeContactAnalysisSegment_AutomatedInteractionSummary:
+			v.AutomatedInteractionSummary = &AutomatedInteractionSummary{}
+			return v.AutomatedInteractionSummary.Deserialize(d)
 		case schemas.RealtimeContactAnalysisSegment_Categories:
 			v.Categories = &Categories{}
 			return v.Categories.Deserialize(d)
@@ -709,6 +841,20 @@ type Transcript struct {
 	// This member is required.
 	ParticipantRole *string
 
+	// How the customer provided this input. Valid values are VOICE and DTMF (keypad
+	// entry).
+	InputType InputType
+
+	// The stage of the contact in which this piece of transcript occurred. For
+	// transcripts, the value is one of the following:
+	//
+	//   - AUTOMATED_INTERACTION : The self-service part of the contact, such as an
+	//   interactive voice response (IVR) system, before an agent joins.
+	//
+	//   - AGENT_INTERACTION : The part of the contact after an agent joins and before
+	//   the contact disconnects or the agent starts after contact work (ACW).
+	InteractionStage InteractionStage
+
 	// List of positions where issues were detected on the transcript.
 	IssuesDetected []IssueDetected
 
@@ -739,6 +885,12 @@ func (v *Transcript) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Id != nil {
 		s.WriteString(schemas.Transcript_Id, *v.Id)
+	}
+	if v.InputType != "" {
+		s.WriteString(schemas.Transcript_InputType, string(v.InputType))
+	}
+	if v.InteractionStage != "" {
+		s.WriteString(schemas.Transcript_InteractionStage, string(v.InteractionStage))
 	}
 	if v.IssuesDetected != nil {
 		serializeIssuesDetected(s, schemas.Transcript_IssuesDetected, v.IssuesDetected)
@@ -771,6 +923,20 @@ func (v *Transcript) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Transcript_Id:
 			v.Id = new(string)
 			return d.ReadString(schemas.Transcript_Id, v.Id)
+		case schemas.Transcript_InputType:
+			var ev string
+			if err := d.ReadString(schemas.Transcript_InputType, &ev); err != nil {
+				return err
+			}
+			v.InputType = InputType(ev)
+			return nil
+		case schemas.Transcript_InteractionStage:
+			var ev string
+			if err := d.ReadString(schemas.Transcript_InteractionStage, &ev); err != nil {
+				return err
+			}
+			v.InteractionStage = InteractionStage(ev)
+			return nil
 		case schemas.Transcript_IssuesDetected:
 			return deserializeIssuesDetected(d, schemas.Transcript_IssuesDetected, &v.IssuesDetected)
 		case schemas.Transcript_LanguageCode:

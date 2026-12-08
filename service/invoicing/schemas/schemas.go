@@ -13,6 +13,7 @@ var (
 	eCreateProcurementPortalPreference                                                           smithy.SchemaExtensions
 	eDeleteInvoiceUnit                                                                           smithy.SchemaExtensions
 	eDeleteProcurementPortalPreference                                                           smithy.SchemaExtensions
+	eGetEinvoiceDocument                                                                         smithy.SchemaExtensions
 	eGetInvoicePDF                                                                               smithy.SchemaExtensions
 	eGetInvoiceUnit                                                                              smithy.SchemaExtensions
 	eGetProcurementPortalPreference                                                              smithy.SchemaExtensions
@@ -89,6 +90,10 @@ var (
 	eDiscountsBreakdownAmount_Rate                                                               smithy.SchemaExtensions
 	e_DiscountsBreakdownAmountList                                                               smithy.SchemaExtensions
 	e_DiscountsBreakdownAmountList_member                                                        smithy.SchemaExtensions
+	e_DocumentContent                                                                            smithy.SchemaExtensions
+	eDocumentFormat                                                                              smithy.SchemaExtensions
+	eDocumentFormat_UBL_2_1                                                                      smithy.SchemaExtensions
+	eDocumentFormat_CXML_1_2                                                                     smithy.SchemaExtensions
 	eEinvoiceDeliveryAttachmentType                                                              smithy.SchemaExtensions
 	eEinvoiceDeliveryAttachmentType_INVOICE_PDF                                                  smithy.SchemaExtensions
 	eEinvoiceDeliveryAttachmentType_RFP_PDF                                                      smithy.SchemaExtensions
@@ -112,6 +117,7 @@ var (
 	eEinvoiceDeliveryStatus                                                                      smithy.SchemaExtensions
 	eEinvoiceDeliveryStatus_DELIVERED                                                            smithy.SchemaExtensions
 	eEinvoiceDeliveryStatus_NOT_DELIVERED                                                        smithy.SchemaExtensions
+	e_EinvoiceIdString                                                                           smithy.SchemaExtensions
 	e_EmailString                                                                                smithy.SchemaExtensions
 	eEntity                                                                                      smithy.SchemaExtensions
 	eEntity_InvoicingEntity                                                                      smithy.SchemaExtensions
@@ -239,6 +245,7 @@ var (
 	eProcurementPortalName_SAP_BUSINESS_NETWORK                                                  smithy.SchemaExtensions
 	eProcurementPortalName_COUPA                                                                 smithy.SchemaExtensions
 	eProcurementPortalName_ZIP                                                                   smithy.SchemaExtensions
+	eProcurementPortalName_CUSTOM                                                                smithy.SchemaExtensions
 	eProcurementPortalPreference                                                                 smithy.SchemaExtensions
 	eProcurementPortalPreference_AwsAccountId                                                    smithy.SchemaExtensions
 	eProcurementPortalPreference_ProcurementPortalPreferenceArn                                  smithy.SchemaExtensions
@@ -474,6 +481,13 @@ var (
 	eDeleteProcurementPortalPreferenceRequest_ClientToken                                        smithy.SchemaExtensions
 	eDeleteProcurementPortalPreferenceResponse                                                   smithy.SchemaExtensions
 	eDeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn                    smithy.SchemaExtensions
+	eGetEinvoiceDocumentRequest                                                                  smithy.SchemaExtensions
+	eGetEinvoiceDocumentRequest_EinvoiceId                                                       smithy.SchemaExtensions
+	eGetEinvoiceDocumentRequest_DocumentFormat                                                   smithy.SchemaExtensions
+	eGetEinvoiceDocumentResponse                                                                 smithy.SchemaExtensions
+	eGetEinvoiceDocumentResponse_EinvoiceId                                                      smithy.SchemaExtensions
+	eGetEinvoiceDocumentResponse_DocumentFormat                                                  smithy.SchemaExtensions
+	eGetEinvoiceDocumentResponse_Document                                                        smithy.SchemaExtensions
 	eGetInvoicePDFRequest                                                                        smithy.SchemaExtensions
 	eGetInvoicePDFRequest_InvoiceId                                                              smithy.SchemaExtensions
 	eGetInvoicePDFResponse                                                                       smithy.SchemaExtensions
@@ -591,6 +605,7 @@ var (
 	iCreateProcurementPortalPreference               = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "CreateProcurementPortalPreference"}
 	iDeleteInvoiceUnit                               = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DeleteInvoiceUnit"}
 	iDeleteProcurementPortalPreference               = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DeleteProcurementPortalPreference"}
+	iGetEinvoiceDocument                             = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetEinvoiceDocument"}
 	iGetInvoicePDF                                   = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetInvoicePDF"}
 	iGetInvoiceUnit                                  = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetInvoiceUnit"}
 	iGetProcurementPortalPreference                  = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetProcurementPortalPreference"}
@@ -632,12 +647,15 @@ var (
 	iDiscountsBreakdown                              = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DiscountsBreakdown"}
 	iDiscountsBreakdownAmount                        = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DiscountsBreakdownAmount"}
 	i_DiscountsBreakdownAmountList                   = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DiscountsBreakdownAmountList"}
+	i_DocumentContent                                = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DocumentContent"}
+	iDocumentFormat                                  = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DocumentFormat"}
 	iEinvoiceDeliveryAttachmentType                  = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryAttachmentType"}
 	i_EinvoiceDeliveryAttachmentTypes                = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryAttachmentTypes"}
 	iEinvoiceDeliveryDocumentType                    = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryDocumentType"}
 	i_EinvoiceDeliveryDocumentTypes                  = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryDocumentTypes"}
 	iEinvoiceDeliveryPreference                      = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryPreference"}
 	iEinvoiceDeliveryStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceDeliveryStatus"}
+	i_EinvoiceIdString                               = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EinvoiceIdString"}
 	i_EmailString                                    = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "EmailString"}
 	iEntity                                          = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "Entity"}
 	iFeatureConfigurations                           = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "FeatureConfigurations"}
@@ -731,6 +749,8 @@ var (
 	iDeleteInvoiceUnitResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DeleteInvoiceUnitResponse"}
 	iDeleteProcurementPortalPreferenceRequest        = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DeleteProcurementPortalPreferenceRequest"}
 	iDeleteProcurementPortalPreferenceResponse       = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "DeleteProcurementPortalPreferenceResponse"}
+	iGetEinvoiceDocumentRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetEinvoiceDocumentRequest"}
+	iGetEinvoiceDocumentResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetEinvoiceDocumentResponse"}
 	iGetInvoicePDFRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetInvoicePDFRequest"}
 	iGetInvoicePDFResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetInvoicePDFResponse"}
 	iGetInvoiceUnitRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.invoicing", Name: "GetInvoiceUnitRequest"}
@@ -805,6 +825,7 @@ var mDateInterval = smithy.SchemaMembers{List: []*smithy.Schema{&sDateInterval_S
 var mDiscountsBreakdown = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscountsBreakdown_Breakdown, &sDiscountsBreakdown_TotalAmount}}
 var mDiscountsBreakdownAmount = smithy.SchemaMembers{List: []*smithy.Schema{&sDiscountsBreakdownAmount_Description, &sDiscountsBreakdownAmount_Amount, &sDiscountsBreakdownAmount_Rate}}
 var m_DiscountsBreakdownAmountList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiscountsBreakdownAmountList_member}}
+var mDocumentFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentFormat_UBL_2_1, &sDocumentFormat_CXML_1_2}}
 var mEinvoiceDeliveryAttachmentType = smithy.SchemaMembers{List: []*smithy.Schema{&sEinvoiceDeliveryAttachmentType_INVOICE_PDF, &sEinvoiceDeliveryAttachmentType_RFP_PDF}}
 var m_EinvoiceDeliveryAttachmentTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EinvoiceDeliveryAttachmentTypes_member}}
 var mEinvoiceDeliveryDocumentType = smithy.SchemaMembers{List: []*smithy.Schema{&sEinvoiceDeliveryDocumentType_AWS_CLOUD_INVOICE, &sEinvoiceDeliveryDocumentType_AWS_CLOUD_CREDIT_MEMO, &sEinvoiceDeliveryDocumentType_AWS_MARKETPLACE_INVOICE, &sEinvoiceDeliveryDocumentType_AWS_MARKETPLACE_CREDIT_MEMO, &sEinvoiceDeliveryDocumentType_AWS_REQUEST_FOR_PAYMENT}}
@@ -837,7 +858,7 @@ var mListInvoiceSummariesResourceType = smithy.SchemaMembers{List: []*smithy.Sch
 var mMarketplacePunchOutPreference = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketplacePunchOutPreference_ApprovalRequestRedirectUrl}}
 var mProcurementPortal = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortal_PortalIdentifier, &sProcurementPortal_PortalName, &sProcurementPortal_PortalDisplayName, &sProcurementPortal_DefaultFeatureConfigurations}}
 var mProcurementPortalEnv = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalEnv_PROD, &sProcurementPortalEnv_TEST}}
-var mProcurementPortalName = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalName_SAP_BUSINESS_NETWORK, &sProcurementPortalName_COUPA, &sProcurementPortalName_ZIP}}
+var mProcurementPortalName = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalName_SAP_BUSINESS_NETWORK, &sProcurementPortalName_COUPA, &sProcurementPortalName_ZIP, &sProcurementPortalName_CUSTOM}}
 var mProcurementPortalPreference = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalPreference_AwsAccountId, &sProcurementPortalPreference_ProcurementPortalPreferenceArn, &sProcurementPortalPreference_ProcurementPortalName, &sProcurementPortalPreference_BuyerDomain, &sProcurementPortalPreference_BuyerIdentifier, &sProcurementPortalPreference_EinvoiceDeliveryEmail, &sProcurementPortalPreference_SupplierDomain, &sProcurementPortalPreference_SupplierIdentifier, &sProcurementPortalPreference_Selector, &sProcurementPortalPreference_ProcurementPortalSharedSecret, &sProcurementPortalPreference_ProcurementPortalInstanceEndpoint, &sProcurementPortalPreference_PurchaseOrderRetrievalEndpoint, &sProcurementPortalPreference_TestEnvPreference, &sProcurementPortalPreference_EinvoiceDeliveryEnabled, &sProcurementPortalPreference_EinvoiceDeliveryPreference, &sProcurementPortalPreference_PurchaseOrderRetrievalEnabled, &sProcurementPortalPreference_MarketplacePunchOutEnabled, &sProcurementPortalPreference_MarketplacePunchOutPreference, &sProcurementPortalPreference_Contacts, &sProcurementPortalPreference_EinvoiceDeliveryPreferenceStatus, &sProcurementPortalPreference_EinvoiceDeliveryPreferenceStatusReason, &sProcurementPortalPreference_PurchaseOrderRetrievalPreferenceStatus, &sProcurementPortalPreference_PurchaseOrderRetrievalPreferenceStatusReason, &sProcurementPortalPreference_Version, &sProcurementPortalPreference_CreateDate, &sProcurementPortalPreference_LastUpdateDate}, Hash: &hProcurementPortalPreference}
 var mProcurementPortalPreferenceSelector = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalPreferenceSelector_InvoiceUnitArns, &sProcurementPortalPreferenceSelector_SellerOfRecords}}
 var mProcurementPortalPreferenceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProcurementPortalPreferenceStatus_PENDING_VERIFICATION, &sProcurementPortalPreferenceStatus_VALIDATED, &sProcurementPortalPreferenceStatus_TEST_INITIALIZED, &sProcurementPortalPreferenceStatus_TEST_INITIALIZATION_FAILED, &sProcurementPortalPreferenceStatus_TEST_FAILED, &sProcurementPortalPreferenceStatus_ACTIVE, &sProcurementPortalPreferenceStatus_SUSPENDED}}
@@ -885,6 +906,8 @@ var mDeleteInvoiceUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDe
 var mDeleteInvoiceUnitResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteInvoiceUnitResponse_InvoiceUnitArn}}
 var mDeleteProcurementPortalPreferenceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProcurementPortalPreferenceRequest_ProcurementPortalPreferenceArn, &sDeleteProcurementPortalPreferenceRequest_ClientToken}}
 var mDeleteProcurementPortalPreferenceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn}}
+var mGetEinvoiceDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEinvoiceDocumentRequest_EinvoiceId, &sGetEinvoiceDocumentRequest_DocumentFormat}}
+var mGetEinvoiceDocumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEinvoiceDocumentResponse_EinvoiceId, &sGetEinvoiceDocumentResponse_DocumentFormat, &sGetEinvoiceDocumentResponse_Document}}
 var mGetInvoicePDFRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInvoicePDFRequest_InvoiceId}}
 var mGetInvoicePDFResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInvoicePDFResponse_InvoicePDF}}
 var mGetInvoiceUnitRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetInvoiceUnitRequest_InvoiceUnitArn, &sGetInvoiceUnitRequest_AsOf}}
@@ -954,6 +977,7 @@ var sCreateInvoiceUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreate
 var sCreateProcurementPortalPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProcurementPortalPreference, Type: smithy.ShapeTypeOperation, Ext: &eCreateProcurementPortalPreference})
 var sDeleteInvoiceUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteInvoiceUnit, Type: smithy.ShapeTypeOperation, Ext: &eDeleteInvoiceUnit})
 var sDeleteProcurementPortalPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProcurementPortalPreference, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProcurementPortalPreference})
+var sGetEinvoiceDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEinvoiceDocument, Type: smithy.ShapeTypeOperation, Ext: &eGetEinvoiceDocument})
 var sGetInvoicePDF = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInvoicePDF, Type: smithy.ShapeTypeOperation, Ext: &eGetInvoicePDF})
 var sGetInvoiceUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInvoiceUnit, Type: smithy.ShapeTypeOperation, Ext: &eGetInvoiceUnit})
 var sGetProcurementPortalPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProcurementPortalPreference, Type: smithy.ShapeTypeOperation, Ext: &eGetProcurementPortalPreference})
@@ -1030,6 +1054,10 @@ var sDiscountsBreakdownAmount_Amount = smithy.NewStaticSchema(smithy.StaticSchem
 var sDiscountsBreakdownAmount_Rate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Rate", ID: &i_BasicString, Type: smithy.ShapeTypeString, Ext: &eDiscountsBreakdownAmount_Rate})
 var s_DiscountsBreakdownAmountList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiscountsBreakdownAmountList, Members: &m_DiscountsBreakdownAmountList, Type: smithy.ShapeTypeList, Ext: &e_DiscountsBreakdownAmountList})
 var s_DiscountsBreakdownAmountList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDiscountsBreakdownAmount, Members: &mDiscountsBreakdownAmount, Type: smithy.ShapeTypeStructure, Ext: &e_DiscountsBreakdownAmountList_member})
+var s_DocumentContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_DocumentContent})
+var sDocumentFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentFormat, Members: &mDocumentFormat, Type: smithy.ShapeTypeEnum, Ext: &eDocumentFormat})
+var sDocumentFormat_UBL_2_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UBL_2_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_UBL_2_1})
+var sDocumentFormat_CXML_1_2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CXML_1_2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDocumentFormat_CXML_1_2})
 var sEinvoiceDeliveryAttachmentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEinvoiceDeliveryAttachmentType, Members: &mEinvoiceDeliveryAttachmentType, Type: smithy.ShapeTypeEnum, Ext: &eEinvoiceDeliveryAttachmentType})
 var sEinvoiceDeliveryAttachmentType_INVOICE_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVOICE_PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEinvoiceDeliveryAttachmentType_INVOICE_PDF})
 var sEinvoiceDeliveryAttachmentType_RFP_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RFP_PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEinvoiceDeliveryAttachmentType_RFP_PDF})
@@ -1053,6 +1081,7 @@ var sEinvoiceDeliveryPreference_EinvoiceDeliveryActivationDate = smithy.NewStati
 var sEinvoiceDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEinvoiceDeliveryStatus, Members: &mEinvoiceDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eEinvoiceDeliveryStatus})
 var sEinvoiceDeliveryStatus_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEinvoiceDeliveryStatus_DELIVERED})
 var sEinvoiceDeliveryStatus_NOT_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEinvoiceDeliveryStatus_NOT_DELIVERED})
+var s_EinvoiceIdString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EinvoiceIdString, Type: smithy.ShapeTypeString, Ext: &e_EinvoiceIdString})
 var s_EmailString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EmailString, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &e_EmailString})
 var sEntity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntity, Members: &mEntity, Type: smithy.ShapeTypeStructure, Ext: &eEntity})
 var sEntity_InvoicingEntity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvoicingEntity", ID: &i_BasicString, Type: smithy.ShapeTypeString, Ext: &eEntity_InvoicingEntity})
@@ -1180,6 +1209,7 @@ var sProcurementPortalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPr
 var sProcurementPortalName_SAP_BUSINESS_NETWORK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SAP_BUSINESS_NETWORK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcurementPortalName_SAP_BUSINESS_NETWORK})
 var sProcurementPortalName_COUPA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUPA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcurementPortalName_COUPA})
 var sProcurementPortalName_ZIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcurementPortalName_ZIP})
+var sProcurementPortalName_CUSTOM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CUSTOM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProcurementPortalName_CUSTOM})
 var sProcurementPortalPreference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProcurementPortalPreference, Members: &mProcurementPortalPreference, Type: smithy.ShapeTypeStructure, Ext: &eProcurementPortalPreference})
 var sProcurementPortalPreference_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsAccountId", ID: &i_AccountIdString, Type: smithy.ShapeTypeString, Ext: &eProcurementPortalPreference_AwsAccountId})
 var sProcurementPortalPreference_ProcurementPortalPreferenceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcurementPortalPreferenceArn", ID: &i_ProcurementPortalPreferenceArnString, Type: smithy.ShapeTypeString, Ext: &eProcurementPortalPreference_ProcurementPortalPreferenceArn})
@@ -1415,6 +1445,13 @@ var sDeleteProcurementPortalPreferenceRequest_ProcurementPortalPreferenceArn = s
 var sDeleteProcurementPortalPreferenceRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_BasicStringWithoutSpace, Type: smithy.ShapeTypeString, Ext: &eDeleteProcurementPortalPreferenceRequest_ClientToken})
 var sDeleteProcurementPortalPreferenceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProcurementPortalPreferenceResponse, Members: &mDeleteProcurementPortalPreferenceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProcurementPortalPreferenceResponse})
 var sDeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProcurementPortalPreferenceArn", ID: &i_ProcurementPortalPreferenceArnString, Type: smithy.ShapeTypeString, Ext: &eDeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn})
+var sGetEinvoiceDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEinvoiceDocumentRequest, Members: &mGetEinvoiceDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEinvoiceDocumentRequest})
+var sGetEinvoiceDocumentRequest_EinvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EinvoiceId", ID: &i_EinvoiceIdString, Type: smithy.ShapeTypeString, Ext: &eGetEinvoiceDocumentRequest_EinvoiceId})
+var sGetEinvoiceDocumentRequest_DocumentFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentFormat", ID: &iDocumentFormat, Members: &mDocumentFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetEinvoiceDocumentRequest_DocumentFormat})
+var sGetEinvoiceDocumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEinvoiceDocumentResponse, Members: &mGetEinvoiceDocumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEinvoiceDocumentResponse})
+var sGetEinvoiceDocumentResponse_EinvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EinvoiceId", ID: &i_EinvoiceIdString, Type: smithy.ShapeTypeString, Ext: &eGetEinvoiceDocumentResponse_EinvoiceId})
+var sGetEinvoiceDocumentResponse_DocumentFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentFormat", ID: &iDocumentFormat, Members: &mDocumentFormat, Type: smithy.ShapeTypeEnum, Ext: &eGetEinvoiceDocumentResponse_DocumentFormat})
+var sGetEinvoiceDocumentResponse_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &i_DocumentContent, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &eGetEinvoiceDocumentResponse_Document})
 var sGetInvoicePDFRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInvoicePDFRequest, Members: &mGetInvoicePDFRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetInvoicePDFRequest})
 var sGetInvoicePDFRequest_InvoiceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvoiceId", ID: &i_StringWithoutNewLine, Type: smithy.ShapeTypeString, Ext: &eGetInvoicePDFRequest_InvoiceId})
 var sGetInvoicePDFResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetInvoicePDFResponse, Members: &mGetInvoicePDFResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetInvoicePDFResponse})
@@ -1535,6 +1572,8 @@ var DeleteInvoiceUnit = &sDeleteInvoiceUnit
 
 var DeleteProcurementPortalPreference = &sDeleteProcurementPortalPreference
 
+var GetEinvoiceDocument = &sGetEinvoiceDocument
+
 var GetInvoicePDF = &sGetInvoicePDF
 
 var GetInvoiceUnit = &sGetInvoiceUnit
@@ -1652,6 +1691,12 @@ var DiscountsBreakdownAmount_Rate = &sDiscountsBreakdownAmount_Rate
 var _DiscountsBreakdownAmountList = &s_DiscountsBreakdownAmountList
 var _DiscountsBreakdownAmountList_member = &s_DiscountsBreakdownAmountList_member
 
+var _DocumentContent = &s_DocumentContent
+
+var DocumentFormat = &sDocumentFormat
+var DocumentFormat_UBL_2_1 = &sDocumentFormat_UBL_2_1
+var DocumentFormat_CXML_1_2 = &sDocumentFormat_CXML_1_2
+
 var EinvoiceDeliveryAttachmentType = &sEinvoiceDeliveryAttachmentType
 var EinvoiceDeliveryAttachmentType_INVOICE_PDF = &sEinvoiceDeliveryAttachmentType_INVOICE_PDF
 var EinvoiceDeliveryAttachmentType_RFP_PDF = &sEinvoiceDeliveryAttachmentType_RFP_PDF
@@ -1680,6 +1725,8 @@ var EinvoiceDeliveryPreference_EinvoiceDeliveryActivationDate = &sEinvoiceDelive
 var EinvoiceDeliveryStatus = &sEinvoiceDeliveryStatus
 var EinvoiceDeliveryStatus_DELIVERED = &sEinvoiceDeliveryStatus_DELIVERED
 var EinvoiceDeliveryStatus_NOT_DELIVERED = &sEinvoiceDeliveryStatus_NOT_DELIVERED
+
+var _EinvoiceIdString = &s_EinvoiceIdString
 
 var _EmailString = &s_EmailString
 
@@ -1844,6 +1891,7 @@ var ProcurementPortalName = &sProcurementPortalName
 var ProcurementPortalName_SAP_BUSINESS_NETWORK = &sProcurementPortalName_SAP_BUSINESS_NETWORK
 var ProcurementPortalName_COUPA = &sProcurementPortalName_COUPA
 var ProcurementPortalName_ZIP = &sProcurementPortalName_ZIP
+var ProcurementPortalName_CUSTOM = &sProcurementPortalName_CUSTOM
 
 var ProcurementPortalPreference = &sProcurementPortalPreference
 var ProcurementPortalPreference_AwsAccountId = &sProcurementPortalPreference_AwsAccountId
@@ -2135,6 +2183,15 @@ var DeleteProcurementPortalPreferenceRequest_ClientToken = &sDeleteProcurementPo
 
 var DeleteProcurementPortalPreferenceResponse = &sDeleteProcurementPortalPreferenceResponse
 var DeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn = &sDeleteProcurementPortalPreferenceResponse_ProcurementPortalPreferenceArn
+
+var GetEinvoiceDocumentRequest = &sGetEinvoiceDocumentRequest
+var GetEinvoiceDocumentRequest_EinvoiceId = &sGetEinvoiceDocumentRequest_EinvoiceId
+var GetEinvoiceDocumentRequest_DocumentFormat = &sGetEinvoiceDocumentRequest_DocumentFormat
+
+var GetEinvoiceDocumentResponse = &sGetEinvoiceDocumentResponse
+var GetEinvoiceDocumentResponse_EinvoiceId = &sGetEinvoiceDocumentResponse_EinvoiceId
+var GetEinvoiceDocumentResponse_DocumentFormat = &sGetEinvoiceDocumentResponse_DocumentFormat
+var GetEinvoiceDocumentResponse_Document = &sGetEinvoiceDocumentResponse_Document
 
 var GetInvoicePDFRequest = &sGetInvoicePDFRequest
 var GetInvoicePDFRequest_InvoiceId = &sGetInvoicePDFRequest_InvoiceId

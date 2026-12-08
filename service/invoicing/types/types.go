@@ -348,7 +348,10 @@ func (v *DiscountsBreakdownAmount) Deserialize(d smithy.ShapeDeserializer) error
 // attachment types, and customization settings.
 type EinvoiceDeliveryPreference struct {
 
-	// The method to use for testing the connection to the procurement portal.
+	// The method to use for testing the connection to the procurement portal. For a
+	// CUSTOM preference, this is a placeholder. Set it to PROD_ENV_DOLLAR_TEST ;
+	// TEST_ENV_REPLAY_TEST isn't supported. Amazon Web Services sends one test event
+	// with the e-invoice ID TEST-EINVOICE instead.
 	//
 	// This member is required.
 	ConnectionTestingMethod ConnectionTestingMethod
@@ -358,7 +361,8 @@ type EinvoiceDeliveryPreference struct {
 	// This member is required.
 	EinvoiceDeliveryActivationDate *time.Time
 
-	// The types of e-invoice documents to be delivered.
+	// The types of e-invoice documents to be delivered. A CUSTOM preference doesn't
+	// support AWS_REQUEST_FOR_PAYMENT .
 	//
 	// This member is required.
 	EinvoiceDeliveryDocumentTypes []EinvoiceDeliveryDocumentType
@@ -368,18 +372,23 @@ type EinvoiceDeliveryPreference struct {
 	//
 	//   - For Zip, use Universal Business Language ( UBL ).
 	//
+	//   - For CUSTOM , this is a placeholder. Set it to CXML .
+	//
 	//   - For all other procurement portals, use commerce eXtensible Markup Language
 	//   (cXML).
 	//
 	// This member is required.
 	Protocol Protocol
 
-	// The sources of purchase order data to use for e-invoice generation and delivery.
+	// The sources of purchase order data to use for e-invoice generation and
+	// delivery. A CUSTOM preference doesn't support an entry for
+	// AWS_REQUEST_FOR_PAYMENT .
 	//
 	// This member is required.
 	PurchaseOrderDataSources []PurchaseOrderDataSource
 
-	// The types of attachments to include with the e-invoice delivery.
+	// The types of attachments to include with the e-invoice delivery. Not supported
+	// for a CUSTOM preference.
 	EinvoiceDeliveryAttachmentTypes []EinvoiceDeliveryAttachmentType
 
 	noSmithyDocumentSerde
@@ -1591,6 +1600,7 @@ type ProcurementPortalPreference struct {
 	Version *int64
 
 	// List of contact information for portal administrators and technical contacts.
+	// This list is empty for a CUSTOM preference.
 	Contacts []Contact
 
 	// The production email address that receives customer invoices for Zip.

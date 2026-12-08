@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: Invoicing.GetEinvoiceDocument
+
+{"Document":"__Document__","DocumentFormat":"UBL_2_1","EinvoiceId":"__EinvoiceId__"}

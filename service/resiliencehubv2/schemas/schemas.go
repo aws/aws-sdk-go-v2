@@ -8,1790 +8,1949 @@ import (
 )
 
 var (
-	eCreateAssertion                                                    smithy.SchemaExtensions
-	eCreateInputSource                                                  smithy.SchemaExtensions
-	eCreatePolicy                                                       smithy.SchemaExtensions
-	eCreateReport                                                       smithy.SchemaExtensions
-	eCreateService                                                      smithy.SchemaExtensions
-	eCreateServiceFunction                                              smithy.SchemaExtensions
-	eCreateServiceFunctionResources                                     smithy.SchemaExtensions
-	eCreateSystem                                                       smithy.SchemaExtensions
-	eCreateTest                                                         smithy.SchemaExtensions
-	eCreateUserJourney                                                  smithy.SchemaExtensions
-	eDeleteAssertion                                                    smithy.SchemaExtensions
-	eDeleteInputSource                                                  smithy.SchemaExtensions
-	eDeletePolicy                                                       smithy.SchemaExtensions
-	eDeleteService                                                      smithy.SchemaExtensions
-	eDeleteServiceFunction                                              smithy.SchemaExtensions
-	eDeleteServiceFunctionResources                                     smithy.SchemaExtensions
-	eDeleteSystem                                                       smithy.SchemaExtensions
-	eDeleteTest                                                         smithy.SchemaExtensions
-	eDeleteTestSources                                                  smithy.SchemaExtensions
-	eDeleteUserJourney                                                  smithy.SchemaExtensions
-	eGetDependencyInsights                                              smithy.SchemaExtensions
-	eGetFailureModeFinding                                              smithy.SchemaExtensions
-	eGetPolicy                                                          smithy.SchemaExtensions
-	eGetService                                                         smithy.SchemaExtensions
-	eGetSystem                                                          smithy.SchemaExtensions
-	eGetTest                                                            smithy.SchemaExtensions
-	eGetTestRun                                                         smithy.SchemaExtensions
-	eGetTestTemplate                                                    smithy.SchemaExtensions
-	eGetUserJourney                                                     smithy.SchemaExtensions
-	eImportApp                                                          smithy.SchemaExtensions
-	eImportPolicy                                                       smithy.SchemaExtensions
-	eListAssertions                                                     smithy.SchemaExtensions
-	eListDependencies                                                   smithy.SchemaExtensions
-	eListFailureModeAssessments                                         smithy.SchemaExtensions
-	eListFailureModeFindings                                            smithy.SchemaExtensions
-	eListInputSources                                                   smithy.SchemaExtensions
-	eListPolicies                                                       smithy.SchemaExtensions
-	eListPolicyEvents                                                   smithy.SchemaExtensions
-	eListReports                                                        smithy.SchemaExtensions
-	eListResolvedTestRunTargetResources                                 smithy.SchemaExtensions
-	eListResources                                                      smithy.SchemaExtensions
-	eListServiceEvents                                                  smithy.SchemaExtensions
-	eListServiceFunctions                                               smithy.SchemaExtensions
-	eListServices                                                       smithy.SchemaExtensions
-	eListServiceTopologyEdges                                           smithy.SchemaExtensions
-	eListSystemEvents                                                   smithy.SchemaExtensions
-	eListSystems                                                        smithy.SchemaExtensions
-	eListTagsForResource                                                smithy.SchemaExtensions
-	eListTestRunDependencies                                            smithy.SchemaExtensions
-	eListTestRunEvents                                                  smithy.SchemaExtensions
-	eListTestRuns                                                       smithy.SchemaExtensions
-	eListTestRunSourceEvents                                            smithy.SchemaExtensions
-	eListTestRunSources                                                 smithy.SchemaExtensions
-	eListTests                                                          smithy.SchemaExtensions
-	eListTestSources                                                    smithy.SchemaExtensions
-	eListTestTemplates                                                  smithy.SchemaExtensions
-	eListUserJourneys                                                   smithy.SchemaExtensions
-	ePutTestSources                                                     smithy.SchemaExtensions
-	eStartDependencyInsights                                            smithy.SchemaExtensions
-	eStartFailureModeAssessment                                         smithy.SchemaExtensions
-	eStartTestRun                                                       smithy.SchemaExtensions
-	eStopTestRun                                                        smithy.SchemaExtensions
-	eTagResource                                                        smithy.SchemaExtensions
-	eUntagResource                                                      smithy.SchemaExtensions
-	eUpdateAssertion                                                    smithy.SchemaExtensions
-	eUpdateDependency                                                   smithy.SchemaExtensions
-	eUpdateFailureModeFinding                                           smithy.SchemaExtensions
-	eUpdatePolicy                                                       smithy.SchemaExtensions
-	eUpdateService                                                      smithy.SchemaExtensions
-	eUpdateServiceFunction                                              smithy.SchemaExtensions
-	eUpdateSystem                                                       smithy.SchemaExtensions
-	eUpdateTest                                                         smithy.SchemaExtensions
-	eUpdateUserJourney                                                  smithy.SchemaExtensions
-	e_NGRHServiceCore                                                   smithy.SchemaExtensions
-	eAccessDeniedException                                              smithy.SchemaExtensions
-	eAccessDeniedException_message                                      smithy.SchemaExtensions
-	e_AccountId                                                         smithy.SchemaExtensions
-	eAccountTargeting                                                   smithy.SchemaExtensions
-	eAccountTargeting_SINGLE_ACCOUNT                                    smithy.SchemaExtensions
-	eAccountTargeting_MULTI_ACCOUNT                                     smithy.SchemaExtensions
-	eAchievability                                                      smithy.SchemaExtensions
-	eAchievability_availabilitySlo                                      smithy.SchemaExtensions
-	eAchievability_multiAzRtoRpo                                        smithy.SchemaExtensions
-	eAchievability_multiRegionRtoRpo                                    smithy.SchemaExtensions
-	eAchievability_dataRecoveryTimeBetweenBackups                       smithy.SchemaExtensions
-	eAchievabilityStatus                                                smithy.SchemaExtensions
-	eAchievabilityStatus_ACHIEVABLE                                     smithy.SchemaExtensions
-	eAchievabilityStatus_NOT_ACHIEVABLE                                 smithy.SchemaExtensions
-	eActorType                                                          smithy.SchemaExtensions
-	eActorType_USER                                                     smithy.SchemaExtensions
-	eActorType_SYSTEM                                                   smithy.SchemaExtensions
-	eAlarmState                                                         smithy.SchemaExtensions
-	eAlarmState_OK                                                      smithy.SchemaExtensions
-	eAlarmState_ALARM                                                   smithy.SchemaExtensions
-	eAlarmState_INSUFFICIENT_DATA                                       smithy.SchemaExtensions
-	eAlarmStateChangeDetail                                             smithy.SchemaExtensions
-	eAlarmStateChangeDetail_state                                       smithy.SchemaExtensions
-	eAlarmStateChangeDetail_previousState                               smithy.SchemaExtensions
-	eAlarmStateChangeDetail_reason                                      smithy.SchemaExtensions
-	e_Arn                                                               smithy.SchemaExtensions
-	e_ArnList                                                           smithy.SchemaExtensions
-	e_ArnList_member                                                    smithy.SchemaExtensions
-	eAssertion                                                          smithy.SchemaExtensions
-	eAssertion_serviceArn                                               smithy.SchemaExtensions
-	eAssertion_assertionId                                              smithy.SchemaExtensions
-	eAssertion_text                                                     smithy.SchemaExtensions
-	eAssertion_source                                                   smithy.SchemaExtensions
-	eAssertion_createdAt                                                smithy.SchemaExtensions
-	eAssertion_updatedAt                                                smithy.SchemaExtensions
-	eAssertionCreatedMetadata                                           smithy.SchemaExtensions
-	eAssertionCreatedMetadata_assertionId                               smithy.SchemaExtensions
-	eAssertionCreatedMetadata_assertionName                             smithy.SchemaExtensions
-	eAssertionDeletedMetadata                                           smithy.SchemaExtensions
-	eAssertionDeletedMetadata_assertionId                               smithy.SchemaExtensions
-	eAssertionDeletedMetadata_assertionName                             smithy.SchemaExtensions
-	e_AssertionList                                                     smithy.SchemaExtensions
-	e_AssertionList_member                                              smithy.SchemaExtensions
-	eAssertionSource                                                    smithy.SchemaExtensions
-	eAssertionSource_AI_GENERATED                                       smithy.SchemaExtensions
-	eAssertionSource_USER                                               smithy.SchemaExtensions
-	e_AssertionText                                                     smithy.SchemaExtensions
-	eAssertionUpdatedMetadata                                           smithy.SchemaExtensions
-	eAssertionUpdatedMetadata_assertionId                               smithy.SchemaExtensions
-	eAssertionUpdatedMetadata_assertionName                             smithy.SchemaExtensions
-	eAssessmentCost                                                     smithy.SchemaExtensions
-	eAssessmentCost_amount                                              smithy.SchemaExtensions
-	eAssessmentCost_currency                                            smithy.SchemaExtensions
-	eAssessmentErrorCode                                                smithy.SchemaExtensions
-	eAssessmentErrorCode_INVALID_PERMISSIONS                            smithy.SchemaExtensions
-	eAssessmentErrorCode_CMK_ACCESS_DENIED                              smithy.SchemaExtensions
-	eAssessmentErrorCode_AGENT_ERROR                                    smithy.SchemaExtensions
-	eAssessmentErrorCode_INTERNAL_ERROR                                 smithy.SchemaExtensions
-	eAssessmentErrorCode_DESIGN_FILE_ACCESS_DENIED                      smithy.SchemaExtensions
-	eAssessmentSortField                                                smithy.SchemaExtensions
-	eAssessmentSortField_STARTED_AT                                     smithy.SchemaExtensions
-	eAssessmentStatus                                                   smithy.SchemaExtensions
-	eAssessmentStatus_NOT_STARTED                                       smithy.SchemaExtensions
-	eAssessmentStatus_PENDING                                           smithy.SchemaExtensions
-	eAssessmentStatus_IN_PROGRESS                                       smithy.SchemaExtensions
-	eAssessmentStatus_FAILED                                            smithy.SchemaExtensions
-	eAssessmentStatus_SUCCESS                                           smithy.SchemaExtensions
-	e_AssessmentStatusList                                              smithy.SchemaExtensions
-	e_AssessmentStatusList_member                                       smithy.SchemaExtensions
-	eAssessmentStep                                                     smithy.SchemaExtensions
-	eAssessmentStep_TOPOLOGY_GENERATION                                 smithy.SchemaExtensions
-	eAssessmentStep_INPUT_VALIDATION                                    smithy.SchemaExtensions
-	eAssessmentStep_DESIGN_ANALYSIS                                     smithy.SchemaExtensions
-	eAssessmentStep_TOPOLOGY_ENHANCEMENT                                smithy.SchemaExtensions
-	eAssessmentStep_SERVICE_FUNCTION_GENERATION                         smithy.SchemaExtensions
-	eAssessmentStep_POLICY_VALIDATION                                   smithy.SchemaExtensions
-	eAssessmentStep_RESILIENCE_ASSESSMENT                               smithy.SchemaExtensions
-	eAssessmentStep_FAILURE_MODE_FINDINGS_CONSOLIDATION                 smithy.SchemaExtensions
-	eAssessmentStep_FAILURE_MODE_FINDINGS_ENRICHMENT                    smithy.SchemaExtensions
-	eAssessmentSummary                                                  smithy.SchemaExtensions
-	eAssessmentSummary_assessmentId                                     smithy.SchemaExtensions
-	eAssessmentSummary_serviceArn                                       smithy.SchemaExtensions
-	eAssessmentSummary_assessmentStatus                                 smithy.SchemaExtensions
-	eAssessmentSummary_assessmentStep                                   smithy.SchemaExtensions
-	eAssessmentSummary_totalFindings                                    smithy.SchemaExtensions
-	eAssessmentSummary_startedAt                                        smithy.SchemaExtensions
-	eAssessmentSummary_endedAt                                          smithy.SchemaExtensions
-	eAssessmentSummary_errorMessage                                     smithy.SchemaExtensions
-	eAssessmentSummary_errorCode                                        smithy.SchemaExtensions
-	eAssessmentSummary_assessmentCost                                   smithy.SchemaExtensions
-	eAssessmentSummary_billableAssessmentUnitCount                      smithy.SchemaExtensions
-	eAssessmentSummary_achievability                                    smithy.SchemaExtensions
-	e_AssessmentSummaryList                                             smithy.SchemaExtensions
-	e_AssessmentSummaryList_member                                      smithy.SchemaExtensions
-	eAssociatedSystem                                                   smithy.SchemaExtensions
-	eAssociatedSystem_systemArn                                         smithy.SchemaExtensions
-	eAssociatedSystem_systemName                                        smithy.SchemaExtensions
-	eAssociatedSystem_userJourneyIds                                    smithy.SchemaExtensions
-	e_AssociatedSystemList                                              smithy.SchemaExtensions
-	e_AssociatedSystemList_member                                       smithy.SchemaExtensions
-	eAvailabilitySlo                                                    smithy.SchemaExtensions
-	eAvailabilitySlo_target                                             smithy.SchemaExtensions
-	e_AwsAccountId                                                      smithy.SchemaExtensions
-	e_AwsRegion                                                         smithy.SchemaExtensions
-	e_ClientToken                                                       smithy.SchemaExtensions
-	e_CloudWatchAlarmArn                                                smithy.SchemaExtensions
-	eConflictException                                                  smithy.SchemaExtensions
-	eConflictException_message                                          smithy.SchemaExtensions
-	eCostCurrency                                                       smithy.SchemaExtensions
-	eCostCurrency_USD                                                   smithy.SchemaExtensions
-	eCrossAccountRole                                                   smithy.SchemaExtensions
-	eCrossAccountRole_crossAccountRoleArn                               smithy.SchemaExtensions
-	eCrossAccountRole_externalId                                        smithy.SchemaExtensions
-	e_CrossAccountRoleList                                              smithy.SchemaExtensions
-	e_CrossAccountRoleList_member                                       smithy.SchemaExtensions
-	eDataRecoveryTargets                                                smithy.SchemaExtensions
-	eDataRecoveryTargets_timeBetweenBackupsInMinutes                    smithy.SchemaExtensions
-	eDependencyCriticality                                              smithy.SchemaExtensions
-	eDependencyCriticality_HARD                                         smithy.SchemaExtensions
-	eDependencyCriticality_SOFT                                         smithy.SchemaExtensions
-	eDependencyCriticality_UNKNOWN                                      smithy.SchemaExtensions
-	eDependencyDiscoveryConfig                                          smithy.SchemaExtensions
-	eDependencyDiscoveryConfig_status                                   smithy.SchemaExtensions
-	eDependencyDiscoveryConfig_updatedAt                                smithy.SchemaExtensions
-	eDependencyDiscoveryConfig_eligibleResourceCount                    smithy.SchemaExtensions
-	eDependencyDiscoveryConfig_message                                  smithy.SchemaExtensions
-	eDependencyDiscoveryInput                                           smithy.SchemaExtensions
-	eDependencyDiscoveryInput_ENABLED                                   smithy.SchemaExtensions
-	eDependencyDiscoveryInput_DISABLED                                  smithy.SchemaExtensions
-	eDependencyDiscoveryStatus                                          smithy.SchemaExtensions
-	eDependencyDiscoveryStatus_ENABLED                                  smithy.SchemaExtensions
-	eDependencyDiscoveryStatus_INITIALIZING                             smithy.SchemaExtensions
-	eDependencyDiscoveryStatus_DISABLED                                 smithy.SchemaExtensions
-	eDependencyInsight                                                  smithy.SchemaExtensions
-	eDependencyInsight_category                                         smithy.SchemaExtensions
-	eDependencyInsight_description                                      smithy.SchemaExtensions
-	eDependencyInsightsErrorCode                                        smithy.SchemaExtensions
-	eDependencyInsightsErrorCode_INSUFFICIENT_DATA                      smithy.SchemaExtensions
-	eDependencyInsightsErrorCode_LLM_GENERATION_FAILED                  smithy.SchemaExtensions
-	eDependencyInsightsErrorCode_INTERNAL_ERROR                         smithy.SchemaExtensions
-	e_DependencyInsightsList                                            smithy.SchemaExtensions
-	e_DependencyInsightsList_member                                     smithy.SchemaExtensions
-	eDependencyInsightsStatus                                           smithy.SchemaExtensions
-	eDependencyInsightsStatus_IN_PROGRESS                               smithy.SchemaExtensions
-	eDependencyInsightsStatus_COMPLETED                                 smithy.SchemaExtensions
-	eDependencyInsightsStatus_FAILED                                    smithy.SchemaExtensions
-	eDependencySummary                                                  smithy.SchemaExtensions
-	eDependencySummary_dependencyId                                     smithy.SchemaExtensions
-	eDependencySummary_serviceArn                                       smithy.SchemaExtensions
-	eDependencySummary_dependencyName                                   smithy.SchemaExtensions
-	eDependencySummary_dnsName                                          smithy.SchemaExtensions
-	eDependencySummary_location                                         smithy.SchemaExtensions
-	eDependencySummary_lastDetectedTime                                 smithy.SchemaExtensions
-	eDependencySummary_sourceRegions                                    smithy.SchemaExtensions
-	eDependencySummary_provider                                         smithy.SchemaExtensions
-	eDependencySummary_queryRange                                       smithy.SchemaExtensions
-	eDependencySummary_criticality                                      smithy.SchemaExtensions
-	eDependencySummary_comment                                          smithy.SchemaExtensions
-	e_DependencySummaryList                                             smithy.SchemaExtensions
-	e_DependencySummaryList_member                                      smithy.SchemaExtensions
-	eDevOpsAgentConfidence                                              smithy.SchemaExtensions
-	eDevOpsAgentConfidence_HIGH                                         smithy.SchemaExtensions
-	eDevOpsAgentConfidence_MEDIUM                                       smithy.SchemaExtensions
-	eDevOpsAgentConfidence_LOW                                          smithy.SchemaExtensions
-	eDevOpsAgentConfiguration                                           smithy.SchemaExtensions
-	eDevOpsAgentConfiguration_agentSpaceArn                             smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView                                       smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_agentSpaceArn                         smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_agentSpaceId                          smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_region                                smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_status                                smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_operatorAppUrl                        smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_connectedAt                           smithy.SchemaExtensions
-	eDevOpsAgentConfigurationView_statusReason                          smithy.SchemaExtensions
-	eDevOpsAgentConnectionStatus                                        smithy.SchemaExtensions
-	eDevOpsAgentConnectionStatus_CONNECTING                             smithy.SchemaExtensions
-	eDevOpsAgentConnectionStatus_CONNECTED                              smithy.SchemaExtensions
-	eDevOpsAgentConnectionStatus_DISCONNECTED                           smithy.SchemaExtensions
-	eDevOpsAgentConnectionStatus_FAILED                                 smithy.SchemaExtensions
-	eDevOpsAgentInvestigation                                           smithy.SchemaExtensions
-	eDevOpsAgentInvestigation_verdict                                   smithy.SchemaExtensions
-	eDevOpsAgentInvestigation_confidence                                smithy.SchemaExtensions
-	eDevOpsAgentInvestigation_deepLink                                  smithy.SchemaExtensions
-	eDevOpsAgentInvestigation_status                                    smithy.SchemaExtensions
-	eDevOpsAgentInvestigation_summary                                   smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus                                     smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_PENDING                             smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_IN_PROGRESS                         smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_COMPLETED                           smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_FAILED                              smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_TIMED_OUT                           smithy.SchemaExtensions
-	eDevOpsAgentInvestigationStatus_CANCELED                            smithy.SchemaExtensions
-	e_DevOpsAgentRegion                                                 smithy.SchemaExtensions
-	e_DevOpsAgentSpaceArn                                               smithy.SchemaExtensions
-	e_DevOpsAgentSpaceId                                                smithy.SchemaExtensions
-	eDevOpsAgentVerdict                                                 smithy.SchemaExtensions
-	eDevOpsAgentVerdict_PASS                                            smithy.SchemaExtensions
-	eDevOpsAgentVerdict_FAIL                                            smithy.SchemaExtensions
-	eDisasterRecoverySource                                             smithy.SchemaExtensions
-	eDisasterRecoverySource_value                                       smithy.SchemaExtensions
-	eDisasterRecoverySource_policyName                                  smithy.SchemaExtensions
-	eDisasterRecoverySource_source                                      smithy.SchemaExtensions
-	e_EdgePropertyList                                                  smithy.SchemaExtensions
-	e_EdgePropertyList_member                                           smithy.SchemaExtensions
-	eEdgePropertySummary                                                smithy.SchemaExtensions
-	eEdgePropertySummary_topologyType                                   smithy.SchemaExtensions
-	eEdgePropertySummary_label                                          smithy.SchemaExtensions
-	eEffectivePolicyValues                                              smithy.SchemaExtensions
-	eEffectivePolicyValues_availabilitySlo                              smithy.SchemaExtensions
-	eEffectivePolicyValues_multiAzRto                                   smithy.SchemaExtensions
-	eEffectivePolicyValues_multiAzRpo                                   smithy.SchemaExtensions
-	eEffectivePolicyValues_multiAzDrApproach                            smithy.SchemaExtensions
-	eEffectivePolicyValues_multiRegionRto                               smithy.SchemaExtensions
-	eEffectivePolicyValues_multiRegionRpo                               smithy.SchemaExtensions
-	eEffectivePolicyValues_multiRegionDrApproach                        smithy.SchemaExtensions
-	eEffectivePolicyValues_dataRecoveryTimeBetweenBackups               smithy.SchemaExtensions
-	e_EksLabelKey                                                       smithy.SchemaExtensions
-	e_EksLabelMap                                                       smithy.SchemaExtensions
-	e_EksLabelMap_key                                                   smithy.SchemaExtensions
-	e_EksLabelMap_value                                                 smithy.SchemaExtensions
-	eEksLabelSelector                                                   smithy.SchemaExtensions
-	eEksLabelSelector_matchLabels                                       smithy.SchemaExtensions
-	eEksLabelSelector_matchExpressions                                  smithy.SchemaExtensions
-	eEksLabelSelectorOperator                                           smithy.SchemaExtensions
-	eEksLabelSelectorOperator_IN                                        smithy.SchemaExtensions
-	eEksLabelSelectorOperator_NOT_IN                                    smithy.SchemaExtensions
-	eEksLabelSelectorOperator_EXISTS                                    smithy.SchemaExtensions
-	eEksLabelSelectorOperator_DOES_NOT_EXIST                            smithy.SchemaExtensions
-	eEksLabelSelectorRequirement                                        smithy.SchemaExtensions
-	eEksLabelSelectorRequirement_key                                    smithy.SchemaExtensions
-	eEksLabelSelectorRequirement_operator                               smithy.SchemaExtensions
-	eEksLabelSelectorRequirement_values                                 smithy.SchemaExtensions
-	e_EksLabelSelectorRequirementList                                   smithy.SchemaExtensions
-	e_EksLabelSelectorRequirementList_member                            smithy.SchemaExtensions
-	e_EksLabelValue                                                     smithy.SchemaExtensions
-	e_EksLabelValueList                                                 smithy.SchemaExtensions
-	e_EksLabelValueList_member                                          smithy.SchemaExtensions
-	e_EksNamespace                                                      smithy.SchemaExtensions
-	e_EksNamespaceList                                                  smithy.SchemaExtensions
-	e_EksNamespaceList_member                                           smithy.SchemaExtensions
-	eEksSource                                                          smithy.SchemaExtensions
-	eEksSource_clusterArn                                               smithy.SchemaExtensions
-	eEksSource_namespaces                                               smithy.SchemaExtensions
-	eEksSource_labelSelector                                            smithy.SchemaExtensions
-	e_EntityDescription                                                 smithy.SchemaExtensions
-	e_EntityId                                                          smithy.SchemaExtensions
-	e_EntityLabel                                                       smithy.SchemaExtensions
-	e_EntityName                                                        smithy.SchemaExtensions
-	eEventActor                                                         smithy.SchemaExtensions
-	eEventActor_type                                                    smithy.SchemaExtensions
-	eEventActor_principalId                                             smithy.SchemaExtensions
-	eEventActor_accountId                                               smithy.SchemaExtensions
-	eEventActor_userName                                                smithy.SchemaExtensions
-	e_ExperimentArnList                                                 smithy.SchemaExtensions
-	e_ExperimentArnList_member                                          smithy.SchemaExtensions
-	eExperimentDetails                                                  smithy.SchemaExtensions
-	eExperimentDetails_experimentArn                                    smithy.SchemaExtensions
-	eExperimentDetails_details                                          smithy.SchemaExtensions
-	e_ExperimentDetailsList                                             smithy.SchemaExtensions
-	e_ExperimentDetailsList_member                                      smithy.SchemaExtensions
-	eFailedReportOutput                                                 smithy.SchemaExtensions
-	eFailedReportOutput_errorCode                                       smithy.SchemaExtensions
-	eFailedReportOutput_errorMessage                                    smithy.SchemaExtensions
-	eFailureCategory                                                    smithy.SchemaExtensions
-	eFailureCategory_SHARED_FATE                                        smithy.SchemaExtensions
-	eFailureCategory_EXCESSIVE_LOAD                                     smithy.SchemaExtensions
-	eFailureCategory_EXCESSIVE_LATENCY                                  smithy.SchemaExtensions
-	eFailureCategory_MISCONFIGURATION_AND_BUGS                          smithy.SchemaExtensions
-	eFailureCategory_SINGLE_POINT_OF_FAILURE                            smithy.SchemaExtensions
-	eFinding                                                            smithy.SchemaExtensions
-	eFinding_findingId                                                  smithy.SchemaExtensions
-	eFinding_name                                                       smithy.SchemaExtensions
-	eFinding_description                                                smithy.SchemaExtensions
-	eFinding_failureCategory                                            smithy.SchemaExtensions
-	eFinding_status                                                     smithy.SchemaExtensions
-	eFinding_reasoning                                                  smithy.SchemaExtensions
-	eFinding_comment                                                    smithy.SchemaExtensions
-	eFinding_severity                                                   smithy.SchemaExtensions
-	eFinding_serviceFunctions                                           smithy.SchemaExtensions
-	eFinding_policyComponent                                            smithy.SchemaExtensions
-	eFinding_infrastructureAndCodeRecommendations                       smithy.SchemaExtensions
-	eFinding_observabilityRecommendations                               smithy.SchemaExtensions
-	eFinding_testingRecommendations                                     smithy.SchemaExtensions
-	eFinding_updatedAt                                                  smithy.SchemaExtensions
-	eFinding_investigationDeepLink                                      smithy.SchemaExtensions
-	eFindingSeverity                                                    smithy.SchemaExtensions
-	eFindingSeverity_LOW                                                smithy.SchemaExtensions
-	eFindingSeverity_MEDIUM                                             smithy.SchemaExtensions
-	eFindingSeverity_HIGH                                               smithy.SchemaExtensions
-	e_FindingsList                                                      smithy.SchemaExtensions
-	e_FindingsList_member                                               smithy.SchemaExtensions
-	eFindingStatus                                                      smithy.SchemaExtensions
-	eFindingStatus_OPEN                                                 smithy.SchemaExtensions
-	eFindingStatus_RESOLVED                                             smithy.SchemaExtensions
-	eFindingStatus_IRRELEVANT                                           smithy.SchemaExtensions
-	eFindingSummary                                                     smithy.SchemaExtensions
-	eFindingSummary_serviceArn                                          smithy.SchemaExtensions
-	eFindingSummary_findingId                                           smithy.SchemaExtensions
-	eFindingSummary_name                                                smithy.SchemaExtensions
-	eFindingSummary_description                                         smithy.SchemaExtensions
-	eFindingSummary_failureCategory                                     smithy.SchemaExtensions
-	eFindingSummary_severity                                            smithy.SchemaExtensions
-	eFindingSummary_status                                              smithy.SchemaExtensions
-	eFindingSummary_policyComponent                                     smithy.SchemaExtensions
-	eFindingSummary_updatedAt                                           smithy.SchemaExtensions
-	eFindingSummary_investigationDeepLink                               smithy.SchemaExtensions
-	e_FunctionsList                                                     smithy.SchemaExtensions
-	e_FunctionsList_member                                              smithy.SchemaExtensions
-	e_IamRoleArn                                                        smithy.SchemaExtensions
-	e_IamRoleName                                                       smithy.SchemaExtensions
-	eInfrastructureAndCodeRecommendation                                smithy.SchemaExtensions
-	eInfrastructureAndCodeRecommendation_suggestedChanges               smithy.SchemaExtensions
-	e_InfrastructureAndCodeRecommendationsList                          smithy.SchemaExtensions
-	e_InfrastructureAndCodeRecommendationsList_member                   smithy.SchemaExtensions
-	eInputSource                                                        smithy.SchemaExtensions
-	eInputSource_identifier                                             smithy.SchemaExtensions
-	eInputSource_type                                                   smithy.SchemaExtensions
-	e_InputSourceId                                                     smithy.SchemaExtensions
-	eInputSourceSummary                                                 smithy.SchemaExtensions
-	eInputSourceSummary_inputSourceId                                   smithy.SchemaExtensions
-	eInputSourceSummary_type                                            smithy.SchemaExtensions
-	eInputSourceSummary_resourceTags                                    smithy.SchemaExtensions
-	eInputSourceSummary_cfnStackArn                                     smithy.SchemaExtensions
-	eInputSourceSummary_tfStateFileUrl                                  smithy.SchemaExtensions
-	eInputSourceSummary_eks                                             smithy.SchemaExtensions
-	eInputSourceSummary_designFileS3Url                                 smithy.SchemaExtensions
-	eInputSourceSummary_createdAt                                       smithy.SchemaExtensions
-	e_InputSourceSummaryList                                            smithy.SchemaExtensions
-	e_InputSourceSummaryList_member                                     smithy.SchemaExtensions
-	eInputSourceType                                                    smithy.SchemaExtensions
-	eInputSourceType_CFN_STACK                                          smithy.SchemaExtensions
-	eInputSourceType_TAGS                                               smithy.SchemaExtensions
-	eInputSourceType_EKS                                                smithy.SchemaExtensions
-	eInputSourceType_TERRAFORM                                          smithy.SchemaExtensions
-	eInputSourceType_DESIGN_FILE                                        smithy.SchemaExtensions
-	eInputSourceType_MONITORING                                         smithy.SchemaExtensions
-	eInsightsCategory                                                   smithy.SchemaExtensions
-	eInsightsCategory_CROSS_REGION                                      smithy.SchemaExtensions
-	eInsightsCategory_NEW_DEPENDENCY                                    smithy.SchemaExtensions
-	eInsightsCategory_THIRD_PARTY                                       smithy.SchemaExtensions
-	eInsightsCategory_UNEVEN_USAGE                                      smithy.SchemaExtensions
-	eInsightsCategory_AWS_SERVICE                                       smithy.SchemaExtensions
-	eInternalServerException                                            smithy.SchemaExtensions
-	eInternalServerException_message                                    smithy.SchemaExtensions
-	e_KmsKeyId                                                          smithy.SchemaExtensions
-	eLoggingConfiguration                                               smithy.SchemaExtensions
-	eLoggingConfiguration_s3BucketName                                  smithy.SchemaExtensions
-	eLoggingConfiguration_cloudWatchLogGroupArn                         smithy.SchemaExtensions
-	eLoggingConfiguration_logSchemaVersion                              smithy.SchemaExtensions
-	e_LongDescription                                                   smithy.SchemaExtensions
-	e_MaxResults                                                        smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach                                    smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach_ACTIVE_ACTIVE                      smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach_HOT_STANDBY                        smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach_WARM_STANDBY                       smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach_PILOT_LIGHT                        smithy.SchemaExtensions
-	eMultiAzDisasterRecoveryApproach_BACKUP_AND_RESTORE                 smithy.SchemaExtensions
-	eMultiAzTargets                                                     smithy.SchemaExtensions
-	eMultiAzTargets_rtoInMinutes                                        smithy.SchemaExtensions
-	eMultiAzTargets_rpoInMinutes                                        smithy.SchemaExtensions
-	eMultiAzTargets_disasterRecoveryApproach                            smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach                                smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach_ACTIVE_ACTIVE                  smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach_HOT_STANDBY                    smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach_WARM_STANDBY                   smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach_PILOT_LIGHT                    smithy.SchemaExtensions
-	eMultiRegionDisasterRecoveryApproach_BACKUP_AND_RESTORE             smithy.SchemaExtensions
-	eMultiRegionTargets                                                 smithy.SchemaExtensions
-	eMultiRegionTargets_rtoInMinutes                                    smithy.SchemaExtensions
-	eMultiRegionTargets_rpoInMinutes                                    smithy.SchemaExtensions
-	eMultiRegionTargets_disasterRecoveryApproach                        smithy.SchemaExtensions
-	e_NextToken                                                         smithy.SchemaExtensions
-	eObservabilityAlarmInput                                            smithy.SchemaExtensions
-	eObservabilityAlarmInput_alarmArn                                   smithy.SchemaExtensions
-	eObservabilityAlarmSummary                                          smithy.SchemaExtensions
-	eObservabilityAlarmSummary_alarmArn                                 smithy.SchemaExtensions
-	eObservabilityAlarmSummary_alarmName                                smithy.SchemaExtensions
-	eObservabilityAlarmSummary_region                                   smithy.SchemaExtensions
-	eObservabilityAlarmSummary_accountId                                smithy.SchemaExtensions
-	eObservabilityAlarmSummary_createdAt                                smithy.SchemaExtensions
-	eObservabilityRecommendation                                        smithy.SchemaExtensions
-	eObservabilityRecommendation_suggestedChanges                       smithy.SchemaExtensions
-	e_ObservabilityRecommendationsList                                  smithy.SchemaExtensions
-	e_ObservabilityRecommendationsList_member                           smithy.SchemaExtensions
-	e_OrganizationId                                                    smithy.SchemaExtensions
-	e_OuId                                                              smithy.SchemaExtensions
-	e_ParameterKey                                                      smithy.SchemaExtensions
-	eParameterType                                                      smithy.SchemaExtensions
-	eParameterType_STRING                                               smithy.SchemaExtensions
-	eParameterType_STRING_LIST                                          smithy.SchemaExtensions
-	eParameterType_INTEGER                                              smithy.SchemaExtensions
-	e_ParameterValue                                                    smithy.SchemaExtensions
-	ePermissionModel                                                    smithy.SchemaExtensions
-	ePermissionModel_invokerRoleName                                    smithy.SchemaExtensions
-	ePermissionModel_crossAccountRoles                                  smithy.SchemaExtensions
-	ePolicy                                                             smithy.SchemaExtensions
-	ePolicy_policyArn                                                   smithy.SchemaExtensions
-	ePolicy_name                                                        smithy.SchemaExtensions
-	ePolicy_description                                                 smithy.SchemaExtensions
-	ePolicy_availabilitySlo                                             smithy.SchemaExtensions
-	ePolicy_multiAz                                                     smithy.SchemaExtensions
-	ePolicy_multiRegion                                                 smithy.SchemaExtensions
-	ePolicy_dataRecovery                                                smithy.SchemaExtensions
-	ePolicy_sharingEnabled                                              smithy.SchemaExtensions
-	ePolicy_organizationId                                              smithy.SchemaExtensions
-	ePolicy_kmsKeyId                                                    smithy.SchemaExtensions
-	ePolicy_tags                                                        smithy.SchemaExtensions
-	ePolicy_associatedServiceCount                                      smithy.SchemaExtensions
-	ePolicy_createdAt                                                   smithy.SchemaExtensions
-	ePolicy_updatedAt                                                   smithy.SchemaExtensions
-	ePolicyAttachedToServiceMetadata                                    smithy.SchemaExtensions
-	ePolicyAttachedToServiceMetadata_serviceArn                         smithy.SchemaExtensions
-	ePolicyAttachedToServiceMetadata_accountId                          smithy.SchemaExtensions
-	ePolicyComponent                                                    smithy.SchemaExtensions
-	ePolicyComponent_AVAILABILITY_SLO                                   smithy.SchemaExtensions
-	ePolicyComponent_MULTI_AZ_DISASTER_RECOVERY                         smithy.SchemaExtensions
-	ePolicyComponent_MULTI_REGION_DISASTER_RECOVERY                     smithy.SchemaExtensions
-	ePolicyComponent_DATA_RECOVERY                                      smithy.SchemaExtensions
-	ePolicyDeletedMetadata                                              smithy.SchemaExtensions
-	ePolicyDeletedMetadata_affectedServiceCount                         smithy.SchemaExtensions
-	ePolicyDetachedFromServiceMetadata                                  smithy.SchemaExtensions
-	ePolicyDetachedFromServiceMetadata_serviceArn                       smithy.SchemaExtensions
-	ePolicyDetachedFromServiceMetadata_accountId                        smithy.SchemaExtensions
-	ePolicyDisassociationReason                                         smithy.SchemaExtensions
-	ePolicyDisassociationReason_REPLACED_BY_UPDATE                      smithy.SchemaExtensions
-	ePolicyDisassociationReason_SHARING_REVOKED                         smithy.SchemaExtensions
-	ePolicyDisassociationReason_POLICY_DELETED                          smithy.SchemaExtensions
-	ePolicyEvent                                                        smithy.SchemaExtensions
-	ePolicyEvent_eventId                                                smithy.SchemaExtensions
-	ePolicyEvent_timestamp                                              smithy.SchemaExtensions
-	ePolicyEvent_eventType                                              smithy.SchemaExtensions
-	ePolicyEvent_policyArn                                              smithy.SchemaExtensions
-	ePolicyEvent_actor                                                  smithy.SchemaExtensions
-	ePolicyEvent_eventDetails                                           smithy.SchemaExtensions
-	ePolicyEventDetails                                                 smithy.SchemaExtensions
-	ePolicyEventDetails_title                                           smithy.SchemaExtensions
-	ePolicyEventDetails_description                                     smithy.SchemaExtensions
-	ePolicyEventDetails_eventMetadata                                   smithy.SchemaExtensions
-	e_PolicyEventList                                                   smithy.SchemaExtensions
-	e_PolicyEventList_member                                            smithy.SchemaExtensions
-	ePolicyEventMetadata                                                smithy.SchemaExtensions
-	ePolicyEventMetadata_policyAttachedToService                        smithy.SchemaExtensions
-	ePolicyEventMetadata_policyDetachedFromService                      smithy.SchemaExtensions
-	ePolicyEventMetadata_policySharingRevoked                           smithy.SchemaExtensions
-	ePolicyEventMetadata_policyDeleted                                  smithy.SchemaExtensions
-	ePolicyEventType                                                    smithy.SchemaExtensions
-	ePolicyEventType_POLICY_ATTACHED_TO_SERVICE                         smithy.SchemaExtensions
-	ePolicyEventType_POLICY_DETACHED_FROM_SERVICE                       smithy.SchemaExtensions
-	ePolicyEventType_POLICY_SHARING_REVOKED                             smithy.SchemaExtensions
-	ePolicyEventType_POLICY_DELETED                                     smithy.SchemaExtensions
-	e_PolicyEventTypeList                                               smithy.SchemaExtensions
-	e_PolicyEventTypeList_member                                        smithy.SchemaExtensions
-	ePolicySharingRevokedMetadata                                       smithy.SchemaExtensions
-	ePolicySharingRevokedMetadata_affectedServiceCount                  smithy.SchemaExtensions
-	ePolicySummary                                                      smithy.SchemaExtensions
-	ePolicySummary_policyArn                                            smithy.SchemaExtensions
-	ePolicySummary_name                                                 smithy.SchemaExtensions
-	ePolicySummary_availabilitySlo                                      smithy.SchemaExtensions
-	ePolicySummary_multiAz                                              smithy.SchemaExtensions
-	ePolicySummary_multiRegion                                          smithy.SchemaExtensions
-	ePolicySummary_dataRecovery                                         smithy.SchemaExtensions
-	ePolicySummary_sharingEnabled                                       smithy.SchemaExtensions
-	ePolicySummary_organizationId                                       smithy.SchemaExtensions
-	ePolicySummary_associatedServiceCount                               smithy.SchemaExtensions
-	ePolicySummary_createdAt                                            smithy.SchemaExtensions
-	ePolicySummary_updatedAt                                            smithy.SchemaExtensions
-	e_PolicySummaryList                                                 smithy.SchemaExtensions
-	e_PolicySummaryList_member                                          smithy.SchemaExtensions
-	ePolicyValueSource                                                  smithy.SchemaExtensions
-	ePolicyValueSource_SELF                                             smithy.SchemaExtensions
-	ePolicyValueSource_CROSS_ACCOUNT                                    smithy.SchemaExtensions
-	eQueryDataPoint                                                     smithy.SchemaExtensions
-	eQueryDataPoint_timestamp                                           smithy.SchemaExtensions
-	eQueryDataPoint_queryCount                                          smithy.SchemaExtensions
-	e_QueryDataPointList                                                smithy.SchemaExtensions
-	e_QueryDataPointList_member                                         smithy.SchemaExtensions
-	eQueryGranularity                                                   smithy.SchemaExtensions
-	eQueryGranularity_HOURLY                                            smithy.SchemaExtensions
-	eQueryGranularity_DAILY                                             smithy.SchemaExtensions
-	eQueryRange                                                         smithy.SchemaExtensions
-	eQueryRange_startTime                                               smithy.SchemaExtensions
-	eQueryRange_endTime                                                 smithy.SchemaExtensions
-	eQueryRange_granularity                                             smithy.SchemaExtensions
-	eQueryRange_dataPoints                                              smithy.SchemaExtensions
-	e_RegionList                                                        smithy.SchemaExtensions
-	e_RegionList_member                                                 smithy.SchemaExtensions
-	e_RegionSwitchExecutionId                                           smithy.SchemaExtensions
-	eReportGenerationErrorCode                                          smithy.SchemaExtensions
-	eReportGenerationErrorCode_INSUFFICIENT_PERMISSIONS                 smithy.SchemaExtensions
-	eReportGenerationErrorCode_CONFIGURATION_ERROR                      smithy.SchemaExtensions
-	eReportGenerationErrorCode_INTERNAL_ERROR                           smithy.SchemaExtensions
-	eReportGenerationResult                                             smithy.SchemaExtensions
-	eReportGenerationResult_reportType                                  smithy.SchemaExtensions
-	eReportGenerationResult_status                                      smithy.SchemaExtensions
-	eReportGenerationResult_serviceArn                                  smithy.SchemaExtensions
-	eReportGenerationResult_assessmentId                                smithy.SchemaExtensions
-	eReportGenerationResult_testRunId                                   smithy.SchemaExtensions
-	eReportGenerationResult_testTemplateArn                             smithy.SchemaExtensions
-	eReportGenerationResult_createdAt                                   smithy.SchemaExtensions
-	eReportGenerationResult_reportOutput                                smithy.SchemaExtensions
-	e_ReportGenerationResultList                                        smithy.SchemaExtensions
-	e_ReportGenerationResultList_member                                 smithy.SchemaExtensions
-	eReportGenerationStatus                                             smithy.SchemaExtensions
-	eReportGenerationStatus_PENDING                                     smithy.SchemaExtensions
-	eReportGenerationStatus_SUCCEEDED                                   smithy.SchemaExtensions
-	eReportGenerationStatus_FAILED                                      smithy.SchemaExtensions
-	eReportOutput                                                       smithy.SchemaExtensions
-	eReportOutput_s3ReportOutput                                        smithy.SchemaExtensions
-	eReportOutput_failedReportOutput                                    smithy.SchemaExtensions
-	eReportOutputConfiguration                                          smithy.SchemaExtensions
-	eReportOutputConfiguration_s3                                       smithy.SchemaExtensions
-	e_ReportOutputConfigurationList                                     smithy.SchemaExtensions
-	e_ReportOutputConfigurationList_member                              smithy.SchemaExtensions
-	eReportType                                                         smithy.SchemaExtensions
-	eReportType_FAILURE_MODE                                            smithy.SchemaExtensions
-	eReportType_TESTING                                                 smithy.SchemaExtensions
-	e_ResolvedTargetInformation                                         smithy.SchemaExtensions
-	e_ResolvedTargetInformation_key                                     smithy.SchemaExtensions
-	e_ResolvedTargetInformation_value                                   smithy.SchemaExtensions
-	e_ResolvedTargetInformationKey                                      smithy.SchemaExtensions
-	e_ResolvedTargetInformationValue                                    smithy.SchemaExtensions
-	eResolvedTargetResource                                             smithy.SchemaExtensions
-	eResolvedTargetResource_resourceType                                smithy.SchemaExtensions
-	eResolvedTargetResource_targetName                                  smithy.SchemaExtensions
-	eResolvedTargetResource_targetInformation                           smithy.SchemaExtensions
-	e_ResolvedTargetResourceList                                        smithy.SchemaExtensions
-	e_ResolvedTargetResourceList_member                                 smithy.SchemaExtensions
-	eResource                                                           smithy.SchemaExtensions
-	eResource_identifier                                                smithy.SchemaExtensions
-	eResource_awsRegion                                                 smithy.SchemaExtensions
-	eResource_awsAccountId                                              smithy.SchemaExtensions
-	eResource_resourceType                                              smithy.SchemaExtensions
-	eResource_availabilityZoneId                                        smithy.SchemaExtensions
-	eResource_availabilityZoneName                                      smithy.SchemaExtensions
-	eResource_containmentParentId                                       smithy.SchemaExtensions
-	eResource_logicalResourceGroupId                                    smithy.SchemaExtensions
-	eResourceConfiguration                                              smithy.SchemaExtensions
-	eResourceConfiguration_resourceTags                                 smithy.SchemaExtensions
-	eResourceConfiguration_cfnStackArn                                  smithy.SchemaExtensions
-	eResourceConfiguration_tfStateFileUrl                               smithy.SchemaExtensions
-	eResourceConfiguration_eks                                          smithy.SchemaExtensions
-	eResourceConfiguration_designFileS3Url                              smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode                                         smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_INVALID_PERMISSIONS                     smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_STACK_NOT_FOUND                         smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_CLUSTER_NOT_FOUND                       smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_STATE_FILE_NOT_FOUND                    smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_ACCESS_DENIED                           smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_UNSUPPORTED_CLUSTER                     smithy.SchemaExtensions
-	eResourceDiscoveryErrorCode_INTERNAL_ERROR                          smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus                                         smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus_RUNNING                                 smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus_SUCCEEDED                               smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus_FAILED                                  smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus_COMPLETED_WITH_FAILURES                 smithy.SchemaExtensions
-	eResourceDiscoveryRunStatus_NOT_STARTED                             smithy.SchemaExtensions
-	eResourceDiscoveryStatus                                            smithy.SchemaExtensions
-	eResourceDiscoveryStatus_status                                     smithy.SchemaExtensions
-	eResourceDiscoveryStatus_lastRunAt                                  smithy.SchemaExtensions
-	eResourceDiscoveryStatus_errorCode                                  smithy.SchemaExtensions
-	eResourceDiscoveryStatus_errorMessage                               smithy.SchemaExtensions
-	e_ResourceList                                                      smithy.SchemaExtensions
-	e_ResourceList_member                                               smithy.SchemaExtensions
-	eResourceNotFoundException                                          smithy.SchemaExtensions
-	eResourceNotFoundException_message                                  smithy.SchemaExtensions
-	eResourceNotFoundException_resourceId                               smithy.SchemaExtensions
-	eResourceNotFoundException_resourceType                             smithy.SchemaExtensions
-	eResourceTag                                                        smithy.SchemaExtensions
-	eResourceTag_key                                                    smithy.SchemaExtensions
-	eResourceTag_values                                                 smithy.SchemaExtensions
-	e_ResourceTagList                                                   smithy.SchemaExtensions
-	e_ResourceTagList_member                                            smithy.SchemaExtensions
-	e_ResourceTypeFilter                                                smithy.SchemaExtensions
-	e_ResourceTypeFilterList                                            smithy.SchemaExtensions
-	e_ResourceTypeFilterList_member                                     smithy.SchemaExtensions
-	e_ResourceTypeList                                                  smithy.SchemaExtensions
-	e_ResourceTypeList_member                                           smithy.SchemaExtensions
-	e_S3BucketPath                                                      smithy.SchemaExtensions
-	eS3ReportOutput                                                     smithy.SchemaExtensions
-	eS3ReportOutput_s3ObjectKey                                         smithy.SchemaExtensions
-	eS3ReportOutputConfiguration                                        smithy.SchemaExtensions
-	eS3ReportOutputConfiguration_bucketPath                             smithy.SchemaExtensions
-	eS3ReportOutputConfiguration_bucketOwner                            smithy.SchemaExtensions
-	e_S3Url                                                             smithy.SchemaExtensions
-	eService                                                            smithy.SchemaExtensions
-	eService_serviceArn                                                 smithy.SchemaExtensions
-	eService_name                                                       smithy.SchemaExtensions
-	eService_description                                                smithy.SchemaExtensions
-	eService_associatedSystems                                          smithy.SchemaExtensions
-	eService_policyArn                                                  smithy.SchemaExtensions
-	eService_regions                                                    smithy.SchemaExtensions
-	eService_permissionModel                                            smithy.SchemaExtensions
-	eService_dependencyDiscovery                                        smithy.SchemaExtensions
-	eService_effectivePolicyValues                                      smithy.SchemaExtensions
-	eService_achievability                                              smithy.SchemaExtensions
-	eService_reportConfiguration                                        smithy.SchemaExtensions
-	eService_kmsKeyId                                                   smithy.SchemaExtensions
-	eService_tags                                                       smithy.SchemaExtensions
-	eService_estimatedAssessmentCost                                    smithy.SchemaExtensions
-	eService_resourceDiscovery                                          smithy.SchemaExtensions
-	eService_assessmentStatus                                           smithy.SchemaExtensions
-	eService_rerunAssessment                                            smithy.SchemaExtensions
-	eService_openFindingsCount                                          smithy.SchemaExtensions
-	eService_resolvedFindingsCount                                      smithy.SchemaExtensions
-	eService_organizationId                                             smithy.SchemaExtensions
-	eService_ouId                                                       smithy.SchemaExtensions
-	eService_accountId                                                  smithy.SchemaExtensions
-	eService_devOpsAgentConfiguration                                   smithy.SchemaExtensions
-	eService_createdAt                                                  smithy.SchemaExtensions
-	eService_updatedAt                                                  smithy.SchemaExtensions
-	eServiceAchievabilityUpdatedMetadata                                smithy.SchemaExtensions
-	eServiceAchievabilityUpdatedMetadata_assessmentId                   smithy.SchemaExtensions
-	eServiceAchievabilityUpdatedMetadata_availabilitySlo                smithy.SchemaExtensions
-	eServiceAchievabilityUpdatedMetadata_multiAzRtoRpo                  smithy.SchemaExtensions
-	eServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo              smithy.SchemaExtensions
-	eServiceCreatedMetadata                                             smithy.SchemaExtensions
-	eServiceDeletedMetadata                                             smithy.SchemaExtensions
-	eServiceEvent                                                       smithy.SchemaExtensions
-	eServiceEvent_eventId                                               smithy.SchemaExtensions
-	eServiceEvent_timestamp                                             smithy.SchemaExtensions
-	eServiceEvent_eventType                                             smithy.SchemaExtensions
-	eServiceEvent_serviceArn                                            smithy.SchemaExtensions
-	eServiceEvent_actor                                                 smithy.SchemaExtensions
-	eServiceEvent_eventDetails                                          smithy.SchemaExtensions
-	eServiceEventDetails                                                smithy.SchemaExtensions
-	eServiceEventDetails_title                                          smithy.SchemaExtensions
-	eServiceEventDetails_description                                    smithy.SchemaExtensions
-	eServiceEventDetails_eventMetadata                                  smithy.SchemaExtensions
-	e_ServiceEventList                                                  smithy.SchemaExtensions
-	e_ServiceEventList_member                                           smithy.SchemaExtensions
-	eServiceEventMetadata                                               smithy.SchemaExtensions
-	eServiceEventMetadata_serviceCreated                                smithy.SchemaExtensions
-	eServiceEventMetadata_serviceDeleted                                smithy.SchemaExtensions
-	eServiceEventMetadata_serviceSystemAssociated                       smithy.SchemaExtensions
-	eServiceEventMetadata_serviceSystemDisassociated                    smithy.SchemaExtensions
-	eServiceEventMetadata_serviceResourcesAssociated                    smithy.SchemaExtensions
-	eServiceEventMetadata_serviceResourcesDisassociated                 smithy.SchemaExtensions
-	eServiceEventMetadata_serviceWorkflowUpdated                        smithy.SchemaExtensions
-	eServiceEventMetadata_serviceInputSourcesUpdated                    smithy.SchemaExtensions
-	eServiceEventMetadata_servicePolicyAssociated                       smithy.SchemaExtensions
-	eServiceEventMetadata_servicePolicyDisassociated                    smithy.SchemaExtensions
-	eServiceEventMetadata_serviceFunctionCreated                        smithy.SchemaExtensions
-	eServiceEventMetadata_serviceFunctionUpdated                        smithy.SchemaExtensions
-	eServiceEventMetadata_serviceFunctionDeleted                        smithy.SchemaExtensions
-	eServiceEventMetadata_serviceFunctionResourcesAdded                 smithy.SchemaExtensions
-	eServiceEventMetadata_serviceFunctionResourcesRemoved               smithy.SchemaExtensions
-	eServiceEventMetadata_serviceAchievabilityUpdated                   smithy.SchemaExtensions
-	eServiceEventMetadata_assertionCreated                              smithy.SchemaExtensions
-	eServiceEventMetadata_assertionUpdated                              smithy.SchemaExtensions
-	eServiceEventMetadata_assertionDeleted                              smithy.SchemaExtensions
-	eServiceEventType                                                   smithy.SchemaExtensions
-	eServiceEventType_SERVICE_CREATED                                   smithy.SchemaExtensions
-	eServiceEventType_SERVICE_DELETED                                   smithy.SchemaExtensions
-	eServiceEventType_SERVICE_SYSTEM_ASSOCIATED                         smithy.SchemaExtensions
-	eServiceEventType_SERVICE_SYSTEM_DISASSOCIATED                      smithy.SchemaExtensions
-	eServiceEventType_SERVICE_RESOURCES_ASSOCIATED                      smithy.SchemaExtensions
-	eServiceEventType_SERVICE_RESOURCES_DISASSOCIATED                   smithy.SchemaExtensions
-	eServiceEventType_SERVICE_WORKFLOW_UPDATED                          smithy.SchemaExtensions
-	eServiceEventType_SERVICE_INPUT_SOURCES_UPDATED                     smithy.SchemaExtensions
-	eServiceEventType_SERVICE_POLICY_ASSOCIATED                         smithy.SchemaExtensions
-	eServiceEventType_SERVICE_POLICY_DISASSOCIATED                      smithy.SchemaExtensions
-	eServiceEventType_SERVICE_FUNCTION_CREATED                          smithy.SchemaExtensions
-	eServiceEventType_SERVICE_FUNCTION_UPDATED                          smithy.SchemaExtensions
-	eServiceEventType_SERVICE_FUNCTION_DELETED                          smithy.SchemaExtensions
-	eServiceEventType_SERVICE_FUNCTION_RESOURCES_ADDED                  smithy.SchemaExtensions
-	eServiceEventType_SERVICE_FUNCTION_RESOURCES_REMOVED                smithy.SchemaExtensions
-	eServiceEventType_SERVICE_ACHIEVABILITY_UPDATED                     smithy.SchemaExtensions
-	eServiceEventType_ASSERTION_CREATED                                 smithy.SchemaExtensions
-	eServiceEventType_ASSERTION_UPDATED                                 smithy.SchemaExtensions
-	eServiceEventType_ASSERTION_DELETED                                 smithy.SchemaExtensions
-	e_ServiceEventTypeList                                              smithy.SchemaExtensions
-	e_ServiceEventTypeList_member                                       smithy.SchemaExtensions
-	eServiceFunction                                                    smithy.SchemaExtensions
-	eServiceFunction_serviceArn                                         smithy.SchemaExtensions
-	eServiceFunction_serviceFunctionId                                  smithy.SchemaExtensions
-	eServiceFunction_name                                               smithy.SchemaExtensions
-	eServiceFunction_description                                        smithy.SchemaExtensions
-	eServiceFunction_criticality                                        smithy.SchemaExtensions
-	eServiceFunction_resourceCount                                      smithy.SchemaExtensions
-	eServiceFunction_source                                             smithy.SchemaExtensions
-	eServiceFunction_createdAt                                          smithy.SchemaExtensions
-	eServiceFunction_updatedAt                                          smithy.SchemaExtensions
-	eServiceFunctionCreatedMetadata                                     smithy.SchemaExtensions
-	eServiceFunctionCreatedMetadata_serviceFunctionId                   smithy.SchemaExtensions
-	eServiceFunctionCreatedMetadata_serviceFunctionName                 smithy.SchemaExtensions
-	eServiceFunctionCriticality                                         smithy.SchemaExtensions
-	eServiceFunctionCriticality_PRIMARY                                 smithy.SchemaExtensions
-	eServiceFunctionCriticality_SUPPLEMENTAL                            smithy.SchemaExtensions
-	eServiceFunctionDeletedMetadata                                     smithy.SchemaExtensions
-	eServiceFunctionDeletedMetadata_serviceFunctionId                   smithy.SchemaExtensions
-	eServiceFunctionDeletedMetadata_serviceFunctionName                 smithy.SchemaExtensions
-	e_ServiceFunctionList                                               smithy.SchemaExtensions
-	e_ServiceFunctionList_member                                        smithy.SchemaExtensions
-	eServiceFunctionResourcesAddedMetadata                              smithy.SchemaExtensions
-	eServiceFunctionResourcesAddedMetadata_serviceFunctionId            smithy.SchemaExtensions
-	eServiceFunctionResourcesAddedMetadata_serviceFunctionName          smithy.SchemaExtensions
-	eServiceFunctionResourcesAddedMetadata_resourcesAdded               smithy.SchemaExtensions
-	eServiceFunctionResourcesRemovedMetadata                            smithy.SchemaExtensions
-	eServiceFunctionResourcesRemovedMetadata_serviceFunctionId          smithy.SchemaExtensions
-	eServiceFunctionResourcesRemovedMetadata_serviceFunctionName        smithy.SchemaExtensions
-	eServiceFunctionResourcesRemovedMetadata_resourcesRemoved           smithy.SchemaExtensions
-	eServiceFunctionSource                                              smithy.SchemaExtensions
-	eServiceFunctionSource_AI_GENERATED                                 smithy.SchemaExtensions
-	eServiceFunctionSource_USER                                         smithy.SchemaExtensions
-	eServiceFunctionUpdatedMetadata                                     smithy.SchemaExtensions
-	eServiceFunctionUpdatedMetadata_serviceFunctionId                   smithy.SchemaExtensions
-	eServiceFunctionUpdatedMetadata_serviceFunctionName                 smithy.SchemaExtensions
-	eServiceFunctionUpdatedMetadata_resourcesAdded                      smithy.SchemaExtensions
-	eServiceFunctionUpdatedMetadata_resourcesRemoved                    smithy.SchemaExtensions
-	eServiceInputSourcesUpdatedMetadata                                 smithy.SchemaExtensions
-	e_ServiceOwnedArn                                                   smithy.SchemaExtensions
-	eServicePolicyAssociatedMetadata                                    smithy.SchemaExtensions
-	eServicePolicyAssociatedMetadata_policyName                         smithy.SchemaExtensions
-	eServicePolicyAssociatedMetadata_policyArn                          smithy.SchemaExtensions
-	eServicePolicyAssociatedMetadata_policyOwnerAccountId               smithy.SchemaExtensions
-	eServicePolicyAssociatedMetadata_policySource                       smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata                                 smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata_policyName                      smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata_policyArn                       smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata_policyOwnerAccountId            smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata_policySource                    smithy.SchemaExtensions
-	eServicePolicyDisassociatedMetadata_reason                          smithy.SchemaExtensions
-	eServiceQuotaExceededException                                      smithy.SchemaExtensions
-	eServiceQuotaExceededException_message                              smithy.SchemaExtensions
-	eServiceReference                                                   smithy.SchemaExtensions
-	eServiceReference_serviceId                                         smithy.SchemaExtensions
-	eServiceReference_serviceName                                       smithy.SchemaExtensions
-	eServiceReferenceChanges                                            smithy.SchemaExtensions
-	eServiceReferenceChanges_added                                      smithy.SchemaExtensions
-	eServiceReferenceChanges_removed                                    smithy.SchemaExtensions
-	e_ServiceReferenceList                                              smithy.SchemaExtensions
-	e_ServiceReferenceList_member                                       smithy.SchemaExtensions
-	eServiceReportConfiguration                                         smithy.SchemaExtensions
-	eServiceReportConfiguration_reportOutputs                           smithy.SchemaExtensions
-	eServiceResource                                                    smithy.SchemaExtensions
-	eServiceResource_resourceIdentifier                                 smithy.SchemaExtensions
-	eServiceResource_inputSource                                        smithy.SchemaExtensions
-	eServiceResource_resource                                           smithy.SchemaExtensions
-	e_ServiceResourceList                                               smithy.SchemaExtensions
-	e_ServiceResourceList_member                                        smithy.SchemaExtensions
-	eServiceResourcesAssociatedMetadata                                 smithy.SchemaExtensions
-	eServiceResourcesAssociatedMetadata_resourceCount                   smithy.SchemaExtensions
-	eServiceResourcesAssociatedMetadata_resourceTypes                   smithy.SchemaExtensions
-	eServiceResourcesDisassociatedMetadata                              smithy.SchemaExtensions
-	eServiceResourcesDisassociatedMetadata_resourceCount                smithy.SchemaExtensions
-	eServiceResourcesDisassociatedMetadata_resourceTypes                smithy.SchemaExtensions
-	eServiceSummary                                                     smithy.SchemaExtensions
-	eServiceSummary_serviceArn                                          smithy.SchemaExtensions
-	eServiceSummary_name                                                smithy.SchemaExtensions
-	eServiceSummary_associatedSystems                                   smithy.SchemaExtensions
-	eServiceSummary_regions                                             smithy.SchemaExtensions
-	eServiceSummary_policyArn                                           smithy.SchemaExtensions
-	eServiceSummary_assessmentStatus                                    smithy.SchemaExtensions
-	eServiceSummary_devOpsAgentStatus                                   smithy.SchemaExtensions
-	eServiceSummary_devOpsAgentSpaceArn                                 smithy.SchemaExtensions
-	eServiceSummary_openFindingsCount                                   smithy.SchemaExtensions
-	eServiceSummary_resolvedFindingsCount                               smithy.SchemaExtensions
-	eServiceSummary_dependencyDiscovery                                 smithy.SchemaExtensions
-	eServiceSummary_achievability                                       smithy.SchemaExtensions
-	eServiceSummary_organizationId                                      smithy.SchemaExtensions
-	eServiceSummary_ouId                                                smithy.SchemaExtensions
-	eServiceSummary_accountId                                           smithy.SchemaExtensions
-	eServiceSummary_createdAt                                           smithy.SchemaExtensions
-	eServiceSummary_updatedAt                                           smithy.SchemaExtensions
-	e_ServiceSummaryList                                                smithy.SchemaExtensions
-	e_ServiceSummaryList_member                                         smithy.SchemaExtensions
-	eServiceSystemAssociatedMetadata                                    smithy.SchemaExtensions
-	eServiceSystemAssociatedMetadata_systemName                         smithy.SchemaExtensions
-	eServiceSystemAssociatedMetadata_systemArn                          smithy.SchemaExtensions
-	eServiceSystemDisassociatedMetadata                                 smithy.SchemaExtensions
-	eServiceSystemDisassociatedMetadata_systemId                        smithy.SchemaExtensions
-	eServiceSystemDisassociatedMetadata_systemName                      smithy.SchemaExtensions
-	eServiceSystemDisassociatedMetadata_systemArn                       smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary                                         smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_sourceResourceIdentifier                smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_destinationResourceIdentifier           smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_sourceRegion                            smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_destinationRegion                       smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_sourceAccount                           smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_destinationAccount                      smithy.SchemaExtensions
-	eServiceTopologyEdgeSummary_properties                              smithy.SchemaExtensions
-	e_ServiceTopologyEdgeSummaryList                                    smithy.SchemaExtensions
-	e_ServiceTopologyEdgeSummaryList_member                             smithy.SchemaExtensions
-	eServiceWorkflowUpdatedMetadata                                     smithy.SchemaExtensions
-	eServiceWorkflowUpdatedMetadata_serviceFunctionId                   smithy.SchemaExtensions
-	eServiceWorkflowUpdatedMetadata_serviceFunctionName                 smithy.SchemaExtensions
-	eSloSource                                                          smithy.SchemaExtensions
-	eSloSource_value                                                    smithy.SchemaExtensions
-	eSloSource_policyName                                               smithy.SchemaExtensions
-	eSloSource_source                                                   smithy.SchemaExtensions
-	eSortOrder                                                          smithy.SchemaExtensions
-	eSortOrder_ASC                                                      smithy.SchemaExtensions
-	eSortOrder_DESC                                                     smithy.SchemaExtensions
-	eStopCondition                                                      smithy.SchemaExtensions
-	eStopCondition_source                                               smithy.SchemaExtensions
-	eStopCondition_value                                                smithy.SchemaExtensions
-	e_StopConditionList                                                 smithy.SchemaExtensions
-	e_StopConditionList_member                                          smithy.SchemaExtensions
-	eStopConditionSource                                                smithy.SchemaExtensions
-	eStopConditionSource_AWS_CLOUDWATCH_ALARM                           smithy.SchemaExtensions
-	eStopConditionSource_NONE                                           smithy.SchemaExtensions
-	eStringChange                                                       smithy.SchemaExtensions
-	eStringChange_oldValue                                              smithy.SchemaExtensions
-	eStringChange_newValue                                              smithy.SchemaExtensions
-	e_StringList                                                        smithy.SchemaExtensions
-	e_StringList_member                                                 smithy.SchemaExtensions
-	eSuccessCriteriaAlarmInput                                          smithy.SchemaExtensions
-	eSuccessCriteriaAlarmInput_alarmArn                                 smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary                                        smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary_alarmArn                               smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary_alarmName                              smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary_region                                 smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary_accountId                              smithy.SchemaExtensions
-	eSuccessCriteriaAlarmSummary_createdAt                              smithy.SchemaExtensions
-	e_SuggestedChangesList                                              smithy.SchemaExtensions
-	e_SuggestedChangesList_member                                       smithy.SchemaExtensions
-	eSystem                                                             smithy.SchemaExtensions
-	eSystem_systemArn                                                   smithy.SchemaExtensions
-	eSystem_systemId                                                    smithy.SchemaExtensions
-	eSystem_name                                                        smithy.SchemaExtensions
-	eSystem_description                                                 smithy.SchemaExtensions
-	eSystem_sharingEnabled                                              smithy.SchemaExtensions
-	eSystem_tags                                                        smithy.SchemaExtensions
-	eSystem_kmsKeyId                                                    smithy.SchemaExtensions
-	eSystem_organizationId                                              smithy.SchemaExtensions
-	eSystem_ouId                                                        smithy.SchemaExtensions
-	eSystem_createdAt                                                   smithy.SchemaExtensions
-	eSystem_updatedAt                                                   smithy.SchemaExtensions
-	eSystemCreatedMetadata                                              smithy.SchemaExtensions
-	eSystemDeletedMetadata                                              smithy.SchemaExtensions
-	eSystemEvent                                                        smithy.SchemaExtensions
-	eSystemEvent_eventId                                                smithy.SchemaExtensions
-	eSystemEvent_timestamp                                              smithy.SchemaExtensions
-	eSystemEvent_eventType                                              smithy.SchemaExtensions
-	eSystemEvent_systemArn                                              smithy.SchemaExtensions
-	eSystemEvent_actor                                                  smithy.SchemaExtensions
-	eSystemEvent_eventDetails                                           smithy.SchemaExtensions
-	eSystemEventDetails                                                 smithy.SchemaExtensions
-	eSystemEventDetails_title                                           smithy.SchemaExtensions
-	eSystemEventDetails_description                                     smithy.SchemaExtensions
-	eSystemEventDetails_eventMetadata                                   smithy.SchemaExtensions
-	e_SystemEventList                                                   smithy.SchemaExtensions
-	e_SystemEventList_member                                            smithy.SchemaExtensions
-	eSystemEventMetadata                                                smithy.SchemaExtensions
-	eSystemEventMetadata_systemCreated                                  smithy.SchemaExtensions
-	eSystemEventMetadata_systemDeleted                                  smithy.SchemaExtensions
-	eSystemEventMetadata_systemUserJourneyCreated                       smithy.SchemaExtensions
-	eSystemEventMetadata_systemUserJourneyUpdated                       smithy.SchemaExtensions
-	eSystemEventMetadata_systemUserJourneyDeleted                       smithy.SchemaExtensions
-	eSystemEventMetadata_systemServiceAssociated                        smithy.SchemaExtensions
-	eSystemEventMetadata_systemServiceDisassociated                     smithy.SchemaExtensions
-	eSystemEventMetadata_systemPolicyAssociated                         smithy.SchemaExtensions
-	eSystemEventMetadata_systemPolicyDisassociated                      smithy.SchemaExtensions
-	eSystemEventType                                                    smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_CREATED                                     smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_DELETED                                     smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_USER_JOURNEY_CREATED                        smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_USER_JOURNEY_UPDATED                        smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_USER_JOURNEY_DELETED                        smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_SERVICE_ASSOCIATED                          smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_SERVICE_DISASSOCIATED                       smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_POLICY_ASSOCIATED                           smithy.SchemaExtensions
-	eSystemEventType_SYSTEM_POLICY_DISASSOCIATED                        smithy.SchemaExtensions
-	e_SystemEventTypeList                                               smithy.SchemaExtensions
-	e_SystemEventTypeList_member                                        smithy.SchemaExtensions
-	e_SystemId                                                          smithy.SchemaExtensions
-	eSystemPolicyAssociatedMetadata                                     smithy.SchemaExtensions
-	eSystemPolicyAssociatedMetadata_policyName                          smithy.SchemaExtensions
-	eSystemPolicyAssociatedMetadata_policyArn                           smithy.SchemaExtensions
-	eSystemPolicyDisassociatedMetadata                                  smithy.SchemaExtensions
-	eSystemPolicyDisassociatedMetadata_policyName                       smithy.SchemaExtensions
-	eSystemPolicyDisassociatedMetadata_policyArn                        smithy.SchemaExtensions
-	eSystemServiceAssociatedMetadata                                    smithy.SchemaExtensions
-	eSystemServiceAssociatedMetadata_serviceName                        smithy.SchemaExtensions
-	eSystemServiceAssociatedMetadata_serviceArn                         smithy.SchemaExtensions
-	eSystemServiceAssociatedMetadata_userJourneys                       smithy.SchemaExtensions
-	eSystemServiceDisassociatedMetadata                                 smithy.SchemaExtensions
-	eSystemServiceDisassociatedMetadata_serviceName                     smithy.SchemaExtensions
-	eSystemServiceDisassociatedMetadata_serviceArn                      smithy.SchemaExtensions
-	eSystemServiceDisassociatedMetadata_userJourneysAffected            smithy.SchemaExtensions
-	eSystemServiceDisassociatedMetadata_comment                         smithy.SchemaExtensions
-	eSystemSummary                                                      smithy.SchemaExtensions
-	eSystemSummary_systemId                                             smithy.SchemaExtensions
-	eSystemSummary_name                                                 smithy.SchemaExtensions
-	eSystemSummary_systemArn                                            smithy.SchemaExtensions
-	eSystemSummary_userJourneysCount                                    smithy.SchemaExtensions
-	eSystemSummary_servicesCount                                        smithy.SchemaExtensions
-	eSystemSummary_organizationId                                       smithy.SchemaExtensions
-	eSystemSummary_ouId                                                 smithy.SchemaExtensions
-	eSystemSummary_createdAt                                            smithy.SchemaExtensions
-	eSystemSummary_updatedAt                                            smithy.SchemaExtensions
-	e_SystemSummaryList                                                 smithy.SchemaExtensions
-	e_SystemSummaryList_member                                          smithy.SchemaExtensions
-	eSystemUserJourneyCreatedMetadata                                   smithy.SchemaExtensions
-	eSystemUserJourneyCreatedMetadata_userJourneyName                   smithy.SchemaExtensions
-	eSystemUserJourneyCreatedMetadata_associatedServices                smithy.SchemaExtensions
-	eSystemUserJourneyDeletedMetadata                                   smithy.SchemaExtensions
-	eSystemUserJourneyDeletedMetadata_userJourneyName                   smithy.SchemaExtensions
-	eSystemUserJourneyDeletedMetadata_associatedServicesAtDeletion      smithy.SchemaExtensions
-	eSystemUserJourneyUpdatedMetadata                                   smithy.SchemaExtensions
-	eSystemUserJourneyUpdatedMetadata_userJourneyName                   smithy.SchemaExtensions
-	eSystemUserJourneyUpdatedMetadata_changes                           smithy.SchemaExtensions
-	e_TagKey                                                            smithy.SchemaExtensions
-	e_TagKeyList                                                        smithy.SchemaExtensions
-	e_TagKeyList_member                                                 smithy.SchemaExtensions
-	e_TagMap                                                            smithy.SchemaExtensions
-	e_TagMap_key                                                        smithy.SchemaExtensions
-	e_TagMap_value                                                      smithy.SchemaExtensions
-	e_TagValue                                                          smithy.SchemaExtensions
-	e_TagValueList                                                      smithy.SchemaExtensions
-	e_TagValueList_member                                               smithy.SchemaExtensions
-	eTargetSource                                                       smithy.SchemaExtensions
-	eTargetSource_value                                                 smithy.SchemaExtensions
-	eTargetSource_policyName                                            smithy.SchemaExtensions
-	eTargetSource_source                                                smithy.SchemaExtensions
-	eTest                                                               smithy.SchemaExtensions
-	eTest_testId                                                        smithy.SchemaExtensions
-	eTest_testTemplateArn                                               smithy.SchemaExtensions
-	eTest_serviceArn                                                    smithy.SchemaExtensions
-	eTest_name                                                          smithy.SchemaExtensions
-	eTest_actions                                                       smithy.SchemaExtensions
-	eTest_loggingConfiguration                                          smithy.SchemaExtensions
-	eTest_stopConditions                                                smithy.SchemaExtensions
-	eTest_roleName                                                      smithy.SchemaExtensions
-	eTest_parameters                                                    smithy.SchemaExtensions
-	eTest_totalTestRuns                                                 smithy.SchemaExtensions
-	eTest_successfulTestRuns                                            smithy.SchemaExtensions
-	eTest_creationTime                                                  smithy.SchemaExtensions
-	eTestAction                                                         smithy.SchemaExtensions
-	eTestAction_actionId                                                smithy.SchemaExtensions
-	eTestAction_description                                             smithy.SchemaExtensions
-	eTestAction_resourceType                                            smithy.SchemaExtensions
-	e_TestActionList                                                    smithy.SchemaExtensions
-	e_TestActionList_member                                             smithy.SchemaExtensions
-	e_TestId                                                            smithy.SchemaExtensions
-	eTestingRecommendation                                              smithy.SchemaExtensions
-	eTestingRecommendation_suggestedChanges                             smithy.SchemaExtensions
-	e_TestingRecommendationsList                                        smithy.SchemaExtensions
-	e_TestingRecommendationsList_member                                 smithy.SchemaExtensions
-	e_TestParameters                                                    smithy.SchemaExtensions
-	e_TestParameters_key                                                smithy.SchemaExtensions
-	e_TestParameters_value                                              smithy.SchemaExtensions
-	eTestRun                                                            smithy.SchemaExtensions
-	eTestRun_testRunId                                                  smithy.SchemaExtensions
-	eTestRun_testId                                                     smithy.SchemaExtensions
-	eTestRun_status                                                     smithy.SchemaExtensions
-	eTestRun_serviceArn                                                 smithy.SchemaExtensions
-	eTestRun_startedAt                                                  smithy.SchemaExtensions
-	eTestRun_endedAt                                                    smithy.SchemaExtensions
-	eTestRun_experiments                                                smithy.SchemaExtensions
-	eTestRun_eventCount                                                 smithy.SchemaExtensions
-	eTestRun_parameters                                                 smithy.SchemaExtensions
-	eTestRun_errorMessage                                               smithy.SchemaExtensions
-	eTestRun_stopConditions                                             smithy.SchemaExtensions
-	eTestRun_loggingConfiguration                                       smithy.SchemaExtensions
-	eTestRun_roleName                                                   smithy.SchemaExtensions
-	eTestRun_testTemplateArn                                            smithy.SchemaExtensions
-	eTestRun_reportConfiguration                                        smithy.SchemaExtensions
-	eTestRun_policy                                                     smithy.SchemaExtensions
-	eTestRun_effectivePolicyValues                                      smithy.SchemaExtensions
-	eTestRun_reportOutput                                               smithy.SchemaExtensions
-	eTestRun_regionSwitchPlanArn                                        smithy.SchemaExtensions
-	eTestRun_regionSwitchExecutionId                                    smithy.SchemaExtensions
-	eTestRun_permissionModel                                            smithy.SchemaExtensions
-	eTestRun_regions                                                    smithy.SchemaExtensions
-	eTestRun_accountTargeting                                           smithy.SchemaExtensions
-	eTestRun_devOpsAgentInvestigation                                   smithy.SchemaExtensions
-	eTestRunDependencySource                                            smithy.SchemaExtensions
-	eTestRunDependencySource_DISCOVERED                                 smithy.SchemaExtensions
-	eTestRunDependencySource_MANUAL                                     smithy.SchemaExtensions
-	eTestRunDependencySummary                                           smithy.SchemaExtensions
-	eTestRunDependencySummary_dependencyId                              smithy.SchemaExtensions
-	eTestRunDependencySummary_dependencyName                            smithy.SchemaExtensions
-	eTestRunDependencySummary_dnsName                                   smithy.SchemaExtensions
-	eTestRunDependencySummary_criticality                               smithy.SchemaExtensions
-	eTestRunDependencySummary_source                                    smithy.SchemaExtensions
-	eTestRunDependencySummary_location                                  smithy.SchemaExtensions
-	eTestRunDependencySummary_sourceRegions                             smithy.SchemaExtensions
-	eTestRunDependencySummary_provider                                  smithy.SchemaExtensions
-	e_TestRunDependencySummaryList                                      smithy.SchemaExtensions
-	e_TestRunDependencySummaryList_member                               smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues                                       smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_availabilitySlo                       smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiAzRto                            smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiAzRpo                            smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiAzDrApproach                     smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiRegionRto                        smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiRegionRpo                        smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_multiRegionDrApproach                 smithy.SchemaExtensions
-	eTestRunEffectivePolicyValues_dataRecoveryTimeBetweenBackups        smithy.SchemaExtensions
-	eTestRunEvent                                                       smithy.SchemaExtensions
-	eTestRunEvent_eventId                                               smithy.SchemaExtensions
-	eTestRunEvent_eventType                                             smithy.SchemaExtensions
-	eTestRunEvent_message                                               smithy.SchemaExtensions
-	eTestRunEvent_timestamp                                             smithy.SchemaExtensions
-	eTestRunEvent_attributes                                            smithy.SchemaExtensions
-	e_TestRunEventAttributeKey                                          smithy.SchemaExtensions
-	e_TestRunEventAttributes                                            smithy.SchemaExtensions
-	e_TestRunEventAttributes_key                                        smithy.SchemaExtensions
-	e_TestRunEventAttributes_value                                      smithy.SchemaExtensions
-	e_TestRunEventAttributeValue                                        smithy.SchemaExtensions
-	e_TestRunEventList                                                  smithy.SchemaExtensions
-	e_TestRunEventList_member                                           smithy.SchemaExtensions
-	e_TestRunId                                                         smithy.SchemaExtensions
-	eTestRunObservabilityAlarmSummary                                   smithy.SchemaExtensions
-	eTestRunObservabilityAlarmSummary_alarmArn                          smithy.SchemaExtensions
-	eTestRunObservabilityAlarmSummary_alarmName                         smithy.SchemaExtensions
-	eTestRunObservabilityAlarmSummary_region                            smithy.SchemaExtensions
-	eTestRunObservabilityAlarmSummary_accountId                         smithy.SchemaExtensions
-	eTestRunPolicySnapshot                                              smithy.SchemaExtensions
-	eTestRunPolicySnapshot_policyArn                                    smithy.SchemaExtensions
-	eTestRunPolicySnapshot_name                                         smithy.SchemaExtensions
-	eTestRunPolicySnapshot_availabilitySlo                              smithy.SchemaExtensions
-	eTestRunPolicySnapshot_multiAz                                      smithy.SchemaExtensions
-	eTestRunPolicySnapshot_multiRegion                                  smithy.SchemaExtensions
-	eTestRunPolicySnapshot_dataRecovery                                 smithy.SchemaExtensions
-	eTestRunReportConfiguration                                         smithy.SchemaExtensions
-	eTestRunReportConfiguration_reportOutput                            smithy.SchemaExtensions
-	e_TestRunSourceArn                                                  smithy.SchemaExtensions
-	eTestRunSourceEvent                                                 smithy.SchemaExtensions
-	eTestRunSourceEvent_timestamp                                       smithy.SchemaExtensions
-	eTestRunSourceEvent_sourceArn                                       smithy.SchemaExtensions
-	eTestRunSourceEvent_eventType                                       smithy.SchemaExtensions
-	eTestRunSourceEvent_detail                                          smithy.SchemaExtensions
-	eTestRunSourceEventDetail                                           smithy.SchemaExtensions
-	eTestRunSourceEventDetail_alarmStateChange                          smithy.SchemaExtensions
-	eTestRunSourceEventDetail_error                                     smithy.SchemaExtensions
-	eTestRunSourceEventError                                            smithy.SchemaExtensions
-	eTestRunSourceEventError_errorCode                                  smithy.SchemaExtensions
-	eTestRunSourceEventError_errorMessage                               smithy.SchemaExtensions
-	eTestRunSourceEventErrorCode                                        smithy.SchemaExtensions
-	eTestRunSourceEventErrorCode_ACCESS_DENIED                          smithy.SchemaExtensions
-	eTestRunSourceEventErrorCode_INTERNAL_ERROR                         smithy.SchemaExtensions
-	e_TestRunSourceEventList                                            smithy.SchemaExtensions
-	e_TestRunSourceEventList_member                                     smithy.SchemaExtensions
-	eTestRunSourceEventType                                             smithy.SchemaExtensions
-	eTestRunSourceEventType_ALARM                                       smithy.SchemaExtensions
-	eTestRunSourceSummary                                               smithy.SchemaExtensions
-	eTestRunSourceSummary_successCriteriaAlarm                          smithy.SchemaExtensions
-	eTestRunSourceSummary_observabilityAlarm                            smithy.SchemaExtensions
-	e_TestRunSourceSummaryList                                          smithy.SchemaExtensions
-	e_TestRunSourceSummaryList_member                                   smithy.SchemaExtensions
-	eTestRunSourceType                                                  smithy.SchemaExtensions
-	eTestRunSourceType_SUCCESS_CRITERIA                                 smithy.SchemaExtensions
-	eTestRunSourceType_OBSERVABILITY                                    smithy.SchemaExtensions
-	eTestRunStatus                                                      smithy.SchemaExtensions
-	eTestRunStatus_INITIALIZING                                         smithy.SchemaExtensions
-	eTestRunStatus_RUNNING                                              smithy.SchemaExtensions
-	eTestRunStatus_STOPPING                                             smithy.SchemaExtensions
-	eTestRunStatus_PASSED                                               smithy.SchemaExtensions
-	eTestRunStatus_FAILED                                               smithy.SchemaExtensions
-	eTestRunStatus_STOPPED                                              smithy.SchemaExtensions
-	eTestRunStatus_ERROR                                                smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary                                 smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_alarmArn                        smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_alarmName                       smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_region                          smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_accountId                       smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_outcome                         smithy.SchemaExtensions
-	eTestRunSuccessCriteriaAlarmSummary_outcomeReason                   smithy.SchemaExtensions
-	eTestRunSummary                                                     smithy.SchemaExtensions
-	eTestRunSummary_testRunId                                           smithy.SchemaExtensions
-	eTestRunSummary_status                                              smithy.SchemaExtensions
-	eTestRunSummary_startedAt                                           smithy.SchemaExtensions
-	eTestRunSummary_endedAt                                             smithy.SchemaExtensions
-	eTestRunSummary_testTemplateArn                                     smithy.SchemaExtensions
-	eTestRunSummary_serviceArn                                          smithy.SchemaExtensions
-	eTestRunSummary_errorMessage                                        smithy.SchemaExtensions
-	eTestRunSummary_accountTargeting                                    smithy.SchemaExtensions
-	e_TestRunSummaryList                                                smithy.SchemaExtensions
-	e_TestRunSummaryList_member                                         smithy.SchemaExtensions
-	eTestSourceInput                                                    smithy.SchemaExtensions
-	eTestSourceInput_successCriteriaAlarm                               smithy.SchemaExtensions
-	eTestSourceInput_observabilityAlarm                                 smithy.SchemaExtensions
-	e_TestSourceInputList                                               smithy.SchemaExtensions
-	e_TestSourceInputList_member                                        smithy.SchemaExtensions
-	eTestSourceOutcome                                                  smithy.SchemaExtensions
-	eTestSourceOutcome_PASSED                                           smithy.SchemaExtensions
-	eTestSourceOutcome_FAILED                                           smithy.SchemaExtensions
-	eTestSourceOutcome_ERROR                                            smithy.SchemaExtensions
-	eTestSourceSummary                                                  smithy.SchemaExtensions
-	eTestSourceSummary_successCriteriaAlarm                             smithy.SchemaExtensions
-	eTestSourceSummary_observabilityAlarm                               smithy.SchemaExtensions
-	e_TestSourceSummaryList                                             smithy.SchemaExtensions
-	e_TestSourceSummaryList_member                                      smithy.SchemaExtensions
-	eTestSourceType                                                     smithy.SchemaExtensions
-	eTestSourceType_SUCCESS_CRITERIA                                    smithy.SchemaExtensions
-	eTestSourceType_OBSERVABILITY                                       smithy.SchemaExtensions
-	eTestSummary                                                        smithy.SchemaExtensions
-	eTestSummary_testId                                                 smithy.SchemaExtensions
-	eTestSummary_testTemplateArn                                        smithy.SchemaExtensions
-	eTestSummary_serviceArn                                             smithy.SchemaExtensions
-	eTestSummary_totalTestRuns                                          smithy.SchemaExtensions
-	eTestSummary_successfulTestRuns                                     smithy.SchemaExtensions
-	eTestSummary_creationTime                                           smithy.SchemaExtensions
-	e_TestSummaryList                                                   smithy.SchemaExtensions
-	e_TestSummaryList_member                                            smithy.SchemaExtensions
-	eTestTemplate                                                       smithy.SchemaExtensions
-	eTestTemplate_testTemplateArn                                       smithy.SchemaExtensions
-	eTestTemplate_name                                                  smithy.SchemaExtensions
-	eTestTemplate_description                                           smithy.SchemaExtensions
-	eTestTemplate_parameters                                            smithy.SchemaExtensions
-	eTestTemplate_actions                                               smithy.SchemaExtensions
-	eTestTemplateParameter                                              smithy.SchemaExtensions
-	eTestTemplateParameter_name                                         smithy.SchemaExtensions
-	eTestTemplateParameter_description                                  smithy.SchemaExtensions
-	eTestTemplateParameter_type                                         smithy.SchemaExtensions
-	eTestTemplateParameter_required                                     smithy.SchemaExtensions
-	eTestTemplateParameter_defaultValue                                 smithy.SchemaExtensions
-	eTestTemplateParameter_maxValues                                    smithy.SchemaExtensions
-	e_TestTemplateParameterList                                         smithy.SchemaExtensions
-	e_TestTemplateParameterList_member                                  smithy.SchemaExtensions
-	eTestTemplateSummary                                                smithy.SchemaExtensions
-	eTestTemplateSummary_testTemplateArn                                smithy.SchemaExtensions
-	eTestTemplateSummary_name                                           smithy.SchemaExtensions
-	eTestTemplateSummary_description                                    smithy.SchemaExtensions
-	e_TestTemplateSummaryList                                           smithy.SchemaExtensions
-	e_TestTemplateSummaryList_member                                    smithy.SchemaExtensions
-	eThrottlingException                                                smithy.SchemaExtensions
-	eThrottlingException_message                                        smithy.SchemaExtensions
-	eThrottlingException_retryAfterSeconds                              smithy.SchemaExtensions
-	eTopologyType                                                       smithy.SchemaExtensions
-	eTopologyType_CONTAINMENT                                           smithy.SchemaExtensions
-	eTopologyType_DATA_FLOW                                             smithy.SchemaExtensions
-	eTopologyType_OBSERVABILITY                                         smithy.SchemaExtensions
-	eTopologyType_PERMISSIONS                                           smithy.SchemaExtensions
-	eUserJourney                                                        smithy.SchemaExtensions
-	eUserJourney_userJourneyId                                          smithy.SchemaExtensions
-	eUserJourney_name                                                   smithy.SchemaExtensions
-	eUserJourney_description                                            smithy.SchemaExtensions
-	eUserJourney_policyArn                                              smithy.SchemaExtensions
-	eUserJourney_createdAt                                              smithy.SchemaExtensions
-	eUserJourney_updatedAt                                              smithy.SchemaExtensions
-	eUserJourneyChanges                                                 smithy.SchemaExtensions
-	eUserJourneyChanges_journeyDescription                              smithy.SchemaExtensions
-	eUserJourneyChanges_associatedServices                              smithy.SchemaExtensions
-	e_UserJourneyId                                                     smithy.SchemaExtensions
-	e_UserJourneyIdList                                                 smithy.SchemaExtensions
-	e_UserJourneyIdList_member                                          smithy.SchemaExtensions
-	e_UserJourneyNameList                                               smithy.SchemaExtensions
-	e_UserJourneyNameList_member                                        smithy.SchemaExtensions
-	eUserJourneySummary                                                 smithy.SchemaExtensions
-	eUserJourneySummary_userJourneyId                                   smithy.SchemaExtensions
-	eUserJourneySummary_name                                            smithy.SchemaExtensions
-	eUserJourneySummary_createdAt                                       smithy.SchemaExtensions
-	eUserJourneySummary_updatedAt                                       smithy.SchemaExtensions
-	e_UserJourneySummaryList                                            smithy.SchemaExtensions
-	e_UserJourneySummaryList_member                                     smithy.SchemaExtensions
-	e_Uuid                                                              smithy.SchemaExtensions
-	eValidationException                                                smithy.SchemaExtensions
-	eValidationException_message                                        smithy.SchemaExtensions
-	eValidationException_reason                                         smithy.SchemaExtensions
-	eValidationException_fieldList                                      smithy.SchemaExtensions
-	eValidationExceptionField                                           smithy.SchemaExtensions
-	eValidationExceptionField_name                                      smithy.SchemaExtensions
-	eValidationExceptionField_message                                   smithy.SchemaExtensions
-	e_ValidationExceptionFieldList                                      smithy.SchemaExtensions
-	e_ValidationExceptionFieldList_member                               smithy.SchemaExtensions
-	eValidationExceptionReason                                          smithy.SchemaExtensions
-	eValidationExceptionReason_INVALID_FIELD_VALUE                      smithy.SchemaExtensions
-	eValidationExceptionReason_DUPLICATE_VALUE                          smithy.SchemaExtensions
-	eValidationExceptionReason_MISSING_REQUIRED_FIELD                   smithy.SchemaExtensions
-	eValidationExceptionReason_OTHER                                    smithy.SchemaExtensions
-	eCreateAssertionRequest                                             smithy.SchemaExtensions
-	eCreateAssertionRequest_serviceArn                                  smithy.SchemaExtensions
-	eCreateAssertionRequest_text                                        smithy.SchemaExtensions
-	eCreateAssertionRequest_clientToken                                 smithy.SchemaExtensions
-	eCreateAssertionResponse                                            smithy.SchemaExtensions
-	eCreateAssertionResponse_assertion                                  smithy.SchemaExtensions
-	eCreateInputSourceRequest                                           smithy.SchemaExtensions
-	eCreateInputSourceRequest_serviceArn                                smithy.SchemaExtensions
-	eCreateInputSourceRequest_resourceConfiguration                     smithy.SchemaExtensions
-	eCreateInputSourceRequest_clientToken                               smithy.SchemaExtensions
-	eCreateInputSourceResponse                                          smithy.SchemaExtensions
-	eCreateInputSourceResponse_serviceArn                               smithy.SchemaExtensions
-	eCreateInputSourceResponse_inputSourceId                            smithy.SchemaExtensions
-	eCreatePolicyRequest                                                smithy.SchemaExtensions
-	eCreatePolicyRequest_name                                           smithy.SchemaExtensions
-	eCreatePolicyRequest_description                                    smithy.SchemaExtensions
-	eCreatePolicyRequest_availabilitySlo                                smithy.SchemaExtensions
-	eCreatePolicyRequest_multiAz                                        smithy.SchemaExtensions
-	eCreatePolicyRequest_multiRegion                                    smithy.SchemaExtensions
-	eCreatePolicyRequest_dataRecovery                                   smithy.SchemaExtensions
-	eCreatePolicyRequest_sharingEnabled                                 smithy.SchemaExtensions
-	eCreatePolicyRequest_kmsKeyId                                       smithy.SchemaExtensions
-	eCreatePolicyRequest_tags                                           smithy.SchemaExtensions
-	eCreatePolicyRequest_clientToken                                    smithy.SchemaExtensions
-	eCreatePolicyResponse                                               smithy.SchemaExtensions
-	eCreatePolicyResponse_policy                                        smithy.SchemaExtensions
-	eCreateReportRequest                                                smithy.SchemaExtensions
-	eCreateReportRequest_serviceArn                                     smithy.SchemaExtensions
-	eCreateReportRequest_reportType                                     smithy.SchemaExtensions
-	eCreateReportRequest_clientToken                                    smithy.SchemaExtensions
-	eCreateReportResponse                                               smithy.SchemaExtensions
-	eCreateReportResponse_reportGenerationResult                        smithy.SchemaExtensions
-	eCreateServiceFunctionRequest                                       smithy.SchemaExtensions
-	eCreateServiceFunctionRequest_name                                  smithy.SchemaExtensions
-	eCreateServiceFunctionRequest_serviceArn                            smithy.SchemaExtensions
-	eCreateServiceFunctionRequest_description                           smithy.SchemaExtensions
-	eCreateServiceFunctionRequest_criticality                           smithy.SchemaExtensions
-	eCreateServiceFunctionRequest_clientToken                           smithy.SchemaExtensions
-	eCreateServiceFunctionResponse                                      smithy.SchemaExtensions
-	eCreateServiceFunctionResponse_serviceFunction                      smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesRequest                              smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesRequest_serviceArn                   smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesRequest_serviceFunctionId            smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesRequest_resources                    smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesResponse                             smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesResponse_serviceArn                  smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesResponse_serviceFunctionId           smithy.SchemaExtensions
-	eCreateServiceFunctionResourcesResponse_resources                   smithy.SchemaExtensions
-	eCreateServiceRequest                                               smithy.SchemaExtensions
-	eCreateServiceRequest_name                                          smithy.SchemaExtensions
-	eCreateServiceRequest_description                                   smithy.SchemaExtensions
-	eCreateServiceRequest_associatedSystems                             smithy.SchemaExtensions
-	eCreateServiceRequest_policyArn                                     smithy.SchemaExtensions
-	eCreateServiceRequest_regions                                       smithy.SchemaExtensions
-	eCreateServiceRequest_permissionModel                               smithy.SchemaExtensions
-	eCreateServiceRequest_dependencyDiscovery                           smithy.SchemaExtensions
-	eCreateServiceRequest_reportConfiguration                           smithy.SchemaExtensions
-	eCreateServiceRequest_kmsKeyId                                      smithy.SchemaExtensions
-	eCreateServiceRequest_devOpsAgentConfiguration                      smithy.SchemaExtensions
-	eCreateServiceRequest_tags                                          smithy.SchemaExtensions
-	eCreateServiceRequest_clientToken                                   smithy.SchemaExtensions
-	eCreateServiceResponse                                              smithy.SchemaExtensions
-	eCreateServiceResponse_service                                      smithy.SchemaExtensions
-	eCreateSystemRequest                                                smithy.SchemaExtensions
-	eCreateSystemRequest_name                                           smithy.SchemaExtensions
-	eCreateSystemRequest_description                                    smithy.SchemaExtensions
-	eCreateSystemRequest_sharingEnabled                                 smithy.SchemaExtensions
-	eCreateSystemRequest_kmsKeyId                                       smithy.SchemaExtensions
-	eCreateSystemRequest_tags                                           smithy.SchemaExtensions
-	eCreateSystemRequest_clientToken                                    smithy.SchemaExtensions
-	eCreateSystemResponse                                               smithy.SchemaExtensions
-	eCreateSystemResponse_system                                        smithy.SchemaExtensions
-	eCreateTestRequest                                                  smithy.SchemaExtensions
-	eCreateTestRequest_serviceArn                                       smithy.SchemaExtensions
-	eCreateTestRequest_testTemplateArn                                  smithy.SchemaExtensions
-	eCreateTestRequest_loggingConfiguration                             smithy.SchemaExtensions
-	eCreateTestRequest_stopConditions                                   smithy.SchemaExtensions
-	eCreateTestRequest_roleName                                         smithy.SchemaExtensions
-	eCreateTestRequest_parameters                                       smithy.SchemaExtensions
-	eCreateTestResponse                                                 smithy.SchemaExtensions
-	eCreateTestResponse_test                                            smithy.SchemaExtensions
-	eCreateUserJourneyRequest                                           smithy.SchemaExtensions
-	eCreateUserJourneyRequest_systemArn                                 smithy.SchemaExtensions
-	eCreateUserJourneyRequest_name                                      smithy.SchemaExtensions
-	eCreateUserJourneyRequest_description                               smithy.SchemaExtensions
-	eCreateUserJourneyRequest_policyArn                                 smithy.SchemaExtensions
-	eCreateUserJourneyRequest_clientToken                               smithy.SchemaExtensions
-	eCreateUserJourneyResponse                                          smithy.SchemaExtensions
-	eCreateUserJourneyResponse_userJourney                              smithy.SchemaExtensions
-	eDeleteAssertionRequest                                             smithy.SchemaExtensions
-	eDeleteAssertionRequest_serviceArn                                  smithy.SchemaExtensions
-	eDeleteAssertionRequest_assertionId                                 smithy.SchemaExtensions
-	eDeleteAssertionResponse                                            smithy.SchemaExtensions
-	eDeleteAssertionResponse_assertionId                                smithy.SchemaExtensions
-	eDeleteInputSourceRequest                                           smithy.SchemaExtensions
-	eDeleteInputSourceRequest_serviceArn                                smithy.SchemaExtensions
-	eDeleteInputSourceRequest_inputSourceId                             smithy.SchemaExtensions
-	eDeleteInputSourceResponse                                          smithy.SchemaExtensions
-	eDeleteInputSourceResponse_serviceArn                               smithy.SchemaExtensions
-	eDeleteInputSourceResponse_inputSourceId                            smithy.SchemaExtensions
-	eDeletePolicyRequest                                                smithy.SchemaExtensions
-	eDeletePolicyRequest_policyArn                                      smithy.SchemaExtensions
-	eDeletePolicyResponse                                               smithy.SchemaExtensions
-	eDeletePolicyResponse_policyArn                                     smithy.SchemaExtensions
-	eDeleteServiceFunctionRequest                                       smithy.SchemaExtensions
-	eDeleteServiceFunctionRequest_serviceArn                            smithy.SchemaExtensions
-	eDeleteServiceFunctionRequest_serviceFunctionId                     smithy.SchemaExtensions
-	eDeleteServiceFunctionResponse                                      smithy.SchemaExtensions
-	eDeleteServiceFunctionResponse_serviceFunctionId                    smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesRequest                              smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesRequest_serviceArn                   smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesRequest_serviceFunctionId            smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesRequest_resources                    smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesResponse                             smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesResponse_serviceArn                  smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesResponse_serviceFunctionId           smithy.SchemaExtensions
-	eDeleteServiceFunctionResourcesResponse_resources                   smithy.SchemaExtensions
-	eDeleteServiceRequest                                               smithy.SchemaExtensions
-	eDeleteServiceRequest_serviceArn                                    smithy.SchemaExtensions
-	eDeleteServiceResponse                                              smithy.SchemaExtensions
-	eDeleteServiceResponse_serviceArn                                   smithy.SchemaExtensions
-	eDeleteSystemRequest                                                smithy.SchemaExtensions
-	eDeleteSystemRequest_systemArn                                      smithy.SchemaExtensions
-	eDeleteSystemResponse                                               smithy.SchemaExtensions
-	eDeleteSystemResponse_systemArn                                     smithy.SchemaExtensions
-	eDeleteTestRequest                                                  smithy.SchemaExtensions
-	eDeleteTestRequest_testId                                           smithy.SchemaExtensions
-	eDeleteTestRequest_serviceArn                                       smithy.SchemaExtensions
-	eDeleteTestResponse                                                 smithy.SchemaExtensions
-	eDeleteTestResponse_testId                                          smithy.SchemaExtensions
-	eDeleteTestSourcesRequest                                           smithy.SchemaExtensions
-	eDeleteTestSourcesRequest_testId                                    smithy.SchemaExtensions
-	eDeleteTestSourcesRequest_serviceArn                                smithy.SchemaExtensions
-	eDeleteTestSourcesRequest_testSources                               smithy.SchemaExtensions
-	eDeleteTestSourcesResponse                                          smithy.SchemaExtensions
-	eDeleteUserJourneyRequest                                           smithy.SchemaExtensions
-	eDeleteUserJourneyRequest_systemArn                                 smithy.SchemaExtensions
-	eDeleteUserJourneyRequest_userJourneyId                             smithy.SchemaExtensions
-	eDeleteUserJourneyResponse                                          smithy.SchemaExtensions
-	eDeleteUserJourneyResponse_userJourneyId                            smithy.SchemaExtensions
-	eGetDependencyInsightsRequest                                       smithy.SchemaExtensions
-	eGetDependencyInsightsRequest_serviceArn                            smithy.SchemaExtensions
-	eGetDependencyInsightsResponse                                      smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_overview                             smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_insights                             smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_status                               smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_createdAt                            smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_errorCode                            smithy.SchemaExtensions
-	eGetDependencyInsightsResponse_errorMessage                         smithy.SchemaExtensions
-	eGetFailureModeFindingRequest                                       smithy.SchemaExtensions
-	eGetFailureModeFindingRequest_findingId                             smithy.SchemaExtensions
-	eGetFailureModeFindingRequest_serviceArn                            smithy.SchemaExtensions
-	eGetFailureModeFindingResponse                                      smithy.SchemaExtensions
-	eGetFailureModeFindingResponse_finding                              smithy.SchemaExtensions
-	eGetPolicyRequest                                                   smithy.SchemaExtensions
-	eGetPolicyRequest_policyArn                                         smithy.SchemaExtensions
-	eGetPolicyResponse                                                  smithy.SchemaExtensions
-	eGetPolicyResponse_policy                                           smithy.SchemaExtensions
-	eGetServiceRequest                                                  smithy.SchemaExtensions
-	eGetServiceRequest_serviceArn                                       smithy.SchemaExtensions
-	eGetServiceResponse                                                 smithy.SchemaExtensions
-	eGetServiceResponse_service                                         smithy.SchemaExtensions
-	eGetSystemRequest                                                   smithy.SchemaExtensions
-	eGetSystemRequest_systemArn                                         smithy.SchemaExtensions
-	eGetSystemResponse                                                  smithy.SchemaExtensions
-	eGetSystemResponse_system                                           smithy.SchemaExtensions
-	eGetTestRequest                                                     smithy.SchemaExtensions
-	eGetTestRequest_testId                                              smithy.SchemaExtensions
-	eGetTestRequest_serviceArn                                          smithy.SchemaExtensions
-	eGetTestResponse                                                    smithy.SchemaExtensions
-	eGetTestResponse_test                                               smithy.SchemaExtensions
-	eGetTestRunRequest                                                  smithy.SchemaExtensions
-	eGetTestRunRequest_testRunId                                        smithy.SchemaExtensions
-	eGetTestRunRequest_serviceArn                                       smithy.SchemaExtensions
-	eGetTestRunResponse                                                 smithy.SchemaExtensions
-	eGetTestRunResponse_testRun                                         smithy.SchemaExtensions
-	eGetTestTemplateRequest                                             smithy.SchemaExtensions
-	eGetTestTemplateRequest_testTemplateArn                             smithy.SchemaExtensions
-	eGetTestTemplateResponse                                            smithy.SchemaExtensions
-	eGetTestTemplateResponse_testTemplate                               smithy.SchemaExtensions
-	eGetUserJourneyRequest                                              smithy.SchemaExtensions
-	eGetUserJourneyRequest_systemArn                                    smithy.SchemaExtensions
-	eGetUserJourneyRequest_userJourneyId                                smithy.SchemaExtensions
-	eGetUserJourneyResponse                                             smithy.SchemaExtensions
-	eGetUserJourneyResponse_userJourney                                 smithy.SchemaExtensions
-	eImportAppRequest                                                   smithy.SchemaExtensions
-	eImportAppRequest_v1AppArn                                          smithy.SchemaExtensions
-	eImportAppRequest_policyArn                                         smithy.SchemaExtensions
-	eImportAppRequest_kmsKeyId                                          smithy.SchemaExtensions
-	eImportAppRequest_skipManuallyAddedResources                        smithy.SchemaExtensions
-	eImportAppRequest_associatedSystems                                 smithy.SchemaExtensions
-	eImportAppRequest_tags                                              smithy.SchemaExtensions
-	eImportAppRequest_clientToken                                       smithy.SchemaExtensions
-	eImportAppResponse                                                  smithy.SchemaExtensions
-	eImportAppResponse_service                                          smithy.SchemaExtensions
-	eImportPolicyRequest                                                smithy.SchemaExtensions
-	eImportPolicyRequest_v1PolicyArn                                    smithy.SchemaExtensions
-	eImportPolicyRequest_kmsKeyId                                       smithy.SchemaExtensions
-	eImportPolicyRequest_availabilitySlo                                smithy.SchemaExtensions
-	eImportPolicyRequest_multiAzDisasterRecoveryApproach                smithy.SchemaExtensions
-	eImportPolicyRequest_multiRegionDisasterRecoveryApproach            smithy.SchemaExtensions
-	eImportPolicyRequest_tags                                           smithy.SchemaExtensions
-	eImportPolicyRequest_clientToken                                    smithy.SchemaExtensions
-	eImportPolicyResponse                                               smithy.SchemaExtensions
-	eImportPolicyResponse_policy                                        smithy.SchemaExtensions
-	eListAssertionsRequest                                              smithy.SchemaExtensions
-	eListAssertionsRequest_serviceArn                                   smithy.SchemaExtensions
-	eListAssertionsRequest_source                                       smithy.SchemaExtensions
-	eListAssertionsRequest_maxResults                                   smithy.SchemaExtensions
-	eListAssertionsRequest_nextToken                                    smithy.SchemaExtensions
-	eListAssertionsResponse                                             smithy.SchemaExtensions
-	eListAssertionsResponse_assertions                                  smithy.SchemaExtensions
-	eListAssertionsResponse_nextToken                                   smithy.SchemaExtensions
-	eListDependenciesRequest                                            smithy.SchemaExtensions
-	eListDependenciesRequest_serviceArn                                 smithy.SchemaExtensions
-	eListDependenciesRequest_queryRangeStartTime                        smithy.SchemaExtensions
-	eListDependenciesRequest_queryRangeEndTime                          smithy.SchemaExtensions
-	eListDependenciesRequest_queryRangeGranularity                      smithy.SchemaExtensions
-	eListDependenciesRequest_maxResults                                 smithy.SchemaExtensions
-	eListDependenciesRequest_nextToken                                  smithy.SchemaExtensions
-	eListDependenciesResponse                                           smithy.SchemaExtensions
-	eListDependenciesResponse_dependencySummaries                       smithy.SchemaExtensions
-	eListDependenciesResponse_nextToken                                 smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest                                  smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_serviceArn                       smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_assessmentStatuses               smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_startedAfter                     smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_endedBefore                      smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_sortBy                           smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_sortOrder                        smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_maxResults                       smithy.SchemaExtensions
-	eListFailureModeAssessmentsRequest_nextToken                        smithy.SchemaExtensions
-	eListFailureModeAssessmentsResponse                                 smithy.SchemaExtensions
-	eListFailureModeAssessmentsResponse_assessmentSummaries             smithy.SchemaExtensions
-	eListFailureModeAssessmentsResponse_nextToken                       smithy.SchemaExtensions
-	eListFailureModeFindingsRequest                                     smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_serviceArn                          smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_severity                            smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_failureCategory                     smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_status                              smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_maxResults                          smithy.SchemaExtensions
-	eListFailureModeFindingsRequest_nextToken                           smithy.SchemaExtensions
-	eListFailureModeFindingsResponse                                    smithy.SchemaExtensions
-	eListFailureModeFindingsResponse_findingsSummary                    smithy.SchemaExtensions
-	eListFailureModeFindingsResponse_nextToken                          smithy.SchemaExtensions
-	eListInputSourcesRequest                                            smithy.SchemaExtensions
-	eListInputSourcesRequest_serviceArn                                 smithy.SchemaExtensions
-	eListInputSourcesRequest_type                                       smithy.SchemaExtensions
-	eListInputSourcesRequest_maxResults                                 smithy.SchemaExtensions
-	eListInputSourcesRequest_nextToken                                  smithy.SchemaExtensions
-	eListInputSourcesResponse                                           smithy.SchemaExtensions
-	eListInputSourcesResponse_inputSourceSummaries                      smithy.SchemaExtensions
-	eListInputSourcesResponse_nextToken                                 smithy.SchemaExtensions
-	eListPoliciesRequest                                                smithy.SchemaExtensions
-	eListPoliciesRequest_accountId                                      smithy.SchemaExtensions
-	eListPoliciesRequest_maxResults                                     smithy.SchemaExtensions
-	eListPoliciesRequest_nextToken                                      smithy.SchemaExtensions
-	eListPoliciesResponse                                               smithy.SchemaExtensions
-	eListPoliciesResponse_policySummaries                               smithy.SchemaExtensions
-	eListPoliciesResponse_nextToken                                     smithy.SchemaExtensions
-	eListPolicyEventsRequest                                            smithy.SchemaExtensions
-	eListPolicyEventsRequest_policyArn                                  smithy.SchemaExtensions
-	eListPolicyEventsRequest_eventTypes                                 smithy.SchemaExtensions
-	eListPolicyEventsRequest_startTime                                  smithy.SchemaExtensions
-	eListPolicyEventsRequest_endTime                                    smithy.SchemaExtensions
-	eListPolicyEventsRequest_maxResults                                 smithy.SchemaExtensions
-	eListPolicyEventsRequest_nextToken                                  smithy.SchemaExtensions
-	eListPolicyEventsResponse                                           smithy.SchemaExtensions
-	eListPolicyEventsResponse_events                                    smithy.SchemaExtensions
-	eListPolicyEventsResponse_nextToken                                 smithy.SchemaExtensions
-	eListReportsRequest                                                 smithy.SchemaExtensions
-	eListReportsRequest_serviceArn                                      smithy.SchemaExtensions
-	eListReportsRequest_reportType                                      smithy.SchemaExtensions
-	eListReportsRequest_testRunId                                       smithy.SchemaExtensions
-	eListReportsRequest_maxResults                                      smithy.SchemaExtensions
-	eListReportsRequest_nextToken                                       smithy.SchemaExtensions
-	eListReportsResponse                                                smithy.SchemaExtensions
-	eListReportsResponse_reportGenerationResults                        smithy.SchemaExtensions
-	eListReportsResponse_nextToken                                      smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesRequest                          smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesRequest_testRunId                smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesRequest_serviceArn               smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesRequest_maxResults               smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesRequest_nextToken                smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesResponse                         smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesResponse_resolvedTargetResources smithy.SchemaExtensions
-	eListResolvedTestRunTargetResourcesResponse_nextToken               smithy.SchemaExtensions
-	eListResourcesRequest                                               smithy.SchemaExtensions
-	eListResourcesRequest_serviceArn                                    smithy.SchemaExtensions
-	eListResourcesRequest_serviceFunctionId                             smithy.SchemaExtensions
-	eListResourcesRequest_awsRegion                                     smithy.SchemaExtensions
-	eListResourcesRequest_resourceTypes                                 smithy.SchemaExtensions
-	eListResourcesRequest_billable                                      smithy.SchemaExtensions
-	eListResourcesRequest_maxResults                                    smithy.SchemaExtensions
-	eListResourcesRequest_nextToken                                     smithy.SchemaExtensions
-	eListResourcesResponse                                              smithy.SchemaExtensions
-	eListResourcesResponse_serviceFunctionId                            smithy.SchemaExtensions
-	eListResourcesResponse_serviceResources                             smithy.SchemaExtensions
-	eListResourcesResponse_nextToken                                    smithy.SchemaExtensions
-	eListServiceEventsRequest                                           smithy.SchemaExtensions
-	eListServiceEventsRequest_serviceArn                                smithy.SchemaExtensions
-	eListServiceEventsRequest_eventTypes                                smithy.SchemaExtensions
-	eListServiceEventsRequest_startTime                                 smithy.SchemaExtensions
-	eListServiceEventsRequest_endTime                                   smithy.SchemaExtensions
-	eListServiceEventsRequest_maxResults                                smithy.SchemaExtensions
-	eListServiceEventsRequest_nextToken                                 smithy.SchemaExtensions
-	eListServiceEventsResponse                                          smithy.SchemaExtensions
-	eListServiceEventsResponse_events                                   smithy.SchemaExtensions
-	eListServiceEventsResponse_nextToken                                smithy.SchemaExtensions
-	eListServiceFunctionsRequest                                        smithy.SchemaExtensions
-	eListServiceFunctionsRequest_serviceArn                             smithy.SchemaExtensions
-	eListServiceFunctionsRequest_maxResults                             smithy.SchemaExtensions
-	eListServiceFunctionsRequest_nextToken                              smithy.SchemaExtensions
-	eListServiceFunctionsResponse                                       smithy.SchemaExtensions
-	eListServiceFunctionsResponse_serviceFunctions                      smithy.SchemaExtensions
-	eListServiceFunctionsResponse_nextToken                             smithy.SchemaExtensions
-	eListServicesRequest                                                smithy.SchemaExtensions
-	eListServicesRequest_systemArn                                      smithy.SchemaExtensions
-	eListServicesRequest_userJourneyId                                  smithy.SchemaExtensions
-	eListServicesRequest_ouId                                           smithy.SchemaExtensions
-	eListServicesRequest_accountId                                      smithy.SchemaExtensions
-	eListServicesRequest_assessmentStatus                               smithy.SchemaExtensions
-	eListServicesRequest_policyArn                                      smithy.SchemaExtensions
-	eListServicesRequest_maxResults                                     smithy.SchemaExtensions
-	eListServicesRequest_nextToken                                      smithy.SchemaExtensions
-	eListServicesResponse                                               smithy.SchemaExtensions
-	eListServicesResponse_serviceSummaries                              smithy.SchemaExtensions
-	eListServicesResponse_nextToken                                     smithy.SchemaExtensions
-	eListServiceTopologyEdgesRequest                                    smithy.SchemaExtensions
-	eListServiceTopologyEdgesRequest_serviceArn                         smithy.SchemaExtensions
-	eListServiceTopologyEdgesRequest_maxResults                         smithy.SchemaExtensions
-	eListServiceTopologyEdgesRequest_nextToken                          smithy.SchemaExtensions
-	eListServiceTopologyEdgesResponse                                   smithy.SchemaExtensions
-	eListServiceTopologyEdgesResponse_serviceTopologyEdgeSummaries      smithy.SchemaExtensions
-	eListServiceTopologyEdgesResponse_nextToken                         smithy.SchemaExtensions
-	eListSystemEventsRequest                                            smithy.SchemaExtensions
-	eListSystemEventsRequest_systemArn                                  smithy.SchemaExtensions
-	eListSystemEventsRequest_eventTypes                                 smithy.SchemaExtensions
-	eListSystemEventsRequest_startTime                                  smithy.SchemaExtensions
-	eListSystemEventsRequest_endTime                                    smithy.SchemaExtensions
-	eListSystemEventsRequest_maxResults                                 smithy.SchemaExtensions
-	eListSystemEventsRequest_nextToken                                  smithy.SchemaExtensions
-	eListSystemEventsResponse                                           smithy.SchemaExtensions
-	eListSystemEventsResponse_events                                    smithy.SchemaExtensions
-	eListSystemEventsResponse_nextToken                                 smithy.SchemaExtensions
-	eListSystemsRequest                                                 smithy.SchemaExtensions
-	eListSystemsRequest_ouId                                            smithy.SchemaExtensions
-	eListSystemsRequest_maxResults                                      smithy.SchemaExtensions
-	eListSystemsRequest_nextToken                                       smithy.SchemaExtensions
-	eListSystemsResponse                                                smithy.SchemaExtensions
-	eListSystemsResponse_systemSummaries                                smithy.SchemaExtensions
-	eListSystemsResponse_nextToken                                      smithy.SchemaExtensions
-	eListTagsForResourceRequest                                         smithy.SchemaExtensions
-	eListTagsForResourceRequest_resourceArn                             smithy.SchemaExtensions
-	eListTagsForResourceResponse                                        smithy.SchemaExtensions
-	eListTagsForResourceResponse_tags                                   smithy.SchemaExtensions
-	eListTestRunDependenciesRequest                                     smithy.SchemaExtensions
-	eListTestRunDependenciesRequest_testRunId                           smithy.SchemaExtensions
-	eListTestRunDependenciesRequest_serviceArn                          smithy.SchemaExtensions
-	eListTestRunDependenciesRequest_maxResults                          smithy.SchemaExtensions
-	eListTestRunDependenciesRequest_nextToken                           smithy.SchemaExtensions
-	eListTestRunDependenciesResponse                                    smithy.SchemaExtensions
-	eListTestRunDependenciesResponse_dependencies                       smithy.SchemaExtensions
-	eListTestRunDependenciesResponse_nextToken                          smithy.SchemaExtensions
-	eListTestRunEventsRequest                                           smithy.SchemaExtensions
-	eListTestRunEventsRequest_testRunId                                 smithy.SchemaExtensions
-	eListTestRunEventsRequest_serviceArn                                smithy.SchemaExtensions
-	eListTestRunEventsRequest_startedAt                                 smithy.SchemaExtensions
-	eListTestRunEventsRequest_endedAt                                   smithy.SchemaExtensions
-	eListTestRunEventsRequest_maxResults                                smithy.SchemaExtensions
-	eListTestRunEventsRequest_nextToken                                 smithy.SchemaExtensions
-	eListTestRunEventsResponse                                          smithy.SchemaExtensions
-	eListTestRunEventsResponse_events                                   smithy.SchemaExtensions
-	eListTestRunEventsResponse_nextToken                                smithy.SchemaExtensions
-	eListTestRunsRequest                                                smithy.SchemaExtensions
-	eListTestRunsRequest_serviceArn                                     smithy.SchemaExtensions
-	eListTestRunsRequest_testId                                         smithy.SchemaExtensions
-	eListTestRunsRequest_maxResults                                     smithy.SchemaExtensions
-	eListTestRunsRequest_nextToken                                      smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest                                     smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest_testRunId                           smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest_serviceArn                          smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest_sourceArn                           smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest_maxResults                          smithy.SchemaExtensions
-	eListTestRunSourceEventsRequest_nextToken                           smithy.SchemaExtensions
-	eListTestRunSourceEventsResponse                                    smithy.SchemaExtensions
-	eListTestRunSourceEventsResponse_testRunSourceEvents                smithy.SchemaExtensions
-	eListTestRunSourceEventsResponse_nextToken                          smithy.SchemaExtensions
-	eListTestRunSourcesRequest                                          smithy.SchemaExtensions
-	eListTestRunSourcesRequest_testRunId                                smithy.SchemaExtensions
-	eListTestRunSourcesRequest_serviceArn                               smithy.SchemaExtensions
-	eListTestRunSourcesRequest_type                                     smithy.SchemaExtensions
-	eListTestRunSourcesRequest_maxResults                               smithy.SchemaExtensions
-	eListTestRunSourcesRequest_nextToken                                smithy.SchemaExtensions
-	eListTestRunSourcesResponse                                         smithy.SchemaExtensions
-	eListTestRunSourcesResponse_testRunSources                          smithy.SchemaExtensions
-	eListTestRunSourcesResponse_nextToken                               smithy.SchemaExtensions
-	eListTestRunsResponse                                               smithy.SchemaExtensions
-	eListTestRunsResponse_testRuns                                      smithy.SchemaExtensions
-	eListTestRunsResponse_nextToken                                     smithy.SchemaExtensions
-	eListTestsRequest                                                   smithy.SchemaExtensions
-	eListTestsRequest_serviceArn                                        smithy.SchemaExtensions
-	eListTestsRequest_maxResults                                        smithy.SchemaExtensions
-	eListTestsRequest_nextToken                                         smithy.SchemaExtensions
-	eListTestSourcesRequest                                             smithy.SchemaExtensions
-	eListTestSourcesRequest_testId                                      smithy.SchemaExtensions
-	eListTestSourcesRequest_serviceArn                                  smithy.SchemaExtensions
-	eListTestSourcesRequest_type                                        smithy.SchemaExtensions
-	eListTestSourcesRequest_maxResults                                  smithy.SchemaExtensions
-	eListTestSourcesRequest_nextToken                                   smithy.SchemaExtensions
-	eListTestSourcesResponse                                            smithy.SchemaExtensions
-	eListTestSourcesResponse_testSources                                smithy.SchemaExtensions
-	eListTestSourcesResponse_nextToken                                  smithy.SchemaExtensions
-	eListTestsResponse                                                  smithy.SchemaExtensions
-	eListTestsResponse_tests                                            smithy.SchemaExtensions
-	eListTestsResponse_nextToken                                        smithy.SchemaExtensions
-	eListTestTemplatesRequest                                           smithy.SchemaExtensions
-	eListTestTemplatesRequest_maxResults                                smithy.SchemaExtensions
-	eListTestTemplatesRequest_nextToken                                 smithy.SchemaExtensions
-	eListTestTemplatesResponse                                          smithy.SchemaExtensions
-	eListTestTemplatesResponse_testTemplates                            smithy.SchemaExtensions
-	eListTestTemplatesResponse_nextToken                                smithy.SchemaExtensions
-	eListUserJourneysRequest                                            smithy.SchemaExtensions
-	eListUserJourneysRequest_systemArn                                  smithy.SchemaExtensions
-	eListUserJourneysRequest_maxResults                                 smithy.SchemaExtensions
-	eListUserJourneysRequest_nextToken                                  smithy.SchemaExtensions
-	eListUserJourneysResponse                                           smithy.SchemaExtensions
-	eListUserJourneysResponse_userJourneySummaries                      smithy.SchemaExtensions
-	eListUserJourneysResponse_nextToken                                 smithy.SchemaExtensions
-	ePutTestSourcesRequest                                              smithy.SchemaExtensions
-	ePutTestSourcesRequest_testId                                       smithy.SchemaExtensions
-	ePutTestSourcesRequest_serviceArn                                   smithy.SchemaExtensions
-	ePutTestSourcesRequest_testSources                                  smithy.SchemaExtensions
-	ePutTestSourcesResponse                                             smithy.SchemaExtensions
-	eStartDependencyInsightsRequest                                     smithy.SchemaExtensions
-	eStartDependencyInsightsRequest_serviceArn                          smithy.SchemaExtensions
-	eStartDependencyInsightsRequest_clientToken                         smithy.SchemaExtensions
-	eStartDependencyInsightsResponse                                    smithy.SchemaExtensions
-	eStartDependencyInsightsResponse_status                             smithy.SchemaExtensions
-	eStartFailureModeAssessmentRequest                                  smithy.SchemaExtensions
-	eStartFailureModeAssessmentRequest_serviceArn                       smithy.SchemaExtensions
-	eStartFailureModeAssessmentRequest_clientToken                      smithy.SchemaExtensions
-	eStartFailureModeAssessmentResponse                                 smithy.SchemaExtensions
-	eStartFailureModeAssessmentResponse_assessmentId                    smithy.SchemaExtensions
-	eStartFailureModeAssessmentResponse_serviceArn                      smithy.SchemaExtensions
-	eStartFailureModeAssessmentResponse_assessmentStatus                smithy.SchemaExtensions
-	eStartFailureModeAssessmentResponse_startedAt                       smithy.SchemaExtensions
-	eStartTestRunRequest                                                smithy.SchemaExtensions
-	eStartTestRunRequest_testId                                         smithy.SchemaExtensions
-	eStartTestRunRequest_serviceArn                                     smithy.SchemaExtensions
-	eStartTestRunResponse                                               smithy.SchemaExtensions
-	eStartTestRunResponse_testRunId                                     smithy.SchemaExtensions
-	eStartTestRunResponse_status                                        smithy.SchemaExtensions
-	eStartTestRunResponse_experimentArns                                smithy.SchemaExtensions
-	eStopTestRunRequest                                                 smithy.SchemaExtensions
-	eStopTestRunRequest_testRunId                                       smithy.SchemaExtensions
-	eStopTestRunRequest_serviceArn                                      smithy.SchemaExtensions
-	eStopTestRunResponse                                                smithy.SchemaExtensions
-	eStopTestRunResponse_testRunId                                      smithy.SchemaExtensions
-	eStopTestRunResponse_status                                         smithy.SchemaExtensions
-	eTagResourceRequest                                                 smithy.SchemaExtensions
-	eTagResourceRequest_resourceArn                                     smithy.SchemaExtensions
-	eTagResourceRequest_tags                                            smithy.SchemaExtensions
-	eTagResourceResponse                                                smithy.SchemaExtensions
-	eUntagResourceRequest                                               smithy.SchemaExtensions
-	eUntagResourceRequest_resourceArn                                   smithy.SchemaExtensions
-	eUntagResourceRequest_tagKeys                                       smithy.SchemaExtensions
-	eUntagResourceResponse                                              smithy.SchemaExtensions
-	eUpdateAssertionRequest                                             smithy.SchemaExtensions
-	eUpdateAssertionRequest_serviceArn                                  smithy.SchemaExtensions
-	eUpdateAssertionRequest_assertionId                                 smithy.SchemaExtensions
-	eUpdateAssertionRequest_text                                        smithy.SchemaExtensions
-	eUpdateAssertionResponse                                            smithy.SchemaExtensions
-	eUpdateAssertionResponse_assertion                                  smithy.SchemaExtensions
-	eUpdateDependencyRequest                                            smithy.SchemaExtensions
-	eUpdateDependencyRequest_serviceArn                                 smithy.SchemaExtensions
-	eUpdateDependencyRequest_dependencyId                               smithy.SchemaExtensions
-	eUpdateDependencyRequest_criticality                                smithy.SchemaExtensions
-	eUpdateDependencyRequest_comment                                    smithy.SchemaExtensions
-	eUpdateDependencyResponse                                           smithy.SchemaExtensions
-	eUpdateDependencyResponse_dependencyId                              smithy.SchemaExtensions
-	eUpdateDependencyResponse_dependencyName                            smithy.SchemaExtensions
-	eUpdateDependencyResponse_location                                  smithy.SchemaExtensions
-	eUpdateDependencyResponse_criticality                               smithy.SchemaExtensions
-	eUpdateDependencyResponse_comment                                   smithy.SchemaExtensions
-	eUpdateDependencyResponse_provider                                  smithy.SchemaExtensions
-	eUpdateDependencyResponse_updatedAt                                 smithy.SchemaExtensions
-	eUpdateFailureModeFindingRequest                                    smithy.SchemaExtensions
-	eUpdateFailureModeFindingRequest_findingId                          smithy.SchemaExtensions
-	eUpdateFailureModeFindingRequest_status                             smithy.SchemaExtensions
-	eUpdateFailureModeFindingRequest_serviceArn                         smithy.SchemaExtensions
-	eUpdateFailureModeFindingRequest_comment                            smithy.SchemaExtensions
-	eUpdateFailureModeFindingResponse                                   smithy.SchemaExtensions
-	eUpdateFailureModeFindingResponse_finding                           smithy.SchemaExtensions
-	eUpdatePolicyRequest                                                smithy.SchemaExtensions
-	eUpdatePolicyRequest_policyArn                                      smithy.SchemaExtensions
-	eUpdatePolicyRequest_description                                    smithy.SchemaExtensions
-	eUpdatePolicyRequest_availabilitySlo                                smithy.SchemaExtensions
-	eUpdatePolicyRequest_multiAz                                        smithy.SchemaExtensions
-	eUpdatePolicyRequest_multiRegion                                    smithy.SchemaExtensions
-	eUpdatePolicyRequest_dataRecovery                                   smithy.SchemaExtensions
-	eUpdatePolicyRequest_sharingEnabled                                 smithy.SchemaExtensions
-	eUpdatePolicyResponse                                               smithy.SchemaExtensions
-	eUpdatePolicyResponse_policy                                        smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest                                       smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest_serviceArn                            smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest_serviceFunctionId                     smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest_name                                  smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest_description                           smithy.SchemaExtensions
-	eUpdateServiceFunctionRequest_criticality                           smithy.SchemaExtensions
-	eUpdateServiceFunctionResponse                                      smithy.SchemaExtensions
-	eUpdateServiceFunctionResponse_serviceFunction                      smithy.SchemaExtensions
-	eUpdateServiceRequest                                               smithy.SchemaExtensions
-	eUpdateServiceRequest_serviceArn                                    smithy.SchemaExtensions
-	eUpdateServiceRequest_description                                   smithy.SchemaExtensions
-	eUpdateServiceRequest_associatedSystems                             smithy.SchemaExtensions
-	eUpdateServiceRequest_policyArn                                     smithy.SchemaExtensions
-	eUpdateServiceRequest_regions                                       smithy.SchemaExtensions
-	eUpdateServiceRequest_permissionModel                               smithy.SchemaExtensions
-	eUpdateServiceRequest_dependencyDiscovery                           smithy.SchemaExtensions
-	eUpdateServiceRequest_reportConfiguration                           smithy.SchemaExtensions
-	eUpdateServiceRequest_devOpsAgentConfiguration                      smithy.SchemaExtensions
-	eUpdateServiceResponse                                              smithy.SchemaExtensions
-	eUpdateServiceResponse_service                                      smithy.SchemaExtensions
-	eUpdateSystemRequest                                                smithy.SchemaExtensions
-	eUpdateSystemRequest_systemArn                                      smithy.SchemaExtensions
-	eUpdateSystemRequest_description                                    smithy.SchemaExtensions
-	eUpdateSystemRequest_sharingEnabled                                 smithy.SchemaExtensions
-	eUpdateSystemResponse                                               smithy.SchemaExtensions
-	eUpdateSystemResponse_system                                        smithy.SchemaExtensions
-	eUpdateTestRequest                                                  smithy.SchemaExtensions
-	eUpdateTestRequest_testId                                           smithy.SchemaExtensions
-	eUpdateTestRequest_serviceArn                                       smithy.SchemaExtensions
-	eUpdateTestRequest_loggingConfiguration                             smithy.SchemaExtensions
-	eUpdateTestRequest_stopConditions                                   smithy.SchemaExtensions
-	eUpdateTestRequest_roleName                                         smithy.SchemaExtensions
-	eUpdateTestRequest_parameters                                       smithy.SchemaExtensions
-	eUpdateTestResponse                                                 smithy.SchemaExtensions
-	eUpdateTestResponse_test                                            smithy.SchemaExtensions
-	eUpdateUserJourneyRequest                                           smithy.SchemaExtensions
-	eUpdateUserJourneyRequest_systemArn                                 smithy.SchemaExtensions
-	eUpdateUserJourneyRequest_userJourneyId                             smithy.SchemaExtensions
-	eUpdateUserJourneyRequest_name                                      smithy.SchemaExtensions
-	eUpdateUserJourneyRequest_description                               smithy.SchemaExtensions
-	eUpdateUserJourneyRequest_policyArn                                 smithy.SchemaExtensions
-	eUpdateUserJourneyResponse                                          smithy.SchemaExtensions
-	eUpdateUserJourneyResponse_userJourney                              smithy.SchemaExtensions
+	eCreateAssertion                                                         smithy.SchemaExtensions
+	eCreateInputSource                                                       smithy.SchemaExtensions
+	eCreatePolicy                                                            smithy.SchemaExtensions
+	eCreateReport                                                            smithy.SchemaExtensions
+	eCreateService                                                           smithy.SchemaExtensions
+	eCreateServiceFunction                                                   smithy.SchemaExtensions
+	eCreateServiceFunctionResources                                          smithy.SchemaExtensions
+	eCreateSystem                                                            smithy.SchemaExtensions
+	eCreateTest                                                              smithy.SchemaExtensions
+	eCreateUserJourney                                                       smithy.SchemaExtensions
+	eDeleteAssertion                                                         smithy.SchemaExtensions
+	eDeleteInputSource                                                       smithy.SchemaExtensions
+	eDeletePolicy                                                            smithy.SchemaExtensions
+	eDeleteService                                                           smithy.SchemaExtensions
+	eDeleteServiceFunction                                                   smithy.SchemaExtensions
+	eDeleteServiceFunctionResources                                          smithy.SchemaExtensions
+	eDeleteSystem                                                            smithy.SchemaExtensions
+	eDeleteTest                                                              smithy.SchemaExtensions
+	eDeleteTestSources                                                       smithy.SchemaExtensions
+	eDeleteUserJourney                                                       smithy.SchemaExtensions
+	eGetDependencyInsights                                                   smithy.SchemaExtensions
+	eGetFailureModeFinding                                                   smithy.SchemaExtensions
+	eGetPolicy                                                               smithy.SchemaExtensions
+	eGetResilienceScore                                                      smithy.SchemaExtensions
+	eGetScoringConfiguration                                                 smithy.SchemaExtensions
+	eGetService                                                              smithy.SchemaExtensions
+	eGetSystem                                                               smithy.SchemaExtensions
+	eGetTest                                                                 smithy.SchemaExtensions
+	eGetTestRun                                                              smithy.SchemaExtensions
+	eGetTestTemplate                                                         smithy.SchemaExtensions
+	eGetUserJourney                                                          smithy.SchemaExtensions
+	eImportApp                                                               smithy.SchemaExtensions
+	eImportPolicy                                                            smithy.SchemaExtensions
+	eListAssertions                                                          smithy.SchemaExtensions
+	eListDependencies                                                        smithy.SchemaExtensions
+	eListFailureModeAssessments                                              smithy.SchemaExtensions
+	eListFailureModeFindings                                                 smithy.SchemaExtensions
+	eListInputSources                                                        smithy.SchemaExtensions
+	eListPolicies                                                            smithy.SchemaExtensions
+	eListPolicyEvents                                                        smithy.SchemaExtensions
+	eListReports                                                             smithy.SchemaExtensions
+	eListResolvedTestRunTargetResources                                      smithy.SchemaExtensions
+	eListResources                                                           smithy.SchemaExtensions
+	eListServiceEvents                                                       smithy.SchemaExtensions
+	eListServiceFunctions                                                    smithy.SchemaExtensions
+	eListServices                                                            smithy.SchemaExtensions
+	eListServiceScoreEvents                                                  smithy.SchemaExtensions
+	eListServiceTopologyEdges                                                smithy.SchemaExtensions
+	eListSystemEvents                                                        smithy.SchemaExtensions
+	eListSystems                                                             smithy.SchemaExtensions
+	eListTagsForResource                                                     smithy.SchemaExtensions
+	eListTestRunDependencies                                                 smithy.SchemaExtensions
+	eListTestRunEvents                                                       smithy.SchemaExtensions
+	eListTestRuns                                                            smithy.SchemaExtensions
+	eListTestRunSourceEvents                                                 smithy.SchemaExtensions
+	eListTestRunSources                                                      smithy.SchemaExtensions
+	eListTests                                                               smithy.SchemaExtensions
+	eListTestSources                                                         smithy.SchemaExtensions
+	eListTestTemplates                                                       smithy.SchemaExtensions
+	eListUserJourneys                                                        smithy.SchemaExtensions
+	ePutScoringConfiguration                                                 smithy.SchemaExtensions
+	ePutTestSources                                                          smithy.SchemaExtensions
+	eStartDependencyInsights                                                 smithy.SchemaExtensions
+	eStartFailureModeAssessment                                              smithy.SchemaExtensions
+	eStartTestRun                                                            smithy.SchemaExtensions
+	eStopTestRun                                                             smithy.SchemaExtensions
+	eTagResource                                                             smithy.SchemaExtensions
+	eUntagResource                                                           smithy.SchemaExtensions
+	eUpdateAssertion                                                         smithy.SchemaExtensions
+	eUpdateDependency                                                        smithy.SchemaExtensions
+	eUpdateFailureModeFinding                                                smithy.SchemaExtensions
+	eUpdatePolicy                                                            smithy.SchemaExtensions
+	eUpdateService                                                           smithy.SchemaExtensions
+	eUpdateServiceFunction                                                   smithy.SchemaExtensions
+	eUpdateSystem                                                            smithy.SchemaExtensions
+	eUpdateTest                                                              smithy.SchemaExtensions
+	eUpdateUserJourney                                                       smithy.SchemaExtensions
+	e_NGRHServiceCore                                                        smithy.SchemaExtensions
+	eAccessDeniedException                                                   smithy.SchemaExtensions
+	eAccessDeniedException_message                                           smithy.SchemaExtensions
+	e_AccountId                                                              smithy.SchemaExtensions
+	eAccountTargeting                                                        smithy.SchemaExtensions
+	eAccountTargeting_SINGLE_ACCOUNT                                         smithy.SchemaExtensions
+	eAccountTargeting_MULTI_ACCOUNT                                          smithy.SchemaExtensions
+	eAchievability                                                           smithy.SchemaExtensions
+	eAchievability_availabilitySlo                                           smithy.SchemaExtensions
+	eAchievability_multiAzRtoRpo                                             smithy.SchemaExtensions
+	eAchievability_multiRegionRtoRpo                                         smithy.SchemaExtensions
+	eAchievability_dataRecoveryTimeBetweenBackups                            smithy.SchemaExtensions
+	eAchievabilityStatus                                                     smithy.SchemaExtensions
+	eAchievabilityStatus_ACHIEVABLE                                          smithy.SchemaExtensions
+	eAchievabilityStatus_NOT_ACHIEVABLE                                      smithy.SchemaExtensions
+	eActorType                                                               smithy.SchemaExtensions
+	eActorType_USER                                                          smithy.SchemaExtensions
+	eActorType_SYSTEM                                                        smithy.SchemaExtensions
+	eAlarmState                                                              smithy.SchemaExtensions
+	eAlarmState_OK                                                           smithy.SchemaExtensions
+	eAlarmState_ALARM                                                        smithy.SchemaExtensions
+	eAlarmState_INSUFFICIENT_DATA                                            smithy.SchemaExtensions
+	eAlarmStateChangeDetail                                                  smithy.SchemaExtensions
+	eAlarmStateChangeDetail_state                                            smithy.SchemaExtensions
+	eAlarmStateChangeDetail_previousState                                    smithy.SchemaExtensions
+	eAlarmStateChangeDetail_reason                                           smithy.SchemaExtensions
+	e_Arn                                                                    smithy.SchemaExtensions
+	e_ArnList                                                                smithy.SchemaExtensions
+	e_ArnList_member                                                         smithy.SchemaExtensions
+	eAssertion                                                               smithy.SchemaExtensions
+	eAssertion_serviceArn                                                    smithy.SchemaExtensions
+	eAssertion_assertionId                                                   smithy.SchemaExtensions
+	eAssertion_text                                                          smithy.SchemaExtensions
+	eAssertion_source                                                        smithy.SchemaExtensions
+	eAssertion_createdAt                                                     smithy.SchemaExtensions
+	eAssertion_updatedAt                                                     smithy.SchemaExtensions
+	eAssertionCreatedMetadata                                                smithy.SchemaExtensions
+	eAssertionCreatedMetadata_assertionId                                    smithy.SchemaExtensions
+	eAssertionCreatedMetadata_assertionName                                  smithy.SchemaExtensions
+	eAssertionDeletedMetadata                                                smithy.SchemaExtensions
+	eAssertionDeletedMetadata_assertionId                                    smithy.SchemaExtensions
+	eAssertionDeletedMetadata_assertionName                                  smithy.SchemaExtensions
+	e_AssertionList                                                          smithy.SchemaExtensions
+	e_AssertionList_member                                                   smithy.SchemaExtensions
+	eAssertionSource                                                         smithy.SchemaExtensions
+	eAssertionSource_AI_GENERATED                                            smithy.SchemaExtensions
+	eAssertionSource_USER                                                    smithy.SchemaExtensions
+	e_AssertionText                                                          smithy.SchemaExtensions
+	eAssertionUpdatedMetadata                                                smithy.SchemaExtensions
+	eAssertionUpdatedMetadata_assertionId                                    smithy.SchemaExtensions
+	eAssertionUpdatedMetadata_assertionName                                  smithy.SchemaExtensions
+	eAssessmentCost                                                          smithy.SchemaExtensions
+	eAssessmentCost_amount                                                   smithy.SchemaExtensions
+	eAssessmentCost_currency                                                 smithy.SchemaExtensions
+	eAssessmentErrorCode                                                     smithy.SchemaExtensions
+	eAssessmentErrorCode_INVALID_PERMISSIONS                                 smithy.SchemaExtensions
+	eAssessmentErrorCode_CMK_ACCESS_DENIED                                   smithy.SchemaExtensions
+	eAssessmentErrorCode_AGENT_ERROR                                         smithy.SchemaExtensions
+	eAssessmentErrorCode_INTERNAL_ERROR                                      smithy.SchemaExtensions
+	eAssessmentErrorCode_DESIGN_FILE_ACCESS_DENIED                           smithy.SchemaExtensions
+	eAssessmentSortField                                                     smithy.SchemaExtensions
+	eAssessmentSortField_STARTED_AT                                          smithy.SchemaExtensions
+	eAssessmentStatus                                                        smithy.SchemaExtensions
+	eAssessmentStatus_NOT_STARTED                                            smithy.SchemaExtensions
+	eAssessmentStatus_PENDING                                                smithy.SchemaExtensions
+	eAssessmentStatus_IN_PROGRESS                                            smithy.SchemaExtensions
+	eAssessmentStatus_FAILED                                                 smithy.SchemaExtensions
+	eAssessmentStatus_SUCCESS                                                smithy.SchemaExtensions
+	e_AssessmentStatusList                                                   smithy.SchemaExtensions
+	e_AssessmentStatusList_member                                            smithy.SchemaExtensions
+	eAssessmentStep                                                          smithy.SchemaExtensions
+	eAssessmentStep_TOPOLOGY_GENERATION                                      smithy.SchemaExtensions
+	eAssessmentStep_INPUT_VALIDATION                                         smithy.SchemaExtensions
+	eAssessmentStep_DESIGN_ANALYSIS                                          smithy.SchemaExtensions
+	eAssessmentStep_TOPOLOGY_ENHANCEMENT                                     smithy.SchemaExtensions
+	eAssessmentStep_SERVICE_FUNCTION_GENERATION                              smithy.SchemaExtensions
+	eAssessmentStep_POLICY_VALIDATION                                        smithy.SchemaExtensions
+	eAssessmentStep_RESILIENCE_ASSESSMENT                                    smithy.SchemaExtensions
+	eAssessmentStep_FAILURE_MODE_FINDINGS_CONSOLIDATION                      smithy.SchemaExtensions
+	eAssessmentStep_FAILURE_MODE_FINDINGS_ENRICHMENT                         smithy.SchemaExtensions
+	eAssessmentSummary                                                       smithy.SchemaExtensions
+	eAssessmentSummary_assessmentId                                          smithy.SchemaExtensions
+	eAssessmentSummary_serviceArn                                            smithy.SchemaExtensions
+	eAssessmentSummary_assessmentStatus                                      smithy.SchemaExtensions
+	eAssessmentSummary_assessmentStep                                        smithy.SchemaExtensions
+	eAssessmentSummary_totalFindings                                         smithy.SchemaExtensions
+	eAssessmentSummary_startedAt                                             smithy.SchemaExtensions
+	eAssessmentSummary_endedAt                                               smithy.SchemaExtensions
+	eAssessmentSummary_errorMessage                                          smithy.SchemaExtensions
+	eAssessmentSummary_errorCode                                             smithy.SchemaExtensions
+	eAssessmentSummary_assessmentCost                                        smithy.SchemaExtensions
+	eAssessmentSummary_billableAssessmentUnitCount                           smithy.SchemaExtensions
+	eAssessmentSummary_achievability                                         smithy.SchemaExtensions
+	e_AssessmentSummaryList                                                  smithy.SchemaExtensions
+	e_AssessmentSummaryList_member                                           smithy.SchemaExtensions
+	eAssociatedSystem                                                        smithy.SchemaExtensions
+	eAssociatedSystem_systemArn                                              smithy.SchemaExtensions
+	eAssociatedSystem_systemName                                             smithy.SchemaExtensions
+	eAssociatedSystem_userJourneyIds                                         smithy.SchemaExtensions
+	e_AssociatedSystemList                                                   smithy.SchemaExtensions
+	e_AssociatedSystemList_member                                            smithy.SchemaExtensions
+	eAvailabilitySlo                                                         smithy.SchemaExtensions
+	eAvailabilitySlo_target                                                  smithy.SchemaExtensions
+	e_AwsAccountId                                                           smithy.SchemaExtensions
+	e_AwsRegion                                                              smithy.SchemaExtensions
+	e_ClientToken                                                            smithy.SchemaExtensions
+	e_CloudWatchAlarmArn                                                     smithy.SchemaExtensions
+	eConflictException                                                       smithy.SchemaExtensions
+	eConflictException_message                                               smithy.SchemaExtensions
+	eCostCurrency                                                            smithy.SchemaExtensions
+	eCostCurrency_USD                                                        smithy.SchemaExtensions
+	eCrossAccountRole                                                        smithy.SchemaExtensions
+	eCrossAccountRole_crossAccountRoleArn                                    smithy.SchemaExtensions
+	eCrossAccountRole_externalId                                             smithy.SchemaExtensions
+	e_CrossAccountRoleList                                                   smithy.SchemaExtensions
+	e_CrossAccountRoleList_member                                            smithy.SchemaExtensions
+	eDataRecoveryTargets                                                     smithy.SchemaExtensions
+	eDataRecoveryTargets_timeBetweenBackupsInMinutes                         smithy.SchemaExtensions
+	eDependencyCriticality                                                   smithy.SchemaExtensions
+	eDependencyCriticality_HARD                                              smithy.SchemaExtensions
+	eDependencyCriticality_SOFT                                              smithy.SchemaExtensions
+	eDependencyCriticality_UNKNOWN                                           smithy.SchemaExtensions
+	eDependencyDiscoveryConfig                                               smithy.SchemaExtensions
+	eDependencyDiscoveryConfig_status                                        smithy.SchemaExtensions
+	eDependencyDiscoveryConfig_updatedAt                                     smithy.SchemaExtensions
+	eDependencyDiscoveryConfig_eligibleResourceCount                         smithy.SchemaExtensions
+	eDependencyDiscoveryConfig_message                                       smithy.SchemaExtensions
+	eDependencyDiscoveryInput                                                smithy.SchemaExtensions
+	eDependencyDiscoveryInput_ENABLED                                        smithy.SchemaExtensions
+	eDependencyDiscoveryInput_DISABLED                                       smithy.SchemaExtensions
+	eDependencyDiscoveryStatus                                               smithy.SchemaExtensions
+	eDependencyDiscoveryStatus_ENABLED                                       smithy.SchemaExtensions
+	eDependencyDiscoveryStatus_INITIALIZING                                  smithy.SchemaExtensions
+	eDependencyDiscoveryStatus_DISABLED                                      smithy.SchemaExtensions
+	eDependencyInsight                                                       smithy.SchemaExtensions
+	eDependencyInsight_category                                              smithy.SchemaExtensions
+	eDependencyInsight_description                                           smithy.SchemaExtensions
+	eDependencyInsightsErrorCode                                             smithy.SchemaExtensions
+	eDependencyInsightsErrorCode_INSUFFICIENT_DATA                           smithy.SchemaExtensions
+	eDependencyInsightsErrorCode_LLM_GENERATION_FAILED                       smithy.SchemaExtensions
+	eDependencyInsightsErrorCode_INTERNAL_ERROR                              smithy.SchemaExtensions
+	e_DependencyInsightsList                                                 smithy.SchemaExtensions
+	e_DependencyInsightsList_member                                          smithy.SchemaExtensions
+	eDependencyInsightsStatus                                                smithy.SchemaExtensions
+	eDependencyInsightsStatus_IN_PROGRESS                                    smithy.SchemaExtensions
+	eDependencyInsightsStatus_COMPLETED                                      smithy.SchemaExtensions
+	eDependencyInsightsStatus_FAILED                                         smithy.SchemaExtensions
+	eDependencySummary                                                       smithy.SchemaExtensions
+	eDependencySummary_dependencyId                                          smithy.SchemaExtensions
+	eDependencySummary_serviceArn                                            smithy.SchemaExtensions
+	eDependencySummary_dependencyName                                        smithy.SchemaExtensions
+	eDependencySummary_dnsName                                               smithy.SchemaExtensions
+	eDependencySummary_location                                              smithy.SchemaExtensions
+	eDependencySummary_lastDetectedTime                                      smithy.SchemaExtensions
+	eDependencySummary_sourceRegions                                         smithy.SchemaExtensions
+	eDependencySummary_provider                                              smithy.SchemaExtensions
+	eDependencySummary_queryRange                                            smithy.SchemaExtensions
+	eDependencySummary_criticality                                           smithy.SchemaExtensions
+	eDependencySummary_comment                                               smithy.SchemaExtensions
+	e_DependencySummaryList                                                  smithy.SchemaExtensions
+	e_DependencySummaryList_member                                           smithy.SchemaExtensions
+	eDevOpsAgentConfidence                                                   smithy.SchemaExtensions
+	eDevOpsAgentConfidence_HIGH                                              smithy.SchemaExtensions
+	eDevOpsAgentConfidence_MEDIUM                                            smithy.SchemaExtensions
+	eDevOpsAgentConfidence_LOW                                               smithy.SchemaExtensions
+	eDevOpsAgentConfiguration                                                smithy.SchemaExtensions
+	eDevOpsAgentConfiguration_agentSpaceArn                                  smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView                                            smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_agentSpaceArn                              smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_agentSpaceId                               smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_region                                     smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_status                                     smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_operatorAppUrl                             smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_connectedAt                                smithy.SchemaExtensions
+	eDevOpsAgentConfigurationView_statusReason                               smithy.SchemaExtensions
+	eDevOpsAgentConnectionStatus                                             smithy.SchemaExtensions
+	eDevOpsAgentConnectionStatus_CONNECTING                                  smithy.SchemaExtensions
+	eDevOpsAgentConnectionStatus_CONNECTED                                   smithy.SchemaExtensions
+	eDevOpsAgentConnectionStatus_DISCONNECTED                                smithy.SchemaExtensions
+	eDevOpsAgentConnectionStatus_FAILED                                      smithy.SchemaExtensions
+	eDevOpsAgentInvestigation                                                smithy.SchemaExtensions
+	eDevOpsAgentInvestigation_verdict                                        smithy.SchemaExtensions
+	eDevOpsAgentInvestigation_confidence                                     smithy.SchemaExtensions
+	eDevOpsAgentInvestigation_deepLink                                       smithy.SchemaExtensions
+	eDevOpsAgentInvestigation_status                                         smithy.SchemaExtensions
+	eDevOpsAgentInvestigation_summary                                        smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus                                          smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_PENDING                                  smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_IN_PROGRESS                              smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_COMPLETED                                smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_FAILED                                   smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_TIMED_OUT                                smithy.SchemaExtensions
+	eDevOpsAgentInvestigationStatus_CANCELED                                 smithy.SchemaExtensions
+	e_DevOpsAgentRegion                                                      smithy.SchemaExtensions
+	e_DevOpsAgentSpaceArn                                                    smithy.SchemaExtensions
+	e_DevOpsAgentSpaceId                                                     smithy.SchemaExtensions
+	eDevOpsAgentVerdict                                                      smithy.SchemaExtensions
+	eDevOpsAgentVerdict_PASS                                                 smithy.SchemaExtensions
+	eDevOpsAgentVerdict_FAIL                                                 smithy.SchemaExtensions
+	eDisasterRecoverySource                                                  smithy.SchemaExtensions
+	eDisasterRecoverySource_value                                            smithy.SchemaExtensions
+	eDisasterRecoverySource_policyName                                       smithy.SchemaExtensions
+	eDisasterRecoverySource_source                                           smithy.SchemaExtensions
+	e_EdgePropertyList                                                       smithy.SchemaExtensions
+	e_EdgePropertyList_member                                                smithy.SchemaExtensions
+	eEdgePropertySummary                                                     smithy.SchemaExtensions
+	eEdgePropertySummary_topologyType                                        smithy.SchemaExtensions
+	eEdgePropertySummary_label                                               smithy.SchemaExtensions
+	eEffectivePolicyValues                                                   smithy.SchemaExtensions
+	eEffectivePolicyValues_availabilitySlo                                   smithy.SchemaExtensions
+	eEffectivePolicyValues_multiAzRto                                        smithy.SchemaExtensions
+	eEffectivePolicyValues_multiAzRpo                                        smithy.SchemaExtensions
+	eEffectivePolicyValues_multiAzDrApproach                                 smithy.SchemaExtensions
+	eEffectivePolicyValues_multiRegionRto                                    smithy.SchemaExtensions
+	eEffectivePolicyValues_multiRegionRpo                                    smithy.SchemaExtensions
+	eEffectivePolicyValues_multiRegionDrApproach                             smithy.SchemaExtensions
+	eEffectivePolicyValues_dataRecoveryTimeBetweenBackups                    smithy.SchemaExtensions
+	e_EksLabelKey                                                            smithy.SchemaExtensions
+	e_EksLabelMap                                                            smithy.SchemaExtensions
+	e_EksLabelMap_key                                                        smithy.SchemaExtensions
+	e_EksLabelMap_value                                                      smithy.SchemaExtensions
+	eEksLabelSelector                                                        smithy.SchemaExtensions
+	eEksLabelSelector_matchLabels                                            smithy.SchemaExtensions
+	eEksLabelSelector_matchExpressions                                       smithy.SchemaExtensions
+	eEksLabelSelectorOperator                                                smithy.SchemaExtensions
+	eEksLabelSelectorOperator_IN                                             smithy.SchemaExtensions
+	eEksLabelSelectorOperator_NOT_IN                                         smithy.SchemaExtensions
+	eEksLabelSelectorOperator_EXISTS                                         smithy.SchemaExtensions
+	eEksLabelSelectorOperator_DOES_NOT_EXIST                                 smithy.SchemaExtensions
+	eEksLabelSelectorRequirement                                             smithy.SchemaExtensions
+	eEksLabelSelectorRequirement_key                                         smithy.SchemaExtensions
+	eEksLabelSelectorRequirement_operator                                    smithy.SchemaExtensions
+	eEksLabelSelectorRequirement_values                                      smithy.SchemaExtensions
+	e_EksLabelSelectorRequirementList                                        smithy.SchemaExtensions
+	e_EksLabelSelectorRequirementList_member                                 smithy.SchemaExtensions
+	e_EksLabelValue                                                          smithy.SchemaExtensions
+	e_EksLabelValueList                                                      smithy.SchemaExtensions
+	e_EksLabelValueList_member                                               smithy.SchemaExtensions
+	e_EksNamespace                                                           smithy.SchemaExtensions
+	e_EksNamespaceList                                                       smithy.SchemaExtensions
+	e_EksNamespaceList_member                                                smithy.SchemaExtensions
+	eEksSource                                                               smithy.SchemaExtensions
+	eEksSource_clusterArn                                                    smithy.SchemaExtensions
+	eEksSource_namespaces                                                    smithy.SchemaExtensions
+	eEksSource_labelSelector                                                 smithy.SchemaExtensions
+	eEnablementStatus                                                        smithy.SchemaExtensions
+	eEnablementStatus_ENABLED                                                smithy.SchemaExtensions
+	eEnablementStatus_DISABLED                                               smithy.SchemaExtensions
+	e_EntityDescription                                                      smithy.SchemaExtensions
+	e_EntityId                                                               smithy.SchemaExtensions
+	e_EntityLabel                                                            smithy.SchemaExtensions
+	e_EntityName                                                             smithy.SchemaExtensions
+	eEventActor                                                              smithy.SchemaExtensions
+	eEventActor_type                                                         smithy.SchemaExtensions
+	eEventActor_principalId                                                  smithy.SchemaExtensions
+	eEventActor_accountId                                                    smithy.SchemaExtensions
+	eEventActor_userName                                                     smithy.SchemaExtensions
+	e_ExperimentArnList                                                      smithy.SchemaExtensions
+	e_ExperimentArnList_member                                               smithy.SchemaExtensions
+	eExperimentDetails                                                       smithy.SchemaExtensions
+	eExperimentDetails_experimentArn                                         smithy.SchemaExtensions
+	eExperimentDetails_details                                               smithy.SchemaExtensions
+	e_ExperimentDetailsList                                                  smithy.SchemaExtensions
+	e_ExperimentDetailsList_member                                           smithy.SchemaExtensions
+	eFailedReportOutput                                                      smithy.SchemaExtensions
+	eFailedReportOutput_errorCode                                            smithy.SchemaExtensions
+	eFailedReportOutput_errorMessage                                         smithy.SchemaExtensions
+	eFailureCategory                                                         smithy.SchemaExtensions
+	eFailureCategory_SHARED_FATE                                             smithy.SchemaExtensions
+	eFailureCategory_EXCESSIVE_LOAD                                          smithy.SchemaExtensions
+	eFailureCategory_EXCESSIVE_LATENCY                                       smithy.SchemaExtensions
+	eFailureCategory_MISCONFIGURATION_AND_BUGS                               smithy.SchemaExtensions
+	eFailureCategory_SINGLE_POINT_OF_FAILURE                                 smithy.SchemaExtensions
+	eFailureModeAssessmentRecencySignal                                      smithy.SchemaExtensions
+	eFailureModeAssessmentRecencySignal_status                               smithy.SchemaExtensions
+	eFailureModeAssessmentRecencySignal_weight                               smithy.SchemaExtensions
+	eFailureModeAssessmentRecencySignal_stalenessThresholdDays               smithy.SchemaExtensions
+	eFailureModeAssessmentSignals                                            smithy.SchemaExtensions
+	eFailureModeAssessmentSignals_failureModeFindingSeverity                 smithy.SchemaExtensions
+	eFailureModeAssessmentSignals_failureModeFindingResolutionRate           smithy.SchemaExtensions
+	eFailureModeAssessmentSignals_policyAchievability                        smithy.SchemaExtensions
+	eFailureModeAssessmentSignals_failureModeAssessmentRecency               smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateDetails                                 smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateDetails_resolvedFindingCount            smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateDetails_totalResolutionDays             smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateDetails_openFindingCount                smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateDetails_totalOpenDays                   smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateSignal                                  smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateSignal_status                           smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateSignal_weight                           smithy.SchemaExtensions
+	eFailureModeFindingResolutionRateSignal_resolutionTargetDays             smithy.SchemaExtensions
+	eFailureModeFindingSeverityDetails                                       smithy.SchemaExtensions
+	eFailureModeFindingSeverityDetails_openHighFindingCount                  smithy.SchemaExtensions
+	eFailureModeFindingSeverityDetails_openMediumFindingCount                smithy.SchemaExtensions
+	eFailureModeFindingSeverityDetails_openLowFindingCount                   smithy.SchemaExtensions
+	eFailureModeFindingSeveritySignal                                        smithy.SchemaExtensions
+	eFailureModeFindingSeveritySignal_status                                 smithy.SchemaExtensions
+	eFailureModeFindingSeveritySignal_weight                                 smithy.SchemaExtensions
+	eFinding                                                                 smithy.SchemaExtensions
+	eFinding_findingId                                                       smithy.SchemaExtensions
+	eFinding_name                                                            smithy.SchemaExtensions
+	eFinding_description                                                     smithy.SchemaExtensions
+	eFinding_failureCategory                                                 smithy.SchemaExtensions
+	eFinding_status                                                          smithy.SchemaExtensions
+	eFinding_reasoning                                                       smithy.SchemaExtensions
+	eFinding_comment                                                         smithy.SchemaExtensions
+	eFinding_severity                                                        smithy.SchemaExtensions
+	eFinding_serviceFunctions                                                smithy.SchemaExtensions
+	eFinding_policyComponent                                                 smithy.SchemaExtensions
+	eFinding_infrastructureAndCodeRecommendations                            smithy.SchemaExtensions
+	eFinding_observabilityRecommendations                                    smithy.SchemaExtensions
+	eFinding_testingRecommendations                                          smithy.SchemaExtensions
+	eFinding_updatedAt                                                       smithy.SchemaExtensions
+	eFinding_investigationDeepLink                                           smithy.SchemaExtensions
+	eFindingSeverity                                                         smithy.SchemaExtensions
+	eFindingSeverity_LOW                                                     smithy.SchemaExtensions
+	eFindingSeverity_MEDIUM                                                  smithy.SchemaExtensions
+	eFindingSeverity_HIGH                                                    smithy.SchemaExtensions
+	e_FindingsList                                                           smithy.SchemaExtensions
+	e_FindingsList_member                                                    smithy.SchemaExtensions
+	eFindingStatus                                                           smithy.SchemaExtensions
+	eFindingStatus_OPEN                                                      smithy.SchemaExtensions
+	eFindingStatus_RESOLVED                                                  smithy.SchemaExtensions
+	eFindingStatus_IRRELEVANT                                                smithy.SchemaExtensions
+	eFindingSummary                                                          smithy.SchemaExtensions
+	eFindingSummary_serviceArn                                               smithy.SchemaExtensions
+	eFindingSummary_findingId                                                smithy.SchemaExtensions
+	eFindingSummary_name                                                     smithy.SchemaExtensions
+	eFindingSummary_description                                              smithy.SchemaExtensions
+	eFindingSummary_failureCategory                                          smithy.SchemaExtensions
+	eFindingSummary_severity                                                 smithy.SchemaExtensions
+	eFindingSummary_status                                                   smithy.SchemaExtensions
+	eFindingSummary_policyComponent                                          smithy.SchemaExtensions
+	eFindingSummary_updatedAt                                                smithy.SchemaExtensions
+	eFindingSummary_investigationDeepLink                                    smithy.SchemaExtensions
+	e_FunctionsList                                                          smithy.SchemaExtensions
+	e_FunctionsList_member                                                   smithy.SchemaExtensions
+	e_IamRoleArn                                                             smithy.SchemaExtensions
+	e_IamRoleName                                                            smithy.SchemaExtensions
+	eInfrastructureAndCodeRecommendation                                     smithy.SchemaExtensions
+	eInfrastructureAndCodeRecommendation_suggestedChanges                    smithy.SchemaExtensions
+	e_InfrastructureAndCodeRecommendationsList                               smithy.SchemaExtensions
+	e_InfrastructureAndCodeRecommendationsList_member                        smithy.SchemaExtensions
+	eInputSource                                                             smithy.SchemaExtensions
+	eInputSource_identifier                                                  smithy.SchemaExtensions
+	eInputSource_type                                                        smithy.SchemaExtensions
+	e_InputSourceId                                                          smithy.SchemaExtensions
+	eInputSourceSummary                                                      smithy.SchemaExtensions
+	eInputSourceSummary_inputSourceId                                        smithy.SchemaExtensions
+	eInputSourceSummary_type                                                 smithy.SchemaExtensions
+	eInputSourceSummary_resourceTags                                         smithy.SchemaExtensions
+	eInputSourceSummary_cfnStackArn                                          smithy.SchemaExtensions
+	eInputSourceSummary_tfStateFileUrl                                       smithy.SchemaExtensions
+	eInputSourceSummary_eks                                                  smithy.SchemaExtensions
+	eInputSourceSummary_designFileS3Url                                      smithy.SchemaExtensions
+	eInputSourceSummary_createdAt                                            smithy.SchemaExtensions
+	e_InputSourceSummaryList                                                 smithy.SchemaExtensions
+	e_InputSourceSummaryList_member                                          smithy.SchemaExtensions
+	eInputSourceType                                                         smithy.SchemaExtensions
+	eInputSourceType_CFN_STACK                                               smithy.SchemaExtensions
+	eInputSourceType_TAGS                                                    smithy.SchemaExtensions
+	eInputSourceType_EKS                                                     smithy.SchemaExtensions
+	eInputSourceType_TERRAFORM                                               smithy.SchemaExtensions
+	eInputSourceType_DESIGN_FILE                                             smithy.SchemaExtensions
+	eInputSourceType_MONITORING                                              smithy.SchemaExtensions
+	eInsightsCategory                                                        smithy.SchemaExtensions
+	eInsightsCategory_CROSS_REGION                                           smithy.SchemaExtensions
+	eInsightsCategory_NEW_DEPENDENCY                                         smithy.SchemaExtensions
+	eInsightsCategory_THIRD_PARTY                                            smithy.SchemaExtensions
+	eInsightsCategory_UNEVEN_USAGE                                           smithy.SchemaExtensions
+	eInsightsCategory_AWS_SERVICE                                            smithy.SchemaExtensions
+	eInternalServerException                                                 smithy.SchemaExtensions
+	eInternalServerException_message                                         smithy.SchemaExtensions
+	e_KmsKeyId                                                               smithy.SchemaExtensions
+	eLoggingConfiguration                                                    smithy.SchemaExtensions
+	eLoggingConfiguration_s3BucketName                                       smithy.SchemaExtensions
+	eLoggingConfiguration_cloudWatchLogGroupArn                              smithy.SchemaExtensions
+	eLoggingConfiguration_logSchemaVersion                                   smithy.SchemaExtensions
+	e_LongDescription                                                        smithy.SchemaExtensions
+	e_MaxResults                                                             smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach                                         smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach_ACTIVE_ACTIVE                           smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach_HOT_STANDBY                             smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach_WARM_STANDBY                            smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach_PILOT_LIGHT                             smithy.SchemaExtensions
+	eMultiAzDisasterRecoveryApproach_BACKUP_AND_RESTORE                      smithy.SchemaExtensions
+	eMultiAzTargets                                                          smithy.SchemaExtensions
+	eMultiAzTargets_rtoInMinutes                                             smithy.SchemaExtensions
+	eMultiAzTargets_rpoInMinutes                                             smithy.SchemaExtensions
+	eMultiAzTargets_disasterRecoveryApproach                                 smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach                                     smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach_ACTIVE_ACTIVE                       smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach_HOT_STANDBY                         smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach_WARM_STANDBY                        smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach_PILOT_LIGHT                         smithy.SchemaExtensions
+	eMultiRegionDisasterRecoveryApproach_BACKUP_AND_RESTORE                  smithy.SchemaExtensions
+	eMultiRegionTargets                                                      smithy.SchemaExtensions
+	eMultiRegionTargets_rtoInMinutes                                         smithy.SchemaExtensions
+	eMultiRegionTargets_rpoInMinutes                                         smithy.SchemaExtensions
+	eMultiRegionTargets_disasterRecoveryApproach                             smithy.SchemaExtensions
+	e_NextToken                                                              smithy.SchemaExtensions
+	eObservabilityAlarmInput                                                 smithy.SchemaExtensions
+	eObservabilityAlarmInput_alarmArn                                        smithy.SchemaExtensions
+	eObservabilityAlarmSummary                                               smithy.SchemaExtensions
+	eObservabilityAlarmSummary_alarmArn                                      smithy.SchemaExtensions
+	eObservabilityAlarmSummary_alarmName                                     smithy.SchemaExtensions
+	eObservabilityAlarmSummary_region                                        smithy.SchemaExtensions
+	eObservabilityAlarmSummary_accountId                                     smithy.SchemaExtensions
+	eObservabilityAlarmSummary_createdAt                                     smithy.SchemaExtensions
+	eObservabilityRecommendation                                             smithy.SchemaExtensions
+	eObservabilityRecommendation_suggestedChanges                            smithy.SchemaExtensions
+	e_ObservabilityRecommendationsList                                       smithy.SchemaExtensions
+	e_ObservabilityRecommendationsList_member                                smithy.SchemaExtensions
+	e_OrganizationId                                                         smithy.SchemaExtensions
+	e_OuId                                                                   smithy.SchemaExtensions
+	e_ParameterKey                                                           smithy.SchemaExtensions
+	eParameterType                                                           smithy.SchemaExtensions
+	eParameterType_STRING                                                    smithy.SchemaExtensions
+	eParameterType_STRING_LIST                                               smithy.SchemaExtensions
+	eParameterType_INTEGER                                                   smithy.SchemaExtensions
+	e_ParameterValue                                                         smithy.SchemaExtensions
+	ePermissionModel                                                         smithy.SchemaExtensions
+	ePermissionModel_invokerRoleName                                         smithy.SchemaExtensions
+	ePermissionModel_crossAccountRoles                                       smithy.SchemaExtensions
+	ePolicy                                                                  smithy.SchemaExtensions
+	ePolicy_policyArn                                                        smithy.SchemaExtensions
+	ePolicy_name                                                             smithy.SchemaExtensions
+	ePolicy_description                                                      smithy.SchemaExtensions
+	ePolicy_availabilitySlo                                                  smithy.SchemaExtensions
+	ePolicy_multiAz                                                          smithy.SchemaExtensions
+	ePolicy_multiRegion                                                      smithy.SchemaExtensions
+	ePolicy_dataRecovery                                                     smithy.SchemaExtensions
+	ePolicy_sharingEnabled                                                   smithy.SchemaExtensions
+	ePolicy_organizationId                                                   smithy.SchemaExtensions
+	ePolicy_kmsKeyId                                                         smithy.SchemaExtensions
+	ePolicy_tags                                                             smithy.SchemaExtensions
+	ePolicy_associatedServiceCount                                           smithy.SchemaExtensions
+	ePolicy_createdAt                                                        smithy.SchemaExtensions
+	ePolicy_updatedAt                                                        smithy.SchemaExtensions
+	ePolicyAchievabilitySignal                                               smithy.SchemaExtensions
+	ePolicyAchievabilitySignal_status                                        smithy.SchemaExtensions
+	ePolicyAchievabilitySignal_weight                                        smithy.SchemaExtensions
+	ePolicyAttachedToServiceMetadata                                         smithy.SchemaExtensions
+	ePolicyAttachedToServiceMetadata_serviceArn                              smithy.SchemaExtensions
+	ePolicyAttachedToServiceMetadata_accountId                               smithy.SchemaExtensions
+	ePolicyComponent                                                         smithy.SchemaExtensions
+	ePolicyComponent_AVAILABILITY_SLO                                        smithy.SchemaExtensions
+	ePolicyComponent_MULTI_AZ_DISASTER_RECOVERY                              smithy.SchemaExtensions
+	ePolicyComponent_MULTI_REGION_DISASTER_RECOVERY                          smithy.SchemaExtensions
+	ePolicyComponent_DATA_RECOVERY                                           smithy.SchemaExtensions
+	ePolicyDeletedMetadata                                                   smithy.SchemaExtensions
+	ePolicyDeletedMetadata_affectedServiceCount                              smithy.SchemaExtensions
+	ePolicyDetachedFromServiceMetadata                                       smithy.SchemaExtensions
+	ePolicyDetachedFromServiceMetadata_serviceArn                            smithy.SchemaExtensions
+	ePolicyDetachedFromServiceMetadata_accountId                             smithy.SchemaExtensions
+	ePolicyDisassociationReason                                              smithy.SchemaExtensions
+	ePolicyDisassociationReason_REPLACED_BY_UPDATE                           smithy.SchemaExtensions
+	ePolicyDisassociationReason_SHARING_REVOKED                              smithy.SchemaExtensions
+	ePolicyDisassociationReason_POLICY_DELETED                               smithy.SchemaExtensions
+	ePolicyEvent                                                             smithy.SchemaExtensions
+	ePolicyEvent_eventId                                                     smithy.SchemaExtensions
+	ePolicyEvent_timestamp                                                   smithy.SchemaExtensions
+	ePolicyEvent_eventType                                                   smithy.SchemaExtensions
+	ePolicyEvent_policyArn                                                   smithy.SchemaExtensions
+	ePolicyEvent_actor                                                       smithy.SchemaExtensions
+	ePolicyEvent_eventDetails                                                smithy.SchemaExtensions
+	ePolicyEventDetails                                                      smithy.SchemaExtensions
+	ePolicyEventDetails_title                                                smithy.SchemaExtensions
+	ePolicyEventDetails_description                                          smithy.SchemaExtensions
+	ePolicyEventDetails_eventMetadata                                        smithy.SchemaExtensions
+	e_PolicyEventList                                                        smithy.SchemaExtensions
+	e_PolicyEventList_member                                                 smithy.SchemaExtensions
+	ePolicyEventMetadata                                                     smithy.SchemaExtensions
+	ePolicyEventMetadata_policyAttachedToService                             smithy.SchemaExtensions
+	ePolicyEventMetadata_policyDetachedFromService                           smithy.SchemaExtensions
+	ePolicyEventMetadata_policySharingRevoked                                smithy.SchemaExtensions
+	ePolicyEventMetadata_policyDeleted                                       smithy.SchemaExtensions
+	ePolicyEventType                                                         smithy.SchemaExtensions
+	ePolicyEventType_POLICY_ATTACHED_TO_SERVICE                              smithy.SchemaExtensions
+	ePolicyEventType_POLICY_DETACHED_FROM_SERVICE                            smithy.SchemaExtensions
+	ePolicyEventType_POLICY_SHARING_REVOKED                                  smithy.SchemaExtensions
+	ePolicyEventType_POLICY_DELETED                                          smithy.SchemaExtensions
+	e_PolicyEventTypeList                                                    smithy.SchemaExtensions
+	e_PolicyEventTypeList_member                                             smithy.SchemaExtensions
+	ePolicySharingRevokedMetadata                                            smithy.SchemaExtensions
+	ePolicySharingRevokedMetadata_affectedServiceCount                       smithy.SchemaExtensions
+	ePolicySummary                                                           smithy.SchemaExtensions
+	ePolicySummary_policyArn                                                 smithy.SchemaExtensions
+	ePolicySummary_name                                                      smithy.SchemaExtensions
+	ePolicySummary_availabilitySlo                                           smithy.SchemaExtensions
+	ePolicySummary_multiAz                                                   smithy.SchemaExtensions
+	ePolicySummary_multiRegion                                               smithy.SchemaExtensions
+	ePolicySummary_dataRecovery                                              smithy.SchemaExtensions
+	ePolicySummary_sharingEnabled                                            smithy.SchemaExtensions
+	ePolicySummary_organizationId                                            smithy.SchemaExtensions
+	ePolicySummary_associatedServiceCount                                    smithy.SchemaExtensions
+	ePolicySummary_createdAt                                                 smithy.SchemaExtensions
+	ePolicySummary_updatedAt                                                 smithy.SchemaExtensions
+	e_PolicySummaryList                                                      smithy.SchemaExtensions
+	e_PolicySummaryList_member                                               smithy.SchemaExtensions
+	ePolicyValueSource                                                       smithy.SchemaExtensions
+	ePolicyValueSource_SELF                                                  smithy.SchemaExtensions
+	ePolicyValueSource_CROSS_ACCOUNT                                         smithy.SchemaExtensions
+	eQueryDataPoint                                                          smithy.SchemaExtensions
+	eQueryDataPoint_timestamp                                                smithy.SchemaExtensions
+	eQueryDataPoint_queryCount                                               smithy.SchemaExtensions
+	e_QueryDataPointList                                                     smithy.SchemaExtensions
+	e_QueryDataPointList_member                                              smithy.SchemaExtensions
+	eQueryGranularity                                                        smithy.SchemaExtensions
+	eQueryGranularity_HOURLY                                                 smithy.SchemaExtensions
+	eQueryGranularity_DAILY                                                  smithy.SchemaExtensions
+	eQueryRange                                                              smithy.SchemaExtensions
+	eQueryRange_startTime                                                    smithy.SchemaExtensions
+	eQueryRange_endTime                                                      smithy.SchemaExtensions
+	eQueryRange_granularity                                                  smithy.SchemaExtensions
+	eQueryRange_dataPoints                                                   smithy.SchemaExtensions
+	e_RegionList                                                             smithy.SchemaExtensions
+	e_RegionList_member                                                      smithy.SchemaExtensions
+	e_RegionSwitchExecutionId                                                smithy.SchemaExtensions
+	eReportGenerationErrorCode                                               smithy.SchemaExtensions
+	eReportGenerationErrorCode_INSUFFICIENT_PERMISSIONS                      smithy.SchemaExtensions
+	eReportGenerationErrorCode_CONFIGURATION_ERROR                           smithy.SchemaExtensions
+	eReportGenerationErrorCode_INTERNAL_ERROR                                smithy.SchemaExtensions
+	eReportGenerationResult                                                  smithy.SchemaExtensions
+	eReportGenerationResult_reportType                                       smithy.SchemaExtensions
+	eReportGenerationResult_status                                           smithy.SchemaExtensions
+	eReportGenerationResult_serviceArn                                       smithy.SchemaExtensions
+	eReportGenerationResult_assessmentId                                     smithy.SchemaExtensions
+	eReportGenerationResult_testRunId                                        smithy.SchemaExtensions
+	eReportGenerationResult_testTemplateArn                                  smithy.SchemaExtensions
+	eReportGenerationResult_createdAt                                        smithy.SchemaExtensions
+	eReportGenerationResult_reportOutput                                     smithy.SchemaExtensions
+	e_ReportGenerationResultList                                             smithy.SchemaExtensions
+	e_ReportGenerationResultList_member                                      smithy.SchemaExtensions
+	eReportGenerationStatus                                                  smithy.SchemaExtensions
+	eReportGenerationStatus_PENDING                                          smithy.SchemaExtensions
+	eReportGenerationStatus_SUCCEEDED                                        smithy.SchemaExtensions
+	eReportGenerationStatus_FAILED                                           smithy.SchemaExtensions
+	eReportOutput                                                            smithy.SchemaExtensions
+	eReportOutput_s3ReportOutput                                             smithy.SchemaExtensions
+	eReportOutput_failedReportOutput                                         smithy.SchemaExtensions
+	eReportOutputConfiguration                                               smithy.SchemaExtensions
+	eReportOutputConfiguration_s3                                            smithy.SchemaExtensions
+	e_ReportOutputConfigurationList                                          smithy.SchemaExtensions
+	e_ReportOutputConfigurationList_member                                   smithy.SchemaExtensions
+	eReportType                                                              smithy.SchemaExtensions
+	eReportType_FAILURE_MODE                                                 smithy.SchemaExtensions
+	eReportType_TESTING                                                      smithy.SchemaExtensions
+	eResilienceScore                                                         smithy.SchemaExtensions
+	eResilienceScore_score                                                   smithy.SchemaExtensions
+	eResilienceScore_band                                                    smithy.SchemaExtensions
+	eResilienceScore_signals                                                 smithy.SchemaExtensions
+	eResilienceScoreSummary                                                  smithy.SchemaExtensions
+	eResilienceScoreSummary_score                                            smithy.SchemaExtensions
+	eResilienceScoreSummary_band                                             smithy.SchemaExtensions
+	eResilienceTestingSignals                                                smithy.SchemaExtensions
+	eResilienceTestingSignals_testRunSuccessRate                             smithy.SchemaExtensions
+	e_ResolvedTargetInformation                                              smithy.SchemaExtensions
+	e_ResolvedTargetInformation_key                                          smithy.SchemaExtensions
+	e_ResolvedTargetInformation_value                                        smithy.SchemaExtensions
+	e_ResolvedTargetInformationKey                                           smithy.SchemaExtensions
+	e_ResolvedTargetInformationValue                                         smithy.SchemaExtensions
+	eResolvedTargetResource                                                  smithy.SchemaExtensions
+	eResolvedTargetResource_resourceType                                     smithy.SchemaExtensions
+	eResolvedTargetResource_targetName                                       smithy.SchemaExtensions
+	eResolvedTargetResource_targetInformation                                smithy.SchemaExtensions
+	e_ResolvedTargetResourceList                                             smithy.SchemaExtensions
+	e_ResolvedTargetResourceList_member                                      smithy.SchemaExtensions
+	eResource                                                                smithy.SchemaExtensions
+	eResource_identifier                                                     smithy.SchemaExtensions
+	eResource_awsRegion                                                      smithy.SchemaExtensions
+	eResource_awsAccountId                                                   smithy.SchemaExtensions
+	eResource_resourceType                                                   smithy.SchemaExtensions
+	eResource_availabilityZoneId                                             smithy.SchemaExtensions
+	eResource_availabilityZoneName                                           smithy.SchemaExtensions
+	eResource_containmentParentId                                            smithy.SchemaExtensions
+	eResource_logicalResourceGroupId                                         smithy.SchemaExtensions
+	eResourceConfiguration                                                   smithy.SchemaExtensions
+	eResourceConfiguration_resourceTags                                      smithy.SchemaExtensions
+	eResourceConfiguration_cfnStackArn                                       smithy.SchemaExtensions
+	eResourceConfiguration_tfStateFileUrl                                    smithy.SchemaExtensions
+	eResourceConfiguration_eks                                               smithy.SchemaExtensions
+	eResourceConfiguration_designFileS3Url                                   smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode                                              smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_INVALID_PERMISSIONS                          smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_STACK_NOT_FOUND                              smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_CLUSTER_NOT_FOUND                            smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_STATE_FILE_NOT_FOUND                         smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_ACCESS_DENIED                                smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_UNSUPPORTED_CLUSTER                          smithy.SchemaExtensions
+	eResourceDiscoveryErrorCode_INTERNAL_ERROR                               smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus                                              smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus_RUNNING                                      smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus_SUCCEEDED                                    smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus_FAILED                                       smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus_COMPLETED_WITH_FAILURES                      smithy.SchemaExtensions
+	eResourceDiscoveryRunStatus_NOT_STARTED                                  smithy.SchemaExtensions
+	eResourceDiscoveryStatus                                                 smithy.SchemaExtensions
+	eResourceDiscoveryStatus_status                                          smithy.SchemaExtensions
+	eResourceDiscoveryStatus_lastRunAt                                       smithy.SchemaExtensions
+	eResourceDiscoveryStatus_errorCode                                       smithy.SchemaExtensions
+	eResourceDiscoveryStatus_errorMessage                                    smithy.SchemaExtensions
+	e_ResourceList                                                           smithy.SchemaExtensions
+	e_ResourceList_member                                                    smithy.SchemaExtensions
+	eResourceNotFoundException                                               smithy.SchemaExtensions
+	eResourceNotFoundException_message                                       smithy.SchemaExtensions
+	eResourceNotFoundException_resourceId                                    smithy.SchemaExtensions
+	eResourceNotFoundException_resourceType                                  smithy.SchemaExtensions
+	eResourceTag                                                             smithy.SchemaExtensions
+	eResourceTag_key                                                         smithy.SchemaExtensions
+	eResourceTag_values                                                      smithy.SchemaExtensions
+	e_ResourceTagList                                                        smithy.SchemaExtensions
+	e_ResourceTagList_member                                                 smithy.SchemaExtensions
+	e_ResourceTypeFilter                                                     smithy.SchemaExtensions
+	e_ResourceTypeFilterList                                                 smithy.SchemaExtensions
+	e_ResourceTypeFilterList_member                                          smithy.SchemaExtensions
+	e_ResourceTypeList                                                       smithy.SchemaExtensions
+	e_ResourceTypeList_member                                                smithy.SchemaExtensions
+	e_S3BucketPath                                                           smithy.SchemaExtensions
+	eS3ReportOutput                                                          smithy.SchemaExtensions
+	eS3ReportOutput_s3ObjectKey                                              smithy.SchemaExtensions
+	eS3ReportOutputConfiguration                                             smithy.SchemaExtensions
+	eS3ReportOutputConfiguration_bucketPath                                  smithy.SchemaExtensions
+	eS3ReportOutputConfiguration_bucketOwner                                 smithy.SchemaExtensions
+	e_S3Url                                                                  smithy.SchemaExtensions
+	eScoreBand                                                               smithy.SchemaExtensions
+	eScoreBand_GOOD                                                          smithy.SchemaExtensions
+	eScoreBand_FAIR                                                          smithy.SchemaExtensions
+	eScoreBand_NEEDS_ATTENTION                                               smithy.SchemaExtensions
+	eScoreSignal                                                             smithy.SchemaExtensions
+	eScoreSignal_name                                                        smithy.SchemaExtensions
+	eScoreSignal_weight                                                      smithy.SchemaExtensions
+	eScoreSignal_status                                                      smithy.SchemaExtensions
+	eScoreSignal_subScore                                                    smithy.SchemaExtensions
+	eScoreSignal_details                                                     smithy.SchemaExtensions
+	eScoreSignalDetails                                                      smithy.SchemaExtensions
+	eScoreSignalDetails_failureModeFindingSeverity                           smithy.SchemaExtensions
+	eScoreSignalDetails_failureModeFindingResolutionRate                     smithy.SchemaExtensions
+	eScoreSignalDetails_testRunSuccessRate                                   smithy.SchemaExtensions
+	e_ScoreSignalList                                                        smithy.SchemaExtensions
+	e_ScoreSignalList_member                                                 smithy.SchemaExtensions
+	eScoreSignalName                                                         smithy.SchemaExtensions
+	eScoreSignalName_FAILURE_MODE_FINDING_SEVERITY                           smithy.SchemaExtensions
+	eScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE                    smithy.SchemaExtensions
+	eScoreSignalName_POLICY_ACHIEVABILITY                                    smithy.SchemaExtensions
+	eScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY                         smithy.SchemaExtensions
+	eScoreSignalName_TEST_RUN_SUCCESS_RATE                                   smithy.SchemaExtensions
+	eScoreSignalStatus                                                       smithy.SchemaExtensions
+	eScoreSignalStatus_SCORED                                                smithy.SchemaExtensions
+	eScoreSignalStatus_INSUFFICIENT_DATA                                     smithy.SchemaExtensions
+	eScoreThresholds                                                         smithy.SchemaExtensions
+	eScoreThresholds_good                                                    smithy.SchemaExtensions
+	eScoreThresholds_fair                                                    smithy.SchemaExtensions
+	eScoringConfiguration                                                    smithy.SchemaExtensions
+	eScoringConfiguration_status                                             smithy.SchemaExtensions
+	eScoringConfiguration_scope                                              smithy.SchemaExtensions
+	eScoringConfiguration_source                                             smithy.SchemaExtensions
+	eScoringConfiguration_signals                                            smithy.SchemaExtensions
+	eScoringConfiguration_scoreThresholds                                    smithy.SchemaExtensions
+	eScoringConfiguration_updatedAt                                          smithy.SchemaExtensions
+	eScoringConfigurationScope                                               smithy.SchemaExtensions
+	eScoringConfigurationScope_ACCOUNT                                       smithy.SchemaExtensions
+	eScoringConfigurationScope_ORG_STANDARD                                  smithy.SchemaExtensions
+	eScoringConfigurationSource                                              smithy.SchemaExtensions
+	eScoringConfigurationSource_SELF                                         smithy.SchemaExtensions
+	eScoringConfigurationSource_ORG                                          smithy.SchemaExtensions
+	eScoringSignals                                                          smithy.SchemaExtensions
+	eScoringSignals_failureModeAssessment                                    smithy.SchemaExtensions
+	eScoringSignals_resilienceTesting                                        smithy.SchemaExtensions
+	eService                                                                 smithy.SchemaExtensions
+	eService_serviceArn                                                      smithy.SchemaExtensions
+	eService_name                                                            smithy.SchemaExtensions
+	eService_description                                                     smithy.SchemaExtensions
+	eService_associatedSystems                                               smithy.SchemaExtensions
+	eService_policyArn                                                       smithy.SchemaExtensions
+	eService_regions                                                         smithy.SchemaExtensions
+	eService_permissionModel                                                 smithy.SchemaExtensions
+	eService_dependencyDiscovery                                             smithy.SchemaExtensions
+	eService_effectivePolicyValues                                           smithy.SchemaExtensions
+	eService_achievability                                                   smithy.SchemaExtensions
+	eService_reportConfiguration                                             smithy.SchemaExtensions
+	eService_kmsKeyId                                                        smithy.SchemaExtensions
+	eService_tags                                                            smithy.SchemaExtensions
+	eService_estimatedAssessmentCost                                         smithy.SchemaExtensions
+	eService_resourceDiscovery                                               smithy.SchemaExtensions
+	eService_assessmentStatus                                                smithy.SchemaExtensions
+	eService_rerunAssessment                                                 smithy.SchemaExtensions
+	eService_openFindingsCount                                               smithy.SchemaExtensions
+	eService_resolvedFindingsCount                                           smithy.SchemaExtensions
+	eService_organizationId                                                  smithy.SchemaExtensions
+	eService_ouId                                                            smithy.SchemaExtensions
+	eService_accountId                                                       smithy.SchemaExtensions
+	eService_devOpsAgentConfiguration                                        smithy.SchemaExtensions
+	eService_resilienceScore                                                 smithy.SchemaExtensions
+	eService_createdAt                                                       smithy.SchemaExtensions
+	eService_updatedAt                                                       smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata                                     smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata_assessmentId                        smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata_availabilitySlo                     smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata_multiAzRtoRpo                       smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo                   smithy.SchemaExtensions
+	eServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups      smithy.SchemaExtensions
+	eServiceCreatedMetadata                                                  smithy.SchemaExtensions
+	eServiceDeletedMetadata                                                  smithy.SchemaExtensions
+	eServiceEvent                                                            smithy.SchemaExtensions
+	eServiceEvent_eventId                                                    smithy.SchemaExtensions
+	eServiceEvent_timestamp                                                  smithy.SchemaExtensions
+	eServiceEvent_eventType                                                  smithy.SchemaExtensions
+	eServiceEvent_serviceArn                                                 smithy.SchemaExtensions
+	eServiceEvent_actor                                                      smithy.SchemaExtensions
+	eServiceEvent_eventDetails                                               smithy.SchemaExtensions
+	eServiceEventDetails                                                     smithy.SchemaExtensions
+	eServiceEventDetails_title                                               smithy.SchemaExtensions
+	eServiceEventDetails_description                                         smithy.SchemaExtensions
+	eServiceEventDetails_eventMetadata                                       smithy.SchemaExtensions
+	e_ServiceEventList                                                       smithy.SchemaExtensions
+	e_ServiceEventList_member                                                smithy.SchemaExtensions
+	eServiceEventMetadata                                                    smithy.SchemaExtensions
+	eServiceEventMetadata_serviceCreated                                     smithy.SchemaExtensions
+	eServiceEventMetadata_serviceDeleted                                     smithy.SchemaExtensions
+	eServiceEventMetadata_serviceSystemAssociated                            smithy.SchemaExtensions
+	eServiceEventMetadata_serviceSystemDisassociated                         smithy.SchemaExtensions
+	eServiceEventMetadata_serviceResourcesAssociated                         smithy.SchemaExtensions
+	eServiceEventMetadata_serviceResourcesDisassociated                      smithy.SchemaExtensions
+	eServiceEventMetadata_serviceWorkflowUpdated                             smithy.SchemaExtensions
+	eServiceEventMetadata_serviceInputSourcesUpdated                         smithy.SchemaExtensions
+	eServiceEventMetadata_servicePolicyAssociated                            smithy.SchemaExtensions
+	eServiceEventMetadata_servicePolicyDisassociated                         smithy.SchemaExtensions
+	eServiceEventMetadata_serviceFunctionCreated                             smithy.SchemaExtensions
+	eServiceEventMetadata_serviceFunctionUpdated                             smithy.SchemaExtensions
+	eServiceEventMetadata_serviceFunctionDeleted                             smithy.SchemaExtensions
+	eServiceEventMetadata_serviceFunctionResourcesAdded                      smithy.SchemaExtensions
+	eServiceEventMetadata_serviceFunctionResourcesRemoved                    smithy.SchemaExtensions
+	eServiceEventMetadata_serviceAchievabilityUpdated                        smithy.SchemaExtensions
+	eServiceEventMetadata_assertionCreated                                   smithy.SchemaExtensions
+	eServiceEventMetadata_assertionUpdated                                   smithy.SchemaExtensions
+	eServiceEventMetadata_assertionDeleted                                   smithy.SchemaExtensions
+	eServiceEventType                                                        smithy.SchemaExtensions
+	eServiceEventType_SERVICE_CREATED                                        smithy.SchemaExtensions
+	eServiceEventType_SERVICE_DELETED                                        smithy.SchemaExtensions
+	eServiceEventType_SERVICE_SYSTEM_ASSOCIATED                              smithy.SchemaExtensions
+	eServiceEventType_SERVICE_SYSTEM_DISASSOCIATED                           smithy.SchemaExtensions
+	eServiceEventType_SERVICE_RESOURCES_ASSOCIATED                           smithy.SchemaExtensions
+	eServiceEventType_SERVICE_RESOURCES_DISASSOCIATED                        smithy.SchemaExtensions
+	eServiceEventType_SERVICE_WORKFLOW_UPDATED                               smithy.SchemaExtensions
+	eServiceEventType_SERVICE_INPUT_SOURCES_UPDATED                          smithy.SchemaExtensions
+	eServiceEventType_SERVICE_POLICY_ASSOCIATED                              smithy.SchemaExtensions
+	eServiceEventType_SERVICE_POLICY_DISASSOCIATED                           smithy.SchemaExtensions
+	eServiceEventType_SERVICE_FUNCTION_CREATED                               smithy.SchemaExtensions
+	eServiceEventType_SERVICE_FUNCTION_UPDATED                               smithy.SchemaExtensions
+	eServiceEventType_SERVICE_FUNCTION_DELETED                               smithy.SchemaExtensions
+	eServiceEventType_SERVICE_FUNCTION_RESOURCES_ADDED                       smithy.SchemaExtensions
+	eServiceEventType_SERVICE_FUNCTION_RESOURCES_REMOVED                     smithy.SchemaExtensions
+	eServiceEventType_SERVICE_ACHIEVABILITY_UPDATED                          smithy.SchemaExtensions
+	eServiceEventType_ASSERTION_CREATED                                      smithy.SchemaExtensions
+	eServiceEventType_ASSERTION_UPDATED                                      smithy.SchemaExtensions
+	eServiceEventType_ASSERTION_DELETED                                      smithy.SchemaExtensions
+	e_ServiceEventTypeList                                                   smithy.SchemaExtensions
+	e_ServiceEventTypeList_member                                            smithy.SchemaExtensions
+	eServiceFunction                                                         smithy.SchemaExtensions
+	eServiceFunction_serviceArn                                              smithy.SchemaExtensions
+	eServiceFunction_serviceFunctionId                                       smithy.SchemaExtensions
+	eServiceFunction_name                                                    smithy.SchemaExtensions
+	eServiceFunction_description                                             smithy.SchemaExtensions
+	eServiceFunction_criticality                                             smithy.SchemaExtensions
+	eServiceFunction_resourceCount                                           smithy.SchemaExtensions
+	eServiceFunction_source                                                  smithy.SchemaExtensions
+	eServiceFunction_createdAt                                               smithy.SchemaExtensions
+	eServiceFunction_updatedAt                                               smithy.SchemaExtensions
+	eServiceFunctionCreatedMetadata                                          smithy.SchemaExtensions
+	eServiceFunctionCreatedMetadata_serviceFunctionId                        smithy.SchemaExtensions
+	eServiceFunctionCreatedMetadata_serviceFunctionName                      smithy.SchemaExtensions
+	eServiceFunctionCriticality                                              smithy.SchemaExtensions
+	eServiceFunctionCriticality_PRIMARY                                      smithy.SchemaExtensions
+	eServiceFunctionCriticality_SUPPLEMENTAL                                 smithy.SchemaExtensions
+	eServiceFunctionDeletedMetadata                                          smithy.SchemaExtensions
+	eServiceFunctionDeletedMetadata_serviceFunctionId                        smithy.SchemaExtensions
+	eServiceFunctionDeletedMetadata_serviceFunctionName                      smithy.SchemaExtensions
+	e_ServiceFunctionList                                                    smithy.SchemaExtensions
+	e_ServiceFunctionList_member                                             smithy.SchemaExtensions
+	eServiceFunctionResourcesAddedMetadata                                   smithy.SchemaExtensions
+	eServiceFunctionResourcesAddedMetadata_serviceFunctionId                 smithy.SchemaExtensions
+	eServiceFunctionResourcesAddedMetadata_serviceFunctionName               smithy.SchemaExtensions
+	eServiceFunctionResourcesAddedMetadata_resourcesAdded                    smithy.SchemaExtensions
+	eServiceFunctionResourcesRemovedMetadata                                 smithy.SchemaExtensions
+	eServiceFunctionResourcesRemovedMetadata_serviceFunctionId               smithy.SchemaExtensions
+	eServiceFunctionResourcesRemovedMetadata_serviceFunctionName             smithy.SchemaExtensions
+	eServiceFunctionResourcesRemovedMetadata_resourcesRemoved                smithy.SchemaExtensions
+	eServiceFunctionSource                                                   smithy.SchemaExtensions
+	eServiceFunctionSource_AI_GENERATED                                      smithy.SchemaExtensions
+	eServiceFunctionSource_USER                                              smithy.SchemaExtensions
+	eServiceFunctionUpdatedMetadata                                          smithy.SchemaExtensions
+	eServiceFunctionUpdatedMetadata_serviceFunctionId                        smithy.SchemaExtensions
+	eServiceFunctionUpdatedMetadata_serviceFunctionName                      smithy.SchemaExtensions
+	eServiceFunctionUpdatedMetadata_resourcesAdded                           smithy.SchemaExtensions
+	eServiceFunctionUpdatedMetadata_resourcesRemoved                         smithy.SchemaExtensions
+	eServiceInputSourcesUpdatedMetadata                                      smithy.SchemaExtensions
+	e_ServiceOwnedArn                                                        smithy.SchemaExtensions
+	eServicePolicyAssociatedMetadata                                         smithy.SchemaExtensions
+	eServicePolicyAssociatedMetadata_policyName                              smithy.SchemaExtensions
+	eServicePolicyAssociatedMetadata_policyArn                               smithy.SchemaExtensions
+	eServicePolicyAssociatedMetadata_policyOwnerAccountId                    smithy.SchemaExtensions
+	eServicePolicyAssociatedMetadata_policySource                            smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata                                      smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata_policyName                           smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata_policyArn                            smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata_policyOwnerAccountId                 smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata_policySource                         smithy.SchemaExtensions
+	eServicePolicyDisassociatedMetadata_reason                               smithy.SchemaExtensions
+	eServiceQuotaExceededException                                           smithy.SchemaExtensions
+	eServiceQuotaExceededException_message                                   smithy.SchemaExtensions
+	eServiceReference                                                        smithy.SchemaExtensions
+	eServiceReference_serviceId                                              smithy.SchemaExtensions
+	eServiceReference_serviceName                                            smithy.SchemaExtensions
+	eServiceReferenceChanges                                                 smithy.SchemaExtensions
+	eServiceReferenceChanges_added                                           smithy.SchemaExtensions
+	eServiceReferenceChanges_removed                                         smithy.SchemaExtensions
+	e_ServiceReferenceList                                                   smithy.SchemaExtensions
+	e_ServiceReferenceList_member                                            smithy.SchemaExtensions
+	eServiceReportConfiguration                                              smithy.SchemaExtensions
+	eServiceReportConfiguration_reportOutputs                                smithy.SchemaExtensions
+	eServiceResource                                                         smithy.SchemaExtensions
+	eServiceResource_resourceIdentifier                                      smithy.SchemaExtensions
+	eServiceResource_inputSource                                             smithy.SchemaExtensions
+	eServiceResource_resource                                                smithy.SchemaExtensions
+	e_ServiceResourceList                                                    smithy.SchemaExtensions
+	e_ServiceResourceList_member                                             smithy.SchemaExtensions
+	eServiceResourcesAssociatedMetadata                                      smithy.SchemaExtensions
+	eServiceResourcesAssociatedMetadata_resourceCount                        smithy.SchemaExtensions
+	eServiceResourcesAssociatedMetadata_resourceTypes                        smithy.SchemaExtensions
+	eServiceResourcesDisassociatedMetadata                                   smithy.SchemaExtensions
+	eServiceResourcesDisassociatedMetadata_resourceCount                     smithy.SchemaExtensions
+	eServiceResourcesDisassociatedMetadata_resourceTypes                     smithy.SchemaExtensions
+	eServiceScoreEvent                                                       smithy.SchemaExtensions
+	eServiceScoreEvent_eventId                                               smithy.SchemaExtensions
+	eServiceScoreEvent_timestamp                                             smithy.SchemaExtensions
+	eServiceScoreEvent_serviceArn                                            smithy.SchemaExtensions
+	eServiceScoreEvent_eventType                                             smithy.SchemaExtensions
+	eServiceScoreEvent_oldScore                                              smithy.SchemaExtensions
+	eServiceScoreEvent_newScore                                              smithy.SchemaExtensions
+	eServiceScoreEvent_band                                                  smithy.SchemaExtensions
+	eServiceScoreEvent_eventDetails                                          smithy.SchemaExtensions
+	eServiceScoreEventDetails                                                smithy.SchemaExtensions
+	eServiceScoreEventDetails_title                                          smithy.SchemaExtensions
+	eServiceScoreEventDetails_description                                    smithy.SchemaExtensions
+	e_ServiceScoreEventList                                                  smithy.SchemaExtensions
+	e_ServiceScoreEventList_member                                           smithy.SchemaExtensions
+	eServiceScoreEventType                                                   smithy.SchemaExtensions
+	eServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED                 smithy.SchemaExtensions
+	eServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED                      smithy.SchemaExtensions
+	eServiceScoreEventType_TEST_RUN_COMPLETED                                smithy.SchemaExtensions
+	eServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED smithy.SchemaExtensions
+	eServiceScoreEventType_SCORING_CONFIGURATION_CHANGED                     smithy.SchemaExtensions
+	eServiceSummary                                                          smithy.SchemaExtensions
+	eServiceSummary_serviceArn                                               smithy.SchemaExtensions
+	eServiceSummary_name                                                     smithy.SchemaExtensions
+	eServiceSummary_associatedSystems                                        smithy.SchemaExtensions
+	eServiceSummary_regions                                                  smithy.SchemaExtensions
+	eServiceSummary_policyArn                                                smithy.SchemaExtensions
+	eServiceSummary_assessmentStatus                                         smithy.SchemaExtensions
+	eServiceSummary_devOpsAgentStatus                                        smithy.SchemaExtensions
+	eServiceSummary_devOpsAgentSpaceArn                                      smithy.SchemaExtensions
+	eServiceSummary_openFindingsCount                                        smithy.SchemaExtensions
+	eServiceSummary_resolvedFindingsCount                                    smithy.SchemaExtensions
+	eServiceSummary_dependencyDiscovery                                      smithy.SchemaExtensions
+	eServiceSummary_achievability                                            smithy.SchemaExtensions
+	eServiceSummary_organizationId                                           smithy.SchemaExtensions
+	eServiceSummary_ouId                                                     smithy.SchemaExtensions
+	eServiceSummary_accountId                                                smithy.SchemaExtensions
+	eServiceSummary_resilienceScore                                          smithy.SchemaExtensions
+	eServiceSummary_createdAt                                                smithy.SchemaExtensions
+	eServiceSummary_updatedAt                                                smithy.SchemaExtensions
+	e_ServiceSummaryList                                                     smithy.SchemaExtensions
+	e_ServiceSummaryList_member                                              smithy.SchemaExtensions
+	eServiceSystemAssociatedMetadata                                         smithy.SchemaExtensions
+	eServiceSystemAssociatedMetadata_systemName                              smithy.SchemaExtensions
+	eServiceSystemAssociatedMetadata_systemArn                               smithy.SchemaExtensions
+	eServiceSystemDisassociatedMetadata                                      smithy.SchemaExtensions
+	eServiceSystemDisassociatedMetadata_systemId                             smithy.SchemaExtensions
+	eServiceSystemDisassociatedMetadata_systemName                           smithy.SchemaExtensions
+	eServiceSystemDisassociatedMetadata_systemArn                            smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary                                              smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_sourceResourceIdentifier                     smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_destinationResourceIdentifier                smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_sourceRegion                                 smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_destinationRegion                            smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_sourceAccount                                smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_destinationAccount                           smithy.SchemaExtensions
+	eServiceTopologyEdgeSummary_properties                                   smithy.SchemaExtensions
+	e_ServiceTopologyEdgeSummaryList                                         smithy.SchemaExtensions
+	e_ServiceTopologyEdgeSummaryList_member                                  smithy.SchemaExtensions
+	eServiceWorkflowUpdatedMetadata                                          smithy.SchemaExtensions
+	eServiceWorkflowUpdatedMetadata_serviceFunctionId                        smithy.SchemaExtensions
+	eServiceWorkflowUpdatedMetadata_serviceFunctionName                      smithy.SchemaExtensions
+	e_SignalDays                                                             smithy.SchemaExtensions
+	e_SignalWeight                                                           smithy.SchemaExtensions
+	eSloSource                                                               smithy.SchemaExtensions
+	eSloSource_value                                                         smithy.SchemaExtensions
+	eSloSource_policyName                                                    smithy.SchemaExtensions
+	eSloSource_source                                                        smithy.SchemaExtensions
+	eSortOrder                                                               smithy.SchemaExtensions
+	eSortOrder_ASC                                                           smithy.SchemaExtensions
+	eSortOrder_DESC                                                          smithy.SchemaExtensions
+	eStopCondition                                                           smithy.SchemaExtensions
+	eStopCondition_source                                                    smithy.SchemaExtensions
+	eStopCondition_value                                                     smithy.SchemaExtensions
+	e_StopConditionList                                                      smithy.SchemaExtensions
+	e_StopConditionList_member                                               smithy.SchemaExtensions
+	eStopConditionSource                                                     smithy.SchemaExtensions
+	eStopConditionSource_AWS_CLOUDWATCH_ALARM                                smithy.SchemaExtensions
+	eStopConditionSource_NONE                                                smithy.SchemaExtensions
+	eStringChange                                                            smithy.SchemaExtensions
+	eStringChange_oldValue                                                   smithy.SchemaExtensions
+	eStringChange_newValue                                                   smithy.SchemaExtensions
+	e_StringList                                                             smithy.SchemaExtensions
+	e_StringList_member                                                      smithy.SchemaExtensions
+	eSuccessCriteriaAlarmInput                                               smithy.SchemaExtensions
+	eSuccessCriteriaAlarmInput_alarmArn                                      smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary                                             smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary_alarmArn                                    smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary_alarmName                                   smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary_region                                      smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary_accountId                                   smithy.SchemaExtensions
+	eSuccessCriteriaAlarmSummary_createdAt                                   smithy.SchemaExtensions
+	e_SuggestedChangesList                                                   smithy.SchemaExtensions
+	e_SuggestedChangesList_member                                            smithy.SchemaExtensions
+	eSystem                                                                  smithy.SchemaExtensions
+	eSystem_systemArn                                                        smithy.SchemaExtensions
+	eSystem_systemId                                                         smithy.SchemaExtensions
+	eSystem_name                                                             smithy.SchemaExtensions
+	eSystem_description                                                      smithy.SchemaExtensions
+	eSystem_sharingEnabled                                                   smithy.SchemaExtensions
+	eSystem_tags                                                             smithy.SchemaExtensions
+	eSystem_kmsKeyId                                                         smithy.SchemaExtensions
+	eSystem_organizationId                                                   smithy.SchemaExtensions
+	eSystem_ouId                                                             smithy.SchemaExtensions
+	eSystem_createdAt                                                        smithy.SchemaExtensions
+	eSystem_updatedAt                                                        smithy.SchemaExtensions
+	eSystemCreatedMetadata                                                   smithy.SchemaExtensions
+	eSystemDeletedMetadata                                                   smithy.SchemaExtensions
+	eSystemEvent                                                             smithy.SchemaExtensions
+	eSystemEvent_eventId                                                     smithy.SchemaExtensions
+	eSystemEvent_timestamp                                                   smithy.SchemaExtensions
+	eSystemEvent_eventType                                                   smithy.SchemaExtensions
+	eSystemEvent_systemArn                                                   smithy.SchemaExtensions
+	eSystemEvent_actor                                                       smithy.SchemaExtensions
+	eSystemEvent_eventDetails                                                smithy.SchemaExtensions
+	eSystemEventDetails                                                      smithy.SchemaExtensions
+	eSystemEventDetails_title                                                smithy.SchemaExtensions
+	eSystemEventDetails_description                                          smithy.SchemaExtensions
+	eSystemEventDetails_eventMetadata                                        smithy.SchemaExtensions
+	e_SystemEventList                                                        smithy.SchemaExtensions
+	e_SystemEventList_member                                                 smithy.SchemaExtensions
+	eSystemEventMetadata                                                     smithy.SchemaExtensions
+	eSystemEventMetadata_systemCreated                                       smithy.SchemaExtensions
+	eSystemEventMetadata_systemDeleted                                       smithy.SchemaExtensions
+	eSystemEventMetadata_systemUserJourneyCreated                            smithy.SchemaExtensions
+	eSystemEventMetadata_systemUserJourneyUpdated                            smithy.SchemaExtensions
+	eSystemEventMetadata_systemUserJourneyDeleted                            smithy.SchemaExtensions
+	eSystemEventMetadata_systemServiceAssociated                             smithy.SchemaExtensions
+	eSystemEventMetadata_systemServiceDisassociated                          smithy.SchemaExtensions
+	eSystemEventMetadata_systemPolicyAssociated                              smithy.SchemaExtensions
+	eSystemEventMetadata_systemPolicyDisassociated                           smithy.SchemaExtensions
+	eSystemEventType                                                         smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_CREATED                                          smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_DELETED                                          smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_USER_JOURNEY_CREATED                             smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_USER_JOURNEY_UPDATED                             smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_USER_JOURNEY_DELETED                             smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_SERVICE_ASSOCIATED                               smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_SERVICE_DISASSOCIATED                            smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_POLICY_ASSOCIATED                                smithy.SchemaExtensions
+	eSystemEventType_SYSTEM_POLICY_DISASSOCIATED                             smithy.SchemaExtensions
+	e_SystemEventTypeList                                                    smithy.SchemaExtensions
+	e_SystemEventTypeList_member                                             smithy.SchemaExtensions
+	e_SystemId                                                               smithy.SchemaExtensions
+	eSystemPolicyAssociatedMetadata                                          smithy.SchemaExtensions
+	eSystemPolicyAssociatedMetadata_policyName                               smithy.SchemaExtensions
+	eSystemPolicyAssociatedMetadata_policyArn                                smithy.SchemaExtensions
+	eSystemPolicyDisassociatedMetadata                                       smithy.SchemaExtensions
+	eSystemPolicyDisassociatedMetadata_policyName                            smithy.SchemaExtensions
+	eSystemPolicyDisassociatedMetadata_policyArn                             smithy.SchemaExtensions
+	eSystemServiceAssociatedMetadata                                         smithy.SchemaExtensions
+	eSystemServiceAssociatedMetadata_serviceName                             smithy.SchemaExtensions
+	eSystemServiceAssociatedMetadata_serviceArn                              smithy.SchemaExtensions
+	eSystemServiceAssociatedMetadata_userJourneys                            smithy.SchemaExtensions
+	eSystemServiceDisassociatedMetadata                                      smithy.SchemaExtensions
+	eSystemServiceDisassociatedMetadata_serviceName                          smithy.SchemaExtensions
+	eSystemServiceDisassociatedMetadata_serviceArn                           smithy.SchemaExtensions
+	eSystemServiceDisassociatedMetadata_userJourneysAffected                 smithy.SchemaExtensions
+	eSystemServiceDisassociatedMetadata_comment                              smithy.SchemaExtensions
+	eSystemSummary                                                           smithy.SchemaExtensions
+	eSystemSummary_systemId                                                  smithy.SchemaExtensions
+	eSystemSummary_name                                                      smithy.SchemaExtensions
+	eSystemSummary_systemArn                                                 smithy.SchemaExtensions
+	eSystemSummary_userJourneysCount                                         smithy.SchemaExtensions
+	eSystemSummary_servicesCount                                             smithy.SchemaExtensions
+	eSystemSummary_organizationId                                            smithy.SchemaExtensions
+	eSystemSummary_ouId                                                      smithy.SchemaExtensions
+	eSystemSummary_createdAt                                                 smithy.SchemaExtensions
+	eSystemSummary_updatedAt                                                 smithy.SchemaExtensions
+	e_SystemSummaryList                                                      smithy.SchemaExtensions
+	e_SystemSummaryList_member                                               smithy.SchemaExtensions
+	eSystemUserJourneyCreatedMetadata                                        smithy.SchemaExtensions
+	eSystemUserJourneyCreatedMetadata_userJourneyName                        smithy.SchemaExtensions
+	eSystemUserJourneyCreatedMetadata_associatedServices                     smithy.SchemaExtensions
+	eSystemUserJourneyDeletedMetadata                                        smithy.SchemaExtensions
+	eSystemUserJourneyDeletedMetadata_userJourneyName                        smithy.SchemaExtensions
+	eSystemUserJourneyDeletedMetadata_associatedServicesAtDeletion           smithy.SchemaExtensions
+	eSystemUserJourneyUpdatedMetadata                                        smithy.SchemaExtensions
+	eSystemUserJourneyUpdatedMetadata_userJourneyName                        smithy.SchemaExtensions
+	eSystemUserJourneyUpdatedMetadata_changes                                smithy.SchemaExtensions
+	e_TagKey                                                                 smithy.SchemaExtensions
+	e_TagKeyList                                                             smithy.SchemaExtensions
+	e_TagKeyList_member                                                      smithy.SchemaExtensions
+	e_TagMap                                                                 smithy.SchemaExtensions
+	e_TagMap_key                                                             smithy.SchemaExtensions
+	e_TagMap_value                                                           smithy.SchemaExtensions
+	e_TagValue                                                               smithy.SchemaExtensions
+	e_TagValueList                                                           smithy.SchemaExtensions
+	e_TagValueList_member                                                    smithy.SchemaExtensions
+	eTargetSource                                                            smithy.SchemaExtensions
+	eTargetSource_value                                                      smithy.SchemaExtensions
+	eTargetSource_policyName                                                 smithy.SchemaExtensions
+	eTargetSource_source                                                     smithy.SchemaExtensions
+	eTest                                                                    smithy.SchemaExtensions
+	eTest_testId                                                             smithy.SchemaExtensions
+	eTest_testTemplateArn                                                    smithy.SchemaExtensions
+	eTest_serviceArn                                                         smithy.SchemaExtensions
+	eTest_name                                                               smithy.SchemaExtensions
+	eTest_actions                                                            smithy.SchemaExtensions
+	eTest_loggingConfiguration                                               smithy.SchemaExtensions
+	eTest_stopConditions                                                     smithy.SchemaExtensions
+	eTest_roleName                                                           smithy.SchemaExtensions
+	eTest_parameters                                                         smithy.SchemaExtensions
+	eTest_totalTestRuns                                                      smithy.SchemaExtensions
+	eTest_successfulTestRuns                                                 smithy.SchemaExtensions
+	eTest_creationTime                                                       smithy.SchemaExtensions
+	eTestAction                                                              smithy.SchemaExtensions
+	eTestAction_actionId                                                     smithy.SchemaExtensions
+	eTestAction_description                                                  smithy.SchemaExtensions
+	eTestAction_resourceType                                                 smithy.SchemaExtensions
+	e_TestActionList                                                         smithy.SchemaExtensions
+	e_TestActionList_member                                                  smithy.SchemaExtensions
+	e_TestId                                                                 smithy.SchemaExtensions
+	eTestingRecommendation                                                   smithy.SchemaExtensions
+	eTestingRecommendation_suggestedChanges                                  smithy.SchemaExtensions
+	e_TestingRecommendationsList                                             smithy.SchemaExtensions
+	e_TestingRecommendationsList_member                                      smithy.SchemaExtensions
+	e_TestParameters                                                         smithy.SchemaExtensions
+	e_TestParameters_key                                                     smithy.SchemaExtensions
+	e_TestParameters_value                                                   smithy.SchemaExtensions
+	eTestRun                                                                 smithy.SchemaExtensions
+	eTestRun_testRunId                                                       smithy.SchemaExtensions
+	eTestRun_testId                                                          smithy.SchemaExtensions
+	eTestRun_status                                                          smithy.SchemaExtensions
+	eTestRun_serviceArn                                                      smithy.SchemaExtensions
+	eTestRun_startedAt                                                       smithy.SchemaExtensions
+	eTestRun_endedAt                                                         smithy.SchemaExtensions
+	eTestRun_experiments                                                     smithy.SchemaExtensions
+	eTestRun_eventCount                                                      smithy.SchemaExtensions
+	eTestRun_parameters                                                      smithy.SchemaExtensions
+	eTestRun_errorMessage                                                    smithy.SchemaExtensions
+	eTestRun_reasonCode                                                      smithy.SchemaExtensions
+	eTestRun_stopConditions                                                  smithy.SchemaExtensions
+	eTestRun_loggingConfiguration                                            smithy.SchemaExtensions
+	eTestRun_roleName                                                        smithy.SchemaExtensions
+	eTestRun_testTemplateArn                                                 smithy.SchemaExtensions
+	eTestRun_reportConfiguration                                             smithy.SchemaExtensions
+	eTestRun_policy                                                          smithy.SchemaExtensions
+	eTestRun_effectivePolicyValues                                           smithy.SchemaExtensions
+	eTestRun_reportOutput                                                    smithy.SchemaExtensions
+	eTestRun_regionSwitchPlanArn                                             smithy.SchemaExtensions
+	eTestRun_regionSwitchExecutionId                                         smithy.SchemaExtensions
+	eTestRun_permissionModel                                                 smithy.SchemaExtensions
+	eTestRun_regions                                                         smithy.SchemaExtensions
+	eTestRun_accountTargeting                                                smithy.SchemaExtensions
+	eTestRun_devOpsAgentInvestigation                                        smithy.SchemaExtensions
+	eTestRunDependencySource                                                 smithy.SchemaExtensions
+	eTestRunDependencySource_DISCOVERED                                      smithy.SchemaExtensions
+	eTestRunDependencySource_MANUAL                                          smithy.SchemaExtensions
+	eTestRunDependencySummary                                                smithy.SchemaExtensions
+	eTestRunDependencySummary_dependencyId                                   smithy.SchemaExtensions
+	eTestRunDependencySummary_dependencyName                                 smithy.SchemaExtensions
+	eTestRunDependencySummary_dnsName                                        smithy.SchemaExtensions
+	eTestRunDependencySummary_criticality                                    smithy.SchemaExtensions
+	eTestRunDependencySummary_source                                         smithy.SchemaExtensions
+	eTestRunDependencySummary_location                                       smithy.SchemaExtensions
+	eTestRunDependencySummary_sourceRegions                                  smithy.SchemaExtensions
+	eTestRunDependencySummary_provider                                       smithy.SchemaExtensions
+	e_TestRunDependencySummaryList                                           smithy.SchemaExtensions
+	e_TestRunDependencySummaryList_member                                    smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues                                            smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_availabilitySlo                            smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiAzRto                                 smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiAzRpo                                 smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiAzDrApproach                          smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiRegionRto                             smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiRegionRpo                             smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_multiRegionDrApproach                      smithy.SchemaExtensions
+	eTestRunEffectivePolicyValues_dataRecoveryTimeBetweenBackups             smithy.SchemaExtensions
+	eTestRunEvent                                                            smithy.SchemaExtensions
+	eTestRunEvent_eventId                                                    smithy.SchemaExtensions
+	eTestRunEvent_eventType                                                  smithy.SchemaExtensions
+	eTestRunEvent_message                                                    smithy.SchemaExtensions
+	eTestRunEvent_timestamp                                                  smithy.SchemaExtensions
+	eTestRunEvent_attributes                                                 smithy.SchemaExtensions
+	e_TestRunEventAttributeKey                                               smithy.SchemaExtensions
+	e_TestRunEventAttributes                                                 smithy.SchemaExtensions
+	e_TestRunEventAttributes_key                                             smithy.SchemaExtensions
+	e_TestRunEventAttributes_value                                           smithy.SchemaExtensions
+	e_TestRunEventAttributeValue                                             smithy.SchemaExtensions
+	e_TestRunEventList                                                       smithy.SchemaExtensions
+	e_TestRunEventList_member                                                smithy.SchemaExtensions
+	e_TestRunId                                                              smithy.SchemaExtensions
+	eTestRunObservabilityAlarmSummary                                        smithy.SchemaExtensions
+	eTestRunObservabilityAlarmSummary_alarmArn                               smithy.SchemaExtensions
+	eTestRunObservabilityAlarmSummary_alarmName                              smithy.SchemaExtensions
+	eTestRunObservabilityAlarmSummary_region                                 smithy.SchemaExtensions
+	eTestRunObservabilityAlarmSummary_accountId                              smithy.SchemaExtensions
+	eTestRunPolicySnapshot                                                   smithy.SchemaExtensions
+	eTestRunPolicySnapshot_policyArn                                         smithy.SchemaExtensions
+	eTestRunPolicySnapshot_name                                              smithy.SchemaExtensions
+	eTestRunPolicySnapshot_availabilitySlo                                   smithy.SchemaExtensions
+	eTestRunPolicySnapshot_multiAz                                           smithy.SchemaExtensions
+	eTestRunPolicySnapshot_multiRegion                                       smithy.SchemaExtensions
+	eTestRunPolicySnapshot_dataRecovery                                      smithy.SchemaExtensions
+	eTestRunReasonCode                                                       smithy.SchemaExtensions
+	eTestRunReasonCode_SUCCESS_CRITERIA_NOT_MET                              smithy.SchemaExtensions
+	eTestRunReasonCode_PERMISSION_DENIED                                     smithy.SchemaExtensions
+	eTestRunReasonCode_INVALID_CONFIGURATION                                 smithy.SchemaExtensions
+	eTestRunReasonCode_STOP_CONDITION_NOT_OK                                 smithy.SchemaExtensions
+	eTestRunReasonCode_TARGET_NOT_FOUND                                      smithy.SchemaExtensions
+	eTestRunReasonCode_QUOTA_EXCEEDED                                        smithy.SchemaExtensions
+	eTestRunReasonCode_POLICY_NOT_CONFIGURED                                 smithy.SchemaExtensions
+	eTestRunReasonCode_POLICY_RTO_MISMATCH                                   smithy.SchemaExtensions
+	eTestRunReasonCode_TIMEOUT                                               smithy.SchemaExtensions
+	eTestRunReasonCode_INTERNAL_ERROR                                        smithy.SchemaExtensions
+	eTestRunReportConfiguration                                              smithy.SchemaExtensions
+	eTestRunReportConfiguration_reportOutput                                 smithy.SchemaExtensions
+	e_TestRunSourceArn                                                       smithy.SchemaExtensions
+	eTestRunSourceEvent                                                      smithy.SchemaExtensions
+	eTestRunSourceEvent_timestamp                                            smithy.SchemaExtensions
+	eTestRunSourceEvent_sourceArn                                            smithy.SchemaExtensions
+	eTestRunSourceEvent_eventType                                            smithy.SchemaExtensions
+	eTestRunSourceEvent_detail                                               smithy.SchemaExtensions
+	eTestRunSourceEventDetail                                                smithy.SchemaExtensions
+	eTestRunSourceEventDetail_alarmStateChange                               smithy.SchemaExtensions
+	eTestRunSourceEventDetail_error                                          smithy.SchemaExtensions
+	eTestRunSourceEventError                                                 smithy.SchemaExtensions
+	eTestRunSourceEventError_errorCode                                       smithy.SchemaExtensions
+	eTestRunSourceEventError_errorMessage                                    smithy.SchemaExtensions
+	eTestRunSourceEventErrorCode                                             smithy.SchemaExtensions
+	eTestRunSourceEventErrorCode_ACCESS_DENIED                               smithy.SchemaExtensions
+	eTestRunSourceEventErrorCode_INTERNAL_ERROR                              smithy.SchemaExtensions
+	e_TestRunSourceEventList                                                 smithy.SchemaExtensions
+	e_TestRunSourceEventList_member                                          smithy.SchemaExtensions
+	eTestRunSourceEventType                                                  smithy.SchemaExtensions
+	eTestRunSourceEventType_ALARM                                            smithy.SchemaExtensions
+	eTestRunSourceSummary                                                    smithy.SchemaExtensions
+	eTestRunSourceSummary_successCriteriaAlarm                               smithy.SchemaExtensions
+	eTestRunSourceSummary_observabilityAlarm                                 smithy.SchemaExtensions
+	e_TestRunSourceSummaryList                                               smithy.SchemaExtensions
+	e_TestRunSourceSummaryList_member                                        smithy.SchemaExtensions
+	eTestRunSourceType                                                       smithy.SchemaExtensions
+	eTestRunSourceType_SUCCESS_CRITERIA                                      smithy.SchemaExtensions
+	eTestRunSourceType_OBSERVABILITY                                         smithy.SchemaExtensions
+	eTestRunStatus                                                           smithy.SchemaExtensions
+	eTestRunStatus_INITIALIZING                                              smithy.SchemaExtensions
+	eTestRunStatus_RUNNING                                                   smithy.SchemaExtensions
+	eTestRunStatus_STOPPING                                                  smithy.SchemaExtensions
+	eTestRunStatus_PASSED                                                    smithy.SchemaExtensions
+	eTestRunStatus_FAILED                                                    smithy.SchemaExtensions
+	eTestRunStatus_STOPPED                                                   smithy.SchemaExtensions
+	eTestRunStatus_ERROR                                                     smithy.SchemaExtensions
+	eTestRunStatus_FAILED_TO_COMPLETE                                        smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary                                      smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_alarmArn                             smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_alarmName                            smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_region                               smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_accountId                            smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_outcome                              smithy.SchemaExtensions
+	eTestRunSuccessCriteriaAlarmSummary_outcomeReason                        smithy.SchemaExtensions
+	eTestRunSuccessRateDetails                                               smithy.SchemaExtensions
+	eTestRunSuccessRateDetails_totalTestRunCount                             smithy.SchemaExtensions
+	eTestRunSuccessRateDetails_passedTestRunCount                            smithy.SchemaExtensions
+	eTestRunSuccessRateSignal                                                smithy.SchemaExtensions
+	eTestRunSuccessRateSignal_status                                         smithy.SchemaExtensions
+	eTestRunSuccessRateSignal_weight                                         smithy.SchemaExtensions
+	eTestRunSummary                                                          smithy.SchemaExtensions
+	eTestRunSummary_testRunId                                                smithy.SchemaExtensions
+	eTestRunSummary_status                                                   smithy.SchemaExtensions
+	eTestRunSummary_startedAt                                                smithy.SchemaExtensions
+	eTestRunSummary_endedAt                                                  smithy.SchemaExtensions
+	eTestRunSummary_testTemplateArn                                          smithy.SchemaExtensions
+	eTestRunSummary_serviceArn                                               smithy.SchemaExtensions
+	eTestRunSummary_errorMessage                                             smithy.SchemaExtensions
+	eTestRunSummary_reasonCode                                               smithy.SchemaExtensions
+	eTestRunSummary_accountTargeting                                         smithy.SchemaExtensions
+	e_TestRunSummaryList                                                     smithy.SchemaExtensions
+	e_TestRunSummaryList_member                                              smithy.SchemaExtensions
+	eTestSourceInput                                                         smithy.SchemaExtensions
+	eTestSourceInput_successCriteriaAlarm                                    smithy.SchemaExtensions
+	eTestSourceInput_observabilityAlarm                                      smithy.SchemaExtensions
+	e_TestSourceInputList                                                    smithy.SchemaExtensions
+	e_TestSourceInputList_member                                             smithy.SchemaExtensions
+	eTestSourceOutcome                                                       smithy.SchemaExtensions
+	eTestSourceOutcome_PASSED                                                smithy.SchemaExtensions
+	eTestSourceOutcome_FAILED                                                smithy.SchemaExtensions
+	eTestSourceOutcome_ERROR                                                 smithy.SchemaExtensions
+	eTestSourceSummary                                                       smithy.SchemaExtensions
+	eTestSourceSummary_successCriteriaAlarm                                  smithy.SchemaExtensions
+	eTestSourceSummary_observabilityAlarm                                    smithy.SchemaExtensions
+	e_TestSourceSummaryList                                                  smithy.SchemaExtensions
+	e_TestSourceSummaryList_member                                           smithy.SchemaExtensions
+	eTestSourceType                                                          smithy.SchemaExtensions
+	eTestSourceType_SUCCESS_CRITERIA                                         smithy.SchemaExtensions
+	eTestSourceType_OBSERVABILITY                                            smithy.SchemaExtensions
+	eTestSummary                                                             smithy.SchemaExtensions
+	eTestSummary_testId                                                      smithy.SchemaExtensions
+	eTestSummary_testTemplateArn                                             smithy.SchemaExtensions
+	eTestSummary_serviceArn                                                  smithy.SchemaExtensions
+	eTestSummary_totalTestRuns                                               smithy.SchemaExtensions
+	eTestSummary_successfulTestRuns                                          smithy.SchemaExtensions
+	eTestSummary_creationTime                                                smithy.SchemaExtensions
+	e_TestSummaryList                                                        smithy.SchemaExtensions
+	e_TestSummaryList_member                                                 smithy.SchemaExtensions
+	eTestTemplate                                                            smithy.SchemaExtensions
+	eTestTemplate_testTemplateArn                                            smithy.SchemaExtensions
+	eTestTemplate_name                                                       smithy.SchemaExtensions
+	eTestTemplate_description                                                smithy.SchemaExtensions
+	eTestTemplate_parameters                                                 smithy.SchemaExtensions
+	eTestTemplate_actions                                                    smithy.SchemaExtensions
+	eTestTemplateParameter                                                   smithy.SchemaExtensions
+	eTestTemplateParameter_name                                              smithy.SchemaExtensions
+	eTestTemplateParameter_description                                       smithy.SchemaExtensions
+	eTestTemplateParameter_type                                              smithy.SchemaExtensions
+	eTestTemplateParameter_required                                          smithy.SchemaExtensions
+	eTestTemplateParameter_defaultValue                                      smithy.SchemaExtensions
+	eTestTemplateParameter_maxValues                                         smithy.SchemaExtensions
+	e_TestTemplateParameterList                                              smithy.SchemaExtensions
+	e_TestTemplateParameterList_member                                       smithy.SchemaExtensions
+	eTestTemplateSummary                                                     smithy.SchemaExtensions
+	eTestTemplateSummary_testTemplateArn                                     smithy.SchemaExtensions
+	eTestTemplateSummary_name                                                smithy.SchemaExtensions
+	eTestTemplateSummary_description                                         smithy.SchemaExtensions
+	e_TestTemplateSummaryList                                                smithy.SchemaExtensions
+	e_TestTemplateSummaryList_member                                         smithy.SchemaExtensions
+	eThrottlingException                                                     smithy.SchemaExtensions
+	eThrottlingException_message                                             smithy.SchemaExtensions
+	eThrottlingException_retryAfterSeconds                                   smithy.SchemaExtensions
+	eTopologyType                                                            smithy.SchemaExtensions
+	eTopologyType_CONTAINMENT                                                smithy.SchemaExtensions
+	eTopologyType_DATA_FLOW                                                  smithy.SchemaExtensions
+	eTopologyType_OBSERVABILITY                                              smithy.SchemaExtensions
+	eTopologyType_PERMISSIONS                                                smithy.SchemaExtensions
+	eUserJourney                                                             smithy.SchemaExtensions
+	eUserJourney_userJourneyId                                               smithy.SchemaExtensions
+	eUserJourney_name                                                        smithy.SchemaExtensions
+	eUserJourney_description                                                 smithy.SchemaExtensions
+	eUserJourney_policyArn                                                   smithy.SchemaExtensions
+	eUserJourney_createdAt                                                   smithy.SchemaExtensions
+	eUserJourney_updatedAt                                                   smithy.SchemaExtensions
+	eUserJourneyChanges                                                      smithy.SchemaExtensions
+	eUserJourneyChanges_journeyDescription                                   smithy.SchemaExtensions
+	eUserJourneyChanges_associatedServices                                   smithy.SchemaExtensions
+	e_UserJourneyId                                                          smithy.SchemaExtensions
+	e_UserJourneyIdList                                                      smithy.SchemaExtensions
+	e_UserJourneyIdList_member                                               smithy.SchemaExtensions
+	e_UserJourneyNameList                                                    smithy.SchemaExtensions
+	e_UserJourneyNameList_member                                             smithy.SchemaExtensions
+	eUserJourneySummary                                                      smithy.SchemaExtensions
+	eUserJourneySummary_userJourneyId                                        smithy.SchemaExtensions
+	eUserJourneySummary_name                                                 smithy.SchemaExtensions
+	eUserJourneySummary_createdAt                                            smithy.SchemaExtensions
+	eUserJourneySummary_updatedAt                                            smithy.SchemaExtensions
+	e_UserJourneySummaryList                                                 smithy.SchemaExtensions
+	e_UserJourneySummaryList_member                                          smithy.SchemaExtensions
+	e_Uuid                                                                   smithy.SchemaExtensions
+	eValidationException                                                     smithy.SchemaExtensions
+	eValidationException_message                                             smithy.SchemaExtensions
+	eValidationException_reason                                              smithy.SchemaExtensions
+	eValidationException_fieldList                                           smithy.SchemaExtensions
+	eValidationExceptionField                                                smithy.SchemaExtensions
+	eValidationExceptionField_name                                           smithy.SchemaExtensions
+	eValidationExceptionField_message                                        smithy.SchemaExtensions
+	e_ValidationExceptionFieldList                                           smithy.SchemaExtensions
+	e_ValidationExceptionFieldList_member                                    smithy.SchemaExtensions
+	eValidationExceptionReason                                               smithy.SchemaExtensions
+	eValidationExceptionReason_INVALID_FIELD_VALUE                           smithy.SchemaExtensions
+	eValidationExceptionReason_DUPLICATE_VALUE                               smithy.SchemaExtensions
+	eValidationExceptionReason_MISSING_REQUIRED_FIELD                        smithy.SchemaExtensions
+	eValidationExceptionReason_OTHER                                         smithy.SchemaExtensions
+	eCreateAssertionRequest                                                  smithy.SchemaExtensions
+	eCreateAssertionRequest_serviceArn                                       smithy.SchemaExtensions
+	eCreateAssertionRequest_text                                             smithy.SchemaExtensions
+	eCreateAssertionRequest_clientToken                                      smithy.SchemaExtensions
+	eCreateAssertionResponse                                                 smithy.SchemaExtensions
+	eCreateAssertionResponse_assertion                                       smithy.SchemaExtensions
+	eCreateInputSourceRequest                                                smithy.SchemaExtensions
+	eCreateInputSourceRequest_serviceArn                                     smithy.SchemaExtensions
+	eCreateInputSourceRequest_resourceConfiguration                          smithy.SchemaExtensions
+	eCreateInputSourceRequest_clientToken                                    smithy.SchemaExtensions
+	eCreateInputSourceResponse                                               smithy.SchemaExtensions
+	eCreateInputSourceResponse_serviceArn                                    smithy.SchemaExtensions
+	eCreateInputSourceResponse_inputSourceId                                 smithy.SchemaExtensions
+	eCreatePolicyRequest                                                     smithy.SchemaExtensions
+	eCreatePolicyRequest_name                                                smithy.SchemaExtensions
+	eCreatePolicyRequest_description                                         smithy.SchemaExtensions
+	eCreatePolicyRequest_availabilitySlo                                     smithy.SchemaExtensions
+	eCreatePolicyRequest_multiAz                                             smithy.SchemaExtensions
+	eCreatePolicyRequest_multiRegion                                         smithy.SchemaExtensions
+	eCreatePolicyRequest_dataRecovery                                        smithy.SchemaExtensions
+	eCreatePolicyRequest_sharingEnabled                                      smithy.SchemaExtensions
+	eCreatePolicyRequest_kmsKeyId                                            smithy.SchemaExtensions
+	eCreatePolicyRequest_tags                                                smithy.SchemaExtensions
+	eCreatePolicyRequest_clientToken                                         smithy.SchemaExtensions
+	eCreatePolicyResponse                                                    smithy.SchemaExtensions
+	eCreatePolicyResponse_policy                                             smithy.SchemaExtensions
+	eCreateReportRequest                                                     smithy.SchemaExtensions
+	eCreateReportRequest_serviceArn                                          smithy.SchemaExtensions
+	eCreateReportRequest_reportType                                          smithy.SchemaExtensions
+	eCreateReportRequest_clientToken                                         smithy.SchemaExtensions
+	eCreateReportResponse                                                    smithy.SchemaExtensions
+	eCreateReportResponse_reportGenerationResult                             smithy.SchemaExtensions
+	eCreateServiceFunctionRequest                                            smithy.SchemaExtensions
+	eCreateServiceFunctionRequest_name                                       smithy.SchemaExtensions
+	eCreateServiceFunctionRequest_serviceArn                                 smithy.SchemaExtensions
+	eCreateServiceFunctionRequest_description                                smithy.SchemaExtensions
+	eCreateServiceFunctionRequest_criticality                                smithy.SchemaExtensions
+	eCreateServiceFunctionRequest_clientToken                                smithy.SchemaExtensions
+	eCreateServiceFunctionResponse                                           smithy.SchemaExtensions
+	eCreateServiceFunctionResponse_serviceFunction                           smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesRequest                                   smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesRequest_serviceArn                        smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesRequest_serviceFunctionId                 smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesRequest_resources                         smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesResponse                                  smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesResponse_serviceArn                       smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesResponse_serviceFunctionId                smithy.SchemaExtensions
+	eCreateServiceFunctionResourcesResponse_resources                        smithy.SchemaExtensions
+	eCreateServiceRequest                                                    smithy.SchemaExtensions
+	eCreateServiceRequest_name                                               smithy.SchemaExtensions
+	eCreateServiceRequest_description                                        smithy.SchemaExtensions
+	eCreateServiceRequest_associatedSystems                                  smithy.SchemaExtensions
+	eCreateServiceRequest_policyArn                                          smithy.SchemaExtensions
+	eCreateServiceRequest_regions                                            smithy.SchemaExtensions
+	eCreateServiceRequest_permissionModel                                    smithy.SchemaExtensions
+	eCreateServiceRequest_dependencyDiscovery                                smithy.SchemaExtensions
+	eCreateServiceRequest_reportConfiguration                                smithy.SchemaExtensions
+	eCreateServiceRequest_kmsKeyId                                           smithy.SchemaExtensions
+	eCreateServiceRequest_devOpsAgentConfiguration                           smithy.SchemaExtensions
+	eCreateServiceRequest_tags                                               smithy.SchemaExtensions
+	eCreateServiceRequest_clientToken                                        smithy.SchemaExtensions
+	eCreateServiceResponse                                                   smithy.SchemaExtensions
+	eCreateServiceResponse_service                                           smithy.SchemaExtensions
+	eCreateSystemRequest                                                     smithy.SchemaExtensions
+	eCreateSystemRequest_name                                                smithy.SchemaExtensions
+	eCreateSystemRequest_description                                         smithy.SchemaExtensions
+	eCreateSystemRequest_sharingEnabled                                      smithy.SchemaExtensions
+	eCreateSystemRequest_kmsKeyId                                            smithy.SchemaExtensions
+	eCreateSystemRequest_tags                                                smithy.SchemaExtensions
+	eCreateSystemRequest_clientToken                                         smithy.SchemaExtensions
+	eCreateSystemResponse                                                    smithy.SchemaExtensions
+	eCreateSystemResponse_system                                             smithy.SchemaExtensions
+	eCreateTestRequest                                                       smithy.SchemaExtensions
+	eCreateTestRequest_serviceArn                                            smithy.SchemaExtensions
+	eCreateTestRequest_testTemplateArn                                       smithy.SchemaExtensions
+	eCreateTestRequest_loggingConfiguration                                  smithy.SchemaExtensions
+	eCreateTestRequest_stopConditions                                        smithy.SchemaExtensions
+	eCreateTestRequest_roleName                                              smithy.SchemaExtensions
+	eCreateTestRequest_parameters                                            smithy.SchemaExtensions
+	eCreateTestResponse                                                      smithy.SchemaExtensions
+	eCreateTestResponse_test                                                 smithy.SchemaExtensions
+	eCreateUserJourneyRequest                                                smithy.SchemaExtensions
+	eCreateUserJourneyRequest_systemArn                                      smithy.SchemaExtensions
+	eCreateUserJourneyRequest_name                                           smithy.SchemaExtensions
+	eCreateUserJourneyRequest_description                                    smithy.SchemaExtensions
+	eCreateUserJourneyRequest_policyArn                                      smithy.SchemaExtensions
+	eCreateUserJourneyRequest_clientToken                                    smithy.SchemaExtensions
+	eCreateUserJourneyResponse                                               smithy.SchemaExtensions
+	eCreateUserJourneyResponse_userJourney                                   smithy.SchemaExtensions
+	eDeleteAssertionRequest                                                  smithy.SchemaExtensions
+	eDeleteAssertionRequest_serviceArn                                       smithy.SchemaExtensions
+	eDeleteAssertionRequest_assertionId                                      smithy.SchemaExtensions
+	eDeleteAssertionResponse                                                 smithy.SchemaExtensions
+	eDeleteAssertionResponse_assertionId                                     smithy.SchemaExtensions
+	eDeleteInputSourceRequest                                                smithy.SchemaExtensions
+	eDeleteInputSourceRequest_serviceArn                                     smithy.SchemaExtensions
+	eDeleteInputSourceRequest_inputSourceId                                  smithy.SchemaExtensions
+	eDeleteInputSourceResponse                                               smithy.SchemaExtensions
+	eDeleteInputSourceResponse_serviceArn                                    smithy.SchemaExtensions
+	eDeleteInputSourceResponse_inputSourceId                                 smithy.SchemaExtensions
+	eDeletePolicyRequest                                                     smithy.SchemaExtensions
+	eDeletePolicyRequest_policyArn                                           smithy.SchemaExtensions
+	eDeletePolicyResponse                                                    smithy.SchemaExtensions
+	eDeletePolicyResponse_policyArn                                          smithy.SchemaExtensions
+	eDeleteServiceFunctionRequest                                            smithy.SchemaExtensions
+	eDeleteServiceFunctionRequest_serviceArn                                 smithy.SchemaExtensions
+	eDeleteServiceFunctionRequest_serviceFunctionId                          smithy.SchemaExtensions
+	eDeleteServiceFunctionResponse                                           smithy.SchemaExtensions
+	eDeleteServiceFunctionResponse_serviceFunctionId                         smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesRequest                                   smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesRequest_serviceArn                        smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesRequest_serviceFunctionId                 smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesRequest_resources                         smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesResponse                                  smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesResponse_serviceArn                       smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesResponse_serviceFunctionId                smithy.SchemaExtensions
+	eDeleteServiceFunctionResourcesResponse_resources                        smithy.SchemaExtensions
+	eDeleteServiceRequest                                                    smithy.SchemaExtensions
+	eDeleteServiceRequest_serviceArn                                         smithy.SchemaExtensions
+	eDeleteServiceResponse                                                   smithy.SchemaExtensions
+	eDeleteServiceResponse_serviceArn                                        smithy.SchemaExtensions
+	eDeleteSystemRequest                                                     smithy.SchemaExtensions
+	eDeleteSystemRequest_systemArn                                           smithy.SchemaExtensions
+	eDeleteSystemResponse                                                    smithy.SchemaExtensions
+	eDeleteSystemResponse_systemArn                                          smithy.SchemaExtensions
+	eDeleteTestRequest                                                       smithy.SchemaExtensions
+	eDeleteTestRequest_testId                                                smithy.SchemaExtensions
+	eDeleteTestRequest_serviceArn                                            smithy.SchemaExtensions
+	eDeleteTestResponse                                                      smithy.SchemaExtensions
+	eDeleteTestResponse_testId                                               smithy.SchemaExtensions
+	eDeleteTestSourcesRequest                                                smithy.SchemaExtensions
+	eDeleteTestSourcesRequest_testId                                         smithy.SchemaExtensions
+	eDeleteTestSourcesRequest_serviceArn                                     smithy.SchemaExtensions
+	eDeleteTestSourcesRequest_testSources                                    smithy.SchemaExtensions
+	eDeleteTestSourcesResponse                                               smithy.SchemaExtensions
+	eDeleteUserJourneyRequest                                                smithy.SchemaExtensions
+	eDeleteUserJourneyRequest_systemArn                                      smithy.SchemaExtensions
+	eDeleteUserJourneyRequest_userJourneyId                                  smithy.SchemaExtensions
+	eDeleteUserJourneyResponse                                               smithy.SchemaExtensions
+	eDeleteUserJourneyResponse_userJourneyId                                 smithy.SchemaExtensions
+	eGetDependencyInsightsRequest                                            smithy.SchemaExtensions
+	eGetDependencyInsightsRequest_serviceArn                                 smithy.SchemaExtensions
+	eGetDependencyInsightsResponse                                           smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_overview                                  smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_insights                                  smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_status                                    smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_createdAt                                 smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_errorCode                                 smithy.SchemaExtensions
+	eGetDependencyInsightsResponse_errorMessage                              smithy.SchemaExtensions
+	eGetFailureModeFindingRequest                                            smithy.SchemaExtensions
+	eGetFailureModeFindingRequest_findingId                                  smithy.SchemaExtensions
+	eGetFailureModeFindingRequest_serviceArn                                 smithy.SchemaExtensions
+	eGetFailureModeFindingResponse                                           smithy.SchemaExtensions
+	eGetFailureModeFindingResponse_finding                                   smithy.SchemaExtensions
+	eGetPolicyRequest                                                        smithy.SchemaExtensions
+	eGetPolicyRequest_policyArn                                              smithy.SchemaExtensions
+	eGetPolicyResponse                                                       smithy.SchemaExtensions
+	eGetPolicyResponse_policy                                                smithy.SchemaExtensions
+	eGetResilienceScoreRequest                                               smithy.SchemaExtensions
+	eGetResilienceScoreRequest_serviceArn                                    smithy.SchemaExtensions
+	eGetResilienceScoreRequest_signals                                       smithy.SchemaExtensions
+	eGetResilienceScoreRequest_scoreThresholds                               smithy.SchemaExtensions
+	eGetResilienceScoreResponse                                              smithy.SchemaExtensions
+	eGetResilienceScoreResponse_serviceArn                                   smithy.SchemaExtensions
+	eGetResilienceScoreResponse_resilienceScore                              smithy.SchemaExtensions
+	eGetScoringConfigurationRequest                                          smithy.SchemaExtensions
+	eGetScoringConfigurationResponse                                         smithy.SchemaExtensions
+	eGetScoringConfigurationResponse_scoringConfiguration                    smithy.SchemaExtensions
+	eGetServiceRequest                                                       smithy.SchemaExtensions
+	eGetServiceRequest_serviceArn                                            smithy.SchemaExtensions
+	eGetServiceResponse                                                      smithy.SchemaExtensions
+	eGetServiceResponse_service                                              smithy.SchemaExtensions
+	eGetSystemRequest                                                        smithy.SchemaExtensions
+	eGetSystemRequest_systemArn                                              smithy.SchemaExtensions
+	eGetSystemResponse                                                       smithy.SchemaExtensions
+	eGetSystemResponse_system                                                smithy.SchemaExtensions
+	eGetTestRequest                                                          smithy.SchemaExtensions
+	eGetTestRequest_testId                                                   smithy.SchemaExtensions
+	eGetTestRequest_serviceArn                                               smithy.SchemaExtensions
+	eGetTestResponse                                                         smithy.SchemaExtensions
+	eGetTestResponse_test                                                    smithy.SchemaExtensions
+	eGetTestRunRequest                                                       smithy.SchemaExtensions
+	eGetTestRunRequest_testRunId                                             smithy.SchemaExtensions
+	eGetTestRunRequest_serviceArn                                            smithy.SchemaExtensions
+	eGetTestRunResponse                                                      smithy.SchemaExtensions
+	eGetTestRunResponse_testRun                                              smithy.SchemaExtensions
+	eGetTestTemplateRequest                                                  smithy.SchemaExtensions
+	eGetTestTemplateRequest_testTemplateArn                                  smithy.SchemaExtensions
+	eGetTestTemplateResponse                                                 smithy.SchemaExtensions
+	eGetTestTemplateResponse_testTemplate                                    smithy.SchemaExtensions
+	eGetUserJourneyRequest                                                   smithy.SchemaExtensions
+	eGetUserJourneyRequest_systemArn                                         smithy.SchemaExtensions
+	eGetUserJourneyRequest_userJourneyId                                     smithy.SchemaExtensions
+	eGetUserJourneyResponse                                                  smithy.SchemaExtensions
+	eGetUserJourneyResponse_userJourney                                      smithy.SchemaExtensions
+	eImportAppRequest                                                        smithy.SchemaExtensions
+	eImportAppRequest_v1AppArn                                               smithy.SchemaExtensions
+	eImportAppRequest_policyArn                                              smithy.SchemaExtensions
+	eImportAppRequest_kmsKeyId                                               smithy.SchemaExtensions
+	eImportAppRequest_skipManuallyAddedResources                             smithy.SchemaExtensions
+	eImportAppRequest_associatedSystems                                      smithy.SchemaExtensions
+	eImportAppRequest_tags                                                   smithy.SchemaExtensions
+	eImportAppRequest_clientToken                                            smithy.SchemaExtensions
+	eImportAppResponse                                                       smithy.SchemaExtensions
+	eImportAppResponse_service                                               smithy.SchemaExtensions
+	eImportPolicyRequest                                                     smithy.SchemaExtensions
+	eImportPolicyRequest_v1PolicyArn                                         smithy.SchemaExtensions
+	eImportPolicyRequest_kmsKeyId                                            smithy.SchemaExtensions
+	eImportPolicyRequest_availabilitySlo                                     smithy.SchemaExtensions
+	eImportPolicyRequest_multiAzDisasterRecoveryApproach                     smithy.SchemaExtensions
+	eImportPolicyRequest_multiRegionDisasterRecoveryApproach                 smithy.SchemaExtensions
+	eImportPolicyRequest_tags                                                smithy.SchemaExtensions
+	eImportPolicyRequest_clientToken                                         smithy.SchemaExtensions
+	eImportPolicyResponse                                                    smithy.SchemaExtensions
+	eImportPolicyResponse_policy                                             smithy.SchemaExtensions
+	eListAssertionsRequest                                                   smithy.SchemaExtensions
+	eListAssertionsRequest_serviceArn                                        smithy.SchemaExtensions
+	eListAssertionsRequest_source                                            smithy.SchemaExtensions
+	eListAssertionsRequest_maxResults                                        smithy.SchemaExtensions
+	eListAssertionsRequest_nextToken                                         smithy.SchemaExtensions
+	eListAssertionsResponse                                                  smithy.SchemaExtensions
+	eListAssertionsResponse_assertions                                       smithy.SchemaExtensions
+	eListAssertionsResponse_nextToken                                        smithy.SchemaExtensions
+	eListDependenciesRequest                                                 smithy.SchemaExtensions
+	eListDependenciesRequest_serviceArn                                      smithy.SchemaExtensions
+	eListDependenciesRequest_queryRangeStartTime                             smithy.SchemaExtensions
+	eListDependenciesRequest_queryRangeEndTime                               smithy.SchemaExtensions
+	eListDependenciesRequest_queryRangeGranularity                           smithy.SchemaExtensions
+	eListDependenciesRequest_maxResults                                      smithy.SchemaExtensions
+	eListDependenciesRequest_nextToken                                       smithy.SchemaExtensions
+	eListDependenciesResponse                                                smithy.SchemaExtensions
+	eListDependenciesResponse_dependencySummaries                            smithy.SchemaExtensions
+	eListDependenciesResponse_nextToken                                      smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest                                       smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_serviceArn                            smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_assessmentStatuses                    smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_startedAfter                          smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_endedBefore                           smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_sortBy                                smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_sortOrder                             smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_maxResults                            smithy.SchemaExtensions
+	eListFailureModeAssessmentsRequest_nextToken                             smithy.SchemaExtensions
+	eListFailureModeAssessmentsResponse                                      smithy.SchemaExtensions
+	eListFailureModeAssessmentsResponse_assessmentSummaries                  smithy.SchemaExtensions
+	eListFailureModeAssessmentsResponse_nextToken                            smithy.SchemaExtensions
+	eListFailureModeFindingsRequest                                          smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_serviceArn                               smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_severity                                 smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_failureCategory                          smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_status                                   smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_maxResults                               smithy.SchemaExtensions
+	eListFailureModeFindingsRequest_nextToken                                smithy.SchemaExtensions
+	eListFailureModeFindingsResponse                                         smithy.SchemaExtensions
+	eListFailureModeFindingsResponse_findingsSummary                         smithy.SchemaExtensions
+	eListFailureModeFindingsResponse_nextToken                               smithy.SchemaExtensions
+	eListInputSourcesRequest                                                 smithy.SchemaExtensions
+	eListInputSourcesRequest_serviceArn                                      smithy.SchemaExtensions
+	eListInputSourcesRequest_type                                            smithy.SchemaExtensions
+	eListInputSourcesRequest_maxResults                                      smithy.SchemaExtensions
+	eListInputSourcesRequest_nextToken                                       smithy.SchemaExtensions
+	eListInputSourcesResponse                                                smithy.SchemaExtensions
+	eListInputSourcesResponse_inputSourceSummaries                           smithy.SchemaExtensions
+	eListInputSourcesResponse_nextToken                                      smithy.SchemaExtensions
+	eListPoliciesRequest                                                     smithy.SchemaExtensions
+	eListPoliciesRequest_accountId                                           smithy.SchemaExtensions
+	eListPoliciesRequest_maxResults                                          smithy.SchemaExtensions
+	eListPoliciesRequest_nextToken                                           smithy.SchemaExtensions
+	eListPoliciesResponse                                                    smithy.SchemaExtensions
+	eListPoliciesResponse_policySummaries                                    smithy.SchemaExtensions
+	eListPoliciesResponse_nextToken                                          smithy.SchemaExtensions
+	eListPolicyEventsRequest                                                 smithy.SchemaExtensions
+	eListPolicyEventsRequest_policyArn                                       smithy.SchemaExtensions
+	eListPolicyEventsRequest_eventTypes                                      smithy.SchemaExtensions
+	eListPolicyEventsRequest_startTime                                       smithy.SchemaExtensions
+	eListPolicyEventsRequest_endTime                                         smithy.SchemaExtensions
+	eListPolicyEventsRequest_maxResults                                      smithy.SchemaExtensions
+	eListPolicyEventsRequest_nextToken                                       smithy.SchemaExtensions
+	eListPolicyEventsResponse                                                smithy.SchemaExtensions
+	eListPolicyEventsResponse_events                                         smithy.SchemaExtensions
+	eListPolicyEventsResponse_nextToken                                      smithy.SchemaExtensions
+	eListReportsRequest                                                      smithy.SchemaExtensions
+	eListReportsRequest_serviceArn                                           smithy.SchemaExtensions
+	eListReportsRequest_reportType                                           smithy.SchemaExtensions
+	eListReportsRequest_testRunId                                            smithy.SchemaExtensions
+	eListReportsRequest_maxResults                                           smithy.SchemaExtensions
+	eListReportsRequest_nextToken                                            smithy.SchemaExtensions
+	eListReportsResponse                                                     smithy.SchemaExtensions
+	eListReportsResponse_reportGenerationResults                             smithy.SchemaExtensions
+	eListReportsResponse_nextToken                                           smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesRequest                               smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesRequest_testRunId                     smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesRequest_serviceArn                    smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesRequest_maxResults                    smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesRequest_nextToken                     smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesResponse                              smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesResponse_resolvedTargetResources      smithy.SchemaExtensions
+	eListResolvedTestRunTargetResourcesResponse_nextToken                    smithy.SchemaExtensions
+	eListResourcesRequest                                                    smithy.SchemaExtensions
+	eListResourcesRequest_serviceArn                                         smithy.SchemaExtensions
+	eListResourcesRequest_serviceFunctionId                                  smithy.SchemaExtensions
+	eListResourcesRequest_awsRegion                                          smithy.SchemaExtensions
+	eListResourcesRequest_resourceTypes                                      smithy.SchemaExtensions
+	eListResourcesRequest_billable                                           smithy.SchemaExtensions
+	eListResourcesRequest_maxResults                                         smithy.SchemaExtensions
+	eListResourcesRequest_nextToken                                          smithy.SchemaExtensions
+	eListResourcesResponse                                                   smithy.SchemaExtensions
+	eListResourcesResponse_serviceFunctionId                                 smithy.SchemaExtensions
+	eListResourcesResponse_serviceResources                                  smithy.SchemaExtensions
+	eListResourcesResponse_nextToken                                         smithy.SchemaExtensions
+	eListServiceEventsRequest                                                smithy.SchemaExtensions
+	eListServiceEventsRequest_serviceArn                                     smithy.SchemaExtensions
+	eListServiceEventsRequest_eventTypes                                     smithy.SchemaExtensions
+	eListServiceEventsRequest_startTime                                      smithy.SchemaExtensions
+	eListServiceEventsRequest_endTime                                        smithy.SchemaExtensions
+	eListServiceEventsRequest_maxResults                                     smithy.SchemaExtensions
+	eListServiceEventsRequest_nextToken                                      smithy.SchemaExtensions
+	eListServiceEventsResponse                                               smithy.SchemaExtensions
+	eListServiceEventsResponse_events                                        smithy.SchemaExtensions
+	eListServiceEventsResponse_nextToken                                     smithy.SchemaExtensions
+	eListServiceFunctionsRequest                                             smithy.SchemaExtensions
+	eListServiceFunctionsRequest_serviceArn                                  smithy.SchemaExtensions
+	eListServiceFunctionsRequest_maxResults                                  smithy.SchemaExtensions
+	eListServiceFunctionsRequest_nextToken                                   smithy.SchemaExtensions
+	eListServiceFunctionsResponse                                            smithy.SchemaExtensions
+	eListServiceFunctionsResponse_serviceFunctions                           smithy.SchemaExtensions
+	eListServiceFunctionsResponse_nextToken                                  smithy.SchemaExtensions
+	eListServiceScoreEventsRequest                                           smithy.SchemaExtensions
+	eListServiceScoreEventsRequest_serviceArn                                smithy.SchemaExtensions
+	eListServiceScoreEventsRequest_startTime                                 smithy.SchemaExtensions
+	eListServiceScoreEventsRequest_endTime                                   smithy.SchemaExtensions
+	eListServiceScoreEventsRequest_maxResults                                smithy.SchemaExtensions
+	eListServiceScoreEventsRequest_nextToken                                 smithy.SchemaExtensions
+	eListServiceScoreEventsResponse                                          smithy.SchemaExtensions
+	eListServiceScoreEventsResponse_events                                   smithy.SchemaExtensions
+	eListServiceScoreEventsResponse_nextToken                                smithy.SchemaExtensions
+	eListServicesRequest                                                     smithy.SchemaExtensions
+	eListServicesRequest_systemArn                                           smithy.SchemaExtensions
+	eListServicesRequest_userJourneyId                                       smithy.SchemaExtensions
+	eListServicesRequest_ouId                                                smithy.SchemaExtensions
+	eListServicesRequest_accountId                                           smithy.SchemaExtensions
+	eListServicesRequest_assessmentStatus                                    smithy.SchemaExtensions
+	eListServicesRequest_policyArn                                           smithy.SchemaExtensions
+	eListServicesRequest_maxResults                                          smithy.SchemaExtensions
+	eListServicesRequest_nextToken                                           smithy.SchemaExtensions
+	eListServicesResponse                                                    smithy.SchemaExtensions
+	eListServicesResponse_serviceSummaries                                   smithy.SchemaExtensions
+	eListServicesResponse_nextToken                                          smithy.SchemaExtensions
+	eListServiceTopologyEdgesRequest                                         smithy.SchemaExtensions
+	eListServiceTopologyEdgesRequest_serviceArn                              smithy.SchemaExtensions
+	eListServiceTopologyEdgesRequest_maxResults                              smithy.SchemaExtensions
+	eListServiceTopologyEdgesRequest_nextToken                               smithy.SchemaExtensions
+	eListServiceTopologyEdgesResponse                                        smithy.SchemaExtensions
+	eListServiceTopologyEdgesResponse_serviceTopologyEdgeSummaries           smithy.SchemaExtensions
+	eListServiceTopologyEdgesResponse_nextToken                              smithy.SchemaExtensions
+	eListSystemEventsRequest                                                 smithy.SchemaExtensions
+	eListSystemEventsRequest_systemArn                                       smithy.SchemaExtensions
+	eListSystemEventsRequest_eventTypes                                      smithy.SchemaExtensions
+	eListSystemEventsRequest_startTime                                       smithy.SchemaExtensions
+	eListSystemEventsRequest_endTime                                         smithy.SchemaExtensions
+	eListSystemEventsRequest_maxResults                                      smithy.SchemaExtensions
+	eListSystemEventsRequest_nextToken                                       smithy.SchemaExtensions
+	eListSystemEventsResponse                                                smithy.SchemaExtensions
+	eListSystemEventsResponse_events                                         smithy.SchemaExtensions
+	eListSystemEventsResponse_nextToken                                      smithy.SchemaExtensions
+	eListSystemsRequest                                                      smithy.SchemaExtensions
+	eListSystemsRequest_ouId                                                 smithy.SchemaExtensions
+	eListSystemsRequest_maxResults                                           smithy.SchemaExtensions
+	eListSystemsRequest_nextToken                                            smithy.SchemaExtensions
+	eListSystemsResponse                                                     smithy.SchemaExtensions
+	eListSystemsResponse_systemSummaries                                     smithy.SchemaExtensions
+	eListSystemsResponse_nextToken                                           smithy.SchemaExtensions
+	eListTagsForResourceRequest                                              smithy.SchemaExtensions
+	eListTagsForResourceRequest_resourceArn                                  smithy.SchemaExtensions
+	eListTagsForResourceResponse                                             smithy.SchemaExtensions
+	eListTagsForResourceResponse_tags                                        smithy.SchemaExtensions
+	eListTestRunDependenciesRequest                                          smithy.SchemaExtensions
+	eListTestRunDependenciesRequest_testRunId                                smithy.SchemaExtensions
+	eListTestRunDependenciesRequest_serviceArn                               smithy.SchemaExtensions
+	eListTestRunDependenciesRequest_maxResults                               smithy.SchemaExtensions
+	eListTestRunDependenciesRequest_nextToken                                smithy.SchemaExtensions
+	eListTestRunDependenciesResponse                                         smithy.SchemaExtensions
+	eListTestRunDependenciesResponse_dependencies                            smithy.SchemaExtensions
+	eListTestRunDependenciesResponse_nextToken                               smithy.SchemaExtensions
+	eListTestRunEventsRequest                                                smithy.SchemaExtensions
+	eListTestRunEventsRequest_testRunId                                      smithy.SchemaExtensions
+	eListTestRunEventsRequest_serviceArn                                     smithy.SchemaExtensions
+	eListTestRunEventsRequest_startedAt                                      smithy.SchemaExtensions
+	eListTestRunEventsRequest_endedAt                                        smithy.SchemaExtensions
+	eListTestRunEventsRequest_maxResults                                     smithy.SchemaExtensions
+	eListTestRunEventsRequest_nextToken                                      smithy.SchemaExtensions
+	eListTestRunEventsResponse                                               smithy.SchemaExtensions
+	eListTestRunEventsResponse_events                                        smithy.SchemaExtensions
+	eListTestRunEventsResponse_nextToken                                     smithy.SchemaExtensions
+	eListTestRunsRequest                                                     smithy.SchemaExtensions
+	eListTestRunsRequest_serviceArn                                          smithy.SchemaExtensions
+	eListTestRunsRequest_testId                                              smithy.SchemaExtensions
+	eListTestRunsRequest_maxResults                                          smithy.SchemaExtensions
+	eListTestRunsRequest_nextToken                                           smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest                                          smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest_testRunId                                smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest_serviceArn                               smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest_sourceArn                                smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest_maxResults                               smithy.SchemaExtensions
+	eListTestRunSourceEventsRequest_nextToken                                smithy.SchemaExtensions
+	eListTestRunSourceEventsResponse                                         smithy.SchemaExtensions
+	eListTestRunSourceEventsResponse_testRunSourceEvents                     smithy.SchemaExtensions
+	eListTestRunSourceEventsResponse_nextToken                               smithy.SchemaExtensions
+	eListTestRunSourcesRequest                                               smithy.SchemaExtensions
+	eListTestRunSourcesRequest_testRunId                                     smithy.SchemaExtensions
+	eListTestRunSourcesRequest_serviceArn                                    smithy.SchemaExtensions
+	eListTestRunSourcesRequest_type                                          smithy.SchemaExtensions
+	eListTestRunSourcesRequest_maxResults                                    smithy.SchemaExtensions
+	eListTestRunSourcesRequest_nextToken                                     smithy.SchemaExtensions
+	eListTestRunSourcesResponse                                              smithy.SchemaExtensions
+	eListTestRunSourcesResponse_testRunSources                               smithy.SchemaExtensions
+	eListTestRunSourcesResponse_nextToken                                    smithy.SchemaExtensions
+	eListTestRunsResponse                                                    smithy.SchemaExtensions
+	eListTestRunsResponse_testRuns                                           smithy.SchemaExtensions
+	eListTestRunsResponse_nextToken                                          smithy.SchemaExtensions
+	eListTestsRequest                                                        smithy.SchemaExtensions
+	eListTestsRequest_serviceArn                                             smithy.SchemaExtensions
+	eListTestsRequest_maxResults                                             smithy.SchemaExtensions
+	eListTestsRequest_nextToken                                              smithy.SchemaExtensions
+	eListTestSourcesRequest                                                  smithy.SchemaExtensions
+	eListTestSourcesRequest_testId                                           smithy.SchemaExtensions
+	eListTestSourcesRequest_serviceArn                                       smithy.SchemaExtensions
+	eListTestSourcesRequest_type                                             smithy.SchemaExtensions
+	eListTestSourcesRequest_maxResults                                       smithy.SchemaExtensions
+	eListTestSourcesRequest_nextToken                                        smithy.SchemaExtensions
+	eListTestSourcesResponse                                                 smithy.SchemaExtensions
+	eListTestSourcesResponse_testSources                                     smithy.SchemaExtensions
+	eListTestSourcesResponse_nextToken                                       smithy.SchemaExtensions
+	eListTestsResponse                                                       smithy.SchemaExtensions
+	eListTestsResponse_tests                                                 smithy.SchemaExtensions
+	eListTestsResponse_nextToken                                             smithy.SchemaExtensions
+	eListTestTemplatesRequest                                                smithy.SchemaExtensions
+	eListTestTemplatesRequest_maxResults                                     smithy.SchemaExtensions
+	eListTestTemplatesRequest_nextToken                                      smithy.SchemaExtensions
+	eListTestTemplatesResponse                                               smithy.SchemaExtensions
+	eListTestTemplatesResponse_testTemplates                                 smithy.SchemaExtensions
+	eListTestTemplatesResponse_nextToken                                     smithy.SchemaExtensions
+	eListUserJourneysRequest                                                 smithy.SchemaExtensions
+	eListUserJourneysRequest_systemArn                                       smithy.SchemaExtensions
+	eListUserJourneysRequest_maxResults                                      smithy.SchemaExtensions
+	eListUserJourneysRequest_nextToken                                       smithy.SchemaExtensions
+	eListUserJourneysResponse                                                smithy.SchemaExtensions
+	eListUserJourneysResponse_userJourneySummaries                           smithy.SchemaExtensions
+	eListUserJourneysResponse_nextToken                                      smithy.SchemaExtensions
+	ePutScoringConfigurationRequest                                          smithy.SchemaExtensions
+	ePutScoringConfigurationRequest_status                                   smithy.SchemaExtensions
+	ePutScoringConfigurationRequest_scope                                    smithy.SchemaExtensions
+	ePutScoringConfigurationRequest_signals                                  smithy.SchemaExtensions
+	ePutScoringConfigurationRequest_scoreThresholds                          smithy.SchemaExtensions
+	ePutScoringConfigurationResponse                                         smithy.SchemaExtensions
+	ePutScoringConfigurationResponse_scoringConfiguration                    smithy.SchemaExtensions
+	ePutTestSourcesRequest                                                   smithy.SchemaExtensions
+	ePutTestSourcesRequest_testId                                            smithy.SchemaExtensions
+	ePutTestSourcesRequest_serviceArn                                        smithy.SchemaExtensions
+	ePutTestSourcesRequest_testSources                                       smithy.SchemaExtensions
+	ePutTestSourcesResponse                                                  smithy.SchemaExtensions
+	eStartDependencyInsightsRequest                                          smithy.SchemaExtensions
+	eStartDependencyInsightsRequest_serviceArn                               smithy.SchemaExtensions
+	eStartDependencyInsightsRequest_clientToken                              smithy.SchemaExtensions
+	eStartDependencyInsightsResponse                                         smithy.SchemaExtensions
+	eStartDependencyInsightsResponse_status                                  smithy.SchemaExtensions
+	eStartFailureModeAssessmentRequest                                       smithy.SchemaExtensions
+	eStartFailureModeAssessmentRequest_serviceArn                            smithy.SchemaExtensions
+	eStartFailureModeAssessmentRequest_clientToken                           smithy.SchemaExtensions
+	eStartFailureModeAssessmentResponse                                      smithy.SchemaExtensions
+	eStartFailureModeAssessmentResponse_assessmentId                         smithy.SchemaExtensions
+	eStartFailureModeAssessmentResponse_serviceArn                           smithy.SchemaExtensions
+	eStartFailureModeAssessmentResponse_assessmentStatus                     smithy.SchemaExtensions
+	eStartFailureModeAssessmentResponse_startedAt                            smithy.SchemaExtensions
+	eStartTestRunRequest                                                     smithy.SchemaExtensions
+	eStartTestRunRequest_testId                                              smithy.SchemaExtensions
+	eStartTestRunRequest_serviceArn                                          smithy.SchemaExtensions
+	eStartTestRunResponse                                                    smithy.SchemaExtensions
+	eStartTestRunResponse_testRunId                                          smithy.SchemaExtensions
+	eStartTestRunResponse_status                                             smithy.SchemaExtensions
+	eStartTestRunResponse_experimentArns                                     smithy.SchemaExtensions
+	eStopTestRunRequest                                                      smithy.SchemaExtensions
+	eStopTestRunRequest_testRunId                                            smithy.SchemaExtensions
+	eStopTestRunRequest_serviceArn                                           smithy.SchemaExtensions
+	eStopTestRunResponse                                                     smithy.SchemaExtensions
+	eStopTestRunResponse_testRunId                                           smithy.SchemaExtensions
+	eStopTestRunResponse_status                                              smithy.SchemaExtensions
+	eTagResourceRequest                                                      smithy.SchemaExtensions
+	eTagResourceRequest_resourceArn                                          smithy.SchemaExtensions
+	eTagResourceRequest_tags                                                 smithy.SchemaExtensions
+	eTagResourceResponse                                                     smithy.SchemaExtensions
+	eUntagResourceRequest                                                    smithy.SchemaExtensions
+	eUntagResourceRequest_resourceArn                                        smithy.SchemaExtensions
+	eUntagResourceRequest_tagKeys                                            smithy.SchemaExtensions
+	eUntagResourceResponse                                                   smithy.SchemaExtensions
+	eUpdateAssertionRequest                                                  smithy.SchemaExtensions
+	eUpdateAssertionRequest_serviceArn                                       smithy.SchemaExtensions
+	eUpdateAssertionRequest_assertionId                                      smithy.SchemaExtensions
+	eUpdateAssertionRequest_text                                             smithy.SchemaExtensions
+	eUpdateAssertionResponse                                                 smithy.SchemaExtensions
+	eUpdateAssertionResponse_assertion                                       smithy.SchemaExtensions
+	eUpdateDependencyRequest                                                 smithy.SchemaExtensions
+	eUpdateDependencyRequest_serviceArn                                      smithy.SchemaExtensions
+	eUpdateDependencyRequest_dependencyId                                    smithy.SchemaExtensions
+	eUpdateDependencyRequest_criticality                                     smithy.SchemaExtensions
+	eUpdateDependencyRequest_comment                                         smithy.SchemaExtensions
+	eUpdateDependencyResponse                                                smithy.SchemaExtensions
+	eUpdateDependencyResponse_dependencyId                                   smithy.SchemaExtensions
+	eUpdateDependencyResponse_dependencyName                                 smithy.SchemaExtensions
+	eUpdateDependencyResponse_location                                       smithy.SchemaExtensions
+	eUpdateDependencyResponse_criticality                                    smithy.SchemaExtensions
+	eUpdateDependencyResponse_comment                                        smithy.SchemaExtensions
+	eUpdateDependencyResponse_provider                                       smithy.SchemaExtensions
+	eUpdateDependencyResponse_updatedAt                                      smithy.SchemaExtensions
+	eUpdateFailureModeFindingRequest                                         smithy.SchemaExtensions
+	eUpdateFailureModeFindingRequest_findingId                               smithy.SchemaExtensions
+	eUpdateFailureModeFindingRequest_status                                  smithy.SchemaExtensions
+	eUpdateFailureModeFindingRequest_serviceArn                              smithy.SchemaExtensions
+	eUpdateFailureModeFindingRequest_comment                                 smithy.SchemaExtensions
+	eUpdateFailureModeFindingResponse                                        smithy.SchemaExtensions
+	eUpdateFailureModeFindingResponse_finding                                smithy.SchemaExtensions
+	eUpdatePolicyRequest                                                     smithy.SchemaExtensions
+	eUpdatePolicyRequest_policyArn                                           smithy.SchemaExtensions
+	eUpdatePolicyRequest_description                                         smithy.SchemaExtensions
+	eUpdatePolicyRequest_availabilitySlo                                     smithy.SchemaExtensions
+	eUpdatePolicyRequest_multiAz                                             smithy.SchemaExtensions
+	eUpdatePolicyRequest_multiRegion                                         smithy.SchemaExtensions
+	eUpdatePolicyRequest_dataRecovery                                        smithy.SchemaExtensions
+	eUpdatePolicyRequest_sharingEnabled                                      smithy.SchemaExtensions
+	eUpdatePolicyResponse                                                    smithy.SchemaExtensions
+	eUpdatePolicyResponse_policy                                             smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest                                            smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest_serviceArn                                 smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest_serviceFunctionId                          smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest_name                                       smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest_description                                smithy.SchemaExtensions
+	eUpdateServiceFunctionRequest_criticality                                smithy.SchemaExtensions
+	eUpdateServiceFunctionResponse                                           smithy.SchemaExtensions
+	eUpdateServiceFunctionResponse_serviceFunction                           smithy.SchemaExtensions
+	eUpdateServiceRequest                                                    smithy.SchemaExtensions
+	eUpdateServiceRequest_serviceArn                                         smithy.SchemaExtensions
+	eUpdateServiceRequest_description                                        smithy.SchemaExtensions
+	eUpdateServiceRequest_associatedSystems                                  smithy.SchemaExtensions
+	eUpdateServiceRequest_policyArn                                          smithy.SchemaExtensions
+	eUpdateServiceRequest_regions                                            smithy.SchemaExtensions
+	eUpdateServiceRequest_permissionModel                                    smithy.SchemaExtensions
+	eUpdateServiceRequest_dependencyDiscovery                                smithy.SchemaExtensions
+	eUpdateServiceRequest_reportConfiguration                                smithy.SchemaExtensions
+	eUpdateServiceRequest_devOpsAgentConfiguration                           smithy.SchemaExtensions
+	eUpdateServiceResponse                                                   smithy.SchemaExtensions
+	eUpdateServiceResponse_service                                           smithy.SchemaExtensions
+	eUpdateSystemRequest                                                     smithy.SchemaExtensions
+	eUpdateSystemRequest_systemArn                                           smithy.SchemaExtensions
+	eUpdateSystemRequest_description                                         smithy.SchemaExtensions
+	eUpdateSystemRequest_sharingEnabled                                      smithy.SchemaExtensions
+	eUpdateSystemResponse                                                    smithy.SchemaExtensions
+	eUpdateSystemResponse_system                                             smithy.SchemaExtensions
+	eUpdateTestRequest                                                       smithy.SchemaExtensions
+	eUpdateTestRequest_testId                                                smithy.SchemaExtensions
+	eUpdateTestRequest_serviceArn                                            smithy.SchemaExtensions
+	eUpdateTestRequest_loggingConfiguration                                  smithy.SchemaExtensions
+	eUpdateTestRequest_stopConditions                                        smithy.SchemaExtensions
+	eUpdateTestRequest_roleName                                              smithy.SchemaExtensions
+	eUpdateTestRequest_parameters                                            smithy.SchemaExtensions
+	eUpdateTestResponse                                                      smithy.SchemaExtensions
+	eUpdateTestResponse_test                                                 smithy.SchemaExtensions
+	eUpdateUserJourneyRequest                                                smithy.SchemaExtensions
+	eUpdateUserJourneyRequest_systemArn                                      smithy.SchemaExtensions
+	eUpdateUserJourneyRequest_userJourneyId                                  smithy.SchemaExtensions
+	eUpdateUserJourneyRequest_name                                           smithy.SchemaExtensions
+	eUpdateUserJourneyRequest_description                                    smithy.SchemaExtensions
+	eUpdateUserJourneyRequest_policyArn                                      smithy.SchemaExtensions
+	eUpdateUserJourneyResponse                                               smithy.SchemaExtensions
+	eUpdateUserJourneyResponse_userJourney                                   smithy.SchemaExtensions
 )
 
 var (
@@ -1818,6 +1977,8 @@ var (
 	iGetDependencyInsights                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetDependencyInsights"}
 	iGetFailureModeFinding                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetFailureModeFinding"}
 	iGetPolicy                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetPolicy"}
+	iGetResilienceScore                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetResilienceScore"}
+	iGetScoringConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetScoringConfiguration"}
 	iGetService                                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetService"}
 	iGetSystem                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetSystem"}
 	iGetTest                                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetTest"}
@@ -1839,6 +2000,7 @@ var (
 	iListServiceEvents                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceEvents"}
 	iListServiceFunctions                       = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceFunctions"}
 	iListServices                               = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServices"}
+	iListServiceScoreEvents                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceScoreEvents"}
 	iListServiceTopologyEdges                   = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceTopologyEdges"}
 	iListSystemEvents                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListSystemEvents"}
 	iListSystems                                = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListSystems"}
@@ -1852,6 +2014,7 @@ var (
 	iListTestSources                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListTestSources"}
 	iListTestTemplates                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListTestTemplates"}
 	iListUserJourneys                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListUserJourneys"}
+	iPutScoringConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutScoringConfiguration"}
 	iPutTestSources                             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutTestSources"}
 	iStartDependencyInsights                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "StartDependencyInsights"}
 	iStartFailureModeAssessment                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "StartFailureModeAssessment"}
@@ -1941,6 +2104,7 @@ var (
 	i_EksNamespace                              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EksNamespace"}
 	i_EksNamespaceList                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EksNamespaceList"}
 	iEksSource                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EksSource"}
+	iEnablementStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EnablementStatus"}
 	i_EntityDescription                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EntityDescription"}
 	i_EntityId                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EntityId"}
 	i_EntityLabel                               = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "EntityLabel"}
@@ -1951,6 +2115,12 @@ var (
 	i_ExperimentDetailsList                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ExperimentDetailsList"}
 	iFailedReportOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailedReportOutput"}
 	iFailureCategory                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureCategory"}
+	iFailureModeAssessmentRecencySignal         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeAssessmentRecencySignal"}
+	iFailureModeAssessmentSignals               = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeAssessmentSignals"}
+	iFailureModeFindingResolutionRateDetails    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeFindingResolutionRateDetails"}
+	iFailureModeFindingResolutionRateSignal     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeFindingResolutionRateSignal"}
+	iFailureModeFindingSeverityDetails          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeFindingSeverityDetails"}
+	iFailureModeFindingSeveritySignal           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FailureModeFindingSeveritySignal"}
 	iFinding                                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "Finding"}
 	iFindingSeverity                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FindingSeverity"}
 	i_FindingsList                              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "FindingsList"}
@@ -1988,6 +2158,7 @@ var (
 	i_ParameterValue                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ParameterValue"}
 	iPermissionModel                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PermissionModel"}
 	iPolicy                                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "Policy"}
+	iPolicyAchievabilitySignal                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PolicyAchievabilitySignal"}
 	iPolicyAttachedToServiceMetadata            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PolicyAttachedToServiceMetadata"}
 	iPolicyComponent                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PolicyComponent"}
 	iPolicyDeletedMetadata                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PolicyDeletedMetadata"}
@@ -2017,6 +2188,9 @@ var (
 	iReportOutputConfiguration                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ReportOutputConfiguration"}
 	i_ReportOutputConfigurationList             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ReportOutputConfigurationList"}
 	iReportType                                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ReportType"}
+	iResilienceScore                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResilienceScore"}
+	iResilienceScoreSummary                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResilienceScoreSummary"}
+	iResilienceTestingSignals                   = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResilienceTestingSignals"}
 	i_ResolvedTargetInformation                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResolvedTargetInformation"}
 	i_ResolvedTargetInformationKey              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResolvedTargetInformationKey"}
 	i_ResolvedTargetInformationValue            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ResolvedTargetInformationValue"}
@@ -2038,6 +2212,17 @@ var (
 	iS3ReportOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "S3ReportOutput"}
 	iS3ReportOutputConfiguration                = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "S3ReportOutputConfiguration"}
 	i_S3Url                                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "S3Url"}
+	iScoreBand                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreBand"}
+	iScoreSignal                                = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreSignal"}
+	iScoreSignalDetails                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreSignalDetails"}
+	i_ScoreSignalList                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreSignalList"}
+	iScoreSignalName                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreSignalName"}
+	iScoreSignalStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreSignalStatus"}
+	iScoreThresholds                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoreThresholds"}
+	iScoringConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoringConfiguration"}
+	iScoringConfigurationScope                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoringConfigurationScope"}
+	iScoringConfigurationSource                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoringConfigurationSource"}
+	iScoringSignals                             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ScoringSignals"}
 	iService                                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "Service"}
 	iServiceAchievabilityUpdatedMetadata        = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceAchievabilityUpdatedMetadata"}
 	iServiceCreatedMetadata                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceCreatedMetadata"}
@@ -2070,6 +2255,10 @@ var (
 	i_ServiceResourceList                       = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceResourceList"}
 	iServiceResourcesAssociatedMetadata         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceResourcesAssociatedMetadata"}
 	iServiceResourcesDisassociatedMetadata      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceResourcesDisassociatedMetadata"}
+	iServiceScoreEvent                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceScoreEvent"}
+	iServiceScoreEventDetails                   = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceScoreEventDetails"}
+	i_ServiceScoreEventList                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceScoreEventList"}
+	iServiceScoreEventType                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceScoreEventType"}
 	iServiceSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceSummary"}
 	i_ServiceSummaryList                        = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceSummaryList"}
 	iServiceSystemAssociatedMetadata            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceSystemAssociatedMetadata"}
@@ -2077,6 +2266,8 @@ var (
 	iServiceTopologyEdgeSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceTopologyEdgeSummary"}
 	i_ServiceTopologyEdgeSummaryList            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceTopologyEdgeSummaryList"}
 	iServiceWorkflowUpdatedMetadata             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ServiceWorkflowUpdatedMetadata"}
+	i_SignalDays                                = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "SignalDays"}
+	i_SignalWeight                              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "SignalWeight"}
 	iSloSource                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "SloSource"}
 	iSortOrder                                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "SortOrder"}
 	iStopCondition                              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "StopCondition"}
@@ -2132,6 +2323,7 @@ var (
 	i_TestRunId                                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunId"}
 	iTestRunObservabilityAlarmSummary           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunObservabilityAlarmSummary"}
 	iTestRunPolicySnapshot                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunPolicySnapshot"}
+	iTestRunReasonCode                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunReasonCode"}
 	iTestRunReportConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunReportConfiguration"}
 	i_TestRunSourceArn                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSourceArn"}
 	iTestRunSourceEvent                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSourceEvent"}
@@ -2145,6 +2337,8 @@ var (
 	iTestRunSourceType                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSourceType"}
 	iTestRunStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunStatus"}
 	iTestRunSuccessCriteriaAlarmSummary         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSuccessCriteriaAlarmSummary"}
+	iTestRunSuccessRateDetails                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSuccessRateDetails"}
+	iTestRunSuccessRateSignal                   = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSuccessRateSignal"}
 	iTestRunSummary                             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSummary"}
 	i_TestRunSummaryList                        = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestRunSummaryList"}
 	iTestSourceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "TestSourceInput"}
@@ -2220,6 +2414,10 @@ var (
 	iGetFailureModeFindingResponse              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetFailureModeFindingResponse"}
 	iGetPolicyRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetPolicyRequest"}
 	iGetPolicyResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetPolicyResponse"}
+	iGetResilienceScoreRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetResilienceScoreRequest"}
+	iGetResilienceScoreResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetResilienceScoreResponse"}
+	iGetScoringConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetScoringConfigurationRequest"}
+	iGetScoringConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetScoringConfigurationResponse"}
 	iGetServiceRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetServiceRequest"}
 	iGetServiceResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetServiceResponse"}
 	iGetSystemRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "GetSystemRequest"}
@@ -2260,6 +2458,8 @@ var (
 	iListServiceEventsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceEventsResponse"}
 	iListServiceFunctionsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceFunctionsRequest"}
 	iListServiceFunctionsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceFunctionsResponse"}
+	iListServiceScoreEventsRequest              = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceScoreEventsRequest"}
+	iListServiceScoreEventsResponse             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceScoreEventsResponse"}
 	iListServicesRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServicesRequest"}
 	iListServicesResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServicesResponse"}
 	iListServiceTopologyEdgesRequest            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListServiceTopologyEdgesRequest"}
@@ -2288,6 +2488,8 @@ var (
 	iListTestTemplatesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListTestTemplatesResponse"}
 	iListUserJourneysRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListUserJourneysRequest"}
 	iListUserJourneysResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "ListUserJourneysResponse"}
+	iPutScoringConfigurationRequest             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutScoringConfigurationRequest"}
+	iPutScoringConfigurationResponse            = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutScoringConfigurationResponse"}
 	iPutTestSourcesRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutTestSourcesRequest"}
 	iPutTestSourcesResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "PutTestSourcesResponse"}
 	iStartDependencyInsightsRequest             = smithy.ShapeName{Namespace: "com.amazonaws.resiliencehubv2", Name: "StartDependencyInsightsRequest"}
@@ -2398,204 +2600,216 @@ var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method
 var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/get-policy",
 	Code: 200}}, DirectMask: 0x2}
-var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/get-service",
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/get-resilience-score",
 	Code: 200}}, DirectMask: 0x2}
 var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/get-system",
+	URI:  "/v2/get-scoring-configuration",
 	Code: 200}}, DirectMask: 0x2}
 var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/get-test",
+	URI:  "/v2/get-service",
 	Code: 200}}, DirectMask: 0x2}
 var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/get-test-run",
+	URI:  "/v2/get-system",
 	Code: 200}}, DirectMask: 0x2}
 var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/get-test-template",
+	URI:  "/v2/get-test",
 	Code: 200}}, DirectMask: 0x2}
 var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/get-test-run",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/get-test-template",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/get-user-journey",
 	Code: 200}}, DirectMask: 0x2}
-var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/import-app",
 	Code: 200}}, DirectMask: 0x2}
-var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/import-policy",
 	Code: 200}}, DirectMask: 0x2}
-var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-assertions",
 	Code: 200}}, DirectMask: 0x2}
-var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-dependencies",
 	Code: 200}}, DirectMask: 0x2}
-var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-failure-mode-assessments",
 	Code: 200}}, DirectMask: 0x2}
-var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-failure-mode-findings",
 	Code: 200}}, DirectMask: 0x2}
-var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-input-sources",
 	Code: 200}}, DirectMask: 0x2}
-var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-policies",
 	Code: 200}}, DirectMask: 0x2}
-var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-policy-events",
 	Code: 200}}, DirectMask: 0x2}
-var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-reports",
 	Code: 200}}, DirectMask: 0x2}
-var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/test-runs/{testRunId}/resolved-target-resources",
 	Code: 200}}, DirectMask: 0x2}
-var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-resources",
 	Code: 200}}, DirectMask: 0x2}
-var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-service-events",
 	Code: 200}}, DirectMask: 0x2}
-var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-functions",
 	Code: 200}}, DirectMask: 0x2}
-var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-services",
 	Code: 200}}, DirectMask: 0x2}
-var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-service-topology-edges",
-	Code: 200}}, DirectMask: 0x2}
-var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-system-events",
-	Code: 200}}, DirectMask: 0x2}
 var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-systems",
+	URI:  "/v2/list-service-score-events",
 	Code: 200}}, DirectMask: 0x2}
 var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/tags/{resourceArn}",
+	URI:  "/v2/list-service-topology-edges",
 	Code: 200}}, DirectMask: 0x2}
 var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/test-runs/{testRunId}/dependencies",
+	URI:  "/v2/list-system-events",
 	Code: 200}}, DirectMask: 0x2}
 var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/test-runs/{testRunId}/events",
+	URI:  "/v2/list-systems",
 	Code: 200}}, DirectMask: 0x2}
 var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-test-runs",
+	URI:  "/v2/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/test-runs/{testRunId}/source-events",
+	URI:  "/v2/test-runs/{testRunId}/dependencies",
 	Code: 200}}, DirectMask: 0x2}
 var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/test-runs/{testRunId}/sources",
+	URI:  "/v2/test-runs/{testRunId}/events",
 	Code: 200}}, DirectMask: 0x2}
 var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-tests",
+	URI:  "/v2/list-test-runs",
 	Code: 200}}, DirectMask: 0x2}
 var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/tests/{testId}/sources",
+	URI:  "/v2/test-runs/{testRunId}/source-events",
 	Code: 200}}, DirectMask: 0x2}
 var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
-	URI:  "/v2/list-test-templates",
+	URI:  "/v2/test-runs/{testRunId}/sources",
 	Code: 200}}, DirectMask: 0x2}
 var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/list-tests",
+	Code: 200}}, DirectMask: 0x2}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/tests/{testId}/sources",
+	Code: 200}}, DirectMask: 0x2}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
+	URI:  "/v2/list-test-templates",
+	Code: 200}}, DirectMask: 0x2}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/v2/list-user-journeys",
 	Code: 200}}, DirectMask: 0x2}
-var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/put-test-sources",
-	Code: 200}}, DirectMask: 0x2}
-var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/start-dependency-insights",
-	Code: 202}}, DirectMask: 0x2}
-var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/start-failure-mode-assessment",
-	Code: 200}}, DirectMask: 0x2}
 var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/start-test-run",
+	URI:  "/v2/put-scoring-configuration",
 	Code: 200}}, DirectMask: 0x2}
 var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/stop-test-run",
+	URI:  "/v2/put-test-sources",
 	Code: 200}}, DirectMask: 0x2}
 var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/tags/{resourceArn}",
-	Code: 200}}, DirectMask: 0x2}
-var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
-	URI:  "/v2/tags/{resourceArn}",
+	URI:  "/v2/start-dependency-insights",
+	Code: 202}}, DirectMask: 0x2}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/start-failure-mode-assessment",
 	Code: 200}}, DirectMask: 0x2}
 var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-assertion",
+	URI:  "/v2/start-test-run",
 	Code: 200}}, DirectMask: 0x2}
 var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-dependency",
+	URI:  "/v2/stop-test-run",
 	Code: 200}}, DirectMask: 0x2}
 var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-failure-mode-finding",
+	URI:  "/v2/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
-var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-policy",
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/v2/tags/{resourceArn}",
 	Code: 200}}, DirectMask: 0x2}
 var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-service",
+	URI:  "/v2/update-assertion",
 	Code: 200}}, DirectMask: 0x2}
 var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-function",
+	URI:  "/v2/update-dependency",
 	Code: 200}}, DirectMask: 0x2}
 var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-system",
+	URI:  "/v2/update-failure-mode-finding",
 	Code: 200}}, DirectMask: 0x2}
 var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
-	URI:  "/v2/update-test",
+	URI:  "/v2/update-policy",
 	Code: 200}}, DirectMask: 0x2}
 var t72 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/update-service",
+	Code: 200}}, DirectMask: 0x2}
+var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/update-function",
+	Code: 200}}, DirectMask: 0x2}
+var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/update-system",
+	Code: 200}}, DirectMask: 0x2}
+var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/v2/update-test",
+	Code: 200}}, DirectMask: 0x2}
+var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/v2/update-user-journey",
 	Code: 200}}, DirectMask: 0x2}
-var t73 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t74 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t75 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
-var t76 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
-var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
-var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
-var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "serviceArn"}}, DirectMask: 0x10}
-var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "findingId"}}, DirectMask: 0x10}
-var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyArn"}}, DirectMask: 0x10}
-var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "systemArn"}}, DirectMask: 0x10}
-var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testId"}}, DirectMask: 0x10}
-var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testRunId"}}, DirectMask: 0x10}
-var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testTemplateArn"}}, DirectMask: 0x10}
-var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userJourneyId"}}, DirectMask: 0x10}
-var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
-var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
-var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
-var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeStartTime"}}, DirectMask: 0x10}
-var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeEndTime"}}, DirectMask: 0x10}
-var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeGranularity"}}, DirectMask: 0x10}
-var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentStatuses"}}, DirectMask: 0x10}
-var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
-var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedBefore"}}, DirectMask: 0x10}
-var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
-var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortOrder"}}, DirectMask: 0x10}
-var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "severity"}}, DirectMask: 0x10}
-var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "failureCategory"}}, DirectMask: 0x10}
-var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
-var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
-var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
-var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventTypes"}}, DirectMask: 0x10}
-var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}}, DirectMask: 0x10}
-var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}}, DirectMask: 0x10}
-var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reportType"}}, DirectMask: 0x10}
-var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
-var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "serviceFunctionId"}}, DirectMask: 0x10}
-var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsRegion"}}, DirectMask: 0x10}
-var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTypes"}}, DirectMask: 0x10}
-var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "billable"}}, DirectMask: 0x10}
-var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ouId"}}, DirectMask: 0x10}
-var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentStatus"}}, DirectMask: 0x10}
-var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAt"}}, DirectMask: 0x10}
-var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedAt"}}, DirectMask: 0x10}
-var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceArn"}}, DirectMask: 0x10}
-var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
+var t77 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t78 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t79 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t80 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t81 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t82 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t83 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t84 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t85 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t86 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "serviceArn"}}, DirectMask: 0x10}
+var t87 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "findingId"}}, DirectMask: 0x10}
+var t88 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyArn"}}, DirectMask: 0x10}
+var t89 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "systemArn"}}, DirectMask: 0x10}
+var t90 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testId"}}, DirectMask: 0x10}
+var t91 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testRunId"}}, DirectMask: 0x10}
+var t92 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "testTemplateArn"}}, DirectMask: 0x10}
+var t93 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "userJourneyId"}}, DirectMask: 0x10}
+var t94 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "source"}}, DirectMask: 0x10}
+var t95 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t96 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t97 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeStartTime"}}, DirectMask: 0x10}
+var t98 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeEndTime"}}, DirectMask: 0x10}
+var t99 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "queryRangeGranularity"}}, DirectMask: 0x10}
+var t100 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentStatuses"}}, DirectMask: 0x10}
+var t101 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAfter"}}, DirectMask: 0x10}
+var t102 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedBefore"}}, DirectMask: 0x10}
+var t103 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortBy"}}, DirectMask: 0x10}
+var t104 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sortOrder"}}, DirectMask: 0x10}
+var t105 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "severity"}}, DirectMask: 0x10}
+var t106 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "failureCategory"}}, DirectMask: 0x10}
+var t107 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "status"}}, DirectMask: 0x10}
+var t108 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "type"}}, DirectMask: 0x10}
+var t109 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "accountId"}}, DirectMask: 0x10}
+var t110 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "eventTypes"}}, DirectMask: 0x10}
+var t111 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startTime"}}, DirectMask: 0x10}
+var t112 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endTime"}}, DirectMask: 0x10}
+var t113 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "reportType"}}, DirectMask: 0x10}
+var t114 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t115 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "serviceFunctionId"}}, DirectMask: 0x10}
+var t116 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "awsRegion"}}, DirectMask: 0x10}
+var t117 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTypes"}}, DirectMask: 0x10}
+var t118 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "billable"}}, DirectMask: 0x10}
+var t119 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "ouId"}}, DirectMask: 0x10}
+var t120 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "assessmentStatus"}}, DirectMask: 0x10}
+var t121 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAt"}}, DirectMask: 0x10}
+var t122 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedAt"}}, DirectMask: 0x10}
+var t123 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "sourceArn"}}, DirectMask: 0x10}
+var t124 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x10}
 
 var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
 var mAccountTargeting = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountTargeting_SINGLE_ACCOUNT, &sAccountTargeting_MULTI_ACCOUNT}}
@@ -2656,12 +2870,19 @@ var m_EksLabelSelectorRequirementList = smithy.SchemaMembers{List: []*smithy.Sch
 var m_EksLabelValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EksLabelValueList_member}}
 var m_EksNamespaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EksNamespaceList_member}}
 var mEksSource = smithy.SchemaMembers{List: []*smithy.Schema{&sEksSource_clusterArn, &sEksSource_namespaces, &sEksSource_labelSelector}}
+var mEnablementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEnablementStatus_ENABLED, &sEnablementStatus_DISABLED}}
 var mEventActor = smithy.SchemaMembers{List: []*smithy.Schema{&sEventActor_type, &sEventActor_principalId, &sEventActor_accountId, &sEventActor_userName}}
 var m_ExperimentArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExperimentArnList_member}}
 var mExperimentDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sExperimentDetails_experimentArn, &sExperimentDetails_details}}
 var m_ExperimentDetailsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExperimentDetailsList_member}}
 var mFailedReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sFailedReportOutput_errorCode, &sFailedReportOutput_errorMessage}}
 var mFailureCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureCategory_SHARED_FATE, &sFailureCategory_EXCESSIVE_LOAD, &sFailureCategory_EXCESSIVE_LATENCY, &sFailureCategory_MISCONFIGURATION_AND_BUGS, &sFailureCategory_SINGLE_POINT_OF_FAILURE}}
+var mFailureModeAssessmentRecencySignal = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeAssessmentRecencySignal_status, &sFailureModeAssessmentRecencySignal_weight, &sFailureModeAssessmentRecencySignal_stalenessThresholdDays}}
+var mFailureModeAssessmentSignals = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeAssessmentSignals_failureModeFindingSeverity, &sFailureModeAssessmentSignals_failureModeFindingResolutionRate, &sFailureModeAssessmentSignals_policyAchievability, &sFailureModeAssessmentSignals_failureModeAssessmentRecency}}
+var mFailureModeFindingResolutionRateDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeFindingResolutionRateDetails_resolvedFindingCount, &sFailureModeFindingResolutionRateDetails_totalResolutionDays, &sFailureModeFindingResolutionRateDetails_openFindingCount, &sFailureModeFindingResolutionRateDetails_totalOpenDays}}
+var mFailureModeFindingResolutionRateSignal = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeFindingResolutionRateSignal_status, &sFailureModeFindingResolutionRateSignal_weight, &sFailureModeFindingResolutionRateSignal_resolutionTargetDays}}
+var mFailureModeFindingSeverityDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeFindingSeverityDetails_openHighFindingCount, &sFailureModeFindingSeverityDetails_openMediumFindingCount, &sFailureModeFindingSeverityDetails_openLowFindingCount}}
+var mFailureModeFindingSeveritySignal = smithy.SchemaMembers{List: []*smithy.Schema{&sFailureModeFindingSeveritySignal_status, &sFailureModeFindingSeveritySignal_weight}}
 var mFinding = smithy.SchemaMembers{List: []*smithy.Schema{&sFinding_findingId, &sFinding_name, &sFinding_description, &sFinding_failureCategory, &sFinding_status, &sFinding_reasoning, &sFinding_comment, &sFinding_severity, &sFinding_serviceFunctions, &sFinding_policyComponent, &sFinding_infrastructureAndCodeRecommendations, &sFinding_observabilityRecommendations, &sFinding_testingRecommendations, &sFinding_updatedAt, &sFinding_investigationDeepLink}, Hash: &hFinding}
 var mFindingSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sFindingSeverity_LOW, &sFindingSeverity_MEDIUM, &sFindingSeverity_HIGH}}
 var m_FindingsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FindingsList_member}}
@@ -2688,6 +2909,7 @@ var m_ObservabilityRecommendationsList = smithy.SchemaMembers{List: []*smithy.Sc
 var mParameterType = smithy.SchemaMembers{List: []*smithy.Schema{&sParameterType_STRING, &sParameterType_STRING_LIST, &sParameterType_INTEGER}}
 var mPermissionModel = smithy.SchemaMembers{List: []*smithy.Schema{&sPermissionModel_invokerRoleName, &sPermissionModel_crossAccountRoles}}
 var mPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicy_policyArn, &sPolicy_name, &sPolicy_description, &sPolicy_availabilitySlo, &sPolicy_multiAz, &sPolicy_multiRegion, &sPolicy_dataRecovery, &sPolicy_sharingEnabled, &sPolicy_organizationId, &sPolicy_kmsKeyId, &sPolicy_tags, &sPolicy_associatedServiceCount, &sPolicy_createdAt, &sPolicy_updatedAt}, Hash: &hPolicy}
+var mPolicyAchievabilitySignal = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAchievabilitySignal_status, &sPolicyAchievabilitySignal_weight}}
 var mPolicyAttachedToServiceMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyAttachedToServiceMetadata_serviceArn, &sPolicyAttachedToServiceMetadata_accountId}}
 var mPolicyComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyComponent_AVAILABILITY_SLO, &sPolicyComponent_MULTI_AZ_DISASTER_RECOVERY, &sPolicyComponent_MULTI_REGION_DISASTER_RECOVERY, &sPolicyComponent_DATA_RECOVERY}}
 var mPolicyDeletedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyDeletedMetadata_affectedServiceCount}}
@@ -2716,6 +2938,9 @@ var mReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOutput_s
 var mReportOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOutputConfiguration_s3}}
 var m_ReportOutputConfigurationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReportOutputConfigurationList_member}}
 var mReportType = smithy.SchemaMembers{List: []*smithy.Schema{&sReportType_FAILURE_MODE, &sReportType_TESTING}}
+var mResilienceScore = smithy.SchemaMembers{List: []*smithy.Schema{&sResilienceScore_score, &sResilienceScore_band, &sResilienceScore_signals}}
+var mResilienceScoreSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sResilienceScoreSummary_score, &sResilienceScoreSummary_band}}
+var mResilienceTestingSignals = smithy.SchemaMembers{List: []*smithy.Schema{&sResilienceTestingSignals_testRunSuccessRate}}
 var m_ResolvedTargetInformation = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResolvedTargetInformation_key, &s_ResolvedTargetInformation_value}}
 var mResolvedTargetResource = smithy.SchemaMembers{List: []*smithy.Schema{&sResolvedTargetResource_resourceType, &sResolvedTargetResource_targetName, &sResolvedTargetResource_targetInformation}}
 var m_ResolvedTargetResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResolvedTargetResourceList_member}}
@@ -2732,8 +2957,19 @@ var m_ResourceTypeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_Re
 var m_ResourceTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTypeList_member}}
 var mS3ReportOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ReportOutput_s3ObjectKey}}
 var mS3ReportOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sS3ReportOutputConfiguration_bucketPath, &sS3ReportOutputConfiguration_bucketOwner}}
-var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_serviceArn, &sService_name, &sService_description, &sService_associatedSystems, &sService_policyArn, &sService_regions, &sService_permissionModel, &sService_dependencyDiscovery, &sService_effectivePolicyValues, &sService_achievability, &sService_reportConfiguration, &sService_kmsKeyId, &sService_tags, &sService_estimatedAssessmentCost, &sService_resourceDiscovery, &sService_assessmentStatus, &sService_rerunAssessment, &sService_openFindingsCount, &sService_resolvedFindingsCount, &sService_organizationId, &sService_ouId, &sService_accountId, &sService_devOpsAgentConfiguration, &sService_createdAt, &sService_updatedAt}, Hash: &hService}
-var mServiceAchievabilityUpdatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAchievabilityUpdatedMetadata_assessmentId, &sServiceAchievabilityUpdatedMetadata_availabilitySlo, &sServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, &sServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo}}
+var mScoreBand = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreBand_GOOD, &sScoreBand_FAIR, &sScoreBand_NEEDS_ATTENTION}}
+var mScoreSignal = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreSignal_name, &sScoreSignal_weight, &sScoreSignal_status, &sScoreSignal_subScore, &sScoreSignal_details}}
+var mScoreSignalDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreSignalDetails_failureModeFindingSeverity, &sScoreSignalDetails_failureModeFindingResolutionRate, &sScoreSignalDetails_testRunSuccessRate}}
+var m_ScoreSignalList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScoreSignalList_member}}
+var mScoreSignalName = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreSignalName_FAILURE_MODE_FINDING_SEVERITY, &sScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE, &sScoreSignalName_POLICY_ACHIEVABILITY, &sScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY, &sScoreSignalName_TEST_RUN_SUCCESS_RATE}}
+var mScoreSignalStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreSignalStatus_SCORED, &sScoreSignalStatus_INSUFFICIENT_DATA}}
+var mScoreThresholds = smithy.SchemaMembers{List: []*smithy.Schema{&sScoreThresholds_good, &sScoreThresholds_fair}}
+var mScoringConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sScoringConfiguration_status, &sScoringConfiguration_scope, &sScoringConfiguration_source, &sScoringConfiguration_signals, &sScoringConfiguration_scoreThresholds, &sScoringConfiguration_updatedAt}}
+var mScoringConfigurationScope = smithy.SchemaMembers{List: []*smithy.Schema{&sScoringConfigurationScope_ACCOUNT, &sScoringConfigurationScope_ORG_STANDARD}}
+var mScoringConfigurationSource = smithy.SchemaMembers{List: []*smithy.Schema{&sScoringConfigurationSource_SELF, &sScoringConfigurationSource_ORG}}
+var mScoringSignals = smithy.SchemaMembers{List: []*smithy.Schema{&sScoringSignals_failureModeAssessment, &sScoringSignals_resilienceTesting}}
+var mService = smithy.SchemaMembers{List: []*smithy.Schema{&sService_serviceArn, &sService_name, &sService_description, &sService_associatedSystems, &sService_policyArn, &sService_regions, &sService_permissionModel, &sService_dependencyDiscovery, &sService_effectivePolicyValues, &sService_achievability, &sService_reportConfiguration, &sService_kmsKeyId, &sService_tags, &sService_estimatedAssessmentCost, &sService_resourceDiscovery, &sService_assessmentStatus, &sService_rerunAssessment, &sService_openFindingsCount, &sService_resolvedFindingsCount, &sService_organizationId, &sService_ouId, &sService_accountId, &sService_devOpsAgentConfiguration, &sService_resilienceScore, &sService_createdAt, &sService_updatedAt}, Hash: &hService}
+var mServiceAchievabilityUpdatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceAchievabilityUpdatedMetadata_assessmentId, &sServiceAchievabilityUpdatedMetadata_availabilitySlo, &sServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, &sServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo, &sServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups}}
 var mServiceEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceEvent_eventId, &sServiceEvent_timestamp, &sServiceEvent_eventType, &sServiceEvent_serviceArn, &sServiceEvent_actor, &sServiceEvent_eventDetails}}
 var mServiceEventDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceEventDetails_title, &sServiceEventDetails_description, &sServiceEventDetails_eventMetadata}}
 var m_ServiceEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceEventList_member}}
@@ -2760,7 +2996,11 @@ var mServiceResource = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceReso
 var m_ServiceResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceResourceList_member}}
 var mServiceResourcesAssociatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceResourcesAssociatedMetadata_resourceCount, &sServiceResourcesAssociatedMetadata_resourceTypes}}
 var mServiceResourcesDisassociatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceResourcesDisassociatedMetadata_resourceCount, &sServiceResourcesDisassociatedMetadata_resourceTypes}}
-var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_serviceArn, &sServiceSummary_name, &sServiceSummary_associatedSystems, &sServiceSummary_regions, &sServiceSummary_policyArn, &sServiceSummary_assessmentStatus, &sServiceSummary_devOpsAgentStatus, &sServiceSummary_devOpsAgentSpaceArn, &sServiceSummary_openFindingsCount, &sServiceSummary_resolvedFindingsCount, &sServiceSummary_dependencyDiscovery, &sServiceSummary_achievability, &sServiceSummary_organizationId, &sServiceSummary_ouId, &sServiceSummary_accountId, &sServiceSummary_createdAt, &sServiceSummary_updatedAt}, Hash: &hServiceSummary}
+var mServiceScoreEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceScoreEvent_eventId, &sServiceScoreEvent_timestamp, &sServiceScoreEvent_serviceArn, &sServiceScoreEvent_eventType, &sServiceScoreEvent_oldScore, &sServiceScoreEvent_newScore, &sServiceScoreEvent_band, &sServiceScoreEvent_eventDetails}}
+var mServiceScoreEventDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceScoreEventDetails_title, &sServiceScoreEventDetails_description}}
+var m_ServiceScoreEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceScoreEventList_member}}
+var mServiceScoreEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED, &sServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED, &sServiceScoreEventType_TEST_RUN_COMPLETED, &sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED, &sServiceScoreEventType_SCORING_CONFIGURATION_CHANGED}}
+var mServiceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSummary_serviceArn, &sServiceSummary_name, &sServiceSummary_associatedSystems, &sServiceSummary_regions, &sServiceSummary_policyArn, &sServiceSummary_assessmentStatus, &sServiceSummary_devOpsAgentStatus, &sServiceSummary_devOpsAgentSpaceArn, &sServiceSummary_openFindingsCount, &sServiceSummary_resolvedFindingsCount, &sServiceSummary_dependencyDiscovery, &sServiceSummary_achievability, &sServiceSummary_organizationId, &sServiceSummary_ouId, &sServiceSummary_accountId, &sServiceSummary_resilienceScore, &sServiceSummary_createdAt, &sServiceSummary_updatedAt}, Hash: &hServiceSummary}
 var m_ServiceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ServiceSummaryList_member}}
 var mServiceSystemAssociatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSystemAssociatedMetadata_systemName, &sServiceSystemAssociatedMetadata_systemArn}}
 var mServiceSystemDisassociatedMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceSystemDisassociatedMetadata_systemId, &sServiceSystemDisassociatedMetadata_systemName, &sServiceSystemDisassociatedMetadata_systemArn}}
@@ -2803,7 +3043,7 @@ var m_TestActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestAction
 var mTestingRecommendation = smithy.SchemaMembers{List: []*smithy.Schema{&sTestingRecommendation_suggestedChanges}}
 var m_TestingRecommendationsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestingRecommendationsList_member}}
 var m_TestParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestParameters_key, &s_TestParameters_value}}
-var mTestRun = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRun_testRunId, &sTestRun_testId, &sTestRun_status, &sTestRun_serviceArn, &sTestRun_startedAt, &sTestRun_endedAt, &sTestRun_experiments, &sTestRun_eventCount, &sTestRun_parameters, &sTestRun_errorMessage, &sTestRun_stopConditions, &sTestRun_loggingConfiguration, &sTestRun_roleName, &sTestRun_testTemplateArn, &sTestRun_reportConfiguration, &sTestRun_policy, &sTestRun_effectivePolicyValues, &sTestRun_reportOutput, &sTestRun_regionSwitchPlanArn, &sTestRun_regionSwitchExecutionId, &sTestRun_permissionModel, &sTestRun_regions, &sTestRun_accountTargeting, &sTestRun_devOpsAgentInvestigation}, Hash: &hTestRun}
+var mTestRun = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRun_testRunId, &sTestRun_testId, &sTestRun_status, &sTestRun_serviceArn, &sTestRun_startedAt, &sTestRun_endedAt, &sTestRun_experiments, &sTestRun_eventCount, &sTestRun_parameters, &sTestRun_errorMessage, &sTestRun_reasonCode, &sTestRun_stopConditions, &sTestRun_loggingConfiguration, &sTestRun_roleName, &sTestRun_testTemplateArn, &sTestRun_reportConfiguration, &sTestRun_policy, &sTestRun_effectivePolicyValues, &sTestRun_reportOutput, &sTestRun_regionSwitchPlanArn, &sTestRun_regionSwitchExecutionId, &sTestRun_permissionModel, &sTestRun_regions, &sTestRun_accountTargeting, &sTestRun_devOpsAgentInvestigation}, Hash: &hTestRun}
 var mTestRunDependencySource = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunDependencySource_DISCOVERED, &sTestRunDependencySource_MANUAL}}
 var mTestRunDependencySummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunDependencySummary_dependencyId, &sTestRunDependencySummary_dependencyName, &sTestRunDependencySummary_dnsName, &sTestRunDependencySummary_criticality, &sTestRunDependencySummary_source, &sTestRunDependencySummary_location, &sTestRunDependencySummary_sourceRegions, &sTestRunDependencySummary_provider}}
 var m_TestRunDependencySummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestRunDependencySummaryList_member}}
@@ -2813,6 +3053,7 @@ var m_TestRunEventAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&s_Te
 var m_TestRunEventList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestRunEventList_member}}
 var mTestRunObservabilityAlarmSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunObservabilityAlarmSummary_alarmArn, &sTestRunObservabilityAlarmSummary_alarmName, &sTestRunObservabilityAlarmSummary_region, &sTestRunObservabilityAlarmSummary_accountId}}
 var mTestRunPolicySnapshot = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunPolicySnapshot_policyArn, &sTestRunPolicySnapshot_name, &sTestRunPolicySnapshot_availabilitySlo, &sTestRunPolicySnapshot_multiAz, &sTestRunPolicySnapshot_multiRegion, &sTestRunPolicySnapshot_dataRecovery}}
+var mTestRunReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunReasonCode_SUCCESS_CRITERIA_NOT_MET, &sTestRunReasonCode_PERMISSION_DENIED, &sTestRunReasonCode_INVALID_CONFIGURATION, &sTestRunReasonCode_STOP_CONDITION_NOT_OK, &sTestRunReasonCode_TARGET_NOT_FOUND, &sTestRunReasonCode_QUOTA_EXCEEDED, &sTestRunReasonCode_POLICY_NOT_CONFIGURED, &sTestRunReasonCode_POLICY_RTO_MISMATCH, &sTestRunReasonCode_TIMEOUT, &sTestRunReasonCode_INTERNAL_ERROR}, Hash: &hTestRunReasonCode}
 var mTestRunReportConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunReportConfiguration_reportOutput}}
 var mTestRunSourceEvent = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSourceEvent_timestamp, &sTestRunSourceEvent_sourceArn, &sTestRunSourceEvent_eventType, &sTestRunSourceEvent_detail}}
 var mTestRunSourceEventDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSourceEventDetail_alarmStateChange, &sTestRunSourceEventDetail_error}}
@@ -2823,9 +3064,11 @@ var mTestRunSourceEventType = smithy.SchemaMembers{List: []*smithy.Schema{&sTest
 var mTestRunSourceSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSourceSummary_successCriteriaAlarm, &sTestRunSourceSummary_observabilityAlarm}}
 var m_TestRunSourceSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestRunSourceSummaryList_member}}
 var mTestRunSourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSourceType_SUCCESS_CRITERIA, &sTestRunSourceType_OBSERVABILITY}}
-var mTestRunStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunStatus_INITIALIZING, &sTestRunStatus_RUNNING, &sTestRunStatus_STOPPING, &sTestRunStatus_PASSED, &sTestRunStatus_FAILED, &sTestRunStatus_STOPPED, &sTestRunStatus_ERROR}}
+var mTestRunStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunStatus_INITIALIZING, &sTestRunStatus_RUNNING, &sTestRunStatus_STOPPING, &sTestRunStatus_PASSED, &sTestRunStatus_FAILED, &sTestRunStatus_STOPPED, &sTestRunStatus_ERROR, &sTestRunStatus_FAILED_TO_COMPLETE}}
 var mTestRunSuccessCriteriaAlarmSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSuccessCriteriaAlarmSummary_alarmArn, &sTestRunSuccessCriteriaAlarmSummary_alarmName, &sTestRunSuccessCriteriaAlarmSummary_region, &sTestRunSuccessCriteriaAlarmSummary_accountId, &sTestRunSuccessCriteriaAlarmSummary_outcome, &sTestRunSuccessCriteriaAlarmSummary_outcomeReason}}
-var mTestRunSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSummary_testRunId, &sTestRunSummary_status, &sTestRunSummary_startedAt, &sTestRunSummary_endedAt, &sTestRunSummary_testTemplateArn, &sTestRunSummary_serviceArn, &sTestRunSummary_errorMessage, &sTestRunSummary_accountTargeting}}
+var mTestRunSuccessRateDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSuccessRateDetails_totalTestRunCount, &sTestRunSuccessRateDetails_passedTestRunCount}}
+var mTestRunSuccessRateSignal = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSuccessRateSignal_status, &sTestRunSuccessRateSignal_weight}}
+var mTestRunSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sTestRunSummary_testRunId, &sTestRunSummary_status, &sTestRunSummary_startedAt, &sTestRunSummary_endedAt, &sTestRunSummary_testTemplateArn, &sTestRunSummary_serviceArn, &sTestRunSummary_errorMessage, &sTestRunSummary_reasonCode, &sTestRunSummary_accountTargeting}, Hash: &hTestRunSummary}
 var m_TestRunSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestRunSummaryList_member}}
 var mTestSourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTestSourceInput_successCriteriaAlarm, &sTestSourceInput_observabilityAlarm}}
 var m_TestSourceInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TestSourceInputList_member}}
@@ -2897,6 +3140,9 @@ var mGetFailureModeFindingRequest = smithy.SchemaMembers{List: []*smithy.Schema{
 var mGetFailureModeFindingResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetFailureModeFindingResponse_finding}}
 var mGetPolicyRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyRequest_policyArn}}
 var mGetPolicyResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPolicyResponse_policy}}
+var mGetResilienceScoreRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResilienceScoreRequest_serviceArn, &sGetResilienceScoreRequest_signals, &sGetResilienceScoreRequest_scoreThresholds}}
+var mGetResilienceScoreResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResilienceScoreResponse_serviceArn, &sGetResilienceScoreResponse_resilienceScore}}
+var mGetScoringConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScoringConfigurationResponse_scoringConfiguration}}
 var mGetServiceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceRequest_serviceArn}}
 var mGetServiceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetServiceResponse_service}}
 var mGetSystemRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSystemRequest_systemArn}}
@@ -2937,6 +3183,8 @@ var mListServiceEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLi
 var mListServiceEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceEventsResponse_events, &sListServiceEventsResponse_nextToken}}
 var mListServiceFunctionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceFunctionsRequest_serviceArn, &sListServiceFunctionsRequest_maxResults, &sListServiceFunctionsRequest_nextToken}}
 var mListServiceFunctionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceFunctionsResponse_serviceFunctions, &sListServiceFunctionsResponse_nextToken}}
+var mListServiceScoreEventsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceScoreEventsRequest_serviceArn, &sListServiceScoreEventsRequest_startTime, &sListServiceScoreEventsRequest_endTime, &sListServiceScoreEventsRequest_maxResults, &sListServiceScoreEventsRequest_nextToken}}
+var mListServiceScoreEventsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceScoreEventsResponse_events, &sListServiceScoreEventsResponse_nextToken}}
 var mListServicesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesRequest_systemArn, &sListServicesRequest_userJourneyId, &sListServicesRequest_ouId, &sListServicesRequest_accountId, &sListServicesRequest_assessmentStatus, &sListServicesRequest_policyArn, &sListServicesRequest_maxResults, &sListServicesRequest_nextToken}}
 var mListServicesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListServicesResponse_serviceSummaries, &sListServicesResponse_nextToken}}
 var mListServiceTopologyEdgesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListServiceTopologyEdgesRequest_serviceArn, &sListServiceTopologyEdgesRequest_maxResults, &sListServiceTopologyEdgesRequest_nextToken}}
@@ -2965,6 +3213,8 @@ var mListTestTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sLi
 var mListTestTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTestTemplatesResponse_testTemplates, &sListTestTemplatesResponse_nextToken}}
 var mListUserJourneysRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListUserJourneysRequest_systemArn, &sListUserJourneysRequest_maxResults, &sListUserJourneysRequest_nextToken}}
 var mListUserJourneysResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListUserJourneysResponse_userJourneySummaries, &sListUserJourneysResponse_nextToken}}
+var mPutScoringConfigurationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutScoringConfigurationRequest_status, &sPutScoringConfigurationRequest_scope, &sPutScoringConfigurationRequest_signals, &sPutScoringConfigurationRequest_scoreThresholds}}
+var mPutScoringConfigurationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutScoringConfigurationResponse_scoringConfiguration}}
 var mPutTestSourcesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTestSourcesRequest_testId, &sPutTestSourcesRequest_serviceArn, &sPutTestSourcesRequest_testSources}}
 var mStartDependencyInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDependencyInsightsRequest_serviceArn, &sStartDependencyInsightsRequest_clientToken}}
 var mStartDependencyInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDependencyInsightsResponse_status}}
@@ -3023,10 +3273,10 @@ var hPolicySummary = smithy.MemberHash{Seed: 10, Slots: []uint16{
 	8, 7, 0, 1, 0, 0, 2, 0, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 6, 0,
 	0, 0, 3, 11, 0, 0, 0, 10,
 }}
-var hService = smithy.MemberHash{Seed: 434, Slots: []uint16{
-	0, 0, 0, 0, 0, 2, 0, 0, 21, 6, 0, 7, 0, 0, 0, 0, 0, 0, 0, 3, 22, 0, 0, 0,
-	15, 18, 17, 0, 0, 16, 19, 0, 13, 0, 0, 1, 10, 0, 12, 0, 25, 0, 0, 0, 0, 4, 0, 8,
-	0, 0, 9, 20, 0, 14, 0, 11, 0, 0, 0, 5, 23, 0, 0, 24,
+var hService = smithy.MemberHash{Seed: 1509, Slots: []uint16{
+	0, 0, 0, 0, 0, 19, 7, 0, 1, 0, 6, 4, 23, 17, 24, 12, 20, 22, 0, 0, 0, 0, 26, 0,
+	0, 0, 2, 0, 9, 0, 11, 0, 13, 0, 18, 8, 16, 0, 25, 10, 0, 0, 0, 5, 0, 0, 0, 0,
+	14, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 21, 0, 3, 0,
 }}
 var hServiceEventMetadata = smithy.MemberHash{Seed: 16, Slots: []uint16{
 	0, 0, 0, 0, 0, 3, 0, 0, 0, 9, 12, 0, 14, 0, 0, 0, 13, 0, 17, 0, 15, 8, 0, 2,
@@ -3043,8 +3293,8 @@ var hServiceFunction = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	4, 0, 0, 0, 6, 7, 0, 0,
 }}
 var hServiceSummary = smithy.MemberHash{Seed: 8, Slots: []uint16{
-	0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 2, 5, 6, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0,
-	0, 3, 0, 0, 0, 7, 1, 10, 0, 12, 0, 0, 0, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 2, 5, 6, 0, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0,
+	0, 3, 0, 0, 0, 7, 1, 10, 0, 12, 0, 0, 0, 0, 0, 0, 0, 18, 0, 0, 0, 0, 0, 16,
 	0, 15, 0, 14, 0, 8, 0, 11, 0, 9, 0, 0, 0, 0, 13, 0,
 }}
 var hSystem = smithy.MemberHash{Seed: 3, Slots: []uint16{
@@ -3067,10 +3317,18 @@ var hTest = smithy.MemberHash{Seed: 1, Slots: []uint16{
 	0, 0, 5, 0, 3, 0, 4, 0, 0, 0, 0, 10, 12, 0, 0, 6, 8, 11, 0, 0, 1, 0, 7, 9,
 	2, 0, 0, 0, 0, 0, 0, 0,
 }}
-var hTestRun = smithy.MemberHash{Seed: 198, Slots: []uint16{
-	9, 2, 0, 6, 12, 5, 0, 0, 0, 0, 17, 21, 10, 0, 15, 0, 0, 0, 0, 14, 0, 0, 0, 0,
-	0, 0, 0, 20, 16, 0, 7, 0, 13, 0, 0, 0, 0, 0, 0, 0, 3, 8, 19, 0, 4, 0, 24, 18,
-	0, 1, 0, 0, 0, 23, 22, 11, 0, 0, 0, 0, 0, 0, 0, 0,
+var hTestRun = smithy.MemberHash{Seed: 218, Slots: []uint16{
+	0, 0, 2, 0, 15, 0, 0, 21, 23, 0, 0, 3, 0, 18, 4, 25, 17, 0, 0, 0, 0, 19, 0, 0,
+	13, 6, 0, 0, 0, 11, 0, 0, 0, 0, 20, 0, 0, 22, 0, 0, 0, 0, 0, 0, 9, 0, 10, 0,
+	5, 24, 16, 0, 1, 7, 0, 14, 0, 0, 12, 0, 0, 8, 0, 0,
+}}
+var hTestRunReasonCode = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	0, 0, 0, 0, 10, 0, 0, 0, 4, 0, 6, 0, 0, 3, 0, 7, 0, 9, 0, 0, 0, 0, 8, 5,
+	0, 2, 0, 0, 0, 0, 1, 0,
+}}
+var hTestRunSummary = smithy.MemberHash{Seed: 7, Slots: []uint16{
+	0, 3, 0, 0, 0, 0, 0, 0, 7, 0, 0, 9, 0, 0, 1, 0, 0, 8, 0, 5, 0, 0, 4, 0,
+	0, 6, 0, 2, 0, 0, 0, 0,
 }}
 var hCreatePolicyRequest = smithy.MemberHash{Seed: 7, Slots: []uint16{
 	0, 3, 0, 1, 0, 0, 0, 0, 0, 0, 4, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0,
@@ -3108,58 +3366,62 @@ var sDeleteUserJourney = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDelete
 var sGetDependencyInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDependencyInsights, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetDependencyInsights})
 var sGetFailureModeFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailureModeFinding, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetFailureModeFinding})
 var sGetPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicy, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetPolicy})
-var sGetService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetService, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetService})
-var sGetSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystem, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetSystem})
-var sGetTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTest, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetTest})
-var sGetTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestRun, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetTestRun})
-var sGetTestTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestTemplate, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetTestTemplate})
-var sGetUserJourney = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserJourney, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetUserJourney})
-var sImportApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportApp, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eImportApp})
-var sImportPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPolicy, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eImportPolicy})
-var sListAssertions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssertions, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListAssertions})
-var sListDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDependencies, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListDependencies})
-var sListFailureModeAssessments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeAssessments, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListFailureModeAssessments})
-var sListFailureModeFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeFindings, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListFailureModeFindings})
-var sListInputSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInputSources, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListInputSources})
-var sListPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicies, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListPolicies})
-var sListPolicyEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyEvents, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListPolicyEvents})
-var sListReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReports, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListReports})
-var sListResolvedTestRunTargetResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResolvedTestRunTargetResources, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListResolvedTestRunTargetResources})
-var sListResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResources, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListResources})
-var sListServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceEvents, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListServiceEvents})
-var sListServiceFunctions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceFunctions, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListServiceFunctions})
-var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
-var sListServiceTopologyEdges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTopologyEdges, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListServiceTopologyEdges})
-var sListSystemEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemEvents, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListSystemEvents})
-var sListSystems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystems, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListSystems})
-var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
-var sListTestRunDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunDependencies, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunDependencies})
-var sListTestRunEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunEvents, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunEvents})
-var sListTestRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRuns, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eListTestRuns})
-var sListTestRunSourceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourceEvents, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunSourceEvents})
-var sListTestRunSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSources, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunSources})
-var sListTests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTests, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eListTests})
-var sListTestSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestSources, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eListTestSources})
-var sListTestTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestTemplates, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eListTestTemplates})
-var sListUserJourneys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserJourneys, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eListUserJourneys})
-var sPutTestSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTestSources, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &ePutTestSources})
-var sStartDependencyInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDependencyInsights, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eStartDependencyInsights})
-var sStartFailureModeAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFailureModeAssessment, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eStartFailureModeAssessment})
-var sStartTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTestRun, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &eStartTestRun})
-var sStopTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopTestRun, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &eStopTestRun})
-var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
-var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
-var sUpdateAssertion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAssertion, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAssertion})
-var sUpdateDependency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDependency, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDependency})
-var sUpdateFailureModeFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailureModeFinding, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFailureModeFinding})
-var sUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicy, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePolicy})
-var sUpdateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateService, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &eUpdateService})
-var sUpdateServiceFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceFunction, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceFunction})
-var sUpdateSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystem, Traits: &t70, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSystem})
-var sUpdateTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTest, Traits: &t71, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTest})
-var sUpdateUserJourney = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserJourney, Traits: &t72, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUserJourney})
+var sGetResilienceScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResilienceScore, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetResilienceScore})
+var sGetScoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScoringConfiguration, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetScoringConfiguration})
+var sGetService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetService, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetService})
+var sGetSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystem, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetSystem})
+var sGetTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTest, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetTest})
+var sGetTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestRun, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetTestRun})
+var sGetTestTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestTemplate, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eGetTestTemplate})
+var sGetUserJourney = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserJourney, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eGetUserJourney})
+var sImportApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportApp, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eImportApp})
+var sImportPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPolicy, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eImportPolicy})
+var sListAssertions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssertions, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListAssertions})
+var sListDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDependencies, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListDependencies})
+var sListFailureModeAssessments = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeAssessments, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListFailureModeAssessments})
+var sListFailureModeFindings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeFindings, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &eListFailureModeFindings})
+var sListInputSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInputSources, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &eListInputSources})
+var sListPolicies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicies, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &eListPolicies})
+var sListPolicyEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyEvents, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &eListPolicyEvents})
+var sListReports = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReports, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &eListReports})
+var sListResolvedTestRunTargetResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResolvedTestRunTargetResources, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eListResolvedTestRunTargetResources})
+var sListResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResources, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eListResources})
+var sListServiceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceEvents, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eListServiceEvents})
+var sListServiceFunctions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceFunctions, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eListServiceFunctions})
+var sListServices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServices, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eListServices})
+var sListServiceScoreEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceScoreEvents, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eListServiceScoreEvents})
+var sListServiceTopologyEdges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTopologyEdges, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eListServiceTopologyEdges})
+var sListSystemEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemEvents, Traits: &t48, Type: smithy.ShapeTypeOperation, Ext: &eListSystemEvents})
+var sListSystems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystems, Traits: &t49, Type: smithy.ShapeTypeOperation, Ext: &eListSystems})
+var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t50, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
+var sListTestRunDependencies = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunDependencies, Traits: &t51, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunDependencies})
+var sListTestRunEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunEvents, Traits: &t52, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunEvents})
+var sListTestRuns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRuns, Traits: &t53, Type: smithy.ShapeTypeOperation, Ext: &eListTestRuns})
+var sListTestRunSourceEvents = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourceEvents, Traits: &t54, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunSourceEvents})
+var sListTestRunSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSources, Traits: &t55, Type: smithy.ShapeTypeOperation, Ext: &eListTestRunSources})
+var sListTests = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTests, Traits: &t56, Type: smithy.ShapeTypeOperation, Ext: &eListTests})
+var sListTestSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestSources, Traits: &t57, Type: smithy.ShapeTypeOperation, Ext: &eListTestSources})
+var sListTestTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestTemplates, Traits: &t58, Type: smithy.ShapeTypeOperation, Ext: &eListTestTemplates})
+var sListUserJourneys = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserJourneys, Traits: &t59, Type: smithy.ShapeTypeOperation, Ext: &eListUserJourneys})
+var sPutScoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutScoringConfiguration, Traits: &t60, Type: smithy.ShapeTypeOperation, Ext: &ePutScoringConfiguration})
+var sPutTestSources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTestSources, Traits: &t61, Type: smithy.ShapeTypeOperation, Ext: &ePutTestSources})
+var sStartDependencyInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDependencyInsights, Traits: &t62, Type: smithy.ShapeTypeOperation, Ext: &eStartDependencyInsights})
+var sStartFailureModeAssessment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartFailureModeAssessment, Traits: &t63, Type: smithy.ShapeTypeOperation, Ext: &eStartFailureModeAssessment})
+var sStartTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartTestRun, Traits: &t64, Type: smithy.ShapeTypeOperation, Ext: &eStartTestRun})
+var sStopTestRun = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopTestRun, Traits: &t65, Type: smithy.ShapeTypeOperation, Ext: &eStopTestRun})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t66, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t67, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateAssertion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAssertion, Traits: &t68, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAssertion})
+var sUpdateDependency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateDependency, Traits: &t69, Type: smithy.ShapeTypeOperation, Ext: &eUpdateDependency})
+var sUpdateFailureModeFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateFailureModeFinding, Traits: &t70, Type: smithy.ShapeTypeOperation, Ext: &eUpdateFailureModeFinding})
+var sUpdatePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePolicy, Traits: &t71, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePolicy})
+var sUpdateService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateService, Traits: &t72, Type: smithy.ShapeTypeOperation, Ext: &eUpdateService})
+var sUpdateServiceFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateServiceFunction, Traits: &t73, Type: smithy.ShapeTypeOperation, Ext: &eUpdateServiceFunction})
+var sUpdateSystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateSystem, Traits: &t74, Type: smithy.ShapeTypeOperation, Ext: &eUpdateSystem})
+var sUpdateTest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateTest, Traits: &t75, Type: smithy.ShapeTypeOperation, Ext: &eUpdateTest})
+var sUpdateUserJourney = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateUserJourney, Traits: &t76, Type: smithy.ShapeTypeOperation, Ext: &eUpdateUserJourney})
 var s_NGRHServiceCore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NGRHServiceCore, Type: smithy.ShapeTypeService, Ext: &e_NGRHServiceCore})
-var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t73, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
 var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
 var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
 var sAccountTargeting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountTargeting, Members: &mAccountTargeting, Type: smithy.ShapeTypeEnum, Ext: &eAccountTargeting})
@@ -3265,7 +3527,7 @@ var s_AwsAccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsAccoun
 var s_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &e_AwsRegion})
 var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
 var s_CloudWatchAlarmArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CloudWatchAlarmArn, Type: smithy.ShapeTypeString, Ext: &e_CloudWatchAlarmArn})
-var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t74, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t78, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
 var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
 var sCostCurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostCurrency, Members: &mCostCurrency, Type: smithy.ShapeTypeEnum, Ext: &eCostCurrency})
 var sCostCurrency_USD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostCurrency_USD})
@@ -3376,12 +3638,12 @@ var sEffectivePolicyValues_multiRegionRpo = smithy.NewStaticSchema(smithy.Static
 var sEffectivePolicyValues_multiRegionDrApproach = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiRegionDrApproach", ID: &iDisasterRecoverySource, Members: &mDisasterRecoverySource, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyValues_multiRegionDrApproach})
 var sEffectivePolicyValues_dataRecoveryTimeBetweenBackups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataRecoveryTimeBetweenBackups", ID: &iTargetSource, Members: &mTargetSource, Type: smithy.ShapeTypeStructure, Ext: &eEffectivePolicyValues_dataRecoveryTimeBetweenBackups})
 var s_EksLabelKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelKey, Type: smithy.ShapeTypeString, Ext: &e_EksLabelKey})
-var s_EksLabelMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelMap, Members: &m_EksLabelMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &e_EksLabelMap})
+var s_EksLabelMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelMap, Members: &m_EksLabelMap, Traits: &t79, Type: smithy.ShapeTypeMap, Ext: &e_EksLabelMap})
 var s_EksLabelMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EksLabelKey, Type: smithy.ShapeTypeString, Ext: &e_EksLabelMap_key})
 var s_EksLabelMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EksLabelValue, Type: smithy.ShapeTypeString, Ext: &e_EksLabelMap_value})
 var sEksLabelSelector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksLabelSelector, Members: &mEksLabelSelector, Type: smithy.ShapeTypeStructure, Ext: &eEksLabelSelector})
-var sEksLabelSelector_matchLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchLabels", ID: &i_EksLabelMap, Members: &m_EksLabelMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eEksLabelSelector_matchLabels})
-var sEksLabelSelector_matchExpressions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchExpressions", ID: &i_EksLabelSelectorRequirementList, Members: &m_EksLabelSelectorRequirementList, Traits: &t76, Type: smithy.ShapeTypeList, Ext: &eEksLabelSelector_matchExpressions})
+var sEksLabelSelector_matchLabels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchLabels", ID: &i_EksLabelMap, Members: &m_EksLabelMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eEksLabelSelector_matchLabels})
+var sEksLabelSelector_matchExpressions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchExpressions", ID: &i_EksLabelSelectorRequirementList, Members: &m_EksLabelSelectorRequirementList, Traits: &t80, Type: smithy.ShapeTypeList, Ext: &eEksLabelSelector_matchExpressions})
 var sEksLabelSelectorOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksLabelSelectorOperator, Members: &mEksLabelSelectorOperator, Type: smithy.ShapeTypeEnum, Ext: &eEksLabelSelectorOperator})
 var sEksLabelSelectorOperator_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEksLabelSelectorOperator_IN})
 var sEksLabelSelectorOperator_NOT_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEksLabelSelectorOperator_NOT_IN})
@@ -3391,7 +3653,7 @@ var sEksLabelSelectorRequirement = smithy.NewStaticSchema(smithy.StaticSchema{ID
 var sEksLabelSelectorRequirement_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EksLabelKey, Type: smithy.ShapeTypeString, Ext: &eEksLabelSelectorRequirement_key})
 var sEksLabelSelectorRequirement_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &iEksLabelSelectorOperator, Members: &mEksLabelSelectorOperator, Type: smithy.ShapeTypeEnum, Ext: &eEksLabelSelectorRequirement_operator})
 var sEksLabelSelectorRequirement_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_EksLabelValueList, Members: &m_EksLabelValueList, Type: smithy.ShapeTypeList, Ext: &eEksLabelSelectorRequirement_values})
-var s_EksLabelSelectorRequirementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelSelectorRequirementList, Members: &m_EksLabelSelectorRequirementList, Traits: &t75, Type: smithy.ShapeTypeList, Ext: &e_EksLabelSelectorRequirementList})
+var s_EksLabelSelectorRequirementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelSelectorRequirementList, Members: &m_EksLabelSelectorRequirementList, Traits: &t79, Type: smithy.ShapeTypeList, Ext: &e_EksLabelSelectorRequirementList})
 var s_EksLabelSelectorRequirementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEksLabelSelectorRequirement, Members: &mEksLabelSelectorRequirement, Type: smithy.ShapeTypeStructure, Ext: &e_EksLabelSelectorRequirementList_member})
 var s_EksLabelValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelValue, Type: smithy.ShapeTypeString, Ext: &e_EksLabelValue})
 var s_EksLabelValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EksLabelValueList, Members: &m_EksLabelValueList, Type: smithy.ShapeTypeList, Ext: &e_EksLabelValueList})
@@ -3403,6 +3665,9 @@ var sEksSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEksSource, Mem
 var sEksSource_clusterArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clusterArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eEksSource_clusterArn})
 var sEksSource_namespaces = smithy.NewStaticSchema(smithy.StaticSchema{Member: "namespaces", ID: &i_EksNamespaceList, Members: &m_EksNamespaceList, Type: smithy.ShapeTypeList, Ext: &eEksSource_namespaces})
 var sEksSource_labelSelector = smithy.NewStaticSchema(smithy.StaticSchema{Member: "labelSelector", ID: &iEksLabelSelector, Members: &mEksLabelSelector, Type: smithy.ShapeTypeStructure, Ext: &eEksSource_labelSelector})
+var sEnablementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eEnablementStatus})
+var sEnablementStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatus_ENABLED})
+var sEnablementStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEnablementStatus_DISABLED})
 var s_EntityDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &e_EntityDescription})
 var s_EntityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &e_EntityId})
 var s_EntityLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityLabel, Type: smithy.ShapeTypeString, Ext: &e_EntityLabel})
@@ -3428,6 +3693,31 @@ var sFailureCategory_EXCESSIVE_LOAD = smithy.NewStaticSchema(smithy.StaticSchema
 var sFailureCategory_EXCESSIVE_LATENCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCESSIVE_LATENCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureCategory_EXCESSIVE_LATENCY})
 var sFailureCategory_MISCONFIGURATION_AND_BUGS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MISCONFIGURATION_AND_BUGS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureCategory_MISCONFIGURATION_AND_BUGS})
 var sFailureCategory_SINGLE_POINT_OF_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SINGLE_POINT_OF_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFailureCategory_SINGLE_POINT_OF_FAILURE})
+var sFailureModeAssessmentRecencySignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeAssessmentRecencySignal, Members: &mFailureModeAssessmentRecencySignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentRecencySignal})
+var sFailureModeAssessmentRecencySignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eFailureModeAssessmentRecencySignal_status})
+var sFailureModeAssessmentRecencySignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeAssessmentRecencySignal_weight})
+var sFailureModeAssessmentRecencySignal_stalenessThresholdDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stalenessThresholdDays", ID: &i_SignalDays, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeAssessmentRecencySignal_stalenessThresholdDays})
+var sFailureModeAssessmentSignals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeAssessmentSignals, Members: &mFailureModeAssessmentSignals, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentSignals})
+var sFailureModeAssessmentSignals_failureModeFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeFindingSeverity", ID: &iFailureModeFindingSeveritySignal, Members: &mFailureModeFindingSeveritySignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentSignals_failureModeFindingSeverity})
+var sFailureModeAssessmentSignals_failureModeFindingResolutionRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeFindingResolutionRate", ID: &iFailureModeFindingResolutionRateSignal, Members: &mFailureModeFindingResolutionRateSignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentSignals_failureModeFindingResolutionRate})
+var sFailureModeAssessmentSignals_policyAchievability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyAchievability", ID: &iPolicyAchievabilitySignal, Members: &mPolicyAchievabilitySignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentSignals_policyAchievability})
+var sFailureModeAssessmentSignals_failureModeAssessmentRecency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeAssessmentRecency", ID: &iFailureModeAssessmentRecencySignal, Members: &mFailureModeAssessmentRecencySignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeAssessmentSignals_failureModeAssessmentRecency})
+var sFailureModeFindingResolutionRateDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeFindingResolutionRateDetails, Members: &mFailureModeFindingResolutionRateDetails, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeFindingResolutionRateDetails})
+var sFailureModeFindingResolutionRateDetails_resolvedFindingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedFindingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateDetails_resolvedFindingCount})
+var sFailureModeFindingResolutionRateDetails_totalResolutionDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalResolutionDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateDetails_totalResolutionDays})
+var sFailureModeFindingResolutionRateDetails_openFindingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openFindingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateDetails_openFindingCount})
+var sFailureModeFindingResolutionRateDetails_totalOpenDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalOpenDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateDetails_totalOpenDays})
+var sFailureModeFindingResolutionRateSignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeFindingResolutionRateSignal, Members: &mFailureModeFindingResolutionRateSignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeFindingResolutionRateSignal})
+var sFailureModeFindingResolutionRateSignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eFailureModeFindingResolutionRateSignal_status})
+var sFailureModeFindingResolutionRateSignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateSignal_weight})
+var sFailureModeFindingResolutionRateSignal_resolutionTargetDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolutionTargetDays", ID: &i_SignalDays, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingResolutionRateSignal_resolutionTargetDays})
+var sFailureModeFindingSeverityDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeFindingSeverityDetails, Members: &mFailureModeFindingSeverityDetails, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeFindingSeverityDetails})
+var sFailureModeFindingSeverityDetails_openHighFindingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openHighFindingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingSeverityDetails_openHighFindingCount})
+var sFailureModeFindingSeverityDetails_openMediumFindingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openMediumFindingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingSeverityDetails_openMediumFindingCount})
+var sFailureModeFindingSeverityDetails_openLowFindingCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "openLowFindingCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingSeverityDetails_openLowFindingCount})
+var sFailureModeFindingSeveritySignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFailureModeFindingSeveritySignal, Members: &mFailureModeFindingSeveritySignal, Type: smithy.ShapeTypeStructure, Ext: &eFailureModeFindingSeveritySignal})
+var sFailureModeFindingSeveritySignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eFailureModeFindingSeveritySignal_status})
+var sFailureModeFindingSeveritySignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &eFailureModeFindingSeveritySignal_weight})
 var sFinding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &eFinding})
 var sFinding_findingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eFinding_findingId})
 var sFinding_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFinding_name})
@@ -3501,7 +3791,7 @@ var sInsightsCategory_NEW_DEPENDENCY = smithy.NewStaticSchema(smithy.StaticSchem
 var sInsightsCategory_THIRD_PARTY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THIRD_PARTY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsCategory_THIRD_PARTY})
 var sInsightsCategory_UNEVEN_USAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNEVEN_USAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsCategory_UNEVEN_USAGE})
 var sInsightsCategory_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInsightsCategory_AWS_SERVICE})
-var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t77, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t81, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
 var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
 var s_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_KmsKeyId})
 var sLoggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eLoggingConfiguration})
@@ -3565,10 +3855,13 @@ var sPolicy_dataRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "d
 var sPolicy_sharingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePolicy_sharingEnabled})
 var sPolicy_organizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &ePolicy_organizationId})
 var sPolicy_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &ePolicy_kmsKeyId})
-var sPolicy_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &ePolicy_tags})
+var sPolicy_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &ePolicy_tags})
 var sPolicy_associatedServiceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedServiceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePolicy_associatedServiceCount})
 var sPolicy_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicy_createdAt})
 var sPolicy_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePolicy_updatedAt})
+var sPolicyAchievabilitySignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAchievabilitySignal, Members: &mPolicyAchievabilitySignal, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAchievabilitySignal})
+var sPolicyAchievabilitySignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &ePolicyAchievabilitySignal_status})
+var sPolicyAchievabilitySignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &ePolicyAchievabilitySignal_weight})
 var sPolicyAttachedToServiceMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyAttachedToServiceMetadata, Members: &mPolicyAttachedToServiceMetadata, Type: smithy.ShapeTypeStructure, Ext: &ePolicyAttachedToServiceMetadata})
 var sPolicyAttachedToServiceMetadata_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePolicyAttachedToServiceMetadata_serviceArn})
 var sPolicyAttachedToServiceMetadata_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &ePolicyAttachedToServiceMetadata_accountId})
@@ -3675,6 +3968,15 @@ var s_ReportOutputConfigurationList_member = smithy.NewStaticSchema(smithy.Stati
 var sReportType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReportType, Members: &mReportType, Type: smithy.ShapeTypeEnum, Ext: &eReportType})
 var sReportType_FAILURE_MODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportType_FAILURE_MODE})
 var sReportType_TESTING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TESTING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReportType_TESTING})
+var sResilienceScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResilienceScore, Members: &mResilienceScore, Type: smithy.ShapeTypeStructure, Ext: &eResilienceScore})
+var sResilienceScore_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResilienceScore_score})
+var sResilienceScore_band = smithy.NewStaticSchema(smithy.StaticSchema{Member: "band", ID: &iScoreBand, Members: &mScoreBand, Type: smithy.ShapeTypeEnum, Ext: &eResilienceScore_band})
+var sResilienceScore_signals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signals", ID: &i_ScoreSignalList, Members: &m_ScoreSignalList, Type: smithy.ShapeTypeList, Ext: &eResilienceScore_signals})
+var sResilienceScoreSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResilienceScoreSummary, Members: &mResilienceScoreSummary, Type: smithy.ShapeTypeStructure, Ext: &eResilienceScoreSummary})
+var sResilienceScoreSummary_score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "score", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResilienceScoreSummary_score})
+var sResilienceScoreSummary_band = smithy.NewStaticSchema(smithy.StaticSchema{Member: "band", ID: &iScoreBand, Members: &mScoreBand, Type: smithy.ShapeTypeEnum, Ext: &eResilienceScoreSummary_band})
+var sResilienceTestingSignals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResilienceTestingSignals, Members: &mResilienceTestingSignals, Type: smithy.ShapeTypeStructure, Ext: &eResilienceTestingSignals})
+var sResilienceTestingSignals_testRunSuccessRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunSuccessRate", ID: &iTestRunSuccessRateSignal, Members: &mTestRunSuccessRateSignal, Type: smithy.ShapeTypeStructure, Ext: &eResilienceTestingSignals_testRunSuccessRate})
 var s_ResolvedTargetInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResolvedTargetInformation, Members: &m_ResolvedTargetInformation, Type: smithy.ShapeTypeMap, Ext: &e_ResolvedTargetInformation})
 var s_ResolvedTargetInformation_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_ResolvedTargetInformationKey, Type: smithy.ShapeTypeString, Ext: &e_ResolvedTargetInformation_key})
 var s_ResolvedTargetInformation_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_ResolvedTargetInformationValue, Type: smithy.ShapeTypeString, Ext: &e_ResolvedTargetInformation_value})
@@ -3722,7 +4024,7 @@ var sResourceDiscoveryStatus_errorCode = smithy.NewStaticSchema(smithy.StaticSch
 var sResourceDiscoveryStatus_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceDiscoveryStatus_errorMessage})
 var s_ResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceList, Members: &m_ResourceList, Type: smithy.ShapeTypeList, Ext: &e_ResourceList})
 var s_ResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_ResourceList_member})
-var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t78, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t82, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
 var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
 var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
 var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
@@ -3743,6 +4045,50 @@ var sS3ReportOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID
 var sS3ReportOutputConfiguration_bucketPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketPath", ID: &i_S3BucketPath, Type: smithy.ShapeTypeString, Ext: &eS3ReportOutputConfiguration_bucketPath})
 var sS3ReportOutputConfiguration_bucketOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "bucketOwner", ID: &i_AwsAccountId, Type: smithy.ShapeTypeString, Ext: &eS3ReportOutputConfiguration_bucketOwner})
 var s_S3Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Url, Type: smithy.ShapeTypeString, Ext: &e_S3Url})
+var sScoreBand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreBand, Members: &mScoreBand, Type: smithy.ShapeTypeEnum, Ext: &eScoreBand})
+var sScoreBand_GOOD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOOD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreBand_GOOD})
+var sScoreBand_FAIR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAIR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreBand_FAIR})
+var sScoreBand_NEEDS_ATTENTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NEEDS_ATTENTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreBand_NEEDS_ATTENTION})
+var sScoreSignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreSignal, Members: &mScoreSignal, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignal})
+var sScoreSignal_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &iScoreSignalName, Members: &mScoreSignalName, Type: smithy.ShapeTypeEnum, Ext: &eScoreSignal_name})
+var sScoreSignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScoreSignal_weight})
+var sScoreSignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScoreSignalStatus, Members: &mScoreSignalStatus, Type: smithy.ShapeTypeEnum, Ext: &eScoreSignal_status})
+var sScoreSignal_subScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eScoreSignal_subScore})
+var sScoreSignal_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &iScoreSignalDetails, Members: &mScoreSignalDetails, Type: smithy.ShapeTypeUnion, Ext: &eScoreSignal_details})
+var sScoreSignalDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreSignalDetails, Members: &mScoreSignalDetails, Type: smithy.ShapeTypeUnion, Ext: &eScoreSignalDetails})
+var sScoreSignalDetails_failureModeFindingSeverity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeFindingSeverity", ID: &iFailureModeFindingSeverityDetails, Members: &mFailureModeFindingSeverityDetails, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalDetails_failureModeFindingSeverity})
+var sScoreSignalDetails_failureModeFindingResolutionRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeFindingResolutionRate", ID: &iFailureModeFindingResolutionRateDetails, Members: &mFailureModeFindingResolutionRateDetails, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalDetails_failureModeFindingResolutionRate})
+var sScoreSignalDetails_testRunSuccessRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunSuccessRate", ID: &iTestRunSuccessRateDetails, Members: &mTestRunSuccessRateDetails, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalDetails_testRunSuccessRate})
+var s_ScoreSignalList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScoreSignalList, Members: &m_ScoreSignalList, Type: smithy.ShapeTypeList, Ext: &e_ScoreSignalList})
+var s_ScoreSignalList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScoreSignal, Members: &mScoreSignal, Type: smithy.ShapeTypeStructure, Ext: &e_ScoreSignalList_member})
+var sScoreSignalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreSignalName, Members: &mScoreSignalName, Type: smithy.ShapeTypeEnum, Ext: &eScoreSignalName})
+var sScoreSignalName_FAILURE_MODE_FINDING_SEVERITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_FINDING_SEVERITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalName_FAILURE_MODE_FINDING_SEVERITY})
+var sScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_FINDING_RESOLUTION_RATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE})
+var sScoreSignalName_POLICY_ACHIEVABILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_ACHIEVABILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalName_POLICY_ACHIEVABILITY})
+var sScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_ASSESSMENT_RECENCY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY})
+var sScoreSignalName_TEST_RUN_SUCCESS_RATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEST_RUN_SUCCESS_RATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalName_TEST_RUN_SUCCESS_RATE})
+var sScoreSignalStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreSignalStatus, Members: &mScoreSignalStatus, Type: smithy.ShapeTypeEnum, Ext: &eScoreSignalStatus})
+var sScoreSignalStatus_SCORED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCORED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalStatus_SCORED})
+var sScoreSignalStatus_INSUFFICIENT_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoreSignalStatus_INSUFFICIENT_DATA})
+var sScoreThresholds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoreThresholds, Members: &mScoreThresholds, Type: smithy.ShapeTypeStructure, Ext: &eScoreThresholds})
+var sScoreThresholds_good = smithy.NewStaticSchema(smithy.StaticSchema{Member: "good", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScoreThresholds_good})
+var sScoreThresholds_fair = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fair", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eScoreThresholds_fair})
+var sScoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoringConfiguration, Members: &mScoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfiguration})
+var sScoringConfiguration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eScoringConfiguration_status})
+var sScoringConfiguration_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iScoringConfigurationScope, Members: &mScoringConfigurationScope, Type: smithy.ShapeTypeEnum, Ext: &eScoringConfiguration_scope})
+var sScoringConfiguration_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iScoringConfigurationSource, Members: &mScoringConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eScoringConfiguration_source})
+var sScoringConfiguration_signals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signals", ID: &iScoringSignals, Members: &mScoringSignals, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfiguration_signals})
+var sScoringConfiguration_scoreThresholds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoreThresholds", ID: &iScoreThresholds, Members: &mScoreThresholds, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfiguration_scoreThresholds})
+var sScoringConfiguration_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eScoringConfiguration_updatedAt})
+var sScoringConfigurationScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoringConfigurationScope, Members: &mScoringConfigurationScope, Type: smithy.ShapeTypeEnum, Ext: &eScoringConfigurationScope})
+var sScoringConfigurationScope_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfigurationScope_ACCOUNT})
+var sScoringConfigurationScope_ORG_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORG_STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfigurationScope_ORG_STANDARD})
+var sScoringConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoringConfigurationSource, Members: &mScoringConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eScoringConfigurationSource})
+var sScoringConfigurationSource_SELF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfigurationSource_SELF})
+var sScoringConfigurationSource_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScoringConfigurationSource_ORG})
+var sScoringSignals = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScoringSignals, Members: &mScoringSignals, Type: smithy.ShapeTypeStructure, Ext: &eScoringSignals})
+var sScoringSignals_failureModeAssessment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureModeAssessment", ID: &iFailureModeAssessmentSignals, Members: &mFailureModeAssessmentSignals, Type: smithy.ShapeTypeStructure, Ext: &eScoringSignals_failureModeAssessment})
+var sScoringSignals_resilienceTesting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resilienceTesting", ID: &iResilienceTestingSignals, Members: &mResilienceTestingSignals, Type: smithy.ShapeTypeStructure, Ext: &eScoringSignals_resilienceTesting})
 var sService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eService})
 var sService_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eService_serviceArn})
 var sService_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eService_name})
@@ -3756,7 +4102,7 @@ var sService_effectivePolicyValues = smithy.NewStaticSchema(smithy.StaticSchema{
 var sService_achievability = smithy.NewStaticSchema(smithy.StaticSchema{Member: "achievability", ID: &iAchievability, Members: &mAchievability, Type: smithy.ShapeTypeStructure, Ext: &eService_achievability})
 var sService_reportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportConfiguration", ID: &iServiceReportConfiguration, Members: &mServiceReportConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eService_reportConfiguration})
 var sService_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eService_kmsKeyId})
-var sService_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eService_tags})
+var sService_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eService_tags})
 var sService_estimatedAssessmentCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "estimatedAssessmentCost", ID: &iAssessmentCost, Members: &mAssessmentCost, Type: smithy.ShapeTypeStructure, Ext: &eService_estimatedAssessmentCost})
 var sService_resourceDiscovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceDiscovery", ID: &iResourceDiscoveryStatus, Members: &mResourceDiscoveryStatus, Type: smithy.ShapeTypeStructure, Ext: &eService_resourceDiscovery})
 var sService_assessmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentStatus", ID: &iAssessmentStatus, Members: &mAssessmentStatus, Type: smithy.ShapeTypeEnum, Ext: &eService_assessmentStatus})
@@ -3767,6 +4113,7 @@ var sService_organizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member:
 var sService_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Type: smithy.ShapeTypeString, Ext: &eService_ouId})
 var sService_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eService_accountId})
 var sService_devOpsAgentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "devOpsAgentConfiguration", ID: &iDevOpsAgentConfigurationView, Members: &mDevOpsAgentConfigurationView, Type: smithy.ShapeTypeStructure, Ext: &eService_devOpsAgentConfiguration})
+var sService_resilienceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resilienceScore", ID: &iResilienceScore, Members: &mResilienceScore, Type: smithy.ShapeTypeStructure, Ext: &eService_resilienceScore})
 var sService_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_createdAt})
 var sService_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eService_updatedAt})
 var sServiceAchievabilityUpdatedMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceAchievabilityUpdatedMetadata, Members: &mServiceAchievabilityUpdatedMetadata, Type: smithy.ShapeTypeStructure, Ext: &eServiceAchievabilityUpdatedMetadata})
@@ -3774,6 +4121,7 @@ var sServiceAchievabilityUpdatedMetadata_assessmentId = smithy.NewStaticSchema(s
 var sServiceAchievabilityUpdatedMetadata_availabilitySlo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilitySlo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAchievabilityUpdatedMetadata_availabilitySlo})
 var sServiceAchievabilityUpdatedMetadata_multiAzRtoRpo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiAzRtoRpo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAchievabilityUpdatedMetadata_multiAzRtoRpo})
 var sServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiRegionRtoRpo", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo})
+var sServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataRecoveryTimeBetweenBackups", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups})
 var sServiceCreatedMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceCreatedMetadata, Type: smithy.ShapeTypeStructure, Ext: &eServiceCreatedMetadata})
 var sServiceDeletedMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceDeletedMetadata, Type: smithy.ShapeTypeStructure, Ext: &eServiceDeletedMetadata})
 var sServiceEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceEvent, Members: &mServiceEvent, Type: smithy.ShapeTypeStructure, Ext: &eServiceEvent})
@@ -3881,7 +4229,7 @@ var sServicePolicyDisassociatedMetadata_policyArn = smithy.NewStaticSchema(smith
 var sServicePolicyDisassociatedMetadata_policyOwnerAccountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyOwnerAccountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServicePolicyDisassociatedMetadata_policyOwnerAccountId})
 var sServicePolicyDisassociatedMetadata_policySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policySource", ID: &iPolicyValueSource, Members: &mPolicyValueSource, Type: smithy.ShapeTypeEnum, Ext: &eServicePolicyDisassociatedMetadata_policySource})
 var sServicePolicyDisassociatedMetadata_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iPolicyDisassociationReason, Members: &mPolicyDisassociationReason, Type: smithy.ShapeTypeEnum, Ext: &eServicePolicyDisassociatedMetadata_reason})
-var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t79, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t83, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
 var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
 var sServiceReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceReference, Members: &mServiceReference, Type: smithy.ShapeTypeStructure, Ext: &eServiceReference})
 var sServiceReference_serviceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceReference_serviceId})
@@ -3905,6 +4253,26 @@ var sServiceResourcesAssociatedMetadata_resourceTypes = smithy.NewStaticSchema(s
 var sServiceResourcesDisassociatedMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceResourcesDisassociatedMetadata, Members: &mServiceResourcesDisassociatedMetadata, Type: smithy.ShapeTypeStructure, Ext: &eServiceResourcesDisassociatedMetadata})
 var sServiceResourcesDisassociatedMetadata_resourceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServiceResourcesDisassociatedMetadata_resourceCount})
 var sServiceResourcesDisassociatedMetadata_resourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypes", ID: &i_ResourceTypeList, Members: &m_ResourceTypeList, Type: smithy.ShapeTypeList, Ext: &eServiceResourcesDisassociatedMetadata_resourceTypes})
+var sServiceScoreEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceScoreEvent, Members: &mServiceScoreEvent, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEvent})
+var sServiceScoreEvent_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &eServiceScoreEvent_eventId})
+var sServiceScoreEvent_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceScoreEvent_timestamp})
+var sServiceScoreEvent_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceScoreEvent_serviceArn})
+var sServiceScoreEvent_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &iServiceScoreEventType, Members: &mServiceScoreEventType, Type: smithy.ShapeTypeEnum, Ext: &eServiceScoreEvent_eventType})
+var sServiceScoreEvent_oldScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oldScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eServiceScoreEvent_oldScore})
+var sServiceScoreEvent_newScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "newScore", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eServiceScoreEvent_newScore})
+var sServiceScoreEvent_band = smithy.NewStaticSchema(smithy.StaticSchema{Member: "band", ID: &iScoreBand, Members: &mScoreBand, Type: smithy.ShapeTypeEnum, Ext: &eServiceScoreEvent_band})
+var sServiceScoreEvent_eventDetails = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventDetails", ID: &iServiceScoreEventDetails, Members: &mServiceScoreEventDetails, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEvent_eventDetails})
+var sServiceScoreEventDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceScoreEventDetails, Members: &mServiceScoreEventDetails, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventDetails})
+var sServiceScoreEventDetails_title = smithy.NewStaticSchema(smithy.StaticSchema{Member: "title", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceScoreEventDetails_title})
+var sServiceScoreEventDetails_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceScoreEventDetails_description})
+var s_ServiceScoreEventList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceScoreEventList, Members: &m_ServiceScoreEventList, Type: smithy.ShapeTypeList, Ext: &e_ServiceScoreEventList})
+var s_ServiceScoreEventList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iServiceScoreEvent, Members: &mServiceScoreEvent, Type: smithy.ShapeTypeStructure, Ext: &e_ServiceScoreEventList_member})
+var sServiceScoreEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceScoreEventType, Members: &mServiceScoreEventType, Type: smithy.ShapeTypeEnum, Ext: &eServiceScoreEventType})
+var sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_ASSESSMENT_COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED})
+var sServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_FINDING_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED})
+var sServiceScoreEventType_TEST_RUN_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEST_RUN_COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventType_TEST_RUN_COMPLETED})
+var sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED})
+var sServiceScoreEventType_SCORING_CONFIGURATION_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCORING_CONFIGURATION_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceScoreEventType_SCORING_CONFIGURATION_CHANGED})
 var sServiceSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceSummary, Members: &mServiceSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary})
 var sServiceSummary_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_serviceArn})
 var sServiceSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_name})
@@ -3921,6 +4289,7 @@ var sServiceSummary_achievability = smithy.NewStaticSchema(smithy.StaticSchema{M
 var sServiceSummary_organizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_organizationId})
 var sServiceSummary_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_ouId})
 var sServiceSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eServiceSummary_accountId})
+var sServiceSummary_resilienceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resilienceScore", ID: &iResilienceScoreSummary, Members: &mResilienceScoreSummary, Type: smithy.ShapeTypeStructure, Ext: &eServiceSummary_resilienceScore})
 var sServiceSummary_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_createdAt})
 var sServiceSummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eServiceSummary_updatedAt})
 var s_ServiceSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ServiceSummaryList})
@@ -3945,6 +4314,8 @@ var s_ServiceTopologyEdgeSummaryList_member = smithy.NewStaticSchema(smithy.Stat
 var sServiceWorkflowUpdatedMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceWorkflowUpdatedMetadata, Members: &mServiceWorkflowUpdatedMetadata, Type: smithy.ShapeTypeStructure, Ext: &eServiceWorkflowUpdatedMetadata})
 var sServiceWorkflowUpdatedMetadata_serviceFunctionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctionId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceWorkflowUpdatedMetadata_serviceFunctionId})
 var sServiceWorkflowUpdatedMetadata_serviceFunctionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctionName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceWorkflowUpdatedMetadata_serviceFunctionName})
+var s_SignalDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignalDays, Type: smithy.ShapeTypeInteger, Ext: &e_SignalDays})
+var s_SignalWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &e_SignalWeight})
 var sSloSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSloSource, Members: &mSloSource, Type: smithy.ShapeTypeStructure, Ext: &eSloSource})
 var sSloSource_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSloSource_value})
 var sSloSource_policyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyName", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eSloSource_policyName})
@@ -3981,7 +4352,7 @@ var sSystem_systemId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "syste
 var sSystem_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_EntityName, Type: smithy.ShapeTypeString, Ext: &eSystem_name})
 var sSystem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eSystem_description})
 var sSystem_sharingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSystem_sharingEnabled})
-var sSystem_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eSystem_tags})
+var sSystem_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eSystem_tags})
 var sSystem_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eSystem_kmsKeyId})
 var sSystem_organizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "organizationId", ID: &i_OrganizationId, Type: smithy.ShapeTypeString, Ext: &eSystem_organizationId})
 var sSystem_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Type: smithy.ShapeTypeString, Ext: &eSystem_ouId})
@@ -4062,9 +4433,9 @@ var sSystemUserJourneyUpdatedMetadata = smithy.NewStaticSchema(smithy.StaticSche
 var sSystemUserJourneyUpdatedMetadata_userJourneyName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eSystemUserJourneyUpdatedMetadata_userJourneyName})
 var sSystemUserJourneyUpdatedMetadata_changes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "changes", ID: &iUserJourneyChanges, Members: &mUserJourneyChanges, Type: smithy.ShapeTypeStructure, Ext: &eSystemUserJourneyUpdatedMetadata_changes})
 var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
-var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t75, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t79, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
 var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
-var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Traits: &t75, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
+var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Traits: &t79, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
 var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
 var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
 var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
@@ -4112,6 +4483,7 @@ var sTestRun_experiments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "e
 var sTestRun_eventCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTestRun_eventCount})
 var sTestRun_parameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "parameters", ID: &i_TestParameters, Members: &m_TestParameters, Type: smithy.ShapeTypeMap, Ext: &eTestRun_parameters})
 var sTestRun_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestRun_errorMessage})
+var sTestRun_reasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasonCode", ID: &iTestRunReasonCode, Members: &mTestRunReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eTestRun_reasonCode})
 var sTestRun_stopConditions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stopConditions", ID: &i_StopConditionList, Members: &m_StopConditionList, Type: smithy.ShapeTypeList, Ext: &eTestRun_stopConditions})
 var sTestRun_loggingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "loggingConfiguration", ID: &iLoggingConfiguration, Members: &mLoggingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTestRun_loggingConfiguration})
 var sTestRun_roleName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleName", ID: &i_IamRoleName, Type: smithy.ShapeTypeString, Ext: &eTestRun_roleName})
@@ -4175,6 +4547,17 @@ var sTestRunPolicySnapshot_availabilitySlo = smithy.NewStaticSchema(smithy.Stati
 var sTestRunPolicySnapshot_multiAz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiAz", ID: &iMultiAzTargets, Members: &mMultiAzTargets, Type: smithy.ShapeTypeStructure, Ext: &eTestRunPolicySnapshot_multiAz})
 var sTestRunPolicySnapshot_multiRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiRegion", ID: &iMultiRegionTargets, Members: &mMultiRegionTargets, Type: smithy.ShapeTypeStructure, Ext: &eTestRunPolicySnapshot_multiRegion})
 var sTestRunPolicySnapshot_dataRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataRecovery", ID: &iDataRecoveryTargets, Members: &mDataRecoveryTargets, Type: smithy.ShapeTypeStructure, Ext: &eTestRunPolicySnapshot_dataRecovery})
+var sTestRunReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunReasonCode, Members: &mTestRunReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eTestRunReasonCode})
+var sTestRunReasonCode_SUCCESS_CRITERIA_NOT_MET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCESS_CRITERIA_NOT_MET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_SUCCESS_CRITERIA_NOT_MET})
+var sTestRunReasonCode_PERMISSION_DENIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERMISSION_DENIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_PERMISSION_DENIED})
+var sTestRunReasonCode_INVALID_CONFIGURATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_CONFIGURATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_INVALID_CONFIGURATION})
+var sTestRunReasonCode_STOP_CONDITION_NOT_OK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOP_CONDITION_NOT_OK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_STOP_CONDITION_NOT_OK})
+var sTestRunReasonCode_TARGET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_TARGET_NOT_FOUND})
+var sTestRunReasonCode_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_QUOTA_EXCEEDED})
+var sTestRunReasonCode_POLICY_NOT_CONFIGURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_NOT_CONFIGURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_POLICY_NOT_CONFIGURED})
+var sTestRunReasonCode_POLICY_RTO_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POLICY_RTO_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_POLICY_RTO_MISMATCH})
+var sTestRunReasonCode_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_TIMEOUT})
+var sTestRunReasonCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReasonCode_INTERNAL_ERROR})
 var sTestRunReportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunReportConfiguration, Members: &mTestRunReportConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eTestRunReportConfiguration})
 var sTestRunReportConfiguration_reportOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportOutput", ID: &i_ReportOutputConfigurationList, Members: &m_ReportOutputConfigurationList, Type: smithy.ShapeTypeList, Ext: &eTestRunReportConfiguration_reportOutput})
 var s_TestRunSourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestRunSourceArn, Type: smithy.ShapeTypeString, Ext: &e_TestRunSourceArn})
@@ -4212,6 +4595,7 @@ var sTestRunStatus_PASSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "
 var sTestRunStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunStatus_FAILED})
 var sTestRunStatus_STOPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STOPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunStatus_STOPPED})
 var sTestRunStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunStatus_ERROR})
+var sTestRunStatus_FAILED_TO_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED_TO_COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTestRunStatus_FAILED_TO_COMPLETE})
 var sTestRunSuccessCriteriaAlarmSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunSuccessCriteriaAlarmSummary, Members: &mTestRunSuccessCriteriaAlarmSummary, Type: smithy.ShapeTypeStructure, Ext: &eTestRunSuccessCriteriaAlarmSummary})
 var sTestRunSuccessCriteriaAlarmSummary_alarmArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alarmArn", ID: &i_CloudWatchAlarmArn, Type: smithy.ShapeTypeString, Ext: &eTestRunSuccessCriteriaAlarmSummary_alarmArn})
 var sTestRunSuccessCriteriaAlarmSummary_alarmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alarmName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestRunSuccessCriteriaAlarmSummary_alarmName})
@@ -4219,6 +4603,12 @@ var sTestRunSuccessCriteriaAlarmSummary_region = smithy.NewStaticSchema(smithy.S
 var sTestRunSuccessCriteriaAlarmSummary_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestRunSuccessCriteriaAlarmSummary_accountId})
 var sTestRunSuccessCriteriaAlarmSummary_outcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcome", ID: &iTestSourceOutcome, Members: &mTestSourceOutcome, Type: smithy.ShapeTypeEnum, Ext: &eTestRunSuccessCriteriaAlarmSummary_outcome})
 var sTestRunSuccessCriteriaAlarmSummary_outcomeReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcomeReason", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestRunSuccessCriteriaAlarmSummary_outcomeReason})
+var sTestRunSuccessRateDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunSuccessRateDetails, Members: &mTestRunSuccessRateDetails, Type: smithy.ShapeTypeStructure, Ext: &eTestRunSuccessRateDetails})
+var sTestRunSuccessRateDetails_totalTestRunCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalTestRunCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTestRunSuccessRateDetails_totalTestRunCount})
+var sTestRunSuccessRateDetails_passedTestRunCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "passedTestRunCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTestRunSuccessRateDetails_passedTestRunCount})
+var sTestRunSuccessRateSignal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunSuccessRateSignal, Members: &mTestRunSuccessRateSignal, Type: smithy.ShapeTypeStructure, Ext: &eTestRunSuccessRateSignal})
+var sTestRunSuccessRateSignal_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &eTestRunSuccessRateSignal_status})
+var sTestRunSuccessRateSignal_weight = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weight", ID: &i_SignalWeight, Type: smithy.ShapeTypeInteger, Ext: &eTestRunSuccessRateSignal_weight})
 var sTestRunSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTestRunSummary, Members: &mTestRunSummary, Type: smithy.ShapeTypeStructure, Ext: &eTestRunSummary})
 var sTestRunSummary_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Type: smithy.ShapeTypeString, Ext: &eTestRunSummary_testRunId})
 var sTestRunSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTestRunStatus, Members: &mTestRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eTestRunSummary_status})
@@ -4227,6 +4617,7 @@ var sTestRunSummary_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member:
 var sTestRunSummary_testTemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testTemplateArn", ID: &i_ServiceOwnedArn, Type: smithy.ShapeTypeString, Ext: &eTestRunSummary_testTemplateArn})
 var sTestRunSummary_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTestRunSummary_serviceArn})
 var sTestRunSummary_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestRunSummary_errorMessage})
+var sTestRunSummary_reasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reasonCode", ID: &iTestRunReasonCode, Members: &mTestRunReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eTestRunSummary_reasonCode})
 var sTestRunSummary_accountTargeting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountTargeting", ID: &iAccountTargeting, Members: &mAccountTargeting, Type: smithy.ShapeTypeEnum, Ext: &eTestRunSummary_accountTargeting})
 var s_TestRunSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestRunSummaryList, Members: &m_TestRunSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TestRunSummaryList})
 var s_TestRunSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTestRunSummary, Members: &mTestRunSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TestRunSummaryList_member})
@@ -4277,7 +4668,7 @@ var sTestTemplateSummary_name = smithy.NewStaticSchema(smithy.StaticSchema{Membe
 var sTestTemplateSummary_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTestTemplateSummary_description})
 var s_TestTemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TestTemplateSummaryList, Members: &m_TestTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_TestTemplateSummaryList})
 var s_TestTemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTestTemplateSummary, Members: &mTestTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_TestTemplateSummaryList_member})
-var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t80, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t84, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
 var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
 var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
 var sTopologyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTopologyType, Members: &mTopologyType, Type: smithy.ShapeTypeEnum, Ext: &eTopologyType})
@@ -4308,7 +4699,7 @@ var sUserJourneySummary_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{M
 var s_UserJourneySummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserJourneySummaryList, Members: &m_UserJourneySummaryList, Type: smithy.ShapeTypeList, Ext: &e_UserJourneySummaryList})
 var s_UserJourneySummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUserJourneySummary, Members: &mUserJourneySummary, Type: smithy.ShapeTypeStructure, Ext: &e_UserJourneySummaryList_member})
 var s_Uuid = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Uuid, Type: smithy.ShapeTypeString, Ext: &e_Uuid})
-var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t81, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t85, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
 var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
 var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
 var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
@@ -4344,7 +4735,7 @@ var sCreatePolicyRequest_multiRegion = smithy.NewStaticSchema(smithy.StaticSchem
 var sCreatePolicyRequest_dataRecovery = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dataRecovery", ID: &iDataRecoveryTargets, Members: &mDataRecoveryTargets, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyRequest_dataRecovery})
 var sCreatePolicyRequest_sharingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreatePolicyRequest_sharingEnabled})
 var sCreatePolicyRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyRequest_kmsKeyId})
-var sCreatePolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eCreatePolicyRequest_tags})
+var sCreatePolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eCreatePolicyRequest_tags})
 var sCreatePolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreatePolicyRequest_clientToken})
 var sCreatePolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePolicyResponse, Members: &mCreatePolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyResponse})
 var sCreatePolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eCreatePolicyResponse_policy})
@@ -4381,7 +4772,7 @@ var sCreateServiceRequest_dependencyDiscovery = smithy.NewStaticSchema(smithy.St
 var sCreateServiceRequest_reportConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportConfiguration", ID: &iServiceReportConfiguration, Members: &mServiceReportConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_reportConfiguration})
 var sCreateServiceRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_kmsKeyId})
 var sCreateServiceRequest_devOpsAgentConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "devOpsAgentConfiguration", ID: &iDevOpsAgentConfiguration, Members: &mDevOpsAgentConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceRequest_devOpsAgentConfiguration})
-var sCreateServiceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eCreateServiceRequest_tags})
+var sCreateServiceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eCreateServiceRequest_tags})
 var sCreateServiceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateServiceRequest_clientToken})
 var sCreateServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateServiceResponse, Members: &mCreateServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse})
 var sCreateServiceResponse_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eCreateServiceResponse_service})
@@ -4390,7 +4781,7 @@ var sCreateSystemRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Membe
 var sCreateSystemRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_EntityDescription, Type: smithy.ShapeTypeString, Ext: &eCreateSystemRequest_description})
 var sCreateSystemRequest_sharingEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sharingEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateSystemRequest_sharingEnabled})
 var sCreateSystemRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateSystemRequest_kmsKeyId})
-var sCreateSystemRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eCreateSystemRequest_tags})
+var sCreateSystemRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eCreateSystemRequest_tags})
 var sCreateSystemRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSystemRequest_clientToken})
 var sCreateSystemResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSystemResponse, Members: &mCreateSystemResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemResponse})
 var sCreateSystemResponse_system = smithy.NewStaticSchema(smithy.StaticSchema{Member: "system", ID: &iSystem, Members: &mSystem, Type: smithy.ShapeTypeStructure, Ext: &eCreateSystemResponse_system})
@@ -4463,7 +4854,7 @@ var sDeleteUserJourneyRequest_userJourneyId = smithy.NewStaticSchema(smithy.Stat
 var sDeleteUserJourneyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteUserJourneyResponse, Members: &mDeleteUserJourneyResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteUserJourneyResponse})
 var sDeleteUserJourneyResponse_userJourneyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyId", ID: &i_UserJourneyId, Type: smithy.ShapeTypeString, Ext: &eDeleteUserJourneyResponse_userJourneyId})
 var sGetDependencyInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDependencyInsightsRequest, Members: &mGetDependencyInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDependencyInsightsRequest})
-var sGetDependencyInsightsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eGetDependencyInsightsRequest_serviceArn})
+var sGetDependencyInsightsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetDependencyInsightsRequest_serviceArn})
 var sGetDependencyInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDependencyInsightsResponse, Members: &mGetDependencyInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDependencyInsightsResponse})
 var sGetDependencyInsightsResponse_overview = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overview", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDependencyInsightsResponse_overview})
 var sGetDependencyInsightsResponse_insights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "insights", ID: &i_DependencyInsightsList, Members: &m_DependencyInsightsList, Type: smithy.ShapeTypeList, Ext: &eGetDependencyInsightsResponse_insights})
@@ -4472,39 +4863,49 @@ var sGetDependencyInsightsResponse_createdAt = smithy.NewStaticSchema(smithy.Sta
 var sGetDependencyInsightsResponse_errorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorCode", ID: &iDependencyInsightsErrorCode, Members: &mDependencyInsightsErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eGetDependencyInsightsResponse_errorCode})
 var sGetDependencyInsightsResponse_errorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "errorMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetDependencyInsightsResponse_errorMessage})
 var sGetFailureModeFindingRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailureModeFindingRequest, Members: &mGetFailureModeFindingRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetFailureModeFindingRequest})
-var sGetFailureModeFindingRequest_findingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingId", ID: &i_Uuid, Traits: &t83, Type: smithy.ShapeTypeString, Ext: &eGetFailureModeFindingRequest_findingId})
-var sGetFailureModeFindingRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eGetFailureModeFindingRequest_serviceArn})
+var sGetFailureModeFindingRequest_findingId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingId", ID: &i_Uuid, Traits: &t87, Type: smithy.ShapeTypeString, Ext: &eGetFailureModeFindingRequest_findingId})
+var sGetFailureModeFindingRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetFailureModeFindingRequest_serviceArn})
 var sGetFailureModeFindingResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetFailureModeFindingResponse, Members: &mGetFailureModeFindingResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetFailureModeFindingResponse})
 var sGetFailureModeFindingResponse_finding = smithy.NewStaticSchema(smithy.StaticSchema{Member: "finding", ID: &iFinding, Members: &mFinding, Type: smithy.ShapeTypeStructure, Ext: &eGetFailureModeFindingResponse_finding})
 var sGetPolicyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyRequest, Members: &mGetPolicyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyRequest})
-var sGetPolicyRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eGetPolicyRequest_policyArn})
+var sGetPolicyRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eGetPolicyRequest_policyArn})
 var sGetPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPolicyResponse, Members: &mGetPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyResponse})
 var sGetPolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eGetPolicyResponse_policy})
+var sGetResilienceScoreRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResilienceScoreRequest, Members: &mGetResilienceScoreRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetResilienceScoreRequest})
+var sGetResilienceScoreRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetResilienceScoreRequest_serviceArn})
+var sGetResilienceScoreRequest_signals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signals", ID: &iScoringSignals, Members: &mScoringSignals, Type: smithy.ShapeTypeStructure, Ext: &eGetResilienceScoreRequest_signals})
+var sGetResilienceScoreRequest_scoreThresholds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoreThresholds", ID: &iScoreThresholds, Members: &mScoreThresholds, Type: smithy.ShapeTypeStructure, Ext: &eGetResilienceScoreRequest_scoreThresholds})
+var sGetResilienceScoreResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResilienceScoreResponse, Members: &mGetResilienceScoreResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetResilienceScoreResponse})
+var sGetResilienceScoreResponse_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetResilienceScoreResponse_serviceArn})
+var sGetResilienceScoreResponse_resilienceScore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resilienceScore", ID: &iResilienceScore, Members: &mResilienceScore, Type: smithy.ShapeTypeStructure, Ext: &eGetResilienceScoreResponse_resilienceScore})
+var sGetScoringConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScoringConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetScoringConfigurationRequest})
+var sGetScoringConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScoringConfigurationResponse, Members: &mGetScoringConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetScoringConfigurationResponse})
+var sGetScoringConfigurationResponse_scoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoringConfiguration", ID: &iScoringConfiguration, Members: &mScoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetScoringConfigurationResponse_scoringConfiguration})
 var sGetServiceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceRequest, Members: &mGetServiceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceRequest})
-var sGetServiceRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_serviceArn})
+var sGetServiceRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetServiceRequest_serviceArn})
 var sGetServiceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetServiceResponse, Members: &mGetServiceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse})
 var sGetServiceResponse_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eGetServiceResponse_service})
 var sGetSystemRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemRequest, Members: &mGetSystemRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemRequest})
-var sGetSystemRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetSystemRequest_systemArn})
+var sGetSystemRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eGetSystemRequest_systemArn})
 var sGetSystemResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSystemResponse, Members: &mGetSystemResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemResponse})
 var sGetSystemResponse_system = smithy.NewStaticSchema(smithy.StaticSchema{Member: "system", ID: &iSystem, Members: &mSystem, Type: smithy.ShapeTypeStructure, Ext: &eGetSystemResponse_system})
 var sGetTestRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestRequest, Members: &mGetTestRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTestRequest})
-var sGetTestRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetTestRequest_testId})
-var sGetTestRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eGetTestRequest_serviceArn})
+var sGetTestRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eGetTestRequest_testId})
+var sGetTestRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetTestRequest_serviceArn})
 var sGetTestResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestResponse, Members: &mGetTestResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTestResponse})
 var sGetTestResponse_test = smithy.NewStaticSchema(smithy.StaticSchema{Member: "test", ID: &iTest, Members: &mTest, Type: smithy.ShapeTypeStructure, Ext: &eGetTestResponse_test})
 var sGetTestRunRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestRunRequest, Members: &mGetTestRunRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTestRunRequest})
-var sGetTestRunRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t87, Type: smithy.ShapeTypeString, Ext: &eGetTestRunRequest_testRunId})
-var sGetTestRunRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eGetTestRunRequest_serviceArn})
+var sGetTestRunRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eGetTestRunRequest_testRunId})
+var sGetTestRunRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eGetTestRunRequest_serviceArn})
 var sGetTestRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestRunResponse, Members: &mGetTestRunResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTestRunResponse})
 var sGetTestRunResponse_testRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRun", ID: &iTestRun, Members: &mTestRun, Type: smithy.ShapeTypeStructure, Ext: &eGetTestRunResponse_testRun})
 var sGetTestTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestTemplateRequest, Members: &mGetTestTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTestTemplateRequest})
-var sGetTestTemplateRequest_testTemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testTemplateArn", ID: &i_ServiceOwnedArn, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eGetTestTemplateRequest_testTemplateArn})
+var sGetTestTemplateRequest_testTemplateArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testTemplateArn", ID: &i_ServiceOwnedArn, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eGetTestTemplateRequest_testTemplateArn})
 var sGetTestTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTestTemplateResponse, Members: &mGetTestTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTestTemplateResponse})
 var sGetTestTemplateResponse_testTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testTemplate", ID: &iTestTemplate, Members: &mTestTemplate, Type: smithy.ShapeTypeStructure, Ext: &eGetTestTemplateResponse_testTemplate})
 var sGetUserJourneyRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserJourneyRequest, Members: &mGetUserJourneyRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetUserJourneyRequest})
-var sGetUserJourneyRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eGetUserJourneyRequest_systemArn})
-var sGetUserJourneyRequest_userJourneyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyId", ID: &i_UserJourneyId, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eGetUserJourneyRequest_userJourneyId})
+var sGetUserJourneyRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eGetUserJourneyRequest_systemArn})
+var sGetUserJourneyRequest_userJourneyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyId", ID: &i_UserJourneyId, Traits: &t93, Type: smithy.ShapeTypeString, Ext: &eGetUserJourneyRequest_userJourneyId})
 var sGetUserJourneyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetUserJourneyResponse, Members: &mGetUserJourneyResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetUserJourneyResponse})
 var sGetUserJourneyResponse_userJourney = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourney", ID: &iUserJourney, Members: &mUserJourney, Type: smithy.ShapeTypeStructure, Ext: &eGetUserJourneyResponse_userJourney})
 var sImportAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAppRequest, Members: &mImportAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eImportAppRequest})
@@ -4513,7 +4914,7 @@ var sImportAppRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Mem
 var sImportAppRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kmsKeyId", ID: &i_KmsKeyId, Type: smithy.ShapeTypeString, Ext: &eImportAppRequest_kmsKeyId})
 var sImportAppRequest_skipManuallyAddedResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "skipManuallyAddedResources", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eImportAppRequest_skipManuallyAddedResources})
 var sImportAppRequest_associatedSystems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "associatedSystems", ID: &i_AssociatedSystemList, Members: &m_AssociatedSystemList, Type: smithy.ShapeTypeList, Ext: &eImportAppRequest_associatedSystems})
-var sImportAppRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eImportAppRequest_tags})
+var sImportAppRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eImportAppRequest_tags})
 var sImportAppRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eImportAppRequest_clientToken})
 var sImportAppResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportAppResponse, Members: &mImportAppResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportAppResponse})
 var sImportAppResponse_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &iService, Members: &mService, Type: smithy.ShapeTypeStructure, Ext: &eImportAppResponse_service})
@@ -4523,199 +4924,208 @@ var sImportPolicyRequest_kmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{M
 var sImportPolicyRequest_availabilitySlo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "availabilitySlo", ID: &iAvailabilitySlo, Members: &mAvailabilitySlo, Type: smithy.ShapeTypeStructure, Ext: &eImportPolicyRequest_availabilitySlo})
 var sImportPolicyRequest_multiAzDisasterRecoveryApproach = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiAzDisasterRecoveryApproach", ID: &iMultiAzDisasterRecoveryApproach, Members: &mMultiAzDisasterRecoveryApproach, Type: smithy.ShapeTypeEnum, Ext: &eImportPolicyRequest_multiAzDisasterRecoveryApproach})
 var sImportPolicyRequest_multiRegionDisasterRecoveryApproach = smithy.NewStaticSchema(smithy.StaticSchema{Member: "multiRegionDisasterRecoveryApproach", ID: &iMultiRegionDisasterRecoveryApproach, Members: &mMultiRegionDisasterRecoveryApproach, Type: smithy.ShapeTypeEnum, Ext: &eImportPolicyRequest_multiRegionDisasterRecoveryApproach})
-var sImportPolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eImportPolicyRequest_tags})
+var sImportPolicyRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eImportPolicyRequest_tags})
 var sImportPolicyRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eImportPolicyRequest_clientToken})
 var sImportPolicyResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImportPolicyResponse, Members: &mImportPolicyResponse, Type: smithy.ShapeTypeStructure, Ext: &eImportPolicyResponse})
 var sImportPolicyResponse_policy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policy", ID: &iPolicy, Members: &mPolicy, Type: smithy.ShapeTypeStructure, Ext: &eImportPolicyResponse_policy})
 var sListAssertionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssertionsRequest, Members: &mListAssertionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAssertionsRequest})
-var sListAssertionsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListAssertionsRequest_serviceArn})
-var sListAssertionsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iAssertionSource, Members: &mAssertionSource, Traits: &t90, Type: smithy.ShapeTypeEnum, Ext: &eListAssertionsRequest_source})
-var sListAssertionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListAssertionsRequest_maxResults})
-var sListAssertionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListAssertionsRequest_nextToken})
+var sListAssertionsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListAssertionsRequest_serviceArn})
+var sListAssertionsRequest_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iAssertionSource, Members: &mAssertionSource, Traits: &t94, Type: smithy.ShapeTypeEnum, Ext: &eListAssertionsRequest_source})
+var sListAssertionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListAssertionsRequest_maxResults})
+var sListAssertionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListAssertionsRequest_nextToken})
 var sListAssertionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAssertionsResponse, Members: &mListAssertionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAssertionsResponse})
 var sListAssertionsResponse_assertions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assertions", ID: &i_AssertionList, Members: &m_AssertionList, Type: smithy.ShapeTypeList, Ext: &eListAssertionsResponse_assertions})
 var sListAssertionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAssertionsResponse_nextToken})
 var sListDependenciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDependenciesRequest, Members: &mListDependenciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListDependenciesRequest})
-var sListDependenciesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListDependenciesRequest_serviceArn})
-var sListDependenciesRequest_queryRangeStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeStartTime", ID: &pTimestamp, Traits: &t93, Type: smithy.ShapeTypeTimestamp, Ext: &eListDependenciesRequest_queryRangeStartTime})
-var sListDependenciesRequest_queryRangeEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeEndTime", ID: &pTimestamp, Traits: &t94, Type: smithy.ShapeTypeTimestamp, Ext: &eListDependenciesRequest_queryRangeEndTime})
-var sListDependenciesRequest_queryRangeGranularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeGranularity", ID: &iQueryGranularity, Members: &mQueryGranularity, Traits: &t95, Type: smithy.ShapeTypeEnum, Ext: &eListDependenciesRequest_queryRangeGranularity})
-var sListDependenciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListDependenciesRequest_maxResults})
-var sListDependenciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListDependenciesRequest_nextToken})
+var sListDependenciesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListDependenciesRequest_serviceArn})
+var sListDependenciesRequest_queryRangeStartTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeStartTime", ID: &pTimestamp, Traits: &t97, Type: smithy.ShapeTypeTimestamp, Ext: &eListDependenciesRequest_queryRangeStartTime})
+var sListDependenciesRequest_queryRangeEndTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeEndTime", ID: &pTimestamp, Traits: &t98, Type: smithy.ShapeTypeTimestamp, Ext: &eListDependenciesRequest_queryRangeEndTime})
+var sListDependenciesRequest_queryRangeGranularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryRangeGranularity", ID: &iQueryGranularity, Members: &mQueryGranularity, Traits: &t99, Type: smithy.ShapeTypeEnum, Ext: &eListDependenciesRequest_queryRangeGranularity})
+var sListDependenciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListDependenciesRequest_maxResults})
+var sListDependenciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListDependenciesRequest_nextToken})
 var sListDependenciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDependenciesResponse, Members: &mListDependenciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListDependenciesResponse})
 var sListDependenciesResponse_dependencySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencySummaries", ID: &i_DependencySummaryList, Members: &m_DependencySummaryList, Type: smithy.ShapeTypeList, Ext: &eListDependenciesResponse_dependencySummaries})
 var sListDependenciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListDependenciesResponse_nextToken})
 var sListFailureModeAssessmentsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeAssessmentsRequest, Members: &mListFailureModeAssessmentsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFailureModeAssessmentsRequest})
-var sListFailureModeAssessmentsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListFailureModeAssessmentsRequest_serviceArn})
-var sListFailureModeAssessmentsRequest_assessmentStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentStatuses", ID: &i_AssessmentStatusList, Members: &m_AssessmentStatusList, Traits: &t96, Type: smithy.ShapeTypeList, Ext: &eListFailureModeAssessmentsRequest_assessmentStatuses})
-var sListFailureModeAssessmentsRequest_startedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAfter", ID: &pTimestamp, Traits: &t97, Type: smithy.ShapeTypeTimestamp, Ext: &eListFailureModeAssessmentsRequest_startedAfter})
-var sListFailureModeAssessmentsRequest_endedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedBefore", ID: &pTimestamp, Traits: &t98, Type: smithy.ShapeTypeTimestamp, Ext: &eListFailureModeAssessmentsRequest_endedBefore})
-var sListFailureModeAssessmentsRequest_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iAssessmentSortField, Members: &mAssessmentSortField, Traits: &t99, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeAssessmentsRequest_sortBy})
-var sListFailureModeAssessmentsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Traits: &t100, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeAssessmentsRequest_sortOrder})
-var sListFailureModeAssessmentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListFailureModeAssessmentsRequest_maxResults})
-var sListFailureModeAssessmentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListFailureModeAssessmentsRequest_nextToken})
+var sListFailureModeAssessmentsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListFailureModeAssessmentsRequest_serviceArn})
+var sListFailureModeAssessmentsRequest_assessmentStatuses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentStatuses", ID: &i_AssessmentStatusList, Members: &m_AssessmentStatusList, Traits: &t100, Type: smithy.ShapeTypeList, Ext: &eListFailureModeAssessmentsRequest_assessmentStatuses})
+var sListFailureModeAssessmentsRequest_startedAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAfter", ID: &pTimestamp, Traits: &t101, Type: smithy.ShapeTypeTimestamp, Ext: &eListFailureModeAssessmentsRequest_startedAfter})
+var sListFailureModeAssessmentsRequest_endedBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedBefore", ID: &pTimestamp, Traits: &t102, Type: smithy.ShapeTypeTimestamp, Ext: &eListFailureModeAssessmentsRequest_endedBefore})
+var sListFailureModeAssessmentsRequest_sortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortBy", ID: &iAssessmentSortField, Members: &mAssessmentSortField, Traits: &t103, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeAssessmentsRequest_sortBy})
+var sListFailureModeAssessmentsRequest_sortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sortOrder", ID: &iSortOrder, Members: &mSortOrder, Traits: &t104, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeAssessmentsRequest_sortOrder})
+var sListFailureModeAssessmentsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListFailureModeAssessmentsRequest_maxResults})
+var sListFailureModeAssessmentsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListFailureModeAssessmentsRequest_nextToken})
 var sListFailureModeAssessmentsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeAssessmentsResponse, Members: &mListFailureModeAssessmentsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFailureModeAssessmentsResponse})
 var sListFailureModeAssessmentsResponse_assessmentSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentSummaries", ID: &i_AssessmentSummaryList, Members: &m_AssessmentSummaryList, Type: smithy.ShapeTypeList, Ext: &eListFailureModeAssessmentsResponse_assessmentSummaries})
 var sListFailureModeAssessmentsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFailureModeAssessmentsResponse_nextToken})
 var sListFailureModeFindingsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeFindingsRequest, Members: &mListFailureModeFindingsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListFailureModeFindingsRequest})
-var sListFailureModeFindingsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListFailureModeFindingsRequest_serviceArn})
-var sListFailureModeFindingsRequest_severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severity", ID: &iFindingSeverity, Members: &mFindingSeverity, Traits: &t101, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_severity})
-var sListFailureModeFindingsRequest_failureCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCategory", ID: &iFailureCategory, Members: &mFailureCategory, Traits: &t102, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_failureCategory})
-var sListFailureModeFindingsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFindingStatus, Members: &mFindingStatus, Traits: &t103, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_status})
-var sListFailureModeFindingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListFailureModeFindingsRequest_maxResults})
-var sListFailureModeFindingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListFailureModeFindingsRequest_nextToken})
+var sListFailureModeFindingsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListFailureModeFindingsRequest_serviceArn})
+var sListFailureModeFindingsRequest_severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "severity", ID: &iFindingSeverity, Members: &mFindingSeverity, Traits: &t105, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_severity})
+var sListFailureModeFindingsRequest_failureCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureCategory", ID: &iFailureCategory, Members: &mFailureCategory, Traits: &t106, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_failureCategory})
+var sListFailureModeFindingsRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFindingStatus, Members: &mFindingStatus, Traits: &t107, Type: smithy.ShapeTypeEnum, Ext: &eListFailureModeFindingsRequest_status})
+var sListFailureModeFindingsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListFailureModeFindingsRequest_maxResults})
+var sListFailureModeFindingsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListFailureModeFindingsRequest_nextToken})
 var sListFailureModeFindingsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListFailureModeFindingsResponse, Members: &mListFailureModeFindingsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListFailureModeFindingsResponse})
 var sListFailureModeFindingsResponse_findingsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "findingsSummary", ID: &i_FindingsList, Members: &m_FindingsList, Type: smithy.ShapeTypeList, Ext: &eListFailureModeFindingsResponse_findingsSummary})
 var sListFailureModeFindingsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListFailureModeFindingsResponse_nextToken})
 var sListInputSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInputSourcesRequest, Members: &mListInputSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListInputSourcesRequest})
-var sListInputSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListInputSourcesRequest_serviceArn})
-var sListInputSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iInputSourceType, Members: &mInputSourceType, Traits: &t104, Type: smithy.ShapeTypeEnum, Ext: &eListInputSourcesRequest_type})
-var sListInputSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListInputSourcesRequest_maxResults})
-var sListInputSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListInputSourcesRequest_nextToken})
+var sListInputSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListInputSourcesRequest_serviceArn})
+var sListInputSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iInputSourceType, Members: &mInputSourceType, Traits: &t108, Type: smithy.ShapeTypeEnum, Ext: &eListInputSourcesRequest_type})
+var sListInputSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListInputSourcesRequest_maxResults})
+var sListInputSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListInputSourcesRequest_nextToken})
 var sListInputSourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListInputSourcesResponse, Members: &mListInputSourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListInputSourcesResponse})
 var sListInputSourcesResponse_inputSourceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inputSourceSummaries", ID: &i_InputSourceSummaryList, Members: &m_InputSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListInputSourcesResponse_inputSourceSummaries})
 var sListInputSourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListInputSourcesResponse_nextToken})
 var sListPoliciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesRequest, Members: &mListPoliciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesRequest})
-var sListPoliciesRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t105, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_accountId})
-var sListPoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesRequest_maxResults})
-var sListPoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_nextToken})
+var sListPoliciesRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t109, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_accountId})
+var sListPoliciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListPoliciesRequest_maxResults})
+var sListPoliciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListPoliciesRequest_nextToken})
 var sListPoliciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPoliciesResponse, Members: &mListPoliciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPoliciesResponse})
 var sListPoliciesResponse_policySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policySummaries", ID: &i_PolicySummaryList, Members: &m_PolicySummaryList, Type: smithy.ShapeTypeList, Ext: &eListPoliciesResponse_policySummaries})
 var sListPoliciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPoliciesResponse_nextToken})
 var sListPolicyEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyEventsRequest, Members: &mListPolicyEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyEventsRequest})
-var sListPolicyEventsRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListPolicyEventsRequest_policyArn})
-var sListPolicyEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_PolicyEventTypeList, Members: &m_PolicyEventTypeList, Traits: &t106, Type: smithy.ShapeTypeList, Ext: &eListPolicyEventsRequest_eventTypes})
-var sListPolicyEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t107, Type: smithy.ShapeTypeTimestamp, Ext: &eListPolicyEventsRequest_startTime})
-var sListPolicyEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t108, Type: smithy.ShapeTypeTimestamp, Ext: &eListPolicyEventsRequest_endTime})
-var sListPolicyEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListPolicyEventsRequest_maxResults})
-var sListPolicyEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListPolicyEventsRequest_nextToken})
+var sListPolicyEventsRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eListPolicyEventsRequest_policyArn})
+var sListPolicyEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_PolicyEventTypeList, Members: &m_PolicyEventTypeList, Traits: &t110, Type: smithy.ShapeTypeList, Ext: &eListPolicyEventsRequest_eventTypes})
+var sListPolicyEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t111, Type: smithy.ShapeTypeTimestamp, Ext: &eListPolicyEventsRequest_startTime})
+var sListPolicyEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t112, Type: smithy.ShapeTypeTimestamp, Ext: &eListPolicyEventsRequest_endTime})
+var sListPolicyEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListPolicyEventsRequest_maxResults})
+var sListPolicyEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListPolicyEventsRequest_nextToken})
 var sListPolicyEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPolicyEventsResponse, Members: &mListPolicyEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPolicyEventsResponse})
 var sListPolicyEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_PolicyEventList, Members: &m_PolicyEventList, Type: smithy.ShapeTypeList, Ext: &eListPolicyEventsResponse_events})
 var sListPolicyEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPolicyEventsResponse_nextToken})
 var sListReportsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsRequest, Members: &mListReportsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListReportsRequest})
-var sListReportsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_serviceArn})
-var sListReportsRequest_reportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportType", ID: &iReportType, Members: &mReportType, Traits: &t109, Type: smithy.ShapeTypeEnum, Ext: &eListReportsRequest_reportType})
-var sListReportsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t87, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_testRunId})
-var sListReportsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListReportsRequest_maxResults})
-var sListReportsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_nextToken})
+var sListReportsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_serviceArn})
+var sListReportsRequest_reportType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportType", ID: &iReportType, Members: &mReportType, Traits: &t113, Type: smithy.ShapeTypeEnum, Ext: &eListReportsRequest_reportType})
+var sListReportsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t91, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_testRunId})
+var sListReportsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListReportsRequest_maxResults})
+var sListReportsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListReportsRequest_nextToken})
 var sListReportsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListReportsResponse, Members: &mListReportsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListReportsResponse})
 var sListReportsResponse_reportGenerationResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reportGenerationResults", ID: &i_ReportGenerationResultList, Members: &m_ReportGenerationResultList, Type: smithy.ShapeTypeList, Ext: &eListReportsResponse_reportGenerationResults})
 var sListReportsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListReportsResponse_nextToken})
 var sListResolvedTestRunTargetResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResolvedTestRunTargetResourcesRequest, Members: &mListResolvedTestRunTargetResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResolvedTestRunTargetResourcesRequest})
-var sListResolvedTestRunTargetResourcesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_testRunId})
-var sListResolvedTestRunTargetResourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_serviceArn})
-var sListResolvedTestRunTargetResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListResolvedTestRunTargetResourcesRequest_maxResults})
-var sListResolvedTestRunTargetResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_nextToken})
+var sListResolvedTestRunTargetResourcesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_testRunId})
+var sListResolvedTestRunTargetResourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_serviceArn})
+var sListResolvedTestRunTargetResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListResolvedTestRunTargetResourcesRequest_maxResults})
+var sListResolvedTestRunTargetResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesRequest_nextToken})
 var sListResolvedTestRunTargetResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResolvedTestRunTargetResourcesResponse, Members: &mListResolvedTestRunTargetResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResolvedTestRunTargetResourcesResponse})
 var sListResolvedTestRunTargetResourcesResponse_resolvedTargetResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resolvedTargetResources", ID: &i_ResolvedTargetResourceList, Members: &m_ResolvedTargetResourceList, Type: smithy.ShapeTypeList, Ext: &eListResolvedTestRunTargetResourcesResponse_resolvedTargetResources})
 var sListResolvedTestRunTargetResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResolvedTestRunTargetResourcesResponse_nextToken})
 var sListResourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesRequest, Members: &mListResourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesRequest})
-var sListResourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_serviceArn})
-var sListResourcesRequest_serviceFunctionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctionId", ID: &i_EntityId, Traits: &t111, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_serviceFunctionId})
-var sListResourcesRequest_awsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsRegion", ID: &i_AwsRegion, Traits: &t112, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_awsRegion})
-var sListResourcesRequest_resourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypes", ID: &i_ResourceTypeFilterList, Members: &m_ResourceTypeFilterList, Traits: &t113, Type: smithy.ShapeTypeList, Ext: &eListResourcesRequest_resourceTypes})
-var sListResourcesRequest_billable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billable", ID: &pBoolean, Traits: &t114, Type: smithy.ShapeTypeBoolean, Ext: &eListResourcesRequest_billable})
-var sListResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListResourcesRequest_maxResults})
-var sListResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_nextToken})
+var sListResourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_serviceArn})
+var sListResourcesRequest_serviceFunctionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctionId", ID: &i_EntityId, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_serviceFunctionId})
+var sListResourcesRequest_awsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsRegion", ID: &i_AwsRegion, Traits: &t116, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_awsRegion})
+var sListResourcesRequest_resourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceTypes", ID: &i_ResourceTypeFilterList, Members: &m_ResourceTypeFilterList, Traits: &t117, Type: smithy.ShapeTypeList, Ext: &eListResourcesRequest_resourceTypes})
+var sListResourcesRequest_billable = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billable", ID: &pBoolean, Traits: &t118, Type: smithy.ShapeTypeBoolean, Ext: &eListResourcesRequest_billable})
+var sListResourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListResourcesRequest_maxResults})
+var sListResourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListResourcesRequest_nextToken})
 var sListResourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourcesResponse, Members: &mListResourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListResourcesResponse})
 var sListResourcesResponse_serviceFunctionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctionId", ID: &i_EntityId, Type: smithy.ShapeTypeString, Ext: &eListResourcesResponse_serviceFunctionId})
 var sListResourcesResponse_serviceResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceResources", ID: &i_ServiceResourceList, Members: &m_ServiceResourceList, Type: smithy.ShapeTypeList, Ext: &eListResourcesResponse_serviceResources})
 var sListResourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListResourcesResponse_nextToken})
 var sListServiceEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceEventsRequest, Members: &mListServiceEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServiceEventsRequest})
-var sListServiceEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListServiceEventsRequest_serviceArn})
-var sListServiceEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_ServiceEventTypeList, Members: &m_ServiceEventTypeList, Traits: &t106, Type: smithy.ShapeTypeList, Ext: &eListServiceEventsRequest_eventTypes})
-var sListServiceEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t107, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceEventsRequest_startTime})
-var sListServiceEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t108, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceEventsRequest_endTime})
-var sListServiceEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListServiceEventsRequest_maxResults})
-var sListServiceEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListServiceEventsRequest_nextToken})
+var sListServiceEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListServiceEventsRequest_serviceArn})
+var sListServiceEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_ServiceEventTypeList, Members: &m_ServiceEventTypeList, Traits: &t110, Type: smithy.ShapeTypeList, Ext: &eListServiceEventsRequest_eventTypes})
+var sListServiceEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t111, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceEventsRequest_startTime})
+var sListServiceEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t112, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceEventsRequest_endTime})
+var sListServiceEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListServiceEventsRequest_maxResults})
+var sListServiceEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListServiceEventsRequest_nextToken})
 var sListServiceEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceEventsResponse, Members: &mListServiceEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServiceEventsResponse})
 var sListServiceEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ServiceEventList, Members: &m_ServiceEventList, Type: smithy.ShapeTypeList, Ext: &eListServiceEventsResponse_events})
 var sListServiceEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceEventsResponse_nextToken})
 var sListServiceFunctionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceFunctionsRequest, Members: &mListServiceFunctionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServiceFunctionsRequest})
-var sListServiceFunctionsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListServiceFunctionsRequest_serviceArn})
-var sListServiceFunctionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListServiceFunctionsRequest_maxResults})
-var sListServiceFunctionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListServiceFunctionsRequest_nextToken})
+var sListServiceFunctionsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListServiceFunctionsRequest_serviceArn})
+var sListServiceFunctionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListServiceFunctionsRequest_maxResults})
+var sListServiceFunctionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListServiceFunctionsRequest_nextToken})
 var sListServiceFunctionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceFunctionsResponse, Members: &mListServiceFunctionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServiceFunctionsResponse})
 var sListServiceFunctionsResponse_serviceFunctions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceFunctions", ID: &i_ServiceFunctionList, Members: &m_ServiceFunctionList, Type: smithy.ShapeTypeList, Ext: &eListServiceFunctionsResponse_serviceFunctions})
 var sListServiceFunctionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceFunctionsResponse_nextToken})
+var sListServiceScoreEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceScoreEventsRequest, Members: &mListServiceScoreEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServiceScoreEventsRequest})
+var sListServiceScoreEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListServiceScoreEventsRequest_serviceArn})
+var sListServiceScoreEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t111, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceScoreEventsRequest_startTime})
+var sListServiceScoreEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t112, Type: smithy.ShapeTypeTimestamp, Ext: &eListServiceScoreEventsRequest_endTime})
+var sListServiceScoreEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListServiceScoreEventsRequest_maxResults})
+var sListServiceScoreEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListServiceScoreEventsRequest_nextToken})
+var sListServiceScoreEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceScoreEventsResponse, Members: &mListServiceScoreEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServiceScoreEventsResponse})
+var sListServiceScoreEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_ServiceScoreEventList, Members: &m_ServiceScoreEventList, Type: smithy.ShapeTypeList, Ext: &eListServiceScoreEventsResponse_events})
+var sListServiceScoreEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceScoreEventsResponse_nextToken})
 var sListServicesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesRequest, Members: &mListServicesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServicesRequest})
-var sListServicesRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_systemArn})
-var sListServicesRequest_userJourneyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyId", ID: &i_UserJourneyId, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_userJourneyId})
-var sListServicesRequest_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_ouId})
-var sListServicesRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t105, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_accountId})
-var sListServicesRequest_assessmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentStatus", ID: &iAssessmentStatus, Members: &mAssessmentStatus, Traits: &t116, Type: smithy.ShapeTypeEnum, Ext: &eListServicesRequest_assessmentStatus})
-var sListServicesRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t84, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_policyArn})
-var sListServicesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListServicesRequest_maxResults})
-var sListServicesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_nextToken})
+var sListServicesRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_systemArn})
+var sListServicesRequest_userJourneyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneyId", ID: &i_UserJourneyId, Traits: &t93, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_userJourneyId})
+var sListServicesRequest_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Traits: &t119, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_ouId})
+var sListServicesRequest_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Traits: &t109, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_accountId})
+var sListServicesRequest_assessmentStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "assessmentStatus", ID: &iAssessmentStatus, Members: &mAssessmentStatus, Traits: &t120, Type: smithy.ShapeTypeEnum, Ext: &eListServicesRequest_assessmentStatus})
+var sListServicesRequest_policyArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyArn", ID: &i_Arn, Traits: &t88, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_policyArn})
+var sListServicesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListServicesRequest_maxResults})
+var sListServicesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListServicesRequest_nextToken})
 var sListServicesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServicesResponse, Members: &mListServicesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServicesResponse})
 var sListServicesResponse_serviceSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceSummaries", ID: &i_ServiceSummaryList, Members: &m_ServiceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServicesResponse_serviceSummaries})
 var sListServicesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServicesResponse_nextToken})
 var sListServiceTopologyEdgesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTopologyEdgesRequest, Members: &mListServiceTopologyEdgesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTopologyEdgesRequest})
-var sListServiceTopologyEdgesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListServiceTopologyEdgesRequest_serviceArn})
-var sListServiceTopologyEdgesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListServiceTopologyEdgesRequest_maxResults})
-var sListServiceTopologyEdgesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListServiceTopologyEdgesRequest_nextToken})
+var sListServiceTopologyEdgesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListServiceTopologyEdgesRequest_serviceArn})
+var sListServiceTopologyEdgesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListServiceTopologyEdgesRequest_maxResults})
+var sListServiceTopologyEdgesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListServiceTopologyEdgesRequest_nextToken})
 var sListServiceTopologyEdgesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListServiceTopologyEdgesResponse, Members: &mListServiceTopologyEdgesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListServiceTopologyEdgesResponse})
 var sListServiceTopologyEdgesResponse_serviceTopologyEdgeSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceTopologyEdgeSummaries", ID: &i_ServiceTopologyEdgeSummaryList, Members: &m_ServiceTopologyEdgeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListServiceTopologyEdgesResponse_serviceTopologyEdgeSummaries})
 var sListServiceTopologyEdgesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListServiceTopologyEdgesResponse_nextToken})
 var sListSystemEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemEventsRequest, Members: &mListSystemEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSystemEventsRequest})
-var sListSystemEventsRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eListSystemEventsRequest_systemArn})
-var sListSystemEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_SystemEventTypeList, Members: &m_SystemEventTypeList, Traits: &t106, Type: smithy.ShapeTypeList, Ext: &eListSystemEventsRequest_eventTypes})
-var sListSystemEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t107, Type: smithy.ShapeTypeTimestamp, Ext: &eListSystemEventsRequest_startTime})
-var sListSystemEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t108, Type: smithy.ShapeTypeTimestamp, Ext: &eListSystemEventsRequest_endTime})
-var sListSystemEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListSystemEventsRequest_maxResults})
-var sListSystemEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListSystemEventsRequest_nextToken})
+var sListSystemEventsRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eListSystemEventsRequest_systemArn})
+var sListSystemEventsRequest_eventTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventTypes", ID: &i_SystemEventTypeList, Members: &m_SystemEventTypeList, Traits: &t110, Type: smithy.ShapeTypeList, Ext: &eListSystemEventsRequest_eventTypes})
+var sListSystemEventsRequest_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t111, Type: smithy.ShapeTypeTimestamp, Ext: &eListSystemEventsRequest_startTime})
+var sListSystemEventsRequest_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t112, Type: smithy.ShapeTypeTimestamp, Ext: &eListSystemEventsRequest_endTime})
+var sListSystemEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListSystemEventsRequest_maxResults})
+var sListSystemEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListSystemEventsRequest_nextToken})
 var sListSystemEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemEventsResponse, Members: &mListSystemEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSystemEventsResponse})
 var sListSystemEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_SystemEventList, Members: &m_SystemEventList, Type: smithy.ShapeTypeList, Ext: &eListSystemEventsResponse_events})
 var sListSystemEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSystemEventsResponse_nextToken})
 var sListSystemsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemsRequest, Members: &mListSystemsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSystemsRequest})
-var sListSystemsRequest_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Traits: &t115, Type: smithy.ShapeTypeString, Ext: &eListSystemsRequest_ouId})
-var sListSystemsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListSystemsRequest_maxResults})
-var sListSystemsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListSystemsRequest_nextToken})
+var sListSystemsRequest_ouId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ouId", ID: &i_OuId, Traits: &t119, Type: smithy.ShapeTypeString, Ext: &eListSystemsRequest_ouId})
+var sListSystemsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListSystemsRequest_maxResults})
+var sListSystemsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListSystemsRequest_nextToken})
 var sListSystemsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSystemsResponse, Members: &mListSystemsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSystemsResponse})
 var sListSystemsResponse_systemSummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemSummaries", ID: &i_SystemSummaryList, Members: &m_SystemSummaryList, Type: smithy.ShapeTypeList, Ext: &eListSystemsResponse_systemSummaries})
 var sListSystemsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSystemsResponse_nextToken})
 var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
-var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
+var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
 var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
-var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
+var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
 var sListTestRunDependenciesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunDependenciesRequest, Members: &mListTestRunDependenciesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunDependenciesRequest})
-var sListTestRunDependenciesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_testRunId})
-var sListTestRunDependenciesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_serviceArn})
-var sListTestRunDependenciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunDependenciesRequest_maxResults})
-var sListTestRunDependenciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_nextToken})
+var sListTestRunDependenciesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_testRunId})
+var sListTestRunDependenciesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_serviceArn})
+var sListTestRunDependenciesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunDependenciesRequest_maxResults})
+var sListTestRunDependenciesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesRequest_nextToken})
 var sListTestRunDependenciesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunDependenciesResponse, Members: &mListTestRunDependenciesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunDependenciesResponse})
 var sListTestRunDependenciesResponse_dependencies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dependencies", ID: &i_TestRunDependencySummaryList, Members: &m_TestRunDependencySummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestRunDependenciesResponse_dependencies})
 var sListTestRunDependenciesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestRunDependenciesResponse_nextToken})
 var sListTestRunEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunEventsRequest, Members: &mListTestRunEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunEventsRequest})
-var sListTestRunEventsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_testRunId})
-var sListTestRunEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_serviceArn})
-var sListTestRunEventsRequest_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Traits: &t117, Type: smithy.ShapeTypeTimestamp, Ext: &eListTestRunEventsRequest_startedAt})
-var sListTestRunEventsRequest_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t118, Type: smithy.ShapeTypeTimestamp, Ext: &eListTestRunEventsRequest_endedAt})
-var sListTestRunEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunEventsRequest_maxResults})
-var sListTestRunEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_nextToken})
+var sListTestRunEventsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_testRunId})
+var sListTestRunEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_serviceArn})
+var sListTestRunEventsRequest_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &pTimestamp, Traits: &t121, Type: smithy.ShapeTypeTimestamp, Ext: &eListTestRunEventsRequest_startedAt})
+var sListTestRunEventsRequest_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &pTimestamp, Traits: &t122, Type: smithy.ShapeTypeTimestamp, Ext: &eListTestRunEventsRequest_endedAt})
+var sListTestRunEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunEventsRequest_maxResults})
+var sListTestRunEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsRequest_nextToken})
 var sListTestRunEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunEventsResponse, Members: &mListTestRunEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunEventsResponse})
 var sListTestRunEventsResponse_events = smithy.NewStaticSchema(smithy.StaticSchema{Member: "events", ID: &i_TestRunEventList, Members: &m_TestRunEventList, Type: smithy.ShapeTypeList, Ext: &eListTestRunEventsResponse_events})
 var sListTestRunEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestRunEventsResponse_nextToken})
 var sListTestRunsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunsRequest, Members: &mListTestRunsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunsRequest})
-var sListTestRunsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_serviceArn})
-var sListTestRunsRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_testId})
-var sListTestRunsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunsRequest_maxResults})
-var sListTestRunsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_nextToken})
+var sListTestRunsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_serviceArn})
+var sListTestRunsRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t90, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_testId})
+var sListTestRunsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunsRequest_maxResults})
+var sListTestRunsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestRunsRequest_nextToken})
 var sListTestRunSourceEventsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourceEventsRequest, Members: &mListTestRunSourceEventsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunSourceEventsRequest})
-var sListTestRunSourceEventsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_testRunId})
-var sListTestRunSourceEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_serviceArn})
-var sListTestRunSourceEventsRequest_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_TestRunSourceArn, Traits: &t119, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_sourceArn})
-var sListTestRunSourceEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunSourceEventsRequest_maxResults})
-var sListTestRunSourceEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_nextToken})
+var sListTestRunSourceEventsRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_testRunId})
+var sListTestRunSourceEventsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_serviceArn})
+var sListTestRunSourceEventsRequest_sourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceArn", ID: &i_TestRunSourceArn, Traits: &t123, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_sourceArn})
+var sListTestRunSourceEventsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunSourceEventsRequest_maxResults})
+var sListTestRunSourceEventsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsRequest_nextToken})
 var sListTestRunSourceEventsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourceEventsResponse, Members: &mListTestRunSourceEventsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunSourceEventsResponse})
 var sListTestRunSourceEventsResponse_testRunSourceEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunSourceEvents", ID: &i_TestRunSourceEventList, Members: &m_TestRunSourceEventList, Type: smithy.ShapeTypeList, Ext: &eListTestRunSourceEventsResponse_testRunSourceEvents})
 var sListTestRunSourceEventsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourceEventsResponse_nextToken})
 var sListTestRunSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourcesRequest, Members: &mListTestRunSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunSourcesRequest})
-var sListTestRunSourcesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_testRunId})
-var sListTestRunSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_serviceArn})
-var sListTestRunSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTestRunSourceType, Members: &mTestRunSourceType, Traits: &t104, Type: smithy.ShapeTypeEnum, Ext: &eListTestRunSourcesRequest_type})
-var sListTestRunSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunSourcesRequest_maxResults})
-var sListTestRunSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_nextToken})
+var sListTestRunSourcesRequest_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_testRunId})
+var sListTestRunSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_serviceArn})
+var sListTestRunSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTestRunSourceType, Members: &mTestRunSourceType, Traits: &t108, Type: smithy.ShapeTypeEnum, Ext: &eListTestRunSourcesRequest_type})
+var sListTestRunSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestRunSourcesRequest_maxResults})
+var sListTestRunSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesRequest_nextToken})
 var sListTestRunSourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestRunSourcesResponse, Members: &mListTestRunSourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestRunSourcesResponse})
 var sListTestRunSourcesResponse_testRunSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunSources", ID: &i_TestRunSourceSummaryList, Members: &m_TestRunSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestRunSourcesResponse_testRunSources})
 var sListTestRunSourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestRunSourcesResponse_nextToken})
@@ -4723,15 +5133,15 @@ var sListTestRunsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLis
 var sListTestRunsResponse_testRuns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRuns", ID: &i_TestRunSummaryList, Members: &m_TestRunSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestRunsResponse_testRuns})
 var sListTestRunsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestRunsResponse_nextToken})
 var sListTestsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestsRequest, Members: &mListTestsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestsRequest})
-var sListTestsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestsRequest_serviceArn})
-var sListTestsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestsRequest_maxResults})
-var sListTestsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestsRequest_nextToken})
+var sListTestsRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestsRequest_serviceArn})
+var sListTestsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestsRequest_maxResults})
+var sListTestsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestsRequest_nextToken})
 var sListTestSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestSourcesRequest, Members: &mListTestSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestSourcesRequest})
-var sListTestSourcesRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_testId})
-var sListTestSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t82, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_serviceArn})
-var sListTestSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTestSourceType, Members: &mTestSourceType, Traits: &t104, Type: smithy.ShapeTypeEnum, Ext: &eListTestSourcesRequest_type})
-var sListTestSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestSourcesRequest_maxResults})
-var sListTestSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_nextToken})
+var sListTestSourcesRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_testId})
+var sListTestSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Traits: &t86, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_serviceArn})
+var sListTestSourcesRequest_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iTestSourceType, Members: &mTestSourceType, Traits: &t108, Type: smithy.ShapeTypeEnum, Ext: &eListTestSourcesRequest_type})
+var sListTestSourcesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestSourcesRequest_maxResults})
+var sListTestSourcesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesRequest_nextToken})
 var sListTestSourcesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestSourcesResponse, Members: &mListTestSourcesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestSourcesResponse})
 var sListTestSourcesResponse_testSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testSources", ID: &i_TestSourceSummaryList, Members: &m_TestSourceSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestSourcesResponse_testSources})
 var sListTestSourcesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestSourcesResponse_nextToken})
@@ -4739,18 +5149,25 @@ var sListTestsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTe
 var sListTestsResponse_tests = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tests", ID: &i_TestSummaryList, Members: &m_TestSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestsResponse_tests})
 var sListTestsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestsResponse_nextToken})
 var sListTestTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestTemplatesRequest, Members: &mListTestTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTestTemplatesRequest})
-var sListTestTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListTestTemplatesRequest_maxResults})
-var sListTestTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListTestTemplatesRequest_nextToken})
+var sListTestTemplatesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListTestTemplatesRequest_maxResults})
+var sListTestTemplatesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListTestTemplatesRequest_nextToken})
 var sListTestTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTestTemplatesResponse, Members: &mListTestTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTestTemplatesResponse})
 var sListTestTemplatesResponse_testTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testTemplates", ID: &i_TestTemplateSummaryList, Members: &m_TestTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eListTestTemplatesResponse_testTemplates})
 var sListTestTemplatesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListTestTemplatesResponse_nextToken})
 var sListUserJourneysRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserJourneysRequest, Members: &mListUserJourneysRequest, Type: smithy.ShapeTypeStructure, Ext: &eListUserJourneysRequest})
-var sListUserJourneysRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t85, Type: smithy.ShapeTypeString, Ext: &eListUserJourneysRequest_systemArn})
-var sListUserJourneysRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t91, Type: smithy.ShapeTypeInteger, Ext: &eListUserJourneysRequest_maxResults})
-var sListUserJourneysRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t92, Type: smithy.ShapeTypeString, Ext: &eListUserJourneysRequest_nextToken})
+var sListUserJourneysRequest_systemArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "systemArn", ID: &i_Arn, Traits: &t89, Type: smithy.ShapeTypeString, Ext: &eListUserJourneysRequest_systemArn})
+var sListUserJourneysRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t95, Type: smithy.ShapeTypeInteger, Ext: &eListUserJourneysRequest_maxResults})
+var sListUserJourneysRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t96, Type: smithy.ShapeTypeString, Ext: &eListUserJourneysRequest_nextToken})
 var sListUserJourneysResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListUserJourneysResponse, Members: &mListUserJourneysResponse, Type: smithy.ShapeTypeStructure, Ext: &eListUserJourneysResponse})
 var sListUserJourneysResponse_userJourneySummaries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userJourneySummaries", ID: &i_UserJourneySummaryList, Members: &m_UserJourneySummaryList, Type: smithy.ShapeTypeList, Ext: &eListUserJourneysResponse_userJourneySummaries})
 var sListUserJourneysResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListUserJourneysResponse_nextToken})
+var sPutScoringConfigurationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutScoringConfigurationRequest, Members: &mPutScoringConfigurationRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutScoringConfigurationRequest})
+var sPutScoringConfigurationRequest_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iEnablementStatus, Members: &mEnablementStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutScoringConfigurationRequest_status})
+var sPutScoringConfigurationRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iScoringConfigurationScope, Members: &mScoringConfigurationScope, Type: smithy.ShapeTypeEnum, Ext: &ePutScoringConfigurationRequest_scope})
+var sPutScoringConfigurationRequest_signals = smithy.NewStaticSchema(smithy.StaticSchema{Member: "signals", ID: &iScoringSignals, Members: &mScoringSignals, Type: smithy.ShapeTypeStructure, Ext: &ePutScoringConfigurationRequest_signals})
+var sPutScoringConfigurationRequest_scoreThresholds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoreThresholds", ID: &iScoreThresholds, Members: &mScoreThresholds, Type: smithy.ShapeTypeStructure, Ext: &ePutScoringConfigurationRequest_scoreThresholds})
+var sPutScoringConfigurationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutScoringConfigurationResponse, Members: &mPutScoringConfigurationResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutScoringConfigurationResponse})
+var sPutScoringConfigurationResponse_scoringConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scoringConfiguration", ID: &iScoringConfiguration, Members: &mScoringConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePutScoringConfigurationResponse_scoringConfiguration})
 var sPutTestSourcesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTestSourcesRequest, Members: &mPutTestSourcesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutTestSourcesRequest})
 var sPutTestSourcesRequest_testId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testId", ID: &i_TestId, Type: smithy.ShapeTypeString, Ext: &ePutTestSourcesRequest_testId})
 var sPutTestSourcesRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &ePutTestSourcesRequest_serviceArn})
@@ -4783,12 +5200,12 @@ var sStopTestRunResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStop
 var sStopTestRunResponse_testRunId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "testRunId", ID: &i_TestRunId, Type: smithy.ShapeTypeString, Ext: &eStopTestRunResponse_testRunId})
 var sStopTestRunResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iTestRunStatus, Members: &mTestRunStatus, Type: smithy.ShapeTypeEnum, Ext: &eStopTestRunResponse_status})
 var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
-var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
-var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t76, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
+var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
+var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Traits: &t80, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
 var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
 var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
-var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t110, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
-var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t120, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
+var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t114, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
+var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t124, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
 var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
 var sUpdateAssertionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAssertionRequest, Members: &mUpdateAssertionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAssertionRequest})
 var sUpdateAssertionRequest_serviceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateAssertionRequest_serviceArn})
@@ -4916,6 +5333,10 @@ var GetFailureModeFinding = &sGetFailureModeFinding
 
 var GetPolicy = &sGetPolicy
 
+var GetResilienceScore = &sGetResilienceScore
+
+var GetScoringConfiguration = &sGetScoringConfiguration
+
 var GetService = &sGetService
 
 var GetSystem = &sGetSystem
@@ -4958,6 +5379,8 @@ var ListServiceFunctions = &sListServiceFunctions
 
 var ListServices = &sListServices
 
+var ListServiceScoreEvents = &sListServiceScoreEvents
+
 var ListServiceTopologyEdges = &sListServiceTopologyEdges
 
 var ListSystemEvents = &sListSystemEvents
@@ -4983,6 +5406,8 @@ var ListTestSources = &sListTestSources
 var ListTestTemplates = &sListTestTemplates
 
 var ListUserJourneys = &sListUserJourneys
+
+var PutScoringConfiguration = &sPutScoringConfiguration
 
 var PutTestSources = &sPutTestSources
 
@@ -5334,6 +5759,10 @@ var EksSource_clusterArn = &sEksSource_clusterArn
 var EksSource_namespaces = &sEksSource_namespaces
 var EksSource_labelSelector = &sEksSource_labelSelector
 
+var EnablementStatus = &sEnablementStatus
+var EnablementStatus_ENABLED = &sEnablementStatus_ENABLED
+var EnablementStatus_DISABLED = &sEnablementStatus_DISABLED
+
 var _EntityDescription = &s_EntityDescription
 
 var _EntityId = &s_EntityId
@@ -5368,6 +5797,37 @@ var FailureCategory_EXCESSIVE_LOAD = &sFailureCategory_EXCESSIVE_LOAD
 var FailureCategory_EXCESSIVE_LATENCY = &sFailureCategory_EXCESSIVE_LATENCY
 var FailureCategory_MISCONFIGURATION_AND_BUGS = &sFailureCategory_MISCONFIGURATION_AND_BUGS
 var FailureCategory_SINGLE_POINT_OF_FAILURE = &sFailureCategory_SINGLE_POINT_OF_FAILURE
+
+var FailureModeAssessmentRecencySignal = &sFailureModeAssessmentRecencySignal
+var FailureModeAssessmentRecencySignal_status = &sFailureModeAssessmentRecencySignal_status
+var FailureModeAssessmentRecencySignal_weight = &sFailureModeAssessmentRecencySignal_weight
+var FailureModeAssessmentRecencySignal_stalenessThresholdDays = &sFailureModeAssessmentRecencySignal_stalenessThresholdDays
+
+var FailureModeAssessmentSignals = &sFailureModeAssessmentSignals
+var FailureModeAssessmentSignals_failureModeFindingSeverity = &sFailureModeAssessmentSignals_failureModeFindingSeverity
+var FailureModeAssessmentSignals_failureModeFindingResolutionRate = &sFailureModeAssessmentSignals_failureModeFindingResolutionRate
+var FailureModeAssessmentSignals_policyAchievability = &sFailureModeAssessmentSignals_policyAchievability
+var FailureModeAssessmentSignals_failureModeAssessmentRecency = &sFailureModeAssessmentSignals_failureModeAssessmentRecency
+
+var FailureModeFindingResolutionRateDetails = &sFailureModeFindingResolutionRateDetails
+var FailureModeFindingResolutionRateDetails_resolvedFindingCount = &sFailureModeFindingResolutionRateDetails_resolvedFindingCount
+var FailureModeFindingResolutionRateDetails_totalResolutionDays = &sFailureModeFindingResolutionRateDetails_totalResolutionDays
+var FailureModeFindingResolutionRateDetails_openFindingCount = &sFailureModeFindingResolutionRateDetails_openFindingCount
+var FailureModeFindingResolutionRateDetails_totalOpenDays = &sFailureModeFindingResolutionRateDetails_totalOpenDays
+
+var FailureModeFindingResolutionRateSignal = &sFailureModeFindingResolutionRateSignal
+var FailureModeFindingResolutionRateSignal_status = &sFailureModeFindingResolutionRateSignal_status
+var FailureModeFindingResolutionRateSignal_weight = &sFailureModeFindingResolutionRateSignal_weight
+var FailureModeFindingResolutionRateSignal_resolutionTargetDays = &sFailureModeFindingResolutionRateSignal_resolutionTargetDays
+
+var FailureModeFindingSeverityDetails = &sFailureModeFindingSeverityDetails
+var FailureModeFindingSeverityDetails_openHighFindingCount = &sFailureModeFindingSeverityDetails_openHighFindingCount
+var FailureModeFindingSeverityDetails_openMediumFindingCount = &sFailureModeFindingSeverityDetails_openMediumFindingCount
+var FailureModeFindingSeverityDetails_openLowFindingCount = &sFailureModeFindingSeverityDetails_openLowFindingCount
+
+var FailureModeFindingSeveritySignal = &sFailureModeFindingSeveritySignal
+var FailureModeFindingSeveritySignal_status = &sFailureModeFindingSeveritySignal_status
+var FailureModeFindingSeveritySignal_weight = &sFailureModeFindingSeveritySignal_weight
 
 var Finding = &sFinding
 var Finding_findingId = &sFinding_findingId
@@ -5547,6 +6007,10 @@ var Policy_associatedServiceCount = &sPolicy_associatedServiceCount
 var Policy_createdAt = &sPolicy_createdAt
 var Policy_updatedAt = &sPolicy_updatedAt
 
+var PolicyAchievabilitySignal = &sPolicyAchievabilitySignal
+var PolicyAchievabilitySignal_status = &sPolicyAchievabilitySignal_status
+var PolicyAchievabilitySignal_weight = &sPolicyAchievabilitySignal_weight
+
 var PolicyAttachedToServiceMetadata = &sPolicyAttachedToServiceMetadata
 var PolicyAttachedToServiceMetadata_serviceArn = &sPolicyAttachedToServiceMetadata_serviceArn
 var PolicyAttachedToServiceMetadata_accountId = &sPolicyAttachedToServiceMetadata_accountId
@@ -5682,6 +6146,18 @@ var ReportType = &sReportType
 var ReportType_FAILURE_MODE = &sReportType_FAILURE_MODE
 var ReportType_TESTING = &sReportType_TESTING
 
+var ResilienceScore = &sResilienceScore
+var ResilienceScore_score = &sResilienceScore_score
+var ResilienceScore_band = &sResilienceScore_band
+var ResilienceScore_signals = &sResilienceScore_signals
+
+var ResilienceScoreSummary = &sResilienceScoreSummary
+var ResilienceScoreSummary_score = &sResilienceScoreSummary_score
+var ResilienceScoreSummary_band = &sResilienceScoreSummary_band
+
+var ResilienceTestingSignals = &sResilienceTestingSignals
+var ResilienceTestingSignals_testRunSuccessRate = &sResilienceTestingSignals_testRunSuccessRate
+
 var _ResolvedTargetInformation = &s_ResolvedTargetInformation
 var _ResolvedTargetInformation_key = &s_ResolvedTargetInformation_key
 var _ResolvedTargetInformation_value = &s_ResolvedTargetInformation_value
@@ -5771,6 +6247,61 @@ var S3ReportOutputConfiguration_bucketOwner = &sS3ReportOutputConfiguration_buck
 
 var _S3Url = &s_S3Url
 
+var ScoreBand = &sScoreBand
+var ScoreBand_GOOD = &sScoreBand_GOOD
+var ScoreBand_FAIR = &sScoreBand_FAIR
+var ScoreBand_NEEDS_ATTENTION = &sScoreBand_NEEDS_ATTENTION
+
+var ScoreSignal = &sScoreSignal
+var ScoreSignal_name = &sScoreSignal_name
+var ScoreSignal_weight = &sScoreSignal_weight
+var ScoreSignal_status = &sScoreSignal_status
+var ScoreSignal_subScore = &sScoreSignal_subScore
+var ScoreSignal_details = &sScoreSignal_details
+
+var ScoreSignalDetails = &sScoreSignalDetails
+var ScoreSignalDetails_failureModeFindingSeverity = &sScoreSignalDetails_failureModeFindingSeverity
+var ScoreSignalDetails_failureModeFindingResolutionRate = &sScoreSignalDetails_failureModeFindingResolutionRate
+var ScoreSignalDetails_testRunSuccessRate = &sScoreSignalDetails_testRunSuccessRate
+
+var _ScoreSignalList = &s_ScoreSignalList
+var _ScoreSignalList_member = &s_ScoreSignalList_member
+
+var ScoreSignalName = &sScoreSignalName
+var ScoreSignalName_FAILURE_MODE_FINDING_SEVERITY = &sScoreSignalName_FAILURE_MODE_FINDING_SEVERITY
+var ScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE = &sScoreSignalName_FAILURE_MODE_FINDING_RESOLUTION_RATE
+var ScoreSignalName_POLICY_ACHIEVABILITY = &sScoreSignalName_POLICY_ACHIEVABILITY
+var ScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY = &sScoreSignalName_FAILURE_MODE_ASSESSMENT_RECENCY
+var ScoreSignalName_TEST_RUN_SUCCESS_RATE = &sScoreSignalName_TEST_RUN_SUCCESS_RATE
+
+var ScoreSignalStatus = &sScoreSignalStatus
+var ScoreSignalStatus_SCORED = &sScoreSignalStatus_SCORED
+var ScoreSignalStatus_INSUFFICIENT_DATA = &sScoreSignalStatus_INSUFFICIENT_DATA
+
+var ScoreThresholds = &sScoreThresholds
+var ScoreThresholds_good = &sScoreThresholds_good
+var ScoreThresholds_fair = &sScoreThresholds_fair
+
+var ScoringConfiguration = &sScoringConfiguration
+var ScoringConfiguration_status = &sScoringConfiguration_status
+var ScoringConfiguration_scope = &sScoringConfiguration_scope
+var ScoringConfiguration_source = &sScoringConfiguration_source
+var ScoringConfiguration_signals = &sScoringConfiguration_signals
+var ScoringConfiguration_scoreThresholds = &sScoringConfiguration_scoreThresholds
+var ScoringConfiguration_updatedAt = &sScoringConfiguration_updatedAt
+
+var ScoringConfigurationScope = &sScoringConfigurationScope
+var ScoringConfigurationScope_ACCOUNT = &sScoringConfigurationScope_ACCOUNT
+var ScoringConfigurationScope_ORG_STANDARD = &sScoringConfigurationScope_ORG_STANDARD
+
+var ScoringConfigurationSource = &sScoringConfigurationSource
+var ScoringConfigurationSource_SELF = &sScoringConfigurationSource_SELF
+var ScoringConfigurationSource_ORG = &sScoringConfigurationSource_ORG
+
+var ScoringSignals = &sScoringSignals
+var ScoringSignals_failureModeAssessment = &sScoringSignals_failureModeAssessment
+var ScoringSignals_resilienceTesting = &sScoringSignals_resilienceTesting
+
 var Service = &sService
 var Service_serviceArn = &sService_serviceArn
 var Service_name = &sService_name
@@ -5795,6 +6326,7 @@ var Service_organizationId = &sService_organizationId
 var Service_ouId = &sService_ouId
 var Service_accountId = &sService_accountId
 var Service_devOpsAgentConfiguration = &sService_devOpsAgentConfiguration
+var Service_resilienceScore = &sService_resilienceScore
 var Service_createdAt = &sService_createdAt
 var Service_updatedAt = &sService_updatedAt
 
@@ -5803,6 +6335,7 @@ var ServiceAchievabilityUpdatedMetadata_assessmentId = &sServiceAchievabilityUpd
 var ServiceAchievabilityUpdatedMetadata_availabilitySlo = &sServiceAchievabilityUpdatedMetadata_availabilitySlo
 var ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo = &sServiceAchievabilityUpdatedMetadata_multiAzRtoRpo
 var ServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo = &sServiceAchievabilityUpdatedMetadata_multiRegionRtoRpo
+var ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups = &sServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups
 
 var ServiceCreatedMetadata = &sServiceCreatedMetadata
 
@@ -5965,6 +6498,30 @@ var ServiceResourcesDisassociatedMetadata = &sServiceResourcesDisassociatedMetad
 var ServiceResourcesDisassociatedMetadata_resourceCount = &sServiceResourcesDisassociatedMetadata_resourceCount
 var ServiceResourcesDisassociatedMetadata_resourceTypes = &sServiceResourcesDisassociatedMetadata_resourceTypes
 
+var ServiceScoreEvent = &sServiceScoreEvent
+var ServiceScoreEvent_eventId = &sServiceScoreEvent_eventId
+var ServiceScoreEvent_timestamp = &sServiceScoreEvent_timestamp
+var ServiceScoreEvent_serviceArn = &sServiceScoreEvent_serviceArn
+var ServiceScoreEvent_eventType = &sServiceScoreEvent_eventType
+var ServiceScoreEvent_oldScore = &sServiceScoreEvent_oldScore
+var ServiceScoreEvent_newScore = &sServiceScoreEvent_newScore
+var ServiceScoreEvent_band = &sServiceScoreEvent_band
+var ServiceScoreEvent_eventDetails = &sServiceScoreEvent_eventDetails
+
+var ServiceScoreEventDetails = &sServiceScoreEventDetails
+var ServiceScoreEventDetails_title = &sServiceScoreEventDetails_title
+var ServiceScoreEventDetails_description = &sServiceScoreEventDetails_description
+
+var _ServiceScoreEventList = &s_ServiceScoreEventList
+var _ServiceScoreEventList_member = &s_ServiceScoreEventList_member
+
+var ServiceScoreEventType = &sServiceScoreEventType
+var ServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED = &sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_COMPLETED
+var ServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED = &sServiceScoreEventType_FAILURE_MODE_FINDING_CHANGED
+var ServiceScoreEventType_TEST_RUN_COMPLETED = &sServiceScoreEventType_TEST_RUN_COMPLETED
+var ServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED = &sServiceScoreEventType_FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED
+var ServiceScoreEventType_SCORING_CONFIGURATION_CHANGED = &sServiceScoreEventType_SCORING_CONFIGURATION_CHANGED
+
 var ServiceSummary = &sServiceSummary
 var ServiceSummary_serviceArn = &sServiceSummary_serviceArn
 var ServiceSummary_name = &sServiceSummary_name
@@ -5981,6 +6538,7 @@ var ServiceSummary_achievability = &sServiceSummary_achievability
 var ServiceSummary_organizationId = &sServiceSummary_organizationId
 var ServiceSummary_ouId = &sServiceSummary_ouId
 var ServiceSummary_accountId = &sServiceSummary_accountId
+var ServiceSummary_resilienceScore = &sServiceSummary_resilienceScore
 var ServiceSummary_createdAt = &sServiceSummary_createdAt
 var ServiceSummary_updatedAt = &sServiceSummary_updatedAt
 
@@ -6011,6 +6569,10 @@ var _ServiceTopologyEdgeSummaryList_member = &s_ServiceTopologyEdgeSummaryList_m
 var ServiceWorkflowUpdatedMetadata = &sServiceWorkflowUpdatedMetadata
 var ServiceWorkflowUpdatedMetadata_serviceFunctionId = &sServiceWorkflowUpdatedMetadata_serviceFunctionId
 var ServiceWorkflowUpdatedMetadata_serviceFunctionName = &sServiceWorkflowUpdatedMetadata_serviceFunctionName
+
+var _SignalDays = &s_SignalDays
+
+var _SignalWeight = &s_SignalWeight
 
 var SloSource = &sSloSource
 var SloSource_value = &sSloSource_value
@@ -6221,6 +6783,7 @@ var TestRun_experiments = &sTestRun_experiments
 var TestRun_eventCount = &sTestRun_eventCount
 var TestRun_parameters = &sTestRun_parameters
 var TestRun_errorMessage = &sTestRun_errorMessage
+var TestRun_reasonCode = &sTestRun_reasonCode
 var TestRun_stopConditions = &sTestRun_stopConditions
 var TestRun_loggingConfiguration = &sTestRun_loggingConfiguration
 var TestRun_roleName = &sTestRun_roleName
@@ -6297,6 +6860,18 @@ var TestRunPolicySnapshot_multiAz = &sTestRunPolicySnapshot_multiAz
 var TestRunPolicySnapshot_multiRegion = &sTestRunPolicySnapshot_multiRegion
 var TestRunPolicySnapshot_dataRecovery = &sTestRunPolicySnapshot_dataRecovery
 
+var TestRunReasonCode = &sTestRunReasonCode
+var TestRunReasonCode_SUCCESS_CRITERIA_NOT_MET = &sTestRunReasonCode_SUCCESS_CRITERIA_NOT_MET
+var TestRunReasonCode_PERMISSION_DENIED = &sTestRunReasonCode_PERMISSION_DENIED
+var TestRunReasonCode_INVALID_CONFIGURATION = &sTestRunReasonCode_INVALID_CONFIGURATION
+var TestRunReasonCode_STOP_CONDITION_NOT_OK = &sTestRunReasonCode_STOP_CONDITION_NOT_OK
+var TestRunReasonCode_TARGET_NOT_FOUND = &sTestRunReasonCode_TARGET_NOT_FOUND
+var TestRunReasonCode_QUOTA_EXCEEDED = &sTestRunReasonCode_QUOTA_EXCEEDED
+var TestRunReasonCode_POLICY_NOT_CONFIGURED = &sTestRunReasonCode_POLICY_NOT_CONFIGURED
+var TestRunReasonCode_POLICY_RTO_MISMATCH = &sTestRunReasonCode_POLICY_RTO_MISMATCH
+var TestRunReasonCode_TIMEOUT = &sTestRunReasonCode_TIMEOUT
+var TestRunReasonCode_INTERNAL_ERROR = &sTestRunReasonCode_INTERNAL_ERROR
+
 var TestRunReportConfiguration = &sTestRunReportConfiguration
 var TestRunReportConfiguration_reportOutput = &sTestRunReportConfiguration_reportOutput
 
@@ -6345,6 +6920,7 @@ var TestRunStatus_PASSED = &sTestRunStatus_PASSED
 var TestRunStatus_FAILED = &sTestRunStatus_FAILED
 var TestRunStatus_STOPPED = &sTestRunStatus_STOPPED
 var TestRunStatus_ERROR = &sTestRunStatus_ERROR
+var TestRunStatus_FAILED_TO_COMPLETE = &sTestRunStatus_FAILED_TO_COMPLETE
 
 var TestRunSuccessCriteriaAlarmSummary = &sTestRunSuccessCriteriaAlarmSummary
 var TestRunSuccessCriteriaAlarmSummary_alarmArn = &sTestRunSuccessCriteriaAlarmSummary_alarmArn
@@ -6354,6 +6930,14 @@ var TestRunSuccessCriteriaAlarmSummary_accountId = &sTestRunSuccessCriteriaAlarm
 var TestRunSuccessCriteriaAlarmSummary_outcome = &sTestRunSuccessCriteriaAlarmSummary_outcome
 var TestRunSuccessCriteriaAlarmSummary_outcomeReason = &sTestRunSuccessCriteriaAlarmSummary_outcomeReason
 
+var TestRunSuccessRateDetails = &sTestRunSuccessRateDetails
+var TestRunSuccessRateDetails_totalTestRunCount = &sTestRunSuccessRateDetails_totalTestRunCount
+var TestRunSuccessRateDetails_passedTestRunCount = &sTestRunSuccessRateDetails_passedTestRunCount
+
+var TestRunSuccessRateSignal = &sTestRunSuccessRateSignal
+var TestRunSuccessRateSignal_status = &sTestRunSuccessRateSignal_status
+var TestRunSuccessRateSignal_weight = &sTestRunSuccessRateSignal_weight
+
 var TestRunSummary = &sTestRunSummary
 var TestRunSummary_testRunId = &sTestRunSummary_testRunId
 var TestRunSummary_status = &sTestRunSummary_status
@@ -6362,6 +6946,7 @@ var TestRunSummary_endedAt = &sTestRunSummary_endedAt
 var TestRunSummary_testTemplateArn = &sTestRunSummary_testTemplateArn
 var TestRunSummary_serviceArn = &sTestRunSummary_serviceArn
 var TestRunSummary_errorMessage = &sTestRunSummary_errorMessage
+var TestRunSummary_reasonCode = &sTestRunSummary_reasonCode
 var TestRunSummary_accountTargeting = &sTestRunSummary_accountTargeting
 
 var _TestRunSummaryList = &s_TestRunSummaryList
@@ -6690,6 +7275,20 @@ var GetPolicyRequest_policyArn = &sGetPolicyRequest_policyArn
 var GetPolicyResponse = &sGetPolicyResponse
 var GetPolicyResponse_policy = &sGetPolicyResponse_policy
 
+var GetResilienceScoreRequest = &sGetResilienceScoreRequest
+var GetResilienceScoreRequest_serviceArn = &sGetResilienceScoreRequest_serviceArn
+var GetResilienceScoreRequest_signals = &sGetResilienceScoreRequest_signals
+var GetResilienceScoreRequest_scoreThresholds = &sGetResilienceScoreRequest_scoreThresholds
+
+var GetResilienceScoreResponse = &sGetResilienceScoreResponse
+var GetResilienceScoreResponse_serviceArn = &sGetResilienceScoreResponse_serviceArn
+var GetResilienceScoreResponse_resilienceScore = &sGetResilienceScoreResponse_resilienceScore
+
+var GetScoringConfigurationRequest = &sGetScoringConfigurationRequest
+
+var GetScoringConfigurationResponse = &sGetScoringConfigurationResponse
+var GetScoringConfigurationResponse_scoringConfiguration = &sGetScoringConfigurationResponse_scoringConfiguration
+
 var GetServiceRequest = &sGetServiceRequest
 var GetServiceRequest_serviceArn = &sGetServiceRequest_serviceArn
 
@@ -6888,6 +7487,17 @@ var ListServiceFunctionsResponse = &sListServiceFunctionsResponse
 var ListServiceFunctionsResponse_serviceFunctions = &sListServiceFunctionsResponse_serviceFunctions
 var ListServiceFunctionsResponse_nextToken = &sListServiceFunctionsResponse_nextToken
 
+var ListServiceScoreEventsRequest = &sListServiceScoreEventsRequest
+var ListServiceScoreEventsRequest_serviceArn = &sListServiceScoreEventsRequest_serviceArn
+var ListServiceScoreEventsRequest_startTime = &sListServiceScoreEventsRequest_startTime
+var ListServiceScoreEventsRequest_endTime = &sListServiceScoreEventsRequest_endTime
+var ListServiceScoreEventsRequest_maxResults = &sListServiceScoreEventsRequest_maxResults
+var ListServiceScoreEventsRequest_nextToken = &sListServiceScoreEventsRequest_nextToken
+
+var ListServiceScoreEventsResponse = &sListServiceScoreEventsResponse
+var ListServiceScoreEventsResponse_events = &sListServiceScoreEventsResponse_events
+var ListServiceScoreEventsResponse_nextToken = &sListServiceScoreEventsResponse_nextToken
+
 var ListServicesRequest = &sListServicesRequest
 var ListServicesRequest_systemArn = &sListServicesRequest_systemArn
 var ListServicesRequest_userJourneyId = &sListServicesRequest_userJourneyId
@@ -7028,6 +7638,15 @@ var ListUserJourneysRequest_nextToken = &sListUserJourneysRequest_nextToken
 var ListUserJourneysResponse = &sListUserJourneysResponse
 var ListUserJourneysResponse_userJourneySummaries = &sListUserJourneysResponse_userJourneySummaries
 var ListUserJourneysResponse_nextToken = &sListUserJourneysResponse_nextToken
+
+var PutScoringConfigurationRequest = &sPutScoringConfigurationRequest
+var PutScoringConfigurationRequest_status = &sPutScoringConfigurationRequest_status
+var PutScoringConfigurationRequest_scope = &sPutScoringConfigurationRequest_scope
+var PutScoringConfigurationRequest_signals = &sPutScoringConfigurationRequest_signals
+var PutScoringConfigurationRequest_scoreThresholds = &sPutScoringConfigurationRequest_scoreThresholds
+
+var PutScoringConfigurationResponse = &sPutScoringConfigurationResponse
+var PutScoringConfigurationResponse_scoringConfiguration = &sPutScoringConfigurationResponse_scoringConfiguration
 
 var PutTestSourcesRequest = &sPutTestSourcesRequest
 var PutTestSourcesRequest_testId = &sPutTestSourcesRequest_testId

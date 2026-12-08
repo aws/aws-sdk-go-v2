@@ -1002,6 +1002,90 @@ func TestCheckRequestSnapshot_GetPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetResilienceScore(t *testing.T) {
+	input := &GetResilienceScoreInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetResilienceScore(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetResilienceScore"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetScoringConfiguration(t *testing.T) {
+	input := &GetScoringConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetScoringConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetScoringConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetService(t *testing.T) {
 	input := &GetServiceInput{
 		ServiceArn: ptr.String("__ServiceArn__"),
@@ -1676,6 +1760,37 @@ func TestCheckRequestSnapshot_ListServices(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListServiceScoreEvents(t *testing.T) {
+	input := &ListServiceScoreEventsInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		StartTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListServiceScoreEvents(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListServiceScoreEvents"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListServiceTopologyEdges(t *testing.T) {
 	input := &ListServiceTopologyEdgesInput{
 		ServiceArn: ptr.String("__ServiceArn__"),
@@ -2063,6 +2178,66 @@ func TestCheckRequestSnapshot_ListUserJourneys(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListUserJourneys"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutScoringConfiguration(t *testing.T) {
+	input := &PutScoringConfigurationInput{
+		Status: types.EnablementStatus("ENABLED"),
+		Scope:  types.ScoringConfigurationScope("ACCOUNT"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutScoringConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutScoringConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3434,6 +3609,90 @@ func TestUpdateRequestSnapshot_GetPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetResilienceScore(t *testing.T) {
+	input := &GetResilienceScoreInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetResilienceScore(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetResilienceScore"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetScoringConfiguration(t *testing.T) {
+	input := &GetScoringConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetScoringConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetScoringConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetService(t *testing.T) {
 	input := &GetServiceInput{
 		ServiceArn: ptr.String("__ServiceArn__"),
@@ -4108,6 +4367,37 @@ func TestUpdateRequestSnapshot_ListServices(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListServiceScoreEvents(t *testing.T) {
+	input := &ListServiceScoreEventsInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		StartTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListServiceScoreEvents(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListServiceScoreEvents"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListServiceTopologyEdges(t *testing.T) {
 	input := &ListServiceTopologyEdgesInput{
 		ServiceArn: ptr.String("__ServiceArn__"),
@@ -4495,6 +4785,66 @@ func TestUpdateRequestSnapshot_ListUserJourneys(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListUserJourneys"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutScoringConfiguration(t *testing.T) {
+	input := &PutScoringConfigurationInput{
+		Status: types.EnablementStatus("ENABLED"),
+		Scope:  types.ScoringConfigurationScope("ACCOUNT"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutScoringConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutScoringConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -10524,6 +10524,27 @@ func (SortTrialsBy) Values() []SortTrialsBy {
 	}
 }
 
+type SpaceFeature string
+
+// Enum values for SpaceFeature
+const (
+	SpaceFeatureRemoteAccess        SpaceFeature = "RemoteAccess"
+	SpaceFeatureQuickStartTemplates SpaceFeature = "QuickStartTemplates"
+	SpaceFeatureSharedSpaceCreation SpaceFeature = "SharedSpaceCreation"
+)
+
+// Values returns all known values for SpaceFeature. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SpaceFeature) Values() []SpaceFeature {
+	return []SpaceFeature{
+		"RemoteAccess",
+		"QuickStartTemplates",
+		"SharedSpaceCreation",
+	}
+}
+
 type SpaceSortKey string
 
 // Enum values for SpaceSortKey

@@ -338,6 +338,30 @@ func TestCheckSnapshot_GetPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetResilienceScore(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResilienceScore(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetResilienceScore")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetScoringConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetScoringConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetScoringConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetService(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetService(context.Background(), nil, func(o *Options) {
@@ -590,6 +614,18 @@ func TestCheckSnapshot_ListServices(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListServiceScoreEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListServiceScoreEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListServiceScoreEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListServiceTopologyEdges(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListServiceTopologyEdges(context.Background(), nil, func(o *Options) {
@@ -739,6 +775,18 @@ func TestCheckSnapshot_ListUserJourneys(t *testing.T) {
 	_, err := svc.ListUserJourneys(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListUserJourneys")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutScoringConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutScoringConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutScoringConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1213,6 +1261,30 @@ func TestUpdateSnapshot_GetPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetResilienceScore(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetResilienceScore(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetResilienceScore")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetScoringConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetScoringConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetScoringConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetService(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetService(context.Background(), nil, func(o *Options) {
@@ -1465,6 +1537,18 @@ func TestUpdateSnapshot_ListServices(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListServiceScoreEvents(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListServiceScoreEvents(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListServiceScoreEvents")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListServiceTopologyEdges(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListServiceTopologyEdges(context.Background(), nil, func(o *Options) {
@@ -1614,6 +1698,18 @@ func TestUpdateSnapshot_ListUserJourneys(t *testing.T) {
 	_, err := svc.ListUserJourneys(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListUserJourneys")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutScoringConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutScoringConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutScoringConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

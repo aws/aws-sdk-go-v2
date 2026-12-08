@@ -396,6 +396,20 @@ func TestCheckRequestSnapshot_BatchUpdateSchedule(t *testing.T) {
 							PasswordParam: ptr.String("__PasswordParam__"),
 							Url:           ptr.String("__Url__"),
 							Username:      ptr.String("__Username__"),
+							Overlays: []types.MotionGraphicsOverlayActivateSettings{
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+							},
 						},
 						MotionGraphicsImageDeactivateSettings: &types.MotionGraphicsDeactivateScheduleActionSettings{},
 						PauseStateSettings: &types.PauseStateScheduleActionSettings{
@@ -583,6 +597,20 @@ func TestCheckRequestSnapshot_BatchUpdateSchedule(t *testing.T) {
 							PasswordParam: ptr.String("__PasswordParam__"),
 							Url:           ptr.String("__Url__"),
 							Username:      ptr.String("__Username__"),
+							Overlays: []types.MotionGraphicsOverlayActivateSettings{
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+							},
 						},
 						MotionGraphicsImageDeactivateSettings: &types.MotionGraphicsDeactivateScheduleActionSettings{},
 						PauseStateSettings: &types.PauseStateScheduleActionSettings{
@@ -1513,6 +1541,22 @@ func TestCheckRequestSnapshot_CreateChannel(t *testing.T) {
 				MotionGraphicsInsertion: types.MotionGraphicsInsertion("DISABLED"),
 				MotionGraphicsSettings: &types.MotionGraphicsSettings{
 					HtmlMotionGraphicsSettings: &types.HtmlMotionGraphicsSettings{},
+				},
+				MotionGraphicsOverlays: []types.MotionGraphicsOverlay{
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 			NielsenConfiguration: &types.NielsenConfiguration{
@@ -8332,6 +8376,22 @@ func TestCheckRequestSnapshot_UpdateChannel(t *testing.T) {
 				MotionGraphicsSettings: &types.MotionGraphicsSettings{
 					HtmlMotionGraphicsSettings: &types.HtmlMotionGraphicsSettings{},
 				},
+				MotionGraphicsOverlays: []types.MotionGraphicsOverlay{
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+				},
 			},
 			NielsenConfiguration: &types.NielsenConfiguration{
 				DistributorId:          ptr.String("__DistributorId__"),
@@ -12488,6 +12548,20 @@ func TestUpdateRequestSnapshot_BatchUpdateSchedule(t *testing.T) {
 							PasswordParam: ptr.String("__PasswordParam__"),
 							Url:           ptr.String("__Url__"),
 							Username:      ptr.String("__Username__"),
+							Overlays: []types.MotionGraphicsOverlayActivateSettings{
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+							},
 						},
 						MotionGraphicsImageDeactivateSettings: &types.MotionGraphicsDeactivateScheduleActionSettings{},
 						PauseStateSettings: &types.PauseStateScheduleActionSettings{
@@ -12675,6 +12749,20 @@ func TestUpdateRequestSnapshot_BatchUpdateSchedule(t *testing.T) {
 							PasswordParam: ptr.String("__PasswordParam__"),
 							Url:           ptr.String("__Url__"),
 							Username:      ptr.String("__Username__"),
+							Overlays: []types.MotionGraphicsOverlayActivateSettings{
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+								{
+									Name:          ptr.String("__Name__"),
+									PasswordParam: ptr.String("__PasswordParam__"),
+									Url:           ptr.String("__Url__"),
+									Username:      ptr.String("__Username__"),
+								},
+							},
 						},
 						MotionGraphicsImageDeactivateSettings: &types.MotionGraphicsDeactivateScheduleActionSettings{},
 						PauseStateSettings: &types.PauseStateScheduleActionSettings{
@@ -13605,6 +13693,22 @@ func TestUpdateRequestSnapshot_CreateChannel(t *testing.T) {
 				MotionGraphicsInsertion: types.MotionGraphicsInsertion("DISABLED"),
 				MotionGraphicsSettings: &types.MotionGraphicsSettings{
 					HtmlMotionGraphicsSettings: &types.HtmlMotionGraphicsSettings{},
+				},
+				MotionGraphicsOverlays: []types.MotionGraphicsOverlay{
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 			NielsenConfiguration: &types.NielsenConfiguration{
@@ -20423,6 +20527,22 @@ func TestUpdateRequestSnapshot_UpdateChannel(t *testing.T) {
 				MotionGraphicsInsertion: types.MotionGraphicsInsertion("DISABLED"),
 				MotionGraphicsSettings: &types.MotionGraphicsSettings{
 					HtmlMotionGraphicsSettings: &types.HtmlMotionGraphicsSettings{},
+				},
+				MotionGraphicsOverlays: []types.MotionGraphicsOverlay{
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						VideoDescriptionNames: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 			},
 			NielsenConfiguration: &types.NielsenConfiguration{

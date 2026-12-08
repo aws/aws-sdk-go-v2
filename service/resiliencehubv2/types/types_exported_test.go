@@ -110,6 +110,32 @@ var _ *string
 var _ *string
 var _ []types.ResourceTag
 
+func ExampleScoreSignalDetails_outputUsage() {
+	var union types.ScoreSignalDetails
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ScoreSignalDetailsMemberFailureModeFindingResolutionRate:
+		_ = v.Value // Value is types.FailureModeFindingResolutionRateDetails
+
+	case *types.ScoreSignalDetailsMemberFailureModeFindingSeverity:
+		_ = v.Value // Value is types.FailureModeFindingSeverityDetails
+
+	case *types.ScoreSignalDetailsMemberTestRunSuccessRate:
+		_ = v.Value // Value is types.TestRunSuccessRateDetails
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.TestRunSuccessRateDetails
+var _ *types.FailureModeFindingSeverityDetails
+var _ *types.FailureModeFindingResolutionRateDetails
+
 func ExampleServiceEventMetadata_outputUsage() {
 	var union types.ServiceEventMetadata
 	// type switches can be used to check the union value

@@ -470,6 +470,26 @@ func (m *validateOpGetPolicy) HandleInitialize(ctx context.Context, in middlewar
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetResilienceScore struct {
+}
+
+func (*validateOpGetResilienceScore) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetResilienceScore) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetResilienceScoreInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetResilienceScoreInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetService struct {
 }
 
@@ -810,6 +830,26 @@ func (m *validateOpListServiceFunctions) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListServiceScoreEvents struct {
+}
+
+func (*validateOpListServiceScoreEvents) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListServiceScoreEvents) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListServiceScoreEventsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListServiceScoreEventsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListServiceTopologyEdges struct {
 }
 
@@ -1025,6 +1065,26 @@ func (m *validateOpListUserJourneys) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListUserJourneysInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutScoringConfiguration struct {
+}
+
+func (*validateOpPutScoringConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutScoringConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutScoringConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutScoringConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1442,6 +1502,10 @@ func addOpGetPolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetPolicy{}, middleware.After)
 }
 
+func addOpGetResilienceScoreValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetResilienceScore{}, middleware.After)
+}
+
 func addOpGetServiceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetService{}, middleware.After)
 }
@@ -1510,6 +1574,10 @@ func addOpListServiceFunctionsValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpListServiceFunctions{}, middleware.After)
 }
 
+func addOpListServiceScoreEventsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListServiceScoreEvents{}, middleware.After)
+}
+
 func addOpListServiceTopologyEdgesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListServiceTopologyEdges{}, middleware.After)
 }
@@ -1552,6 +1620,10 @@ func addOpListTestSourcesValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListUserJourneysValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListUserJourneys{}, middleware.After)
+}
+
+func addOpPutScoringConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutScoringConfiguration{}, middleware.After)
 }
 
 func addOpPutTestSourcesValidationMiddleware(stack *middleware.Stack) error {
@@ -2450,6 +2522,21 @@ func validateOpGetPolicyInput(v *GetPolicyInput) error {
 	}
 }
 
+func validateOpGetResilienceScoreInput(v *GetResilienceScoreInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetResilienceScoreInput"}
+	if v.ServiceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetServiceInput(v *GetServiceInput) error {
 	if v == nil {
 		return nil
@@ -2722,6 +2809,21 @@ func validateOpListServiceFunctionsInput(v *ListServiceFunctionsInput) error {
 	}
 }
 
+func validateOpListServiceScoreEventsInput(v *ListServiceScoreEventsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListServiceScoreEventsInput"}
+	if v.ServiceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListServiceTopologyEdgesInput(v *ListServiceTopologyEdgesInput) error {
 	if v == nil {
 		return nil
@@ -2897,6 +2999,24 @@ func validateOpListUserJourneysInput(v *ListUserJourneysInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListUserJourneysInput"}
 	if v.SystemArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SystemArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutScoringConfigurationInput(v *PutScoringConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutScoringConfigurationInput"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if len(v.Scope) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Scope"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

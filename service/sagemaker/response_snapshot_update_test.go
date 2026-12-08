@@ -7999,6 +7999,10 @@ func TestUpdateResponseSnapshot_DescribeDomain(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},
@@ -16427,6 +16431,10 @@ func TestUpdateResponseSnapshot_DescribeUserProfile(t *testing.T) {
 					},
 				},
 				ExecutionRoleSessionNameMode: types.ExecutionRoleSessionNameMode("STATIC"),
+				HiddenSpaceFeatures: []types.SpaceFeature{
+					types.SpaceFeature("RemoteAccess"),
+					types.SpaceFeature("RemoteAccess"),
+				},
 			},
 			AutoMountHomeEFS: types.AutoMountHomeEFS("Enabled"),
 		},

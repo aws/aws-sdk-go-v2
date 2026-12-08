@@ -343,6 +343,7 @@ var (
 	e_RegionList_member                                               smithy.SchemaExtensions
 	eReplicationDestination                                           smithy.SchemaExtensions
 	eReplicationDestination_destinationTableBucketARN                 smithy.SchemaExtensions
+	eReplicationDestination_metrics                                   smithy.SchemaExtensions
 	e_ReplicationDestinations                                         smithy.SchemaExtensions
 	e_ReplicationDestinations_member                                  smithy.SchemaExtensions
 	e_ReplicationDestinationStatuses                                  smithy.SchemaExtensions
@@ -355,6 +356,11 @@ var (
 	eReplicationDestinationStatusModel_failureMessage                 smithy.SchemaExtensions
 	eReplicationInformation                                           smithy.SchemaExtensions
 	eReplicationInformation_sourceTableARN                            smithy.SchemaExtensions
+	eReplicationMetrics                                               smithy.SchemaExtensions
+	eReplicationMetrics_status                                        smithy.SchemaExtensions
+	eReplicationMetricsStatus                                         smithy.SchemaExtensions
+	eReplicationMetricsStatus_ENABLED                                 smithy.SchemaExtensions
+	eReplicationMetricsStatus_DISABLED                                smithy.SchemaExtensions
 	eReplicationStatus                                                smithy.SchemaExtensions
 	eReplicationStatus_PENDING                                        smithy.SchemaExtensions
 	eReplicationStatus_COMPLETED                                      smithy.SchemaExtensions
@@ -1120,6 +1126,8 @@ var (
 	i_ReplicationDestinationStatuses                = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationDestinationStatuses"}
 	iReplicationDestinationStatusModel              = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationDestinationStatusModel"}
 	iReplicationInformation                         = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationInformation"}
+	iReplicationMetrics                             = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationMetrics"}
+	iReplicationMetricsStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationMetricsStatus"}
 	iReplicationStatus                              = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReplicationStatus"}
 	i_ReportObjectKey                               = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReportObjectKey"}
 	iReportOverview                                 = smithy.ShapeName{Namespace: "com.amazonaws.s3tables", Name: "ReportOverview"}
@@ -1615,11 +1623,13 @@ var mPartitionedPrefix = smithy.SchemaMembers{List: []*smithy.Schema{&sPartition
 var mPayloadFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadFormat_JSON, &sPayloadFormat_AVRO}}
 var mPlanningStats = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanningStats_objectsScanned, &sPlanningStats_objectsPlanned, &sPlanningStats_partitionCount}}
 var m_RegionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RegionList_member}}
-var mReplicationDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationDestination_destinationTableBucketARN}}
+var mReplicationDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationDestination_destinationTableBucketARN, &sReplicationDestination_metrics}}
 var m_ReplicationDestinations = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationDestinations_member}}
 var m_ReplicationDestinationStatuses = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReplicationDestinationStatuses_member}}
 var mReplicationDestinationStatusModel = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationDestinationStatusModel_replicationStatus, &sReplicationDestinationStatusModel_destinationTableBucketArn, &sReplicationDestinationStatusModel_destinationTableArn, &sReplicationDestinationStatusModel_lastSuccessfulReplicatedUpdate, &sReplicationDestinationStatusModel_failureMessage}}
 var mReplicationInformation = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationInformation_sourceTableARN}}
+var mReplicationMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationMetrics_status}}
+var mReplicationMetricsStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationMetricsStatus_ENABLED, &sReplicationMetricsStatus_DISABLED}}
 var mReplicationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sReplicationStatus_PENDING, &sReplicationStatus_COMPLETED, &sReplicationStatus_FAILED}}
 var mReportOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sReportOverview_prefix, &sReportOverview_key, &sReportOverview_checksumCRC64NVME, &sReportOverview_invalidFindings}}
 var mS3BucketDestination = smithy.SchemaMembers{List: []*smithy.Schema{&sS3BucketDestination_format, &sS3BucketDestination_outputSchemaVersion, &sS3BucketDestination_accountId, &sS3BucketDestination_arn, &sS3BucketDestination_prefix, &sS3BucketDestination_encryption}}
@@ -2153,6 +2163,7 @@ var s_RegionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RegionList,
 var s_RegionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_RegionList_member})
 var sReplicationDestination = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &eReplicationDestination})
 var sReplicationDestination_destinationTableBucketARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationTableBucketARN", ID: &i_TableBucketARN, Type: smithy.ShapeTypeString, Ext: &eReplicationDestination_destinationTableBucketARN})
+var sReplicationDestination_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &iReplicationMetrics, Members: &mReplicationMetrics, Type: smithy.ShapeTypeStructure, Ext: &eReplicationDestination_metrics})
 var s_ReplicationDestinations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationDestinations, Members: &m_ReplicationDestinations, Type: smithy.ShapeTypeList, Ext: &e_ReplicationDestinations})
 var s_ReplicationDestinations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReplicationDestination, Members: &mReplicationDestination, Type: smithy.ShapeTypeStructure, Ext: &e_ReplicationDestinations_member})
 var s_ReplicationDestinationStatuses = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReplicationDestinationStatuses, Members: &m_ReplicationDestinationStatuses, Type: smithy.ShapeTypeList, Ext: &e_ReplicationDestinationStatuses})
@@ -2165,6 +2176,11 @@ var sReplicationDestinationStatusModel_lastSuccessfulReplicatedUpdate = smithy.N
 var sReplicationDestinationStatusModel_failureMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "failureMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReplicationDestinationStatusModel_failureMessage})
 var sReplicationInformation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationInformation, Members: &mReplicationInformation, Type: smithy.ShapeTypeStructure, Ext: &eReplicationInformation})
 var sReplicationInformation_sourceTableARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sourceTableARN", ID: &i_TableARN, Type: smithy.ShapeTypeString, Ext: &eReplicationInformation_sourceTableARN})
+var sReplicationMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationMetrics, Members: &mReplicationMetrics, Type: smithy.ShapeTypeStructure, Ext: &eReplicationMetrics})
+var sReplicationMetrics_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iReplicationMetricsStatus, Members: &mReplicationMetricsStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationMetrics_status})
+var sReplicationMetricsStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationMetricsStatus, Members: &mReplicationMetricsStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationMetricsStatus})
+var sReplicationMetricsStatus_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationMetricsStatus_ENABLED})
+var sReplicationMetricsStatus_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationMetricsStatus_DISABLED})
 var sReplicationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReplicationStatus, Members: &mReplicationStatus, Type: smithy.ShapeTypeEnum, Ext: &eReplicationStatus})
 var sReplicationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus_PENDING})
 var sReplicationStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eReplicationStatus_COMPLETED})
@@ -3258,6 +3274,7 @@ var _RegionList_member = &s_RegionList_member
 
 var ReplicationDestination = &sReplicationDestination
 var ReplicationDestination_destinationTableBucketARN = &sReplicationDestination_destinationTableBucketARN
+var ReplicationDestination_metrics = &sReplicationDestination_metrics
 
 var _ReplicationDestinations = &s_ReplicationDestinations
 var _ReplicationDestinations_member = &s_ReplicationDestinations_member
@@ -3274,6 +3291,13 @@ var ReplicationDestinationStatusModel_failureMessage = &sReplicationDestinationS
 
 var ReplicationInformation = &sReplicationInformation
 var ReplicationInformation_sourceTableARN = &sReplicationInformation_sourceTableARN
+
+var ReplicationMetrics = &sReplicationMetrics
+var ReplicationMetrics_status = &sReplicationMetrics_status
+
+var ReplicationMetricsStatus = &sReplicationMetricsStatus
+var ReplicationMetricsStatus_ENABLED = &sReplicationMetricsStatus_ENABLED
+var ReplicationMetricsStatus_DISABLED = &sReplicationMetricsStatus_DISABLED
 
 var ReplicationStatus = &sReplicationStatus
 var ReplicationStatus_PENDING = &sReplicationStatus_PENDING

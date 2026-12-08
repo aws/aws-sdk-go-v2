@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"resilienceScore":{"band":"GOOD","score":1,"signals":[{"details":{"failureModeFindingSeverity":{"openHighFindingCount":1,"openLowFindingCount":1,"openMediumFindingCount":1}},"name":"FAILURE_MODE_FINDING_SEVERITY","status":"SCORED","subScore":1,"weight":1},{"details":{"failureModeFindingSeverity":{"openHighFindingCount":1,"openLowFindingCount":1,"openMediumFindingCount":1}},"name":"FAILURE_MODE_FINDING_SEVERITY","status":"SCORED","subScore":1,"weight":1}]},"serviceArn":"__ServiceArn__"}

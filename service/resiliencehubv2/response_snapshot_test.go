@@ -437,6 +437,38 @@ func TestCheckResponseSnapshot_CreateService(t *testing.T) {
 				ConnectedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:   ptr.String("__StatusReason__"),
 			},
+			ResilienceScore: &types.ResilienceScore{
+				Score: ptr.Float64(1.0),
+				Band:  types.ScoreBand("GOOD"),
+				Signals: []types.ScoreSignal{
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+				},
+			},
 			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
@@ -1186,6 +1218,151 @@ func TestCheckResponseSnapshot_GetPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetResilienceScore(t *testing.T) {
+	want := &GetResilienceScoreOutput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		ResilienceScore: &types.ResilienceScore{
+			Score: ptr.Float64(1.0),
+			Band:  types.ScoreBand("GOOD"),
+			Signals: []types.ScoreSignal{
+				{
+					Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+					Weight:   ptr.Int32(1),
+					Status:   types.ScoreSignalStatus("SCORED"),
+					SubScore: ptr.Float64(1.0),
+					Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+						Value: types.FailureModeFindingSeverityDetails{
+							OpenHighFindingCount:   ptr.Int32(1),
+							OpenMediumFindingCount: ptr.Int32(1),
+							OpenLowFindingCount:    ptr.Int32(1),
+						},
+					},
+				},
+				{
+					Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+					Weight:   ptr.Int32(1),
+					Status:   types.ScoreSignalStatus("SCORED"),
+					SubScore: ptr.Float64(1.0),
+					Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+						Value: types.FailureModeFindingSeverityDetails{
+							OpenHighFindingCount:   ptr.Int32(1),
+							OpenMediumFindingCount: ptr.Int32(1),
+							OpenLowFindingCount:    ptr.Int32(1),
+						},
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetResilienceScore.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetResilienceScore(context.Background(), &GetResilienceScoreInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetResilienceScore.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetScoringConfiguration(t *testing.T) {
+	want := &GetScoringConfigurationOutput{
+		ScoringConfiguration: &types.ScoringConfiguration{
+			Status: types.EnablementStatus("ENABLED"),
+			Scope:  types.ScoringConfigurationScope("ACCOUNT"),
+			Source: types.ScoringConfigurationSource("SELF"),
+			Signals: &types.ScoringSignals{
+				FailureModeAssessment: &types.FailureModeAssessmentSignals{
+					FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+					FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+						Status:               types.EnablementStatus("ENABLED"),
+						Weight:               ptr.Int32(1),
+						ResolutionTargetDays: ptr.Int32(1),
+					},
+					PolicyAchievability: &types.PolicyAchievabilitySignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+					FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+						Status:                 types.EnablementStatus("ENABLED"),
+						Weight:                 ptr.Int32(1),
+						StalenessThresholdDays: ptr.Int32(1),
+					},
+				},
+				ResilienceTesting: &types.ResilienceTestingSignals{
+					TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+				},
+			},
+			ScoreThresholds: &types.ScoreThresholds{
+				Good: ptr.Int32(1),
+				Fair: ptr.Int32(1),
+			},
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetScoringConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetScoringConfiguration(context.Background(), &GetScoringConfigurationInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetScoringConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetService(t *testing.T) {
 	want := &GetServiceOutput{
 		Service: &types.Service{
@@ -1327,6 +1504,38 @@ func TestCheckResponseSnapshot_GetService(t *testing.T) {
 				OperatorAppUrl: ptr.String("__OperatorAppUrl__"),
 				ConnectedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:   ptr.String("__StatusReason__"),
+			},
+			ResilienceScore: &types.ResilienceScore{
+				Score: ptr.Float64(1.0),
+				Band:  types.ScoreBand("GOOD"),
+				Signals: []types.ScoreSignal{
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+				},
 			},
 			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1481,6 +1690,7 @@ func TestCheckResponseSnapshot_GetTestRun(t *testing.T) {
 				},
 			},
 			ErrorMessage: ptr.String("__ErrorMessage__"),
+			ReasonCode:   types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
 			StopConditions: []types.StopCondition{
 				{
 					Source: types.StopConditionSource("aws:cloudwatch:alarm"),
@@ -1868,6 +2078,38 @@ func TestCheckResponseSnapshot_ImportApp(t *testing.T) {
 				OperatorAppUrl: ptr.String("__OperatorAppUrl__"),
 				ConnectedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:   ptr.String("__StatusReason__"),
+			},
+			ResilienceScore: &types.ResilienceScore{
+				Score: ptr.Float64(1.0),
+				Band:  types.ScoreBand("GOOD"),
+				Signals: []types.ScoreSignal{
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+				},
 			},
 			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2824,6 +3066,61 @@ func TestCheckResponseSnapshot_ListServiceFunctions(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListServiceScoreEvents(t *testing.T) {
+	want := &ListServiceScoreEventsOutput{
+		Events: []types.ServiceScoreEvent{
+			{
+				EventId:    ptr.String("__EventId__"),
+				Timestamp:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ServiceArn: ptr.String("__ServiceArn__"),
+				EventType:  types.ServiceScoreEventType("FAILURE_MODE_ASSESSMENT_COMPLETED"),
+				OldScore:   ptr.Float64(1.0),
+				NewScore:   ptr.Float64(1.0),
+				Band:       types.ScoreBand("GOOD"),
+				EventDetails: &types.ServiceScoreEventDetails{
+					Title:       ptr.String("__Title__"),
+					Description: ptr.String("__Description__"),
+				},
+			},
+			{
+				EventId:    ptr.String("__EventId__"),
+				Timestamp:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ServiceArn: ptr.String("__ServiceArn__"),
+				EventType:  types.ServiceScoreEventType("FAILURE_MODE_ASSESSMENT_COMPLETED"),
+				OldScore:   ptr.Float64(1.0),
+				NewScore:   ptr.Float64(1.0),
+				Band:       types.ScoreBand("GOOD"),
+				EventDetails: &types.ServiceScoreEventDetails{
+					Title:       ptr.String("__Title__"),
+					Description: ptr.String("__Description__"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListServiceScoreEvents.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListServiceScoreEvents(context.Background(), &ListServiceScoreEventsInput{
+		ServiceArn: ptr.String("__ServiceArn__"),
+		StartTime:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndTime:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListServiceScoreEvents.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListServiceTopologyEdges(t *testing.T) {
 	want := &ListServiceTopologyEdgesOutput{
 		ServiceTopologyEdgeSummaries: []types.ServiceTopologyEdgeSummary{
@@ -2936,8 +3233,12 @@ func TestCheckResponseSnapshot_ListServices(t *testing.T) {
 				OrganizationId: ptr.String("__OrganizationId__"),
 				OuId:           ptr.String("__OuId__"),
 				AccountId:      ptr.String("__AccountId__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ResilienceScore: &types.ResilienceScoreSummary{
+					Score: ptr.Float64(1.0),
+					Band:  types.ScoreBand("GOOD"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				ServiceArn: ptr.String("__ServiceArn__"),
@@ -2985,8 +3286,12 @@ func TestCheckResponseSnapshot_ListServices(t *testing.T) {
 				OrganizationId: ptr.String("__OrganizationId__"),
 				OuId:           ptr.String("__OuId__"),
 				AccountId:      ptr.String("__AccountId__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ResilienceScore: &types.ResilienceScoreSummary{
+					Score: ptr.Float64(1.0),
+					Band:  types.ScoreBand("GOOD"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3377,6 +3682,7 @@ func TestCheckResponseSnapshot_ListTestRuns(t *testing.T) {
 				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
 				ServiceArn:       ptr.String("__ServiceArn__"),
 				ErrorMessage:     ptr.String("__ErrorMessage__"),
+				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
 				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 			{
@@ -3387,6 +3693,7 @@ func TestCheckResponseSnapshot_ListTestRuns(t *testing.T) {
 				TestTemplateArn:  ptr.String("__TestTemplateArn__"),
 				ServiceArn:       ptr.String("__ServiceArn__"),
 				ErrorMessage:     ptr.String("__ErrorMessage__"),
+				ReasonCode:       types.TestRunReasonCode("SUCCESS_CRITERIA_NOT_MET"),
 				AccountTargeting: types.AccountTargeting("SINGLE_ACCOUNT"),
 			},
 		},
@@ -3576,6 +3883,99 @@ func TestCheckResponseSnapshot_ListUserJourneys(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListUserJourneys.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutScoringConfiguration(t *testing.T) {
+	want := &PutScoringConfigurationOutput{
+		ScoringConfiguration: &types.ScoringConfiguration{
+			Status: types.EnablementStatus("ENABLED"),
+			Scope:  types.ScoringConfigurationScope("ACCOUNT"),
+			Source: types.ScoringConfigurationSource("SELF"),
+			Signals: &types.ScoringSignals{
+				FailureModeAssessment: &types.FailureModeAssessmentSignals{
+					FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+					FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+						Status:               types.EnablementStatus("ENABLED"),
+						Weight:               ptr.Int32(1),
+						ResolutionTargetDays: ptr.Int32(1),
+					},
+					PolicyAchievability: &types.PolicyAchievabilitySignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+					FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+						Status:                 types.EnablementStatus("ENABLED"),
+						Weight:                 ptr.Int32(1),
+						StalenessThresholdDays: ptr.Int32(1),
+					},
+				},
+				ResilienceTesting: &types.ResilienceTestingSignals{
+					TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+						Status: types.EnablementStatus("ENABLED"),
+						Weight: ptr.Int32(1),
+					},
+				},
+			},
+			ScoreThresholds: &types.ScoreThresholds{
+				Good: ptr.Int32(1),
+				Fair: ptr.Int32(1),
+			},
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutScoringConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutScoringConfiguration(context.Background(), &PutScoringConfigurationInput{
+		Status: types.EnablementStatus("ENABLED"),
+		Scope:  types.ScoringConfigurationScope("ACCOUNT"),
+		Signals: &types.ScoringSignals{
+			FailureModeAssessment: &types.FailureModeAssessmentSignals{
+				FailureModeFindingSeverity: &types.FailureModeFindingSeveritySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeFindingResolutionRate: &types.FailureModeFindingResolutionRateSignal{
+					Status:               types.EnablementStatus("ENABLED"),
+					Weight:               ptr.Int32(1),
+					ResolutionTargetDays: ptr.Int32(1),
+				},
+				PolicyAchievability: &types.PolicyAchievabilitySignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+				FailureModeAssessmentRecency: &types.FailureModeAssessmentRecencySignal{
+					Status:                 types.EnablementStatus("ENABLED"),
+					Weight:                 ptr.Int32(1),
+					StalenessThresholdDays: ptr.Int32(1),
+				},
+			},
+			ResilienceTesting: &types.ResilienceTestingSignals{
+				TestRunSuccessRate: &types.TestRunSuccessRateSignal{
+					Status: types.EnablementStatus("ENABLED"),
+					Weight: ptr.Int32(1),
+				},
+			},
+		},
+		ScoreThresholds: &types.ScoreThresholds{
+			Good: ptr.Int32(1),
+			Fair: ptr.Int32(1),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutScoringConfiguration.response", err)
 	}
 }
 
@@ -4126,6 +4526,38 @@ func TestCheckResponseSnapshot_UpdateService(t *testing.T) {
 				OperatorAppUrl: ptr.String("__OperatorAppUrl__"),
 				ConnectedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				StatusReason:   ptr.String("__StatusReason__"),
+			},
+			ResilienceScore: &types.ResilienceScore{
+				Score: ptr.Float64(1.0),
+				Band:  types.ScoreBand("GOOD"),
+				Signals: []types.ScoreSignal{
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:     types.ScoreSignalName("FAILURE_MODE_FINDING_SEVERITY"),
+						Weight:   ptr.Int32(1),
+						Status:   types.ScoreSignalStatus("SCORED"),
+						SubScore: ptr.Float64(1.0),
+						Details: &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{
+							Value: types.FailureModeFindingSeverityDetails{
+								OpenHighFindingCount:   ptr.Int32(1),
+								OpenMediumFindingCount: ptr.Int32(1),
+								OpenLowFindingCount:    ptr.Int32(1),
+							},
+						},
+					},
+				},
 			},
 			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),

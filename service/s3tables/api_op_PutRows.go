@@ -20,7 +20,7 @@ import (
 //   - The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is
 //     larger, the request fails with a BadRequestException error.
 //
-//   - The maximum number of rows in a payload is 500,000. If the payload contains
+//   - The maximum number of rows in a payload is 100,000. If the payload contains
 //     more rows, the request fails with a BadRequestException error.
 //
 //   - Only the default channel is supported. If you specify any other channelId ,
@@ -67,7 +67,7 @@ type PutRowsInput struct {
 
 	// The rows to write, encoded in the format that you specify in payloadFormat . The
 	// maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of
-	// rows is 500,000.
+	// rows is 100,000.
 	//
 	// This member is required.
 	Payload []byte

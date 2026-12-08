@@ -92,6 +92,29 @@ func serializeResourceConfiguration(s smithy.ShapeSerializer, schema *smithy.Sch
 	}
 }
 
+func serializeScoreSignalDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ScoreSignalDetails) {
+	switch vv := v.(type) {
+	case *types.ScoreSignalDetailsMemberFailureModeFindingResolutionRate:
+		s.WriteUnion(schema, schemas.ScoreSignalDetails_failureModeFindingResolutionRate)
+		s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingResolutionRate)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ScoreSignalDetailsMemberFailureModeFindingSeverity:
+		s.WriteUnion(schema, schemas.ScoreSignalDetails_failureModeFindingSeverity)
+		s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingSeverity)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.ScoreSignalDetailsMemberTestRunSuccessRate:
+		s.WriteUnion(schema, schemas.ScoreSignalDetails_testRunSuccessRate)
+		s.WriteStruct(schemas.ScoreSignalDetails_testRunSuccessRate)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeServiceEventMetadata(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ServiceEventMetadata) {
 	switch vv := v.(type) {
 	case *types.ServiceEventMetadataMemberAssertionCreated:
@@ -411,6 +434,26 @@ func deserializeResourceConfiguration(d smithy.ShapeDeserializer, s *smithy.Sche
 			return vv.Deserialize(d)
 		case schemas.ResourceConfiguration_tfStateFileUrl:
 			vv := &types.ResourceConfigurationMemberTfStateFileUrl{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeScoreSignalDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ScoreSignalDetails) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ScoreSignalDetails_failureModeFindingResolutionRate:
+			vv := &types.ScoreSignalDetailsMemberFailureModeFindingResolutionRate{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ScoreSignalDetails_failureModeFindingSeverity:
+			vv := &types.ScoreSignalDetailsMemberFailureModeFindingSeverity{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.ScoreSignalDetails_testRunSuccessRate:
+			vv := &types.ScoreSignalDetailsMemberTestRunSuccessRate{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -896,6 +939,16 @@ func serializeResourceTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	s.CloseList()
 }
 
+func serializeScoreSignalList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ScoreSignal) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeServiceEventList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceEvent) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -935,6 +988,16 @@ func serializeServiceReferenceList(s smithy.ShapeSerializer, schema *smithy.Sche
 }
 
 func serializeServiceResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceResource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeServiceScoreEventList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ServiceScoreEvent) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -1854,6 +1917,28 @@ func deserializeResourceTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 	})
 }
 
+func deserializeScoreSignalList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ScoreSignal) error {
+	*v = make([]types.ScoreSignal, 0)
+	var vv types.ScoreSignal
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ScoreSignal
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ScoreSignal{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeServiceEventList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ServiceEvent) error {
 	*v = make([]types.ServiceEvent, 0)
 	var vv types.ServiceEvent
@@ -1954,6 +2039,28 @@ func deserializeServiceResourceList(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 
 		vv = types.ServiceResource{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeServiceScoreEventList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ServiceScoreEvent) error {
+	*v = make([]types.ServiceScoreEvent, 0)
+	var vv types.ServiceScoreEvent
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ServiceScoreEvent
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ServiceScoreEvent{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

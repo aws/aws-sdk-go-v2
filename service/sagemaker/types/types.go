@@ -56664,6 +56664,18 @@ type StudioWebPortalSettings struct {
 	//  The version aliases you are hiding from the Studio user interface.
 	HiddenSageMakerImageVersionAliases []HiddenSageMakerImage
 
+	// The space features that are hidden from the Studio user interface. Valid values:
+	//
+	//   - RemoteAccess - Hides the remote access option for a space.
+	//
+	//   - QuickStartTemplates - Hides the space templates.
+	//
+	//   - SharedSpaceCreation - Hides the option to create shared spaces.
+	//
+	// Hiding a feature changes only what Studio displays. It does not restrict the
+	// corresponding API operations.
+	HiddenSpaceFeatures []SpaceFeature
+
 	noSmithyDocumentSerde
 }
 
@@ -56689,6 +56701,9 @@ func (v *StudioWebPortalSettings) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.HiddenSageMakerImageVersionAliases != nil {
 		serializeHiddenSageMakerImageVersionAliasesList(s, schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases, v.HiddenSageMakerImageVersionAliases)
 	}
+	if v.HiddenSpaceFeatures != nil {
+		serializeHiddenSpaceFeaturesList(s, schemas.StudioWebPortalSettings_HiddenSpaceFeatures, v.HiddenSpaceFeatures)
+	}
 }
 func (v *StudioWebPortalSettings) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.StudioWebPortalSettings, func(s *smithy.Schema) error {
@@ -56708,6 +56723,8 @@ func (v *StudioWebPortalSettings) Deserialize(d smithy.ShapeDeserializer) error 
 			return deserializeHiddenMlToolsList(d, schemas.StudioWebPortalSettings_HiddenMlTools, &v.HiddenMlTools)
 		case schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases:
 			return deserializeHiddenSageMakerImageVersionAliasesList(d, schemas.StudioWebPortalSettings_HiddenSageMakerImageVersionAliases, &v.HiddenSageMakerImageVersionAliases)
+		case schemas.StudioWebPortalSettings_HiddenSpaceFeatures:
+			return deserializeHiddenSpaceFeaturesList(d, schemas.StudioWebPortalSettings_HiddenSpaceFeatures, &v.HiddenSpaceFeatures)
 		}
 		return nil
 	})

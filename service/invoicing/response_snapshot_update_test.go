@@ -298,6 +298,32 @@ func TestUpdateResponseSnapshot_DeleteProcurementPortalPreference(t *testing.T) 
 	}
 }
 
+func TestUpdateResponseSnapshot_GetEinvoiceDocument(t *testing.T) {
+	want := &GetEinvoiceDocumentOutput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+		Document:       ptr.String("__Document__"),
+	}
+	proto := awsjson.New10(schemas.Invoicing)
+	opSchema := smithy.NewOperationSchema(schemas.GetEinvoiceDocument, schemas.GetEinvoiceDocumentResponse, schemas.GetEinvoiceDocumentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetEinvoiceDocument.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetInvoicePDF(t *testing.T) {
 	want := &GetInvoicePDFOutput{
 		InvoicePDF: &types.InvoicePDF{

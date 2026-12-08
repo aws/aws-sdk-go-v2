@@ -78,6 +78,27 @@ func (ConnectionTestingMethod) Values() []ConnectionTestingMethod {
 	}
 }
 
+type DocumentFormat string
+
+// Enum values for DocumentFormat
+const (
+	// OASIS Universal Business Language (UBL) 2.1.
+	DocumentFormatUbl21 DocumentFormat = "UBL_2_1"
+	// Commerce eXtensible Markup Language (cXML) 1.2.
+	DocumentFormatCxml12 DocumentFormat = "CXML_1_2"
+)
+
+// Values returns all known values for DocumentFormat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DocumentFormat) Values() []DocumentFormat {
+	return []DocumentFormat{
+		"UBL_2_1",
+		"CXML_1_2",
+	}
+}
+
 type EinvoiceDeliveryAttachmentType string
 
 // Enum values for EinvoiceDeliveryAttachmentType
@@ -235,6 +256,7 @@ const (
 	ProcurementPortalNameSapBusinessNetwork ProcurementPortalName = "SAP_BUSINESS_NETWORK"
 	ProcurementPortalNameCoupa              ProcurementPortalName = "COUPA"
 	ProcurementPortalNameZip                ProcurementPortalName = "ZIP"
+	ProcurementPortalNameCustom             ProcurementPortalName = "CUSTOM"
 )
 
 // Values returns all known values for ProcurementPortalName. Note that this can
@@ -246,6 +268,7 @@ func (ProcurementPortalName) Values() []ProcurementPortalName {
 		"SAP_BUSINESS_NETWORK",
 		"COUPA",
 		"ZIP",
+		"CUSTOM",
 	}
 }
 

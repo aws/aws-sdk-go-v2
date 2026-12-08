@@ -1759,6 +1759,11 @@ func validateReplicationDestination(v *types.ReplicationDestination) error {
 	if v.DestinationTableBucketARN == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DestinationTableBucketARN"))
 	}
+	if v.Metrics != nil {
+		if err := validateReplicationMetrics(v.Metrics); err != nil {
+			invalidParams.AddNested("Metrics", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -1775,6 +1780,21 @@ func validateReplicationDestinations(v []types.ReplicationDestination) error {
 		if err := validateReplicationDestination(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReplicationMetrics(v *types.ReplicationMetrics) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReplicationMetrics"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

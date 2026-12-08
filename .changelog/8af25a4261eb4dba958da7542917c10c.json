@@ -1,0 +1,8 @@
+{
+    "id": "8af25a42-61eb-4dba-958d-a7542917c10c",
+    "type": "feature",
+    "description": "Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.",
+    "modules": [
+        "service/connectcontactlens"
+    ]
+}

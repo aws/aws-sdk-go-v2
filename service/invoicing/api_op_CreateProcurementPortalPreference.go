@@ -19,6 +19,16 @@ import (
 // and purchase order retrieval. This preference defines how invoices are delivered
 // to a procurement portal and how purchase orders are retrieved.
 //
+// A CUSTOM preference doesn't connect to a procurement portal. When Amazon Web
+// Services issues an e-invoice that matches the preference, Amazon Web Services
+// sends an Einvoice Issued event to the default Amazon EventBridge event bus in
+// your account in the US East (N. Virginia) Region. A CUSTOM preference supports
+// e-invoice delivery only. Some required members don't apply to CUSTOM and take
+// placeholder values, as described for each member. A CUSTOM preference doesn't
+// support Marketplace PunchOut. If you set MarketplacePunchOutEnabled to true or
+// specify MarketplacePunchOutPreference , the request fails with a
+// ValidationException .
+//
 // [Amazon Web Services Service Terms]: https://aws.amazon.com/service-terms/
 func (c *Client) CreateProcurementPortalPreference(ctx context.Context, params *CreateProcurementPortalPreferenceInput, optFns ...func(*Options)) (*CreateProcurementPortalPreferenceOutput, error) {
 	if params == nil {
@@ -37,40 +47,48 @@ func (c *Client) CreateProcurementPortalPreference(ctx context.Context, params *
 
 type CreateProcurementPortalPreferenceInput struct {
 
-	// The domain identifier for the buyer in the procurement portal.
+	// The domain identifier for the buyer in the procurement portal. For a CUSTOM
+	// preference, this is a placeholder. Set it to NetworkID .
 	//
 	// This member is required.
 	BuyerDomain types.BuyerDomain
 
-	// The unique identifier for the buyer in the procurement portal.
+	// The unique identifier for the buyer in the procurement portal. For a CUSTOM
+	// preference, specify a label of your choice, without spaces.
 	//
 	// This member is required.
 	BuyerIdentifier *string
 
-	// List of contact information for portal administrators and technical contacts
-	// responsible for the e-invoice integration.
-	//
-	// This member is required.
-	Contacts []types.Contact
-
 	// Indicates whether e-invoice delivery is enabled for this procurement portal
-	// preference. Set to true to enable e-invoice delivery, false to disable.
+	// preference. Set to true to enable e-invoice delivery, false to disable. A CUSTOM
+	// preference sends events only when this is true .
 	//
 	// This member is required.
 	EinvoiceDeliveryEnabled *bool
 
-	// The name of the procurement portal.
+	// The name of the procurement portal. Valid values:
+	//
+	//   - SAP_BUSINESS_NETWORK : Deliver e-invoices to SAP Business Network.
+	//
+	//   - COUPA : Deliver e-invoices to Coupa.
+	//
+	//   - CUSTOM : Receive an Amazon EventBridge event for each matching e-invoice
+	//   instead of delivering e-invoices to a procurement portal. After you create the
+	//   preference, Amazon Web Services sends one test event with the e-invoice ID
+	//   TEST-EINVOICE .
 	//
 	// This member is required.
 	ProcurementPortalName types.ProcurementPortalName
 
 	// Indicates whether purchase order retrieval is enabled for this procurement
-	// portal preference. Set to true to enable PO retrieval, false to disable.
+	// portal preference. Set to true to enable PO retrieval, false to disable. Must be
+	// false for a CUSTOM preference.
 	//
 	// This member is required.
 	PurchaseOrderRetrievalEnabled *bool
 
-	// The domain identifier for the supplier in the procurement portal.
+	// The domain identifier for the supplier in the procurement portal. For a CUSTOM
+	// preference, this is a placeholder. Set it to NetworkID .
 	//
 	// This member is required.
 	SupplierDomain types.SupplierDomain
@@ -79,6 +97,8 @@ type CreateProcurementPortalPreferenceInput struct {
 	// on the portal:
 	//
 	//   - For Coupa, specify a free-form value.
+	//
+	//   - For CUSTOM , this is a placeholder. Set it to AWS .
 	//
 	//   - For all other portals, call ListProcurementPortals to get the portal
 	//   identifier, and then call ListProcurementPortalSuppliers . Use the exact
@@ -90,6 +110,12 @@ type CreateProcurementPortalPreferenceInput struct {
 	// A unique, case-sensitive identifier that you provide to ensure idempotency of
 	// the request.
 	ClientToken *string
+
+	// List of contact information for portal administrators and technical contacts
+	// responsible for the e-invoice integration. Specify exactly one contact when
+	// EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true , for every
+	// procurement portal except CUSTOM . For a CUSTOM preference, omit this member.
+	Contacts []types.Contact
 
 	// The production email address that receives customer invoices for Zip.
 	EinvoiceDeliveryEmail *string
@@ -107,11 +133,12 @@ type CreateProcurementPortalPreferenceInput struct {
 	MarketplacePunchOutPreference *types.MarketplacePunchOutPreference
 
 	// The endpoint URL where e-invoices will be delivered to the procurement portal.
-	// Must be a valid HTTPS URL.
+	// Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
 	ProcurementPortalInstanceEndpoint *string
 
 	// The shared secret or authentication credential used to establish secure
 	// communication with the procurement portal. This value must be encrypted at rest.
+	// Not supported for a CUSTOM preference.
 	ProcurementPortalSharedSecret *string
 
 	// The tags to apply to this procurement portal preference resource. Each tag
@@ -124,7 +151,7 @@ type CreateProcurementPortalPreferenceInput struct {
 
 	// Configuration settings for the test environment of the procurement portal.
 	// Includes test credentials and endpoints that are used for validation before
-	// production deployment.
+	// production deployment. Not supported for a CUSTOM preference.
 	TestEnvPreference *types.TestEnvPreferenceInput
 
 	noSmithyDocumentSerde

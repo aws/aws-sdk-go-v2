@@ -364,6 +364,32 @@ func TestCheckResponseSnapshot_DeleteProcurementPortalPreference(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetEinvoiceDocument(t *testing.T) {
+	want := &GetEinvoiceDocumentOutput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+		Document:       ptr.String("__Document__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetEinvoiceDocument.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetEinvoiceDocument(context.Background(), &GetEinvoiceDocumentInput{
+		EinvoiceId:     ptr.String("__EinvoiceId__"),
+		DocumentFormat: types.DocumentFormat("UBL_2_1"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetEinvoiceDocument.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetInvoicePDF(t *testing.T) {
 	want := &GetInvoicePDFOutput{
 		InvoicePDF: &types.InvoicePDF{

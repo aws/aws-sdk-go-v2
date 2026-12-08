@@ -669,6 +669,26 @@ func serialize__listOfMediaResourceNeighbor(s smithy.ShapeSerializer, schema *sm
 	s.CloseList()
 }
 
+func serialize__listOfMotionGraphicsOverlay(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MotionGraphicsOverlay) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serialize__listOfMotionGraphicsOverlayActivateSettings(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MotionGraphicsOverlayActivateSettings) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serialize__listOfMulticastSource(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.MulticastSource) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -2561,6 +2581,50 @@ func deserialize__listOfMediaResourceNeighbor(d smithy.ShapeDeserializer, s *smi
 		}
 
 		vv = types.MediaResourceNeighbor{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserialize__listOfMotionGraphicsOverlay(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.MotionGraphicsOverlay) error {
+	*v = make([]types.MotionGraphicsOverlay, 0)
+	var vv types.MotionGraphicsOverlay
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.MotionGraphicsOverlay
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.MotionGraphicsOverlay{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserialize__listOfMotionGraphicsOverlayActivateSettings(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.MotionGraphicsOverlayActivateSettings) error {
+	*v = make([]types.MotionGraphicsOverlayActivateSettings, 0)
+	var vv types.MotionGraphicsOverlayActivateSettings
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.MotionGraphicsOverlayActivateSettings
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.MotionGraphicsOverlayActivateSettings{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

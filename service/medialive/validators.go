@@ -2610,6 +2610,40 @@ func validate__listOfMediaPackageAdditionalDestinations(v []types.MediaPackageAd
 	}
 }
 
+func validate__listOfMotionGraphicsOverlay(v []types.MotionGraphicsOverlay) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListOfMotionGraphicsOverlay"}
+	for i := range v {
+		if err := validateMotionGraphicsOverlay(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validate__listOfMotionGraphicsOverlayActivateSettings(v []types.MotionGraphicsOverlayActivateSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListOfMotionGraphicsOverlayActivateSettings"}
+	for i := range v {
+		if err := validateMotionGraphicsOverlayActivateSettings(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validate__listOfMulticastSourceCreateRequest(v []types.MulticastSourceCreateRequest) error {
 	if v == nil {
 		return nil
@@ -4401,6 +4435,23 @@ func validateMediaPackageV2WatermarkingSettings(v *types.MediaPackageV2Watermark
 	}
 }
 
+func validateMotionGraphicsActivateScheduleActionSettings(v *types.MotionGraphicsActivateScheduleActionSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsActivateScheduleActionSettings"}
+	if v.Overlays != nil {
+		if err := validate__listOfMotionGraphicsOverlayActivateSettings(v.Overlays); err != nil {
+			invalidParams.AddNested("Overlays", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMotionGraphicsConfiguration(v *types.MotionGraphicsConfiguration) error {
 	if v == nil {
 		return nil
@@ -4408,6 +4459,47 @@ func validateMotionGraphicsConfiguration(v *types.MotionGraphicsConfiguration) e
 	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsConfiguration"}
 	if v.MotionGraphicsSettings == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("MotionGraphicsSettings"))
+	}
+	if v.MotionGraphicsOverlays != nil {
+		if err := validate__listOfMotionGraphicsOverlay(v.MotionGraphicsOverlays); err != nil {
+			invalidParams.AddNested("MotionGraphicsOverlays", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMotionGraphicsOverlay(v *types.MotionGraphicsOverlay) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsOverlay"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.VideoDescriptionNames == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VideoDescriptionNames"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateMotionGraphicsOverlayActivateSettings(v *types.MotionGraphicsOverlayActivateSettings) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "MotionGraphicsOverlayActivateSettings"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Url == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Url"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4967,6 +5059,11 @@ func validateScheduleActionSettings(v *types.ScheduleActionSettings) error {
 	if v.InputSwitchSettings != nil {
 		if err := validateInputSwitchScheduleActionSettings(v.InputSwitchSettings); err != nil {
 			invalidParams.AddNested("InputSwitchSettings", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.MotionGraphicsImageActivateSettings != nil {
+		if err := validateMotionGraphicsActivateScheduleActionSettings(v.MotionGraphicsImageActivateSettings); err != nil {
+			invalidParams.AddNested("MotionGraphicsImageActivateSettings", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.PauseStateSettings != nil {

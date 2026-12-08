@@ -38,6 +38,11 @@
 // invoice delivery without affecting live transactions, and manage contact
 // information for portal setup and support.
 //
+// If you don't use a supported procurement portal, you can create a CUSTOM
+// procurement portal preference. Amazon Web Services then sends an Amazon
+// EventBridge event to your account each time it issues a matching e-invoice, so
+// you can build your own e-invoice integration.
+//
 // Administrative users should understand that billing read-only policies will
 // show all procurement portal connection details. Review your IAM policies to
 // ensure appropriate access controls are in place for procurement portal

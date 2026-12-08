@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.0
+X-Amz-Target: Invoicing.GetEinvoiceDocument
+
+{"DocumentFormat":"UBL_2_1","EinvoiceId":"__EinvoiceId__"}

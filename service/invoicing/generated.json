@@ -13,6 +13,7 @@
         "api_op_CreateProcurementPortalPreference.go",
         "api_op_DeleteInvoiceUnit.go",
         "api_op_DeleteProcurementPortalPreference.go",
+        "api_op_GetEinvoiceDocument.go",
         "api_op_GetInvoicePDF.go",
         "api_op_GetInvoiceUnit.go",
         "api_op_GetProcurementPortalPreference.go",

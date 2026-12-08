@@ -913,9 +913,15 @@ func TestCheckResponseSnapshot_GetTableBucketReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -923,9 +929,15 @@ func TestCheckResponseSnapshot_GetTableBucketReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -1292,9 +1304,15 @@ func TestCheckResponseSnapshot_GetTableReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -1302,9 +1320,15 @@ func TestCheckResponseSnapshot_GetTableReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -1933,9 +1957,15 @@ func TestCheckResponseSnapshot_PutTableBucketReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -1943,9 +1973,15 @@ func TestCheckResponseSnapshot_PutTableBucketReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -2091,9 +2127,15 @@ func TestCheckResponseSnapshot_PutTableReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},
@@ -2101,9 +2143,15 @@ func TestCheckResponseSnapshot_PutTableReplication(t *testing.T) {
 					Destinations: []types.ReplicationDestination{
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 						{
 							DestinationTableBucketARN: ptr.String("__DestinationTableBucketARN__"),
+							Metrics: &types.ReplicationMetrics{
+								Status: types.ReplicationMetricsStatus("enabled"),
+							},
 						},
 					},
 				},

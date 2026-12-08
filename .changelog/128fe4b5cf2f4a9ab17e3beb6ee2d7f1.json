@@ -1,0 +1,8 @@
+{
+    "id": "128fe4b5-cf2f-4a9a-b17e-3beb6ee2d7f1",
+    "type": "feature",
+    "description": "AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the \"Failed to complete\" test run status and a reasonCode field explaining why a test run did not pass.",
+    "modules": [
+        "service/resiliencehubv2"
+    ]
+}

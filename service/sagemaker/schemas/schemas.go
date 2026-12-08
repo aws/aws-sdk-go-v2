@@ -4032,6 +4032,8 @@ var (
 	eHiddenSageMakerImage_VersionAliases                                                  smithy.SchemaExtensions
 	e_HiddenSageMakerImageVersionAliasesList                                              smithy.SchemaExtensions
 	e_HiddenSageMakerImageVersionAliasesList_member                                       smithy.SchemaExtensions
+	e_HiddenSpaceFeaturesList                                                             smithy.SchemaExtensions
+	e_HiddenSpaceFeaturesList_member                                                      smithy.SchemaExtensions
 	e_HolidayConfig                                                                       smithy.SchemaExtensions
 	e_HolidayConfig_member                                                                smithy.SchemaExtensions
 	eHolidayConfigAttributes                                                              smithy.SchemaExtensions
@@ -8579,6 +8581,10 @@ var (
 	eSpaceDetails_OwnershipSettingsSummary                                                smithy.SchemaExtensions
 	eSpaceDetails_SpaceDisplayName                                                        smithy.SchemaExtensions
 	e_SpaceEbsVolumeSizeInGb                                                              smithy.SchemaExtensions
+	eSpaceFeature                                                                         smithy.SchemaExtensions
+	eSpaceFeature_REMOTE_ACCESS                                                           smithy.SchemaExtensions
+	eSpaceFeature_QUICK_START_TEMPLATES                                                   smithy.SchemaExtensions
+	eSpaceFeature_SHARED_SPACE_CREATION                                                   smithy.SchemaExtensions
 	eSpaceIdleSettings                                                                    smithy.SchemaExtensions
 	eSpaceIdleSettings_IdleTimeoutInMinutes                                               smithy.SchemaExtensions
 	eSpaceJupyterLabAppSettings                                                           smithy.SchemaExtensions
@@ -8712,6 +8718,7 @@ var (
 	eStudioWebPortalSettings_HiddenInstanceTypes                                          smithy.SchemaExtensions
 	eStudioWebPortalSettings_HiddenSageMakerImageVersionAliases                           smithy.SchemaExtensions
 	eStudioWebPortalSettings_ExecutionRoleSessionNameMode                                 smithy.SchemaExtensions
+	eStudioWebPortalSettings_HiddenSpaceFeatures                                          smithy.SchemaExtensions
 	e_SubnetId                                                                            smithy.SchemaExtensions
 	e_Subnets                                                                             smithy.SchemaExtensions
 	e_Subnets_member                                                                      smithy.SchemaExtensions
@@ -15979,6 +15986,7 @@ var (
 	i_HiddenMlToolsList                                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HiddenMlToolsList"}
 	iHiddenSageMakerImage                                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HiddenSageMakerImage"}
 	i_HiddenSageMakerImageVersionAliasesList                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HiddenSageMakerImageVersionAliasesList"}
+	i_HiddenSpaceFeaturesList                                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HiddenSpaceFeaturesList"}
 	i_HolidayConfig                                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HolidayConfig"}
 	iHolidayConfigAttributes                                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HolidayConfigAttributes"}
 	iHomeEfsFileSystemCreation                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "HomeEfsFileSystemCreation"}
@@ -17173,6 +17181,7 @@ var (
 	iSpaceCodeEditorAppSettings                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceCodeEditorAppSettings"}
 	iSpaceDetails                                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceDetails"}
 	i_SpaceEbsVolumeSizeInGb                                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceEbsVolumeSizeInGb"}
+	iSpaceFeature                                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceFeature"}
 	iSpaceIdleSettings                                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceIdleSettings"}
 	iSpaceJupyterLabAppSettings                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceJupyterLabAppSettings"}
 	i_SpaceList                                                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemaker", Name: "SpaceList"}
@@ -19084,6 +19093,7 @@ var m_HiddenInstanceTypesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_H
 var m_HiddenMlToolsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HiddenMlToolsList_member}}
 var mHiddenSageMakerImage = smithy.SchemaMembers{List: []*smithy.Schema{&sHiddenSageMakerImage_SageMakerImageName, &sHiddenSageMakerImage_VersionAliases}}
 var m_HiddenSageMakerImageVersionAliasesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HiddenSageMakerImageVersionAliasesList_member}}
+var m_HiddenSpaceFeaturesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_HiddenSpaceFeaturesList_member}}
 var m_HolidayConfig = smithy.SchemaMembers{List: []*smithy.Schema{&s_HolidayConfig_member}}
 var mHolidayConfigAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sHolidayConfigAttributes_CountryCode}}
 var mHomeEfsFileSystemCreation = smithy.SchemaMembers{List: []*smithy.Schema{&sHomeEfsFileSystemCreation_Enabled, &sHomeEfsFileSystemCreation_Disabled}}
@@ -19891,6 +19901,7 @@ var mSourceIpConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sSourceIpConf
 var mSpaceAppLifecycleManagement = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceAppLifecycleManagement_IdleSettings}}
 var mSpaceCodeEditorAppSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceCodeEditorAppSettings_DefaultResourceSpec, &sSpaceCodeEditorAppSettings_AppLifecycleManagement}}
 var mSpaceDetails = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceDetails_DomainId, &sSpaceDetails_SpaceName, &sSpaceDetails_Status, &sSpaceDetails_CreationTime, &sSpaceDetails_LastModifiedTime, &sSpaceDetails_SpaceSettingsSummary, &sSpaceDetails_SpaceSharingSettingsSummary, &sSpaceDetails_OwnershipSettingsSummary, &sSpaceDetails_SpaceDisplayName}, Hash: &hSpaceDetails}
+var mSpaceFeature = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceFeature_REMOTE_ACCESS, &sSpaceFeature_QUICK_START_TEMPLATES, &sSpaceFeature_SHARED_SPACE_CREATION}}
 var mSpaceIdleSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceIdleSettings_IdleTimeoutInMinutes}}
 var mSpaceJupyterLabAppSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sSpaceJupyterLabAppSettings_DefaultResourceSpec, &sSpaceJupyterLabAppSettings_CodeRepositories, &sSpaceJupyterLabAppSettings_AppLifecycleManagement}}
 var m_SpaceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SpaceList_member}}
@@ -19914,7 +19925,7 @@ var mStudioLifecycleConfigDetails = smithy.SchemaMembers{List: []*smithy.Schema{
 var m_StudioLifecycleConfigsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StudioLifecycleConfigsList_member}}
 var mStudioLifecycleConfigSortKey = smithy.SchemaMembers{List: []*smithy.Schema{&sStudioLifecycleConfigSortKey_CreationTime, &sStudioLifecycleConfigSortKey_LastModifiedTime, &sStudioLifecycleConfigSortKey_Name}}
 var mStudioWebPortal = smithy.SchemaMembers{List: []*smithy.Schema{&sStudioWebPortal_Enabled, &sStudioWebPortal_Disabled}}
-var mStudioWebPortalSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sStudioWebPortalSettings_HiddenMlTools, &sStudioWebPortalSettings_HiddenAppTypes, &sStudioWebPortalSettings_HiddenInstanceTypes, &sStudioWebPortalSettings_HiddenSageMakerImageVersionAliases, &sStudioWebPortalSettings_ExecutionRoleSessionNameMode}}
+var mStudioWebPortalSettings = smithy.SchemaMembers{List: []*smithy.Schema{&sStudioWebPortalSettings_HiddenMlTools, &sStudioWebPortalSettings_HiddenAppTypes, &sStudioWebPortalSettings_HiddenInstanceTypes, &sStudioWebPortalSettings_HiddenSageMakerImageVersionAliases, &sStudioWebPortalSettings_ExecutionRoleSessionNameMode, &sStudioWebPortalSettings_HiddenSpaceFeatures}}
 var m_Subnets = smithy.SchemaMembers{List: []*smithy.Schema{&s_Subnets_member}}
 var mSubscribedWorkteam = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscribedWorkteam_WorkteamArn, &sSubscribedWorkteam_MarketplaceTitle, &sSubscribedWorkteam_SellerName, &sSubscribedWorkteam_MarketplaceDescription, &sSubscribedWorkteam_ListingId}}
 var m_SubscribedWorkteams = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscribedWorkteams_member}}
@@ -26768,6 +26779,8 @@ var sHiddenSageMakerImage_SageMakerImageName = smithy.NewStaticSchema(smithy.Sta
 var sHiddenSageMakerImage_VersionAliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionAliases", ID: &i_VersionAliasesList, Members: &m_VersionAliasesList, Type: smithy.ShapeTypeList, Ext: &eHiddenSageMakerImage_VersionAliases})
 var s_HiddenSageMakerImageVersionAliasesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HiddenSageMakerImageVersionAliasesList, Members: &m_HiddenSageMakerImageVersionAliasesList, Type: smithy.ShapeTypeList, Ext: &e_HiddenSageMakerImageVersionAliasesList})
 var s_HiddenSageMakerImageVersionAliasesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHiddenSageMakerImage, Members: &mHiddenSageMakerImage, Type: smithy.ShapeTypeStructure, Ext: &e_HiddenSageMakerImageVersionAliasesList_member})
+var s_HiddenSpaceFeaturesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HiddenSpaceFeaturesList, Members: &m_HiddenSpaceFeaturesList, Type: smithy.ShapeTypeList, Ext: &e_HiddenSpaceFeaturesList})
+var s_HiddenSpaceFeaturesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSpaceFeature, Members: &mSpaceFeature, Type: smithy.ShapeTypeEnum, Ext: &e_HiddenSpaceFeaturesList_member})
 var s_HolidayConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HolidayConfig, Members: &m_HolidayConfig, Type: smithy.ShapeTypeList, Ext: &e_HolidayConfig})
 var s_HolidayConfig_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iHolidayConfigAttributes, Members: &mHolidayConfigAttributes, Type: smithy.ShapeTypeStructure, Ext: &e_HolidayConfig_member})
 var sHolidayConfigAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHolidayConfigAttributes, Members: &mHolidayConfigAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHolidayConfigAttributes})
@@ -31315,6 +31328,10 @@ var sSpaceDetails_SpaceSharingSettingsSummary = smithy.NewStaticSchema(smithy.St
 var sSpaceDetails_OwnershipSettingsSummary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OwnershipSettingsSummary", ID: &iOwnershipSettingsSummary, Members: &mOwnershipSettingsSummary, Type: smithy.ShapeTypeStructure, Ext: &eSpaceDetails_OwnershipSettingsSummary})
 var sSpaceDetails_SpaceDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SpaceDisplayName", ID: &i_NonEmptyString64, Type: smithy.ShapeTypeString, Ext: &eSpaceDetails_SpaceDisplayName})
 var s_SpaceEbsVolumeSizeInGb = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SpaceEbsVolumeSizeInGb, Type: smithy.ShapeTypeInteger, Ext: &e_SpaceEbsVolumeSizeInGb})
+var sSpaceFeature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceFeature, Members: &mSpaceFeature, Type: smithy.ShapeTypeEnum, Ext: &eSpaceFeature})
+var sSpaceFeature_REMOTE_ACCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REMOTE_ACCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceFeature_REMOTE_ACCESS})
+var sSpaceFeature_QUICK_START_TEMPLATES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUICK_START_TEMPLATES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceFeature_QUICK_START_TEMPLATES})
+var sSpaceFeature_SHARED_SPACE_CREATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SHARED_SPACE_CREATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSpaceFeature_SHARED_SPACE_CREATION})
 var sSpaceIdleSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceIdleSettings, Members: &mSpaceIdleSettings, Type: smithy.ShapeTypeStructure, Ext: &eSpaceIdleSettings})
 var sSpaceIdleSettings_IdleTimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdleTimeoutInMinutes", ID: &i_IdleTimeoutInMinutes, Type: smithy.ShapeTypeInteger, Ext: &eSpaceIdleSettings_IdleTimeoutInMinutes})
 var sSpaceJupyterLabAppSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSpaceJupyterLabAppSettings, Members: &mSpaceJupyterLabAppSettings, Type: smithy.ShapeTypeStructure, Ext: &eSpaceJupyterLabAppSettings})
@@ -31448,6 +31465,7 @@ var sStudioWebPortalSettings_HiddenAppTypes = smithy.NewStaticSchema(smithy.Stat
 var sStudioWebPortalSettings_HiddenInstanceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenInstanceTypes", ID: &i_HiddenInstanceTypesList, Members: &m_HiddenInstanceTypesList, Type: smithy.ShapeTypeList, Ext: &eStudioWebPortalSettings_HiddenInstanceTypes})
 var sStudioWebPortalSettings_HiddenSageMakerImageVersionAliases = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenSageMakerImageVersionAliases", ID: &i_HiddenSageMakerImageVersionAliasesList, Members: &m_HiddenSageMakerImageVersionAliasesList, Type: smithy.ShapeTypeList, Ext: &eStudioWebPortalSettings_HiddenSageMakerImageVersionAliases})
 var sStudioWebPortalSettings_ExecutionRoleSessionNameMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExecutionRoleSessionNameMode", ID: &iExecutionRoleSessionNameMode, Members: &mExecutionRoleSessionNameMode, Type: smithy.ShapeTypeEnum, Ext: &eStudioWebPortalSettings_ExecutionRoleSessionNameMode})
+var sStudioWebPortalSettings_HiddenSpaceFeatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HiddenSpaceFeatures", ID: &i_HiddenSpaceFeaturesList, Members: &m_HiddenSpaceFeaturesList, Type: smithy.ShapeTypeList, Ext: &eStudioWebPortalSettings_HiddenSpaceFeatures})
 var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
 var s_Subnets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Subnets, Members: &m_Subnets, Type: smithy.ShapeTypeList, Ext: &e_Subnets})
 var s_Subnets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_Subnets_member})
@@ -42743,6 +42761,9 @@ var HiddenSageMakerImage_VersionAliases = &sHiddenSageMakerImage_VersionAliases
 var _HiddenSageMakerImageVersionAliasesList = &s_HiddenSageMakerImageVersionAliasesList
 var _HiddenSageMakerImageVersionAliasesList_member = &s_HiddenSageMakerImageVersionAliasesList_member
 
+var _HiddenSpaceFeaturesList = &s_HiddenSpaceFeaturesList
+var _HiddenSpaceFeaturesList_member = &s_HiddenSpaceFeaturesList_member
+
 var _HolidayConfig = &s_HolidayConfig
 var _HolidayConfig_member = &s_HolidayConfig_member
 
@@ -48484,6 +48505,11 @@ var SpaceDetails_SpaceDisplayName = &sSpaceDetails_SpaceDisplayName
 
 var _SpaceEbsVolumeSizeInGb = &s_SpaceEbsVolumeSizeInGb
 
+var SpaceFeature = &sSpaceFeature
+var SpaceFeature_REMOTE_ACCESS = &sSpaceFeature_REMOTE_ACCESS
+var SpaceFeature_QUICK_START_TEMPLATES = &sSpaceFeature_QUICK_START_TEMPLATES
+var SpaceFeature_SHARED_SPACE_CREATION = &sSpaceFeature_SHARED_SPACE_CREATION
+
 var SpaceIdleSettings = &sSpaceIdleSettings
 var SpaceIdleSettings_IdleTimeoutInMinutes = &sSpaceIdleSettings_IdleTimeoutInMinutes
 
@@ -48666,6 +48692,7 @@ var StudioWebPortalSettings_HiddenAppTypes = &sStudioWebPortalSettings_HiddenApp
 var StudioWebPortalSettings_HiddenInstanceTypes = &sStudioWebPortalSettings_HiddenInstanceTypes
 var StudioWebPortalSettings_HiddenSageMakerImageVersionAliases = &sStudioWebPortalSettings_HiddenSageMakerImageVersionAliases
 var StudioWebPortalSettings_ExecutionRoleSessionNameMode = &sStudioWebPortalSettings_ExecutionRoleSessionNameMode
+var StudioWebPortalSettings_HiddenSpaceFeatures = &sStudioWebPortalSettings_HiddenSpaceFeatures
 
 var _SubnetId = &s_SubnetId
 

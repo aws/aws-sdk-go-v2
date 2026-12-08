@@ -1740,6 +1740,331 @@ func (v *FailedReportOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines the settings of the failure mode assessment recency signal.
+type FailureModeAssessmentRecencySignal struct {
+
+	// The number of days after which the latest assessment counts as stale, from 1 to
+	// 90.
+	StalenessThresholdDays *int32
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeAssessmentRecencySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeAssessmentRecencySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeAssessmentRecencySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StalenessThresholdDays != nil {
+		s.WriteInt32(schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays, *v.StalenessThresholdDays)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeAssessmentRecencySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeAssessmentRecencySignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeAssessmentRecencySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeAssessmentRecencySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays:
+			v.StalenessThresholdDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeAssessmentRecencySignal_stalenessThresholdDays, v.StalenessThresholdDays)
+		case schemas.FailureModeAssessmentRecencySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeAssessmentRecencySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeAssessmentRecencySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeAssessmentRecencySignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that use failure mode assessment results.
+type FailureModeAssessmentSignals struct {
+
+	// The settings of the failure mode assessment recency signal.
+	FailureModeAssessmentRecency *FailureModeAssessmentRecencySignal
+
+	// The settings of the failure mode finding resolution rate signal.
+	FailureModeFindingResolutionRate *FailureModeFindingResolutionRateSignal
+
+	// The settings of the failure mode finding severity signal.
+	FailureModeFindingSeverity *FailureModeFindingSeveritySignal
+
+	// The settings of the policy achievability signal.
+	PolicyAchievability *PolicyAchievabilitySignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeAssessmentSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeAssessmentSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeAssessmentSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureModeAssessmentRecency != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeAssessmentRecency)
+		v.FailureModeAssessmentRecency.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureModeFindingResolutionRate != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeFindingResolutionRate)
+		v.FailureModeFindingResolutionRate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.FailureModeFindingSeverity != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_failureModeFindingSeverity)
+		v.FailureModeFindingSeverity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PolicyAchievability != nil {
+		s.WriteStruct(schemas.FailureModeAssessmentSignals_policyAchievability)
+		v.PolicyAchievability.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *FailureModeAssessmentSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeAssessmentSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeAssessmentSignals_failureModeAssessmentRecency:
+			v.FailureModeAssessmentRecency = &FailureModeAssessmentRecencySignal{}
+			return v.FailureModeAssessmentRecency.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_failureModeFindingResolutionRate:
+			v.FailureModeFindingResolutionRate = &FailureModeFindingResolutionRateSignal{}
+			return v.FailureModeFindingResolutionRate.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_failureModeFindingSeverity:
+			v.FailureModeFindingSeverity = &FailureModeFindingSeveritySignal{}
+			return v.FailureModeFindingSeverity.Deserialize(d)
+		case schemas.FailureModeAssessmentSignals_policyAchievability:
+			v.PolicyAchievability = &PolicyAchievabilitySignal{}
+			return v.PolicyAchievability.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the failure mode finding resolution rate signal.
+type FailureModeFindingResolutionRateDetails struct {
+
+	// The number of open findings that the signal counted.
+	OpenFindingCount *int32
+
+	// The number of resolved findings that the signal counted.
+	ResolvedFindingCount *int32
+
+	// The total number of days that those findings have been open, counted when the
+	// score was calculated.
+	TotalOpenDays *int32
+
+	// The total number of days that your team took to resolve those findings.
+	TotalResolutionDays *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingResolutionRateDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingResolutionRateDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingResolutionRateDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_openFindingCount, *v.OpenFindingCount)
+	}
+	if v.ResolvedFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount, *v.ResolvedFindingCount)
+	}
+	if v.TotalOpenDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_totalOpenDays, *v.TotalOpenDays)
+	}
+	if v.TotalResolutionDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays, *v.TotalResolutionDays)
+	}
+}
+func (v *FailureModeFindingResolutionRateDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingResolutionRateDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingResolutionRateDetails_openFindingCount:
+			v.OpenFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_openFindingCount, v.OpenFindingCount)
+		case schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount:
+			v.ResolvedFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_resolvedFindingCount, v.ResolvedFindingCount)
+		case schemas.FailureModeFindingResolutionRateDetails_totalOpenDays:
+			v.TotalOpenDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_totalOpenDays, v.TotalOpenDays)
+		case schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays:
+			v.TotalResolutionDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateDetails_totalResolutionDays, v.TotalResolutionDays)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the failure mode finding resolution rate signal.
+type FailureModeFindingResolutionRateSignal struct {
+
+	// The target average number of days to resolve a finding, from 1 to 90.
+	ResolutionTargetDays *int32
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingResolutionRateSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingResolutionRateSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingResolutionRateSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResolutionTargetDays != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays, *v.ResolutionTargetDays)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeFindingResolutionRateSignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeFindingResolutionRateSignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeFindingResolutionRateSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingResolutionRateSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays:
+			v.ResolutionTargetDays = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateSignal_resolutionTargetDays, v.ResolutionTargetDays)
+		case schemas.FailureModeFindingResolutionRateSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeFindingResolutionRateSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeFindingResolutionRateSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingResolutionRateSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the failure mode finding severity signal.
+type FailureModeFindingSeverityDetails struct {
+
+	// The number of open high severity findings.
+	OpenHighFindingCount *int32
+
+	// The number of open low severity findings.
+	OpenLowFindingCount *int32
+
+	// The number of open medium severity findings.
+	OpenMediumFindingCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingSeverityDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingSeverityDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingSeverityDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OpenHighFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openHighFindingCount, *v.OpenHighFindingCount)
+	}
+	if v.OpenLowFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openLowFindingCount, *v.OpenLowFindingCount)
+	}
+	if v.OpenMediumFindingCount != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeverityDetails_openMediumFindingCount, *v.OpenMediumFindingCount)
+	}
+}
+func (v *FailureModeFindingSeverityDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingSeverityDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingSeverityDetails_openHighFindingCount:
+			v.OpenHighFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openHighFindingCount, v.OpenHighFindingCount)
+		case schemas.FailureModeFindingSeverityDetails_openLowFindingCount:
+			v.OpenLowFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openLowFindingCount, v.OpenLowFindingCount)
+		case schemas.FailureModeFindingSeverityDetails_openMediumFindingCount:
+			v.OpenMediumFindingCount = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeverityDetails_openMediumFindingCount, v.OpenMediumFindingCount)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the failure mode finding severity signal.
+type FailureModeFindingSeveritySignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *FailureModeFindingSeveritySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FailureModeFindingSeveritySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FailureModeFindingSeveritySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.FailureModeFindingSeveritySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.FailureModeFindingSeveritySignal_weight, *v.Weight)
+	}
+}
+func (v *FailureModeFindingSeveritySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FailureModeFindingSeveritySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FailureModeFindingSeveritySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.FailureModeFindingSeveritySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.FailureModeFindingSeveritySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.FailureModeFindingSeveritySignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Represents a resilience finding from a failure mode assessment.
 type Finding struct {
 
@@ -2712,6 +3037,50 @@ func (v *Policy) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Defines the settings of the policy achievability signal.
+type PolicyAchievabilitySignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyAchievabilitySignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyAchievabilitySignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyAchievabilitySignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.PolicyAchievabilitySignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.PolicyAchievabilitySignal_weight, *v.Weight)
+	}
+}
+func (v *PolicyAchievabilitySignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyAchievabilitySignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyAchievabilitySignal_status:
+			var ev string
+			if err := d.ReadString(schemas.PolicyAchievabilitySignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.PolicyAchievabilitySignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.PolicyAchievabilitySignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Contains details about the service that started using the policy, such as the
 // account that owns the service.
 type PolicyAttachedToServiceMetadata struct {
@@ -3523,6 +3892,135 @@ func (v *ReportOutputConfigurationMemberS3) Deserialize(d smithy.ShapeDeserializ
 	return v.Value.Deserialize(d)
 }
 
+// Contains the resilience score of a service and the signals behind it.
+type ResilienceScore struct {
+
+	// The band that the resilience score falls into.
+	Band ScoreBand
+
+	// The resilience score of the service, from 0 to 100.
+	Score *float64
+
+	// The signals that make up the resilience score.
+	Signals []ScoreSignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceScore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceScore)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceScore) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ResilienceScore_band, string(v.Band))
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.ResilienceScore_score, *v.Score)
+	}
+	if v.Signals != nil {
+		serializeScoreSignalList(s, schemas.ResilienceScore_signals, v.Signals)
+	}
+}
+func (v *ResilienceScore) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceScore, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceScore_band:
+			var ev string
+			if err := d.ReadString(schemas.ResilienceScore_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ResilienceScore_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.ResilienceScore_score, v.Score)
+		case schemas.ResilienceScore_signals:
+			return deserializeScoreSignalList(d, schemas.ResilienceScore_signals, &v.Signals)
+		}
+		return nil
+	})
+}
+
+// Contains the resilience score of a service, without its signals.
+type ResilienceScoreSummary struct {
+
+	// The band that the resilience score falls into.
+	Band ScoreBand
+
+	// The resilience score of the service, from 0 to 100.
+	Score *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceScoreSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceScoreSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceScoreSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ResilienceScoreSummary_band, string(v.Band))
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.ResilienceScoreSummary_score, *v.Score)
+	}
+}
+func (v *ResilienceScoreSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceScoreSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceScoreSummary_band:
+			var ev string
+			if err := d.ReadString(schemas.ResilienceScoreSummary_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ResilienceScoreSummary_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.ResilienceScoreSummary_score, v.Score)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that use resilience test results.
+type ResilienceTestingSignals struct {
+
+	// The settings of the test run success rate signal.
+	TestRunSuccessRate *TestRunSuccessRateSignal
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResilienceTestingSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResilienceTestingSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResilienceTestingSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TestRunSuccessRate != nil {
+		s.WriteStruct(schemas.ResilienceTestingSignals_testRunSuccessRate)
+		v.TestRunSuccessRate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ResilienceTestingSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResilienceTestingSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResilienceTestingSignals_testRunSuccessRate:
+			v.TestRunSuccessRate = &TestRunSuccessRateSignal{}
+			return v.TestRunSuccessRate.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // A single AWS resource that AWS Fault Injection Service (AWS FIS) resolved as a
 // target during a test run.
 type ResolvedTargetResource struct {
@@ -3956,6 +4454,326 @@ func (v *S3ReportOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Contains one signal that contributes to the resilience score.
+type ScoreSignal struct {
+
+	// The name of the signal.
+	//
+	// This member is required.
+	Name ScoreSignalName
+
+	// The status of the signal.
+	//
+	// This member is required.
+	Status ScoreSignalStatus
+
+	// The weight of the signal in the resilience score.
+	//
+	// This member is required.
+	Weight *int32
+
+	// The data behind the sub-score of the signal.
+	Details ScoreSignalDetails
+
+	// The sub-score of the signal, from 0 to 100.
+	SubScore *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoreSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoreSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Details != nil {
+		serializeScoreSignalDetails(s, schemas.ScoreSignal_details, v.Details)
+	}
+	if v.Name != "" {
+		s.WriteString(schemas.ScoreSignal_name, string(v.Name))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScoreSignal_status, string(v.Status))
+	}
+	if v.SubScore != nil {
+		s.WriteFloat64(schemas.ScoreSignal_subScore, *v.SubScore)
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.ScoreSignal_weight, *v.Weight)
+	}
+}
+func (v *ScoreSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoreSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoreSignal_details:
+			return deserializeScoreSignalDetails(d, schemas.ScoreSignal_details, &v.Details)
+		case schemas.ScoreSignal_name:
+			var ev string
+			if err := d.ReadString(schemas.ScoreSignal_name, &ev); err != nil {
+				return err
+			}
+			v.Name = ScoreSignalName(ev)
+			return nil
+		case schemas.ScoreSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.ScoreSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ScoreSignalStatus(ev)
+			return nil
+		case schemas.ScoreSignal_subScore:
+			v.SubScore = new(float64)
+			return d.ReadFloat64(schemas.ScoreSignal_subScore, v.SubScore)
+		case schemas.ScoreSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.ScoreSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
+// Contains the data behind the sub-score of a signal.
+//
+// The following types satisfy this interface:
+//
+//	ScoreSignalDetailsMemberFailureModeFindingResolutionRate
+//	ScoreSignalDetailsMemberFailureModeFindingSeverity
+//	ScoreSignalDetailsMemberTestRunSuccessRate
+type ScoreSignalDetails interface {
+	isScoreSignalDetails()
+}
+
+// The data behind the failure mode finding resolution rate signal.
+type ScoreSignalDetailsMemberFailureModeFindingResolutionRate struct {
+	Value FailureModeFindingResolutionRateDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberFailureModeFindingResolutionRate) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberFailureModeFindingResolutionRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingResolutionRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberFailureModeFindingResolutionRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The data behind the failure mode finding severity signal.
+type ScoreSignalDetailsMemberFailureModeFindingSeverity struct {
+	Value FailureModeFindingSeverityDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberFailureModeFindingSeverity) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberFailureModeFindingSeverity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_failureModeFindingSeverity)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberFailureModeFindingSeverity) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The data behind the test run success rate signal.
+type ScoreSignalDetailsMemberTestRunSuccessRate struct {
+	Value TestRunSuccessRateDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*ScoreSignalDetailsMemberTestRunSuccessRate) isScoreSignalDetails() {}
+func (v *ScoreSignalDetailsMemberTestRunSuccessRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreSignalDetails_testRunSuccessRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ScoreSignalDetailsMemberTestRunSuccessRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the score thresholds that map a resilience score to a band.
+type ScoreThresholds struct {
+
+	// The lowest score, from 0 to 100, in the FAIR band.
+	Fair *int32
+
+	// The lowest score, from 0 to 100, in the GOOD band.
+	Good *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoreThresholds) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoreThresholds)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoreThresholds) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fair != nil {
+		s.WriteInt32(schemas.ScoreThresholds_fair, *v.Fair)
+	}
+	if v.Good != nil {
+		s.WriteInt32(schemas.ScoreThresholds_good, *v.Good)
+	}
+}
+func (v *ScoreThresholds) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoreThresholds, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoreThresholds_fair:
+			v.Fair = new(int32)
+			return d.ReadInt32(schemas.ScoreThresholds_fair, v.Fair)
+		case schemas.ScoreThresholds_good:
+			v.Good = new(int32)
+			return d.ReadInt32(schemas.ScoreThresholds_good, v.Good)
+		}
+		return nil
+	})
+}
+
+// Contains the resilience scoring configuration of an account.
+type ScoringConfiguration struct {
+
+	// The enablement status of scoring for the account.
+	//
+	// This member is required.
+	Status EnablementStatus
+
+	// The scope of the scoring configuration.
+	Scope ScoringConfigurationScope
+
+	// The score thresholds that define the score bands.
+	ScoreThresholds *ScoreThresholds
+
+	// The settings of the signals that contribute to the resilience score.
+	Signals *ScoringSignals
+
+	// The source of the active scoring configuration.
+	Source ScoringConfigurationSource
+
+	// The timestamp when the configuration was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoringConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoringConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoringConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Scope != "" {
+		s.WriteString(schemas.ScoringConfiguration_scope, string(v.Scope))
+	}
+	if v.ScoreThresholds != nil {
+		s.WriteStruct(schemas.ScoringConfiguration_scoreThresholds)
+		v.ScoreThresholds.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Signals != nil {
+		s.WriteStruct(schemas.ScoringConfiguration_signals)
+		v.Signals.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ScoringConfiguration_source, string(v.Source))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ScoringConfiguration_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ScoringConfiguration_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ScoringConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoringConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoringConfiguration_scope:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_scope, &ev); err != nil {
+				return err
+			}
+			v.Scope = ScoringConfigurationScope(ev)
+			return nil
+		case schemas.ScoringConfiguration_scoreThresholds:
+			v.ScoreThresholds = &ScoreThresholds{}
+			return v.ScoreThresholds.Deserialize(d)
+		case schemas.ScoringConfiguration_signals:
+			v.Signals = &ScoringSignals{}
+			return v.Signals.Deserialize(d)
+		case schemas.ScoringConfiguration_source:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_source, &ev); err != nil {
+				return err
+			}
+			v.Source = ScoringConfigurationSource(ev)
+			return nil
+		case schemas.ScoringConfiguration_status:
+			var ev string
+			if err := d.ReadString(schemas.ScoringConfiguration_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.ScoringConfiguration_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ScoringConfiguration_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Contains the settings of the signals that contribute to the resilience score.
+type ScoringSignals struct {
+
+	// The settings of the signals that use failure mode assessment results.
+	FailureModeAssessment *FailureModeAssessmentSignals
+
+	// The settings of the signals that use resilience test results.
+	ResilienceTesting *ResilienceTestingSignals
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoringSignals) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoringSignals)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoringSignals) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FailureModeAssessment != nil {
+		s.WriteStruct(schemas.ScoringSignals_failureModeAssessment)
+		v.FailureModeAssessment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ResilienceTesting != nil {
+		s.WriteStruct(schemas.ScoringSignals_resilienceTesting)
+		v.ResilienceTesting.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ScoringSignals) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoringSignals, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoringSignals_failureModeAssessment:
+			v.FailureModeAssessment = &FailureModeAssessmentSignals{}
+			return v.FailureModeAssessment.Deserialize(d)
+		case schemas.ScoringSignals_resilienceTesting:
+			v.ResilienceTesting = &ResilienceTestingSignals{}
+			return v.ResilienceTesting.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 // Represents a service in Resilience Hub. A service is the primary unit of
 // resilience assessment.
 type Service struct {
@@ -4026,6 +4844,9 @@ type Service struct {
 
 	// Indicates whether the assessment should be rerun.
 	RerunAssessment *bool
+
+	// The resilience score of the service.
+	ResilienceScore *ResilienceScore
 
 	// The number of resolved findings for the service.
 	ResolvedFindingsCount *int32
@@ -4123,6 +4944,11 @@ func (v *Service) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RerunAssessment != nil {
 		s.WriteBool(schemas.Service_rerunAssessment, *v.RerunAssessment)
 	}
+	if v.ResilienceScore != nil {
+		s.WriteStruct(schemas.Service_resilienceScore)
+		v.ResilienceScore.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ResolvedFindingsCount != nil {
 		s.WriteInt32(schemas.Service_resolvedFindingsCount, *v.ResolvedFindingsCount)
 	}
@@ -4206,6 +5032,9 @@ func (v *Service) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Service_rerunAssessment:
 			v.RerunAssessment = new(bool)
 			return d.ReadBool(schemas.Service_rerunAssessment, v.RerunAssessment)
+		case schemas.Service_resilienceScore:
+			v.ResilienceScore = &ResilienceScore{}
+			return v.ResilienceScore.Deserialize(d)
 		case schemas.Service_resolvedFindingsCount:
 			v.ResolvedFindingsCount = new(int32)
 			return d.ReadInt32(schemas.Service_resolvedFindingsCount, v.ResolvedFindingsCount)
@@ -4234,6 +5063,10 @@ type ServiceAchievabilityUpdatedMetadata struct {
 	// The updated achievability status of the availability SLO.
 	AvailabilitySlo *string
 
+	// Specifies the updated achievability status of the data recovery time between
+	// backups.
+	DataRecoveryTimeBetweenBackups *string
+
 	// The updated achievability status of the multi-AZ RTO and RPO targets.
 	MultiAzRtoRpo *string
 
@@ -4256,6 +5089,9 @@ func (v *ServiceAchievabilityUpdatedMetadata) SerializeMembers(s smithy.ShapeSer
 	if v.AvailabilitySlo != nil {
 		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo, *v.AvailabilitySlo)
 	}
+	if v.DataRecoveryTimeBetweenBackups != nil {
+		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups, *v.DataRecoveryTimeBetweenBackups)
+	}
 	if v.MultiAzRtoRpo != nil {
 		s.WriteString(schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, *v.MultiAzRtoRpo)
 	}
@@ -4272,6 +5108,9 @@ func (v *ServiceAchievabilityUpdatedMetadata) Deserialize(d smithy.ShapeDeserial
 		case schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo:
 			v.AvailabilitySlo = new(string)
 			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_availabilitySlo, v.AvailabilitySlo)
+		case schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups:
+			v.DataRecoveryTimeBetweenBackups = new(string)
+			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_dataRecoveryTimeBetweenBackups, v.DataRecoveryTimeBetweenBackups)
 		case schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo:
 			v.MultiAzRtoRpo = new(string)
 			return d.ReadString(schemas.ServiceAchievabilityUpdatedMetadata_multiAzRtoRpo, v.MultiAzRtoRpo)
@@ -5587,6 +6426,160 @@ func (v *ServiceResourcesDisassociatedMetadata) Deserialize(d smithy.ShapeDeseri
 	})
 }
 
+// Contains a change in the resilience score of a service and its cause.
+type ServiceScoreEvent struct {
+
+	// The unique identifier of the event.
+	//
+	// This member is required.
+	EventId *string
+
+	// The type of the event.
+	//
+	// This member is required.
+	EventType ServiceScoreEventType
+
+	// The ARN of the service the event belongs to.
+	//
+	// This member is required.
+	ServiceArn *string
+
+	// The timestamp of the event.
+	//
+	// This member is required.
+	Timestamp *time.Time
+
+	// The band of the score after the change.
+	Band ScoreBand
+
+	// The title and description of the event.
+	EventDetails *ServiceScoreEventDetails
+
+	// The score of the service after the change.
+	NewScore *float64
+
+	// The score of the service before the change.
+	OldScore *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceScoreEvent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceScoreEvent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceScoreEvent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Band != "" {
+		s.WriteString(schemas.ServiceScoreEvent_band, string(v.Band))
+	}
+	if v.EventDetails != nil {
+		s.WriteStruct(schemas.ServiceScoreEvent_eventDetails)
+		v.EventDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EventId != nil {
+		s.WriteString(schemas.ServiceScoreEvent_eventId, *v.EventId)
+	}
+	if v.EventType != "" {
+		s.WriteString(schemas.ServiceScoreEvent_eventType, string(v.EventType))
+	}
+	if v.NewScore != nil {
+		s.WriteFloat64(schemas.ServiceScoreEvent_newScore, *v.NewScore)
+	}
+	if v.OldScore != nil {
+		s.WriteFloat64(schemas.ServiceScoreEvent_oldScore, *v.OldScore)
+	}
+	if v.ServiceArn != nil {
+		s.WriteString(schemas.ServiceScoreEvent_serviceArn, *v.ServiceArn)
+	}
+	if v.Timestamp != nil {
+		s.WriteTime(schemas.ServiceScoreEvent_timestamp, *v.Timestamp)
+	}
+}
+func (v *ServiceScoreEvent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceScoreEvent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceScoreEvent_band:
+			var ev string
+			if err := d.ReadString(schemas.ServiceScoreEvent_band, &ev); err != nil {
+				return err
+			}
+			v.Band = ScoreBand(ev)
+			return nil
+		case schemas.ServiceScoreEvent_eventDetails:
+			v.EventDetails = &ServiceScoreEventDetails{}
+			return v.EventDetails.Deserialize(d)
+		case schemas.ServiceScoreEvent_eventId:
+			v.EventId = new(string)
+			return d.ReadString(schemas.ServiceScoreEvent_eventId, v.EventId)
+		case schemas.ServiceScoreEvent_eventType:
+			var ev string
+			if err := d.ReadString(schemas.ServiceScoreEvent_eventType, &ev); err != nil {
+				return err
+			}
+			v.EventType = ServiceScoreEventType(ev)
+			return nil
+		case schemas.ServiceScoreEvent_newScore:
+			v.NewScore = new(float64)
+			return d.ReadFloat64(schemas.ServiceScoreEvent_newScore, v.NewScore)
+		case schemas.ServiceScoreEvent_oldScore:
+			v.OldScore = new(float64)
+			return d.ReadFloat64(schemas.ServiceScoreEvent_oldScore, v.OldScore)
+		case schemas.ServiceScoreEvent_serviceArn:
+			v.ServiceArn = new(string)
+			return d.ReadString(schemas.ServiceScoreEvent_serviceArn, v.ServiceArn)
+		case schemas.ServiceScoreEvent_timestamp:
+			v.Timestamp = new(time.Time)
+			return d.ReadTime(schemas.ServiceScoreEvent_timestamp, v.Timestamp)
+		}
+		return nil
+	})
+}
+
+// Contains the title and description of a score event.
+type ServiceScoreEventDetails struct {
+
+	// The title of the event.
+	//
+	// This member is required.
+	Title *string
+
+	// The description of the event.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ServiceScoreEventDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceScoreEventDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceScoreEventDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.ServiceScoreEventDetails_description, *v.Description)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.ServiceScoreEventDetails_title, *v.Title)
+	}
+}
+func (v *ServiceScoreEventDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceScoreEventDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceScoreEventDetails_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ServiceScoreEventDetails_description, v.Description)
+		case schemas.ServiceScoreEventDetails_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.ServiceScoreEventDetails_title, v.Title)
+		}
+		return nil
+	})
+}
+
 // Contains summary information about a service.
 type ServiceSummary struct {
 
@@ -5647,6 +6640,9 @@ type ServiceSummary struct {
 
 	// The Regions where the service operates.
 	Regions []string
+
+	// The resilience score of the service, without its signals.
+	ResilienceScore *ResilienceScoreSummary
 
 	// The number of resolved findings.
 	ResolvedFindingsCount *int32
@@ -5710,6 +6706,11 @@ func (v *ServiceSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Regions != nil {
 		serializeRegionList(s, schemas.ServiceSummary_regions, v.Regions)
 	}
+	if v.ResilienceScore != nil {
+		s.WriteStruct(schemas.ServiceSummary_resilienceScore)
+		v.ResilienceScore.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ResolvedFindingsCount != nil {
 		s.WriteInt32(schemas.ServiceSummary_resolvedFindingsCount, *v.ResolvedFindingsCount)
 	}
@@ -5771,6 +6772,9 @@ func (v *ServiceSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.ServiceSummary_policyArn, v.PolicyArn)
 		case schemas.ServiceSummary_regions:
 			return deserializeRegionList(d, schemas.ServiceSummary_regions, &v.Regions)
+		case schemas.ServiceSummary_resilienceScore:
+			v.ResilienceScore = &ResilienceScoreSummary{}
+			return v.ResilienceScore.Deserialize(d)
 		case schemas.ServiceSummary_resolvedFindingsCount:
 			v.ResolvedFindingsCount = new(int32)
 			return d.ReadInt32(schemas.ServiceSummary_resolvedFindingsCount, v.ResolvedFindingsCount)
@@ -7501,6 +8505,9 @@ type TestRun struct {
 	// The resilience policy snapshotted from the service when the run was started.
 	Policy *TestRunPolicySnapshot
 
+	// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+	ReasonCode TestRunReasonCode
+
 	// The identifier of the ARC Region switch execution detected during the test run.
 	RegionSwitchExecutionId *string
 
@@ -7578,6 +8585,9 @@ func (v *TestRun) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.TestRun_policy)
 		v.Policy.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.TestRun_reasonCode, string(v.ReasonCode))
 	}
 	if v.RegionSwitchExecutionId != nil {
 		s.WriteString(schemas.TestRun_regionSwitchExecutionId, *v.RegionSwitchExecutionId)
@@ -7661,6 +8671,13 @@ func (v *TestRun) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRun_policy:
 			v.Policy = &TestRunPolicySnapshot{}
 			return v.Policy.Deserialize(d)
+		case schemas.TestRun_reasonCode:
+			var ev string
+			if err := d.ReadString(schemas.TestRun_reasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = TestRunReasonCode(ev)
+			return nil
 		case schemas.TestRun_regionSwitchExecutionId:
 			v.RegionSwitchExecutionId = new(string)
 			return d.ReadString(schemas.TestRun_regionSwitchExecutionId, v.RegionSwitchExecutionId)
@@ -8489,6 +9506,90 @@ func (v *TestRunSuccessCriteriaAlarmSummary) Deserialize(d smithy.ShapeDeseriali
 	})
 }
 
+// Contains the data behind the test run success rate signal.
+type TestRunSuccessRateDetails struct {
+
+	// The number of recommended test templates whose latest run passed.
+	PassedTestRunCount *int32
+
+	// The number of recommended test templates whose latest run passed or failed.
+	TotalTestRunCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestRunSuccessRateDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestRunSuccessRateDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestRunSuccessRateDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PassedTestRunCount != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateDetails_passedTestRunCount, *v.PassedTestRunCount)
+	}
+	if v.TotalTestRunCount != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateDetails_totalTestRunCount, *v.TotalTestRunCount)
+	}
+}
+func (v *TestRunSuccessRateDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestRunSuccessRateDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestRunSuccessRateDetails_passedTestRunCount:
+			v.PassedTestRunCount = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateDetails_passedTestRunCount, v.PassedTestRunCount)
+		case schemas.TestRunSuccessRateDetails_totalTestRunCount:
+			v.TotalTestRunCount = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateDetails_totalTestRunCount, v.TotalTestRunCount)
+		}
+		return nil
+	})
+}
+
+// Defines the settings of the test run success rate signal.
+type TestRunSuccessRateSignal struct {
+
+	// The enablement status of the signal.
+	Status EnablementStatus
+
+	// The weight of the signal in the resilience score.
+	Weight *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TestRunSuccessRateSignal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TestRunSuccessRateSignal)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TestRunSuccessRateSignal) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.TestRunSuccessRateSignal_status, string(v.Status))
+	}
+	if v.Weight != nil {
+		s.WriteInt32(schemas.TestRunSuccessRateSignal_weight, *v.Weight)
+	}
+}
+func (v *TestRunSuccessRateSignal) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TestRunSuccessRateSignal, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TestRunSuccessRateSignal_status:
+			var ev string
+			if err := d.ReadString(schemas.TestRunSuccessRateSignal_status, &ev); err != nil {
+				return err
+			}
+			v.Status = EnablementStatus(ev)
+			return nil
+		case schemas.TestRunSuccessRateSignal_weight:
+			v.Weight = new(int32)
+			return d.ReadInt32(schemas.TestRunSuccessRateSignal_weight, v.Weight)
+		}
+		return nil
+	})
+}
+
 // Contains summary information about a test run.
 type TestRunSummary struct {
 
@@ -8523,6 +9624,9 @@ type TestRunSummary struct {
 	// FAILED or ERROR.
 	ErrorMessage *string
 
+	// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+	ReasonCode TestRunReasonCode
+
 	// The ARN of the service the test run belongs to.
 	ServiceArn *string
 
@@ -8544,6 +9648,9 @@ func (v *TestRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ErrorMessage != nil {
 		s.WriteString(schemas.TestRunSummary_errorMessage, *v.ErrorMessage)
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.TestRunSummary_reasonCode, string(v.ReasonCode))
 	}
 	if v.ServiceArn != nil {
 		s.WriteString(schemas.TestRunSummary_serviceArn, *v.ServiceArn)
@@ -8577,6 +9684,13 @@ func (v *TestRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TestRunSummary_errorMessage:
 			v.ErrorMessage = new(string)
 			return d.ReadString(schemas.TestRunSummary_errorMessage, v.ErrorMessage)
+		case schemas.TestRunSummary_reasonCode:
+			var ev string
+			if err := d.ReadString(schemas.TestRunSummary_reasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = TestRunReasonCode(ev)
+			return nil
 		case schemas.TestRunSummary_serviceArn:
 			v.ServiceArn = new(string)
 			return d.ReadString(schemas.TestRunSummary_serviceArn, v.ServiceArn)
@@ -9235,6 +10349,7 @@ func (*UnknownUnionMember) isPolicyEventMetadata()       {}
 func (*UnknownUnionMember) isReportOutput()              {}
 func (*UnknownUnionMember) isReportOutputConfiguration() {}
 func (*UnknownUnionMember) isResourceConfiguration()     {}
+func (*UnknownUnionMember) isScoreSignalDetails()        {}
 func (*UnknownUnionMember) isServiceEventMetadata()      {}
 func (*UnknownUnionMember) isSystemEventMetadata()       {}
 func (*UnknownUnionMember) isTestRunSourceEventDetail()  {}

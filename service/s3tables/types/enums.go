@@ -430,6 +430,25 @@ func (PayloadFormat) Values() []PayloadFormat {
 	}
 }
 
+type ReplicationMetricsStatus string
+
+// Enum values for ReplicationMetricsStatus
+const (
+	ReplicationMetricsStatusEnabled  ReplicationMetricsStatus = "enabled"
+	ReplicationMetricsStatusDisabled ReplicationMetricsStatus = "disabled"
+)
+
+// Values returns all known values for ReplicationMetricsStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicationMetricsStatus) Values() []ReplicationMetricsStatus {
+	return []ReplicationMetricsStatus{
+		"enabled",
+		"disabled",
+	}
+}
+
 type ReplicationStatus string
 
 // Enum values for ReplicationStatus
