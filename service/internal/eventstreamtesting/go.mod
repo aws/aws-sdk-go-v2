@@ -8,7 +8,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/credentials v1.21.8
 )
 
-require github.com/aws/smithy-go v1.28.11 // indirect
+require github.com/aws/smithy-go v1.28.14 // indirect
 
 replace github.com/aws/aws-sdk-go-v2 => ../../../
 
