@@ -1,8 +1,0 @@
-{
-    "id": "368bdce7-ed67-4ea8-81ee-467a9a1c1a69",
-    "type": "feature",
-    "description": "Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.",
-    "modules": [
-        "service/s3tables"
-    ]
-}

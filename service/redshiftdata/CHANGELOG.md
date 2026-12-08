@@ -1,3 +1,8 @@
+# v1.52.11 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.52.10 (2026-12-07)
 
 * **Documentation**: Documentation updates for using the Amazon Redshift Data API on Amazon Redshift Serverless with express configuration

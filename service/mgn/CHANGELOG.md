@@ -1,3 +1,8 @@
+# v1.59.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.59.0 (2026-12-01)
 
 * **Feature**: Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults.

@@ -3,4 +3,4 @@
 package manager
 
 // goModuleVersion is the tagged release for this module
-const goModuleVersion = "1.23.35"
+const goModuleVersion = "1.23.36"

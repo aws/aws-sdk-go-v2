@@ -1,3 +1,9 @@
+# v1.15.0 (2026-12-08)
+
+* **Feature**: AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.14.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

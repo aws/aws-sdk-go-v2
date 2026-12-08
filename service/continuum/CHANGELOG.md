@@ -1,3 +1,8 @@
+# v1.1.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.1.0 (2026-12-01.2)
 
 * **Feature**: Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.

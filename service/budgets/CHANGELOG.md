@@ -1,3 +1,8 @@
+# v1.54.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.54.0 (2026-12-01.2)
 
 * **Feature**: AI Cost Governance - Account-level and user-based cost budgets

@@ -1,3 +1,8 @@
+# v1.56.1 (2026-12-08)
+
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.56.0 (2026-12-04)
 
 * **Feature**: This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type.

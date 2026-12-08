@@ -1,3 +1,30 @@
+# Release (2026-12-08)
+
+## General Highlights
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/connectcontactlens`: [v1.46.0](service/connectcontactlens/CHANGELOG.md#v1460-2026-12-08)
+  * **Feature**: Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.
+* `github.com/aws/aws-sdk-go-v2/service/evs`: [v1.26.0](service/evs/CHANGELOG.md#v1260-2026-12-08)
+  * **Feature**: Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
+* `github.com/aws/aws-sdk-go-v2/service/invoicing`: [v1.26.0](service/invoicing/CHANGELOG.md#v1260-2026-12-08)
+  * **Feature**: Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+* `github.com/aws/aws-sdk-go-v2/service/lambda`: [v1.119.0](service/lambda/CHANGELOG.md#v11190-2026-12-08)
+  * **Feature**: Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+* `github.com/aws/aws-sdk-go-v2/service/medialive`: [v1.119.0](service/medialive/CHANGELOG.md#v11190-2026-12-08)
+  * **Feature**: AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.
+* `github.com/aws/aws-sdk-go-v2/service/resiliencehubv2`: [v1.15.0](service/resiliencehubv2/CHANGELOG.md#v1150-2026-12-08)
+  * **Feature**: AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+* `github.com/aws/aws-sdk-go-v2/service/s3tables`: [v1.29.0](service/s3tables/CHANGELOG.md#v1290-2026-12-08)
+  * **Feature**: Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.296.0](service/sagemaker/CHANGELOG.md#v12960-2026-12-08)
+  * **Feature**: Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+* `github.com/aws/aws-sdk-go-v2/service/startups`: [v1.0.0](service/startups/CHANGELOG.md#v100-2026-12-08)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of the AWS Startups service
+
 # Release (2026-12-07)
 
 ## General Highlights

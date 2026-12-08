@@ -1,3 +1,9 @@
+# v1.26.0 (2026-12-08)
+
+* **Feature**: Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.25.0 (2026-12-04)
 
 * **Feature**: Add Zip as an AWS-supported 3rd party procurement portal.

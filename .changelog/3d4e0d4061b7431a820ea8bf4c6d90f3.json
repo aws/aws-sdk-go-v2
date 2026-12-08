@@ -1,8 +1,0 @@
-{
-    "id": "3d4e0d40-61b7-431a-820e-a8bf4c6d90f3",
-    "type": "feature",
-    "description": "Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.",
-    "modules": [
-        "service/lambda"
-    ]
-}

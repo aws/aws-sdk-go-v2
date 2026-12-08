@@ -1,3 +1,9 @@
+# v1.296.0 (2026-12-08)
+
+* **Feature**: Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.295.0 (2026-12-07)
 
 * **Feature**: SageMaker Training Plans can now be used with multiple SageMaker resource types

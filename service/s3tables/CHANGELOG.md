@@ -1,3 +1,9 @@
+# v1.29.0 (2026-12-08)
+
+* **Feature**: Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+* **Dependency Update**: Update to smithy-go v1.29.0.
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v1.28.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

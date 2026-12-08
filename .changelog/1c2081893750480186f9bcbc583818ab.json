@@ -1,8 +1,0 @@
-{
-    "id": "1c208189-3750-4801-86f9-bcbc583818ab",
-    "type": "feature",
-    "description": "Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.",
-    "modules": [
-        "service/sagemaker"
-    ]
-}

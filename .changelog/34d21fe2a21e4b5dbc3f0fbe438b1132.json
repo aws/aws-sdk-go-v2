@@ -1,8 +1,0 @@
-{
-    "id": "34d21fe2-a21e-4b5d-bc3f-0fbe438b1132",
-    "type": "feature",
-    "description": "AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.",
-    "modules": [
-        "service/medialive"
-    ]
-}
