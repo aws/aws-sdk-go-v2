@@ -114,7 +114,6 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 		var veErr *types.ValidationException
 		switch {
 		case errors.As(err, &adErr):
-		case errors.As(err, &adErr):
 			err = toAccessDeniedError(adErr)
 		case errors.As(err, &veErr):
 			// A ValidationException from CreateOAuth2Token rejects the refresh grant; refreshing
@@ -136,6 +135,9 @@ func (p *Provider) Retrieve(ctx context.Context) (aws.Credentials, error) {
 
 	return token.Credentials(), nil
 }
+
+// UsesRefreshLifecycle reports that this provider uses the credential refresh lifecycle.
+func (p *Provider) UsesRefreshLifecycle() bool { return true }
 
 // ProviderSources returns the credential chain that was used to construct this
 // provider.

@@ -73,8 +73,8 @@ type refresher interface {
 	invalidateCredentials(rejected Credentials)
 }
 
-// staticStableRefresher refreshes in-scope providers with advisory and mandatory windows, a refresh backoff, and a cached non-recoverable error.
-type staticStableRefresher struct {
+// lifecycleRefresher refreshes providers that use the credential refresh lifecycle with advisory and mandatory windows, a refresh backoff, and a cached non-recoverable error.
+type lifecycleRefresher struct {
 	provider CredentialsProvider
 	options  CredentialsCacheOptions
 	creds    atomic.Pointer[cacheEntry]
@@ -99,8 +99,8 @@ type cacheEntry struct {
 	errExpiresAt time.Time
 }
 
-// outOfScopeRefresher keeps the existing caching behavior, including the provider's cache strategy hooks, for providers outside the refresh lifecycle, like process and custom providers.
-type outOfScopeRefresher struct {
+// legacyRefresher keeps the existing caching behavior, including the provider's cache strategy hooks, for providers that do not use the credential refresh lifecycle, like process and custom providers.
+type legacyRefresher struct {
 	provider CredentialsProvider
 	options  CredentialsCacheOptions
 	creds    atomic.Value
@@ -128,9 +128,9 @@ func NewCredentialsCache(provider CredentialsProvider, optFns ...func(options *C
 		options.ExpiryWindowJitterFrac = 1
 	}
 
-	var r refresher = &outOfScopeRefresher{provider: provider, options: options}
-	if inScope(provider) {
-		r = &staticStableRefresher{provider: provider, options: options}
+	var r refresher = &legacyRefresher{provider: provider, options: options}
+	if usesRefreshLifecycle(provider) {
+		r = &lifecycleRefresher{provider: provider, options: options}
 	}
 	return &CredentialsCache{
 		provider:  provider,
@@ -149,7 +149,7 @@ func (p *CredentialsCache) Retrieve(ctx context.Context) (Credentials, error) {
 }
 
 // retrieve returns the cached credentials until they expire, then refreshes them once for all waiting callers.
-func (p *outOfScopeRefresher) retrieve(ctx context.Context) (Credentials, error) {
+func (p *legacyRefresher) retrieve(ctx context.Context) (Credentials, error) {
 	if creds, ok := p.getCreds(); ok && !creds.Expired() {
 		return creds, nil
 	}
@@ -166,7 +166,7 @@ func (p *outOfScopeRefresher) retrieve(ctx context.Context) (Credentials, error)
 }
 
 // singleRetrieve asks the provider for new credentials, applies the provider's cache strategy hooks, and caches the result.
-func (p *outOfScopeRefresher) singleRetrieve(ctx context.Context) (interface{}, error) {
+func (p *legacyRefresher) singleRetrieve(ctx context.Context) (interface{}, error) {
 	currCreds, ok := p.getCreds()
 	if ok && !currCreds.Expired() {
 		return currCreds, nil
@@ -213,7 +213,7 @@ func (p *outOfScopeRefresher) singleRetrieve(ctx context.Context) (interface{}, 
 
 // getCreds returns the currently stored credentials and true. Returning false
 // if no credentials were stored.
-func (p *outOfScopeRefresher) getCreds() (Credentials, bool) {
+func (p *legacyRefresher) getCreds() (Credentials, bool) {
 	v := p.creds.Load()
 	if v == nil {
 		return Credentials{}, false
@@ -228,12 +228,12 @@ func (p *outOfScopeRefresher) getCreds() (Credentials, bool) {
 }
 
 // invalidate drops the cached credentials so the next retrieve calls the provider.
-func (p *outOfScopeRefresher) invalidate() {
+func (p *legacyRefresher) invalidate() {
 	p.creds.Store((*Credentials)(nil))
 }
 
 // invalidateCredentials is a no-op for providers outside the refresh lifecycle.
-func (p *outOfScopeRefresher) invalidateCredentials(Credentials) {}
+func (p *legacyRefresher) invalidateCredentials(Credentials) {}
 
 // ProviderSources returns a list of where the underlying credential provider
 // has been sourced, if available. Returns empty if the provider doesn't implement
@@ -302,34 +302,18 @@ func defaultAdjustExpiresBy(creds Credentials, dur time.Duration) (Credentials, 
 	return creds, nil
 }
 
-// inScopeSources is a map of in-scope providers.
-var inScopeSources = map[CredentialSource]struct{}{
-	CredentialSourceIMDS:                 {},
-	CredentialSourceHTTP:                 {},
-	CredentialSourceSTSAssumeRole:        {},
-	CredentialSourceSTSAssumeRoleWebID:   {},
-	CredentialSourceEnvVarsSTSWebIDToken: {},
-	CredentialSourceProfileSTSWebIDToken: {},
-	CredentialSourceSSO:                  {},
-	CredentialSourceProfileSSO:           {},
-	CredentialSourceSSOLegacy:            {},
-	CredentialSourceProfileSSOLegacy:     {},
-	CredentialSourceLogin:                {},
-	CredentialSourceProfileLogin:         {},
+// refreshLifecycleProvider is implemented by credential providers that obtain credentials from a source
+// the credential refresh lifecycle applies to (such as IMDS, the container endpoint, STS, SSO, and Login).
+// The provider declares this itself, since it is the only thing that knows its source; eligibility is not
+// inferred from the user-agent breadcrumbs returned by ProviderSources.
+type refreshLifecycleProvider interface {
+	UsesRefreshLifecycle() bool
 }
 
-// inScope reports whether the provider is in inScopeSources.
-func inScope(provider CredentialsProvider) bool {
-	asSource, ok := provider.(CredentialProviderSource)
-	if !ok {
-		return false
-	}
-	sources := asSource.ProviderSources()
-	if len(sources) == 0 {
-		return false
-	}
-	_, ok = inScopeSources[sources[len(sources)-1]]
-	return ok
+// usesRefreshLifecycle reports whether provider opts into the credential refresh lifecycle.
+func usesRefreshLifecycle(provider CredentialsProvider) bool {
+	p, ok := provider.(refreshLifecycleProvider)
+	return ok && p.UsesRefreshLifecycle()
 }
 
 // Refresh timing values for the credentials cache.
@@ -355,7 +339,7 @@ const (
 )
 
 // retrieve picks an initial, advisory, or mandatory refresh based on where the cached credentials are in their lifetime.
-func (p *staticStableRefresher) retrieve(ctx context.Context) (Credentials, error) {
+func (p *lifecycleRefresher) retrieve(ctx context.Context) (Credentials, error) {
 	now := sdk.NowTime()
 
 	currCreds := p.creds.Load()
@@ -376,7 +360,7 @@ func (p *staticStableRefresher) retrieve(ctx context.Context) (Credentials, erro
 }
 
 // advisoryRefresh starts a singleRetrieve if none is in flight and waits for it; callers that find one in flight get the cached credentials right away.
-func (p *staticStableRefresher) advisoryRefresh(ctx context.Context, currCreds *cacheEntry) (Credentials, error) {
+func (p *lifecycleRefresher) advisoryRefresh(ctx context.Context, currCreds *cacheEntry) (Credentials, error) {
 	ch, started := p.sf.TryDoChan("", func() (interface{}, error) {
 		return p.singleRetrieve(&suppressedContext{ctx})
 	})
@@ -387,7 +371,7 @@ func (p *staticStableRefresher) advisoryRefresh(ctx context.Context, currCreds *
 }
 
 // waitForRetrieve starts a singleRetrieve, or joins the one in flight, and waits for it; used for the initial and mandatory refresh.
-func (p *staticStableRefresher) waitForRetrieve(ctx context.Context) (Credentials, error) {
+func (p *lifecycleRefresher) waitForRetrieve(ctx context.Context) (Credentials, error) {
 	ch := p.sf.DoChan("", func() (interface{}, error) {
 		return p.singleRetrieve(&suppressedContext{ctx})
 	})
@@ -412,7 +396,7 @@ func waitForResult(ctx context.Context, ch <-chan singleflight.Result, fallback 
 
 // singleRetrieve asks the provider for new credentials and caches the result. If the provider fails, it keeps
 // the old credentials and waits before trying again, or raises the error right away if retrying won't help.
-func (p *staticStableRefresher) singleRetrieve(ctx context.Context) (Credentials, error) {
+func (p *lifecycleRefresher) singleRetrieve(ctx context.Context) (Credentials, error) {
 	now := sdk.NowTime()
 	currCreds := p.creds.Load()
 	hasCreds := currCreds != nil && currCreds.creds.HasKeys()
@@ -492,7 +476,7 @@ func (p *staticStableRefresher) singleRetrieve(ctx context.Context) (Credentials
 // failedRefresh keeps the cached credentials and sets the refresh backoff, returning those credentials.
 // With no credentials cached it returns the error so the next call tries the source again right away.
 // The caller must hold p.mu.
-func (p *staticStableRefresher) failedRefresh(ctx context.Context, currCreds *cacheEntry, now time.Time, err error) (Credentials, error) {
+func (p *lifecycleRefresher) failedRefresh(ctx context.Context, currCreds *cacheEntry, now time.Time, err error) (Credentials, error) {
 	if currCreds == nil || !currCreds.creds.HasKeys() {
 		return Credentials{}, fmt.Errorf("failed to refresh cached credentials, %w", err)
 	}
@@ -512,7 +496,7 @@ func (p *staticStableRefresher) failedRefresh(ctx context.Context, currCreds *ca
 }
 
 // invalidate drops the cached credentials, any cached error, and any recorded rejections.
-func (p *staticStableRefresher) invalidate() {
+func (p *lifecycleRefresher) invalidate() {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.creds.Store(nil)
@@ -523,7 +507,7 @@ func (p *staticStableRefresher) invalidate() {
 // access key ID so a refresh that returns it again is treated as a failed refresh, expires the cached
 // credentials so the next retrieve refreshes them, and shortens an active long backoff so the retry
 // is not delayed beyond the 60-90s band for expired credentials.
-func (p *staticStableRefresher) invalidateCredentials(rejected Credentials) {
+func (p *lifecycleRefresher) invalidateCredentials(rejected Credentials) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 
@@ -610,7 +594,7 @@ func (e *cacheEntry) nonRecoverableErr(now time.Time) error {
 }
 
 // advisoryWindowFor returns the customer's ExpiryWindow if set, otherwise a window based on how long the credentials last.
-func (p *staticStableRefresher) advisoryWindowFor(now time.Time, creds Credentials) time.Duration {
+func (p *lifecycleRefresher) advisoryWindowFor(now time.Time, creds Credentials) time.Duration {
 	if p.options.ExpiryWindow > 0 {
 		return p.jitteredConfiguredWindow()
 	}
@@ -628,7 +612,7 @@ func (p *staticStableRefresher) advisoryWindowFor(now time.Time, creds Credentia
 }
 
 // jitteredConfiguredWindow returns ExpiryWindow shortened by a random amount, up to ExpiryWindowJitterFrac of it.
-func (p *staticStableRefresher) jitteredConfiguredWindow() time.Duration {
+func (p *lifecycleRefresher) jitteredConfiguredWindow() time.Duration {
 	window := p.options.ExpiryWindow
 	if p.options.ExpiryWindowJitterFrac <= 0 {
 		return window

@@ -184,6 +184,9 @@ func getAccountID(u *types.AssumedRoleUser) string {
 	return parts[4]
 }
 
+// UsesRefreshLifecycle reports that this provider uses the credential refresh lifecycle.
+func (p *WebIdentityRoleProvider) UsesRefreshLifecycle() bool { return true }
+
 // ProviderSources returns the credential chain that was used to construct this provider
 func (p *WebIdentityRoleProvider) ProviderSources() []aws.CredentialSource {
 	if p.options.CredentialSources == nil {

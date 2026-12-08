@@ -332,6 +332,9 @@ func (p *AssumeRoleProvider) Retrieve(ctx context.Context) (aws.Credentials, err
 	}, nil
 }
 
+// UsesRefreshLifecycle reports that this provider uses the credential refresh lifecycle.
+func (p *AssumeRoleProvider) UsesRefreshLifecycle() bool { return true }
+
 // ProviderSources returns the credential chain that was used to construct this provider
 func (p *AssumeRoleProvider) ProviderSources() []aws.CredentialSource {
 	if p.options.CredentialSources == nil {
